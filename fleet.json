@@ -18,7 +18,8 @@
         "macos"
       ],
       "status": "reference-migrating",
-      "icon": "permanent"
+      "icon": "permanent",
+      "accent": "amber"
     },
     {
       "name": "CheeseCAD",
@@ -36,7 +37,8 @@
         "macos"
       ],
       "status": "migrating",
-      "icon": "placeholder"
+      "icon": "placeholder",
+      "accent": "blue"
     },
     {
       "name": "CheeseFM",
@@ -56,7 +58,8 @@
         "macos"
       ],
       "status": "migrating-rename-approved",
-      "icon": "wip"
+      "icon": "wip",
+      "accent": "rose"
     },
     {
       "name": "RiffRind",
@@ -77,7 +80,8 @@
       ],
       "status": "on-hold",
       "icon": "none",
-      "onHoldReason": "Postponed by the user until they are at their main work PC (2026-12-04)"
+      "onHoldReason": "Postponed by the user until they are at their main work PC (2026-12-04)",
+      "accent": null
     }
   ]
 }

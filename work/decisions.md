@@ -4,8 +4,6 @@ Never act on an open decision; ask the user. Once one is decided, move it to **D
 
 | # | Decision | Options / recommendation | Blocks |
 |---|---|---|---|
-| D3 | Accent policy | A: one amber accent for every app · **B (recommended): curated per-app accents, amber kept as the suite brand colour** · C: free choice. Details are in the 2026-12-04 discussion summary below | theme tokens (P4), icon palettes |
-| D6 | Windows signing | ship unsigned now; **recommended:** apply to the SignPath Foundation once the repos are public under the org with a release workflow; fallback: a Certum open-source certificate. See `docs/guides/signing.md` | Windows release polish (P6) |
 | D10 | Icons for CheeseCAD and CheeseFM | pick from `design-icon` concepts | each app's first public release |
 | D11 | CheeseCAD CLI name | rename `cheese` → `cheesecad` (recommended: avoids clashing with the `dotnet cheese` tool) or keep | CheeseCAD P1 |
 
@@ -14,16 +12,6 @@ Never act on an open decision; ask the user. Once one is decided, move it to **D
 - D7: legal review of the Rocksmith PSARC decryption and `rocksmith-keys.json`.
 - D9: license for the plugin SDK (MIT recommended) plus a GPL plugin exception.
 - The mechanical rename, relicensing, repo move and icon.
-
-### Accent policy: options in detail (D3)
-- **A. One suite accent (amber `#f59e0b`) everywhere.** The apps look most alike, and only the icon and name tell them apart. Two problems:
-  - the accent equals the warning colour, which CheeseGit already shows (dark warning `#f59e0b`), so warnings and primary actions look the same;
-  - a music player and a CAD tool would both be orange-heavy.
-- **B. Curated per-app accent from a suite palette (Microsoft Office model: Word blue, Excel green).**
-  - **Shared:** neutrals, semantic colours, typography and layout. The hub defines 6–8 accents, each checked for contrast in light, dark and high contrast. Each app picks one, and the amber family stays the brand colour (icons, website, CheeseGit's accent).
-  - **Example:** CheeseGit amber, CheeseCAD blue (`#5AAAFF` family, already in use), CheeseFM rose (`#E0567A` family, already in use, with album tinting as a documented dynamic mode).
-  - **Change needed:** warning moves to a distinct orange or yellow so it never matches an accent.
-- **C. Free choice per app.** This leads to drift and is not recommended.
 
 ## Decided
 | Date | Decision | Where recorded |
@@ -39,3 +27,5 @@ Never act on an open decision; ask the user. Once one is decided, move it to **D
 | 2026-12-04 | D4: **drop** `this.` qualification suite-wide | docs/standards/coding.md |
 | 2026-12-04 | D5: no Apple Developer Program for now; macOS ships ad-hoc signed and not notarized | docs/standards/packaging-distribution.md |
 | 2026-12-04 | D8: package maintainer contact = Peter Lenkefi \<lenkefi.peti@gmail.com\> until a role address exists | docs/standards/naming-branding.md |
+| 2026-12-04 | D3: accent policy **B**, a per-app accent from a curated suite palette with amber as the brand colour | docs/standards/theming.md |
+| 2026-12-04 | D6: ship **unsigned** on Windows for now. Revisit SignPath Foundation (preferred) or Certum once the repos are public with release CI | docs/guides/signing.md |

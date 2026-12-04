@@ -1,6 +1,6 @@
 # Code and package signing
 
-> **Status (2026-12-04):** macOS: no Apple Developer Program for now (ad-hoc signature only, not notarized). Windows: the route is still open (D6). Until they are decided, releases ship unsigned on Windows and macOS. This is allowed, but the release log warns about it.
+> **Status (2026-12-04):** macOS: no Apple Developer Program for now (ad-hoc signature only, not notarized). Windows: ship unsigned for now (D6). Revisit SignPath Foundation (preferred) or Certum once the repos are public with release CI. Unsigned releases are allowed; the release log warns about them.
 
 ## Windows
 Unsigned installers trigger SmartScreen's "Windows protected your PC" warning. winget accepts unsigned packages.
