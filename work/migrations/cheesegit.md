@@ -1,0 +1,48 @@
+# Migration checklist: CheeseGit (pilot)
+Assessment: [../assessments/cheesegit.md](../assessments/cheesegit.md). 🔐 = needs the user's approval.
+
+## P1: Identity
+- [ ] 🔐 Transfer `LPeter1997/CheeseGit` to `CheeseSolutions/CheeseGit` (transfer, not recreate)
+- [ ] Verify that the redirect for `releases/latest` and the Velopack `GithubSource` still works from an installed build
+- [ ] Point the updater URL and NoticeOnly API URL at the org repo
+- [ ] 🔐 Relicense to GPL-3.0-or-later (LICENSE, SPDX headers, metainfo `project_license`)
+- [ ] Add CONTRIBUTING (DCO), SECURITY.md, CODE_OF_CONDUCT; enable the DCO check and branch protection on `main`
+- [ ] App id `io.github.CheeseSolutions.CheeseGit` in the desktop file, metainfo, Flatpak and StartupWMClass; winget id `CheeseSolutions.CheeseGit`; **keep packId `CheeseGit`**
+- [ ] Rename the default branch to `main` (fold `rewrite` into it first)
+- [ ] README to the standard skeleton (permanent icon available)
+
+## P2: SDK and conventions
+- [ ] Move `src/CheeseGit.slnx` and the projects to the root layout (`src/`, `tests/`, `tools/IconGen`); delete `dotnet/`
+- [ ] Add global.json `11.0.100` + `CheeseSolutions.Sdk`; retarget to net11.0; drop `LangVersion`
+- [ ] Introduce CPM importing `CheeseSolutions.Packages.props`
+- [ ] `CheeseGit.Core.Tests` xunit v2 → xunit.v3 on MTP
+- [ ] Add the suite `.editorconfig`; fix violations in a separate formatting-only PR
+- [ ] Add `cheese doctor` (warn) to CI
+- [ ] Side spike: TUnit port of Core.Tests, results written to `CheeseHub/work/spikes/tunit.md`
+
+## P3: Build tool and CI
+- [ ] Add `cheese.json` (rids, formats, size budget 60 MB linux-x64, updater flags)
+- [ ] Replace `ci.yml`/`release.yml` with hub reusable workflows
+- [ ] Remove `package.sh/.ps1`, `fill.sh`, `check-size.sh`, `size-budget.txt`
+- [ ] Add a `changes/` folder; turn the backlog of unreleased work into fragments
+- [ ] Enable nightly; run one test nightly and verify a Velopack update from a stable build
+- [ ] First stable release through `cheese` (🔐)
+
+## P4: Runtime packages
+- [ ] Donate ThemeManager palettes → `theme/tokens.json`; consume `CheeseSolutions.Theme.Avalonia`
+- [ ] Donate `Controls/Icon.cs` + icon geometry → shared icon set
+- [ ] Donate `Services/Updates.cs` → `CheeseSolutions.Updater`; consume it
+- [ ] Donate ProblemReport, WindowPlacement and Snapshot mode → `CheeseSolutions.Avalonia`
+- [ ] Settings path → `CheeseSolutions.Platform.AppPaths` (`<config>/CheeseHub/CheeseGit`) with a one-time move
+
+## P5: Template
+- [ ] Use CheeseGit as the template's reference shape; template smoke test green
+
+## P6: Distribution
+- [ ] Master `packaging/icon/icon.svg` (vectorize the existing icon if needed)
+- [ ] 🔐 Flathub submission
+- [ ] AUR `cheesegit-bin` published
+- [ ] apt/dnf repo inclusion
+- [ ] Homebrew cask
+- [ ] winget under the org id
+- [ ] Signing (🔐 accounts)

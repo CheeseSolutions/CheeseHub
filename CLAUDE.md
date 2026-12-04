@@ -1,0 +1,34 @@
+# CheeseHub — guidance for AI sessions
+
+CheeseHub is the hub repo of the **CheeseSolutions** suite (GitHub org `CheeseSolutions`). It holds suite-wide
+standards, decisions, playbooks and (later) shared packages, the `cheese` build tool and the app template.
+It is **not** an app.
+
+## Read first
+1. `docs/standards/requirements.md`: the master list of MUST / SHOULD / MAY rules, each linking to a topic file.
+2. `fleet.json`: every app, its repo, app id, status and sibling path.
+3. `work/roadmap.md` and `work/decisions.md`: the current phase and open decisions. **Never act on an open decision; ask.**
+
+## Workspace layout
+- App repos are cloned as **siblings** of this repo (`../CheeseGit`, `../CheeseCAD`, `../LocalFM`, `../fretbuzz`).
+  `fleet.json` → `localPath` gives the exact folder.
+- Suite-wide work starts here. Work on a single app should normally happen in that app's own repo.
+
+## Where things go
+- `docs/`: **permanent** knowledge (standards, ADRs, guides, app profiles). Keep it true; update it when reality changes.
+- `work/`: **temporary** material (assessments, migration checklists, global-op logs, icon drafts, decisions in flight).
+  Prune it when something is done; move lasting conclusions into `docs/`.
+- Do not rely on personal or agent memory for anything about the suite. If it matters across machines or people, write
+  it in this repo.
+
+## Skills
+`.claude/skills/`: `assess-app`, `migrate-app`, `scaffold-app`, `global-op`, `design-icon`, `write-changelog-fragment`.
+Use them for those tasks rather than improvising.
+
+## Rules
+- Never change an app repo without the user's approval for that step. Renames, relicensing, repo transfers and app-id
+  changes **always** need explicit approval.
+- Never push, publish packages or create releases unless asked.
+- Commits use a DCO sign-off (`git commit -s`).
+- New suite-level decisions become an ADR in `docs/adr/` (next free number; follow the format of the existing ones).
+- Writing style for docs: concise and factual. Tag each rule MUST / SHOULD / MAY.

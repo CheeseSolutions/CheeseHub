@@ -1,0 +1,12 @@
+{
+  "name": "cheesesolutions",
+  "description": "CheeseHub suite standards and AI playbooks",
+  "owner": { "name": "CheeseSolutions" },
+  "plugins": [
+    {
+      "name": "cheesehub",
+      "source": "./",
+      "description": "CheeseHub skills: assess/migrate/scaffold apps, global ops, icon design, changelog fragments"
+    }
+  ]
+}

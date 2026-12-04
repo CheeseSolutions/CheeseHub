@@ -1,0 +1,17 @@
+# Suite ADRs
+
+Format: `NNNN-kebab-title.md` with the sections **Status**, **Context**, **Decision**, **Consequences**. Status is one of Proposed, Accepted, Superseded by NNNN.
+App-specific decisions go in the app repo's own `docs/adr/`.
+
+| # | Title | Status |
+|---|---|---|
+| 0001 | [CheeseSolutions org and the hub repo](0001-org-and-hub.md) | Accepted |
+| 0002 | [GPL-3.0-or-later, DCO, no CLA](0002-licensing.md) | Accepted |
+| 0003 | [Build logic in a C# dotnet tool](0003-csharp-build-tool.md) | Accepted |
+| 0004 | [Trunk-based, changelog fragments, nightly + manual stable](0004-dev-cycle.md) | Accepted |
+| 0005 | [xUnit v3 on Microsoft.Testing.Platform](0005-test-framework.md) | Accepted (TUnit spike pending) |
+| 0006 | [.NET 11 / C# 15](0006-dotnet-11.md) | Accepted |
+| 0007 | [Shared config root `CheeseHub/<App>`](0007-config-root.md) | Accepted |
+| 0008 | [Distribution tiers (Linux repos)](0008-distribution-tiers.md) | Accepted |
+| 0009 | [AI workflow: app sessions + hub sessions + plugin](0009-ai-workflow.md) | Accepted |
+| 0010 | [Consistency through pinned shared artifacts, doctor and sync](0010-consistency-mechanism.md) | Accepted |

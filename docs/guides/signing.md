@@ -1,0 +1,42 @@
+# Code and package signing
+
+> **Open decisions** (tracked in `work/decisions.md`): the Windows signing route, and whether to buy an Apple Developer Program membership. Until they are decided, releases ship unsigned on Windows and macOS. This is allowed, but the release log warns about it.
+
+## Windows
+Unsigned installers trigger SmartScreen's "Windows protected your PC" warning. winget accepts unsigned packages.
+
+| Option | Cost | Requirements | Notes |
+|---|---|---|---|
+| **SignPath Foundation** (OSS program) | Free | Public OSS repo, OSI licence (GPL-3.0 qualifies), builds from CI with a verified origin, an application and review. The certificate is issued to SignPath Foundation, and the publisher shows as "SignPath Foundation" | Signing runs through their GitHub Action; artifacts are uploaded for signing |
+| **Azure Trusted Signing** | ~USD 10 / month | Azure subscription and identity validation (individual or org, region-dependent availability) | Publisher name is ours. Velopack supports it via `--azureTrustedSignFile` |
+| Classic OV/EV certificate | ~USD 200–500 / year + HSM | Hardware token or cloud HSM | Not recommended |
+
+**Recommendation:** apply to SignPath Foundation first; Azure Trusted Signing is the fallback. Velopack signs through `--signTemplate` (an existing `WINDOWS_SIGN_TEMPLATE` secret) or through the Azure options.
+
+## macOS
+- Without notarization, Gatekeeper blocks the app, and users have to right-click → Open, or use `xattr -d com.apple.quarantine`.
+- Notarization requires the **Apple Developer Program** (USD 99 / year), which provides "Developer ID Application" and "Developer ID Installer" certificates.
+- Flow:
+  1. codesign with the hardened runtime.
+  2. `xcrun notarytool submit --wait` using an app-specific password or an App Store Connect API key.
+  3. `xcrun stapler staple` the `.app`, `.pkg` and `.dmg`.
+  Velopack does steps 1–3 for its outputs when `--signAppIdentity`, `--signInstallIdentity` and `--notaryProfile` are set. The existing CheeseGit and LocalFM workflows already wire this up from secrets.
+- The Homebrew cask works unsigned, but `brew` warns and users still hit Gatekeeper.
+
+## Linux
+- Packages are not code-signed. Trust comes from the **repo signing key** (apt `InRelease`, dnf `repomd.xml.asc`, optionally `rpmsign`). See [linux-distribution.md](linux-distribution.md).
+- Flathub signs its own repo, and AUR has no signing. AppImage signatures (`--sign`) are optional, and we skip them.
+
+## Org-level secrets (`github.com/CheeseSolutions` → Settings → Secrets)
+| Secret | Used for |
+|---|---|
+| `WINDOWS_SIGN_TEMPLATE` or `AZURE_TRUSTED_SIGNING_*` / `SIGNPATH_API_TOKEN` | Windows signing |
+| `MACOS_CERTIFICATE_P12`, `MACOS_CERTIFICATE_PASSWORD`, `MACOS_SIGN_APP_IDENTITY`, `MACOS_SIGN_INSTALL_IDENTITY` | macOS codesign |
+| `APPLE_ID`, `APPLE_TEAM_ID`, `APPLE_APP_PASSWORD` (or `APPLE_API_KEY*`) | Notarization |
+| `PACKAGES_GPG_KEY`, `PACKAGES_GPG_PASSPHRASE` | apt/dnf repo signing |
+| `WINGET_TOKEN`, `AUR_SSH_KEY`, `HOMEBREW_TAP_TOKEN`, `PACKAGES_DEPLOY_TOKEN` | Publishing to channels |
+| `NUGET_API_KEY` | Hub packages to nuget.org (hub repo only) |
+
+- Restrict secrets to the repos that need them (org secret → "selected repositories").
+- Only `release.yml` and the hub's publish workflows use secrets, and they run in a protected `release` environment.
+- PR workflows from forks never get secrets.

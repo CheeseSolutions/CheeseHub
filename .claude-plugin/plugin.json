@@ -1,0 +1,5 @@
+{
+  "name": "cheesehub",
+  "description": "CheeseHub skills: assess/migrate/scaffold apps, global ops, icon design, changelog fragments",
+  "skills": ["./.claude/skills"]
+}

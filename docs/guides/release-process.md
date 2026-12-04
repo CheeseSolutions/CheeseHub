@@ -1,0 +1,55 @@
+# Release process
+
+The model:
+- Work goes to `main` through PRs, trunk-based.
+- A user-visible change carries a changelog fragment.
+- Nightlies run automatically, and only when `main` has changed.
+- Stable releases are started by hand.
+
+## Day to day
+- Branch from `main`, open a PR, and wait for CI to pass (build, tests on Linux/Windows/macOS, size budget, `cheese doctor`).
+- If the change is visible to users, add `changes/unreleased/<slug>.md` (`write-changelog-fragment` skill). CI warns when a PR touches `src/` and adds no fragment; the `no-changelog` label silences it.
+
+## Nightly (prerelease feed)
+- `nightly.yml` runs on cron at 02:00 UTC and can also be started by hand.
+- `dotnet cheese nightly` exits early if `main`'s HEAD matches the commit of the latest `nightly-*` tag.
+- **Version:** `X.Y.Z-nightly.YYYYMMDD`, where X.Y.Z is the *next* stable version computed from the pending fragments. A second run on the same day appends `.N`.
+- It builds every RID and publishes a **GitHub prerelease**. The notes are a preview of the pending fragments plus the commit list since the last nightly.
+- The Velopack channel is `<rid>-nightly`, so stable installs never see nightlies. Users opt in with a "Nightly builds" toggle in settings, or by installing a nightly build.
+- **Retention:** keep the newest **14** nightly releases and tags, and delete older ones in the same job.
+- Nightlies are not pushed to winget, Flathub, AUR, Homebrew or the apt/dnf repos.
+
+## Stable release
+1. Run the `release.yml` workflow by hand, with an optional version override.
+2. `dotnet cheese changes release` works out the SemVer bump from the fragment types:
+   - **major:** `breaking`
+   - **minor:** `added` / `changed` / `removed` / `deprecated`
+   - **patch:** `fixed` / `security`
+
+   It then writes the new `CHANGELOG.md` section (Keep a Changelog format), deletes the fragments and commits `Release vX.Y.Z` to `main` together with tag `vX.Y.Z`.
+3. Build matrix:
+   - Each RID: linux-x64, linux-arm64, win-x64, win-arm64, osx-arm64, osx-x64.
+   - Each leg runs `dotnet cheese package -r <rid>`, which uses Velopack deltas against the previous release, then a size-budget check.
+4. Signing uses the org secrets described in [signing.md](signing.md). An unsigned build is allowed but logged as a warning.
+5. The GitHub release is created with the changelog section as its body. The same notes are embedded for the in-app "What's new".
+
+## Artifacts per OS
+| OS | Artifacts |
+|---|---|
+| Windows | `<App>-<rid>-Setup.exe`, `-Portable.zip`, Velopack `.nupkg` (full and delta) |
+| macOS | `.pkg`, `.dmg`, portable zip, Velopack `.nupkg` |
+| Linux | AppImage, `.tar.gz`, `.deb`, `.rpm`, Velopack `.nupkg` |
+
+## Post-release (in the release workflow, stable only)
+| Channel | Action |
+|---|---|
+| winget | `winget-releaser` PR to `microsoft/winget-pkgs` (`WINGET_TOKEN`) |
+| Flathub | Version and sha256 bump PR to `flathub/<appid>` (or Flathub's external-data-checker picks it up) |
+| AUR | Push the generated `PKGBUILD` and `.SRCINFO` for `<app>-bin` (`AUR_SSH_KEY`) |
+| Homebrew | Update the cask in `CheeseSolutions/homebrew-tap` |
+| apt / dnf | Regenerate and sign the `CheeseSolutions/packages` site ([linux-distribution.md](linux-distribution.md)) |
+| Dashboard | The `cheesesolutions.github.io` scheduled rebuild picks up the release |
+
+## Hotfix
+- Trunk only: fix it on `main` with a `fixed` fragment, then run `release.yml`.
+- If `main` already holds unreleased breaking work, release from a temporary `release/X.Y` branch cut at the last tag. This is the only time a release branch is used, and it is deleted afterwards.

@@ -1,0 +1,26 @@
+# CI and build tooling
+
+## Principle
+All build, package and release logic lives in C#: the `cheese` dotnet tool, published from the hub and pinned per repo in `dotnet-tools.json`. Anything CI can do, a developer can do locally on any OS with the .NET SDK. CI YAML is a thin wrapper, which keeps vendor lock-in low.
+
+## Workflows per app (SHOULD; managed by `cheese sync` once available)
+| File | Trigger | Does |
+|---|---|---|
+| `ci.yml` | PR, push to `main`, manual | `uses: CheeseSolutions/CheeseHub/.github/workflows/app-ci.yml@v1` → format check, build, test (Linux/Windows/macOS), AOT publish + size check, doctor, fragment check |
+| `nightly.yml` | cron 02:00 UTC, manual | `app-nightly.yml@v1` → skip if no changes, else build all RIDs → prerelease |
+| `release.yml` | manual (`workflow_dispatch`, version input optional) | `app-release.yml@v1` → changelog, build all RIDs, sign, release, manifests (winget/Flathub/AUR/Homebrew/apt/dnf) |
+
+- Reusable workflows are referenced by **major tag** (`@v1`). Renovate bumps it.
+- Secrets are org-level (signing, `WINGET_TOKEN`, repo GPG key) and passed with `secrets: inherit`.
+- Every job sets a timeout. Concurrency cancels superseded PR runs.
+- Native prerequisites run as `cheese.json` `prebuild` hooks, cached by input hash.
+
+## Until the shared tooling exists
+- Apps keep their current workflows.
+- New apps copy CheeseGit's `release.yml` pattern: check → per-RID build matrix → publish.
+- Everything converges in P3.
+
+## Hub CI
+- Builds and tests every hub package on all three OSes.
+- Template smoke test: `dotnet new cheese-app` → build → test → `cheese doctor`.
+- Packages are published to nuget.org (prefix `CheeseSolutions.*` reserved) when a `v*` tag is pushed.

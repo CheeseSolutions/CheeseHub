@@ -1,0 +1,55 @@
+---
+name: global-op
+description: Perform one change across every CheeseHub app repo — package/Avalonia bump, .NET/C# upgrade, new lint or analyzer rule, managed-file update, CI change. Use when asked to do something "for all apps", "suite-wide", "across the fleet", or to roll out a hub SDK/tool/workflow version.
+---
+
+# Run a suite-wide operation
+
+Run this from a **hub session** (the CheeseHub repo open, apps as siblings).
+
+## 1. Define the op
+- Pick a slug, e.g. `avalonia-12.3`, `net11`, `lint-ide0005`.
+- Create `work/global-ops/<slug>.md` with:
+  - **Goal**
+  - **Exact change** (files, versions, rule ids)
+  - **Verification** per app
+  - **Rollout order**
+  - **Per-app status table** (App | Branch | Build | Tests | PR | Notes)
+- If the change belongs in the hub itself (the SDK package baseline, the `.editorconfig` master, reusable workflows), make it there first. Then each app's job is just to bump its pin (see `docs/guides/global-ops.md`).
+
+## 2. Get the fleet
+- Read `fleet.json` and take the apps whose `status` is not `archived`.
+- `dotnet cheese fleet clone && dotnet cheese fleet status`. **Fallback**, for each app:
+  ```
+  test -d ../<repo> || gh repo clone CheeseSolutions/<repo> ../<repo>
+  git -C ../<repo> switch main && git -C ../<repo> pull --ff-only
+  git -C ../<repo> status --short   # must be clean; stop and report if not
+  ```
+
+## 3. Apply, pilot first
+Order: **CheeseGit** (the pilot, with the broadest tests), then the other apps in `fleet.json` order. Don't move past the pilot until it is green.
+
+For each app:
+1. `git -C ../<repo> switch -c hub/<slug>`
+2. Apply the change.
+   - Prefer bumping a pin: SDK version in `global.json`, `dotnet-tools.json`, CPM in `Directory.Packages.props`, workflow `@vN`.
+   - When `dotnet cheese sync` exists, use it to update managed files. **Fallback:** copy the file from the hub, keeping its `managed by CheeseHub` marker.
+3. Verify with `dotnet build -c Release` and `dotnet test`, plus the app-specific checks listed in its CLAUDE.md (snapshot mode, size budget).
+4. If the change is visible to users (a runtime upgrade, a UI library bump), add `changes/unreleased/<slug>.md` with `type: changed`.
+5. Commit with the message `<Op title> (CheeseHub global op <slug>)` and a DCO sign-off.
+6. Update that app's row in the status table.
+
+## 4. Publish (approval gate)
+After the user agrees: `git push -u origin hub/<slug>` and `gh pr create --title "<Op title>" --body "Global op: <link to work/global-ops/<slug>.md>"` for each app. Record the PR URLs.
+
+When `dotnet cheese fleet pr` exists, use it.
+
+## 5. Close out
+- Once every PR is merged, mark the op done.
+- If the op set a new permanent rule, update the relevant `docs/standards/*.md` (or add an ADR).
+- Prune `work/global-ops/<slug>.md` after a release cycle.
+
+## Rules for specific op types
+- **Lint rule:** introduce it in the hub `.editorconfig` at `suggestion` severity, fix every app, then raise it to `warning` (which becomes an error) in a second op.
+- **Breaking upgrade:** spike it on the pilot first and write up the findings in the op file before touching the other apps.
+- **Failure in one app:** don't block the rest. Mark that app `blocked` with the reason and continue.

@@ -1,0 +1,63 @@
+{
+  "$comment": "Machine-readable list of CheeseHub apps. Used by skills now and by `dotnet cheese fleet` later. localPath is relative to the hub repo.",
+  "org": "CheeseSolutions",
+  "apps": [
+    {
+      "name": "CheeseGit",
+      "previousNames": [],
+      "summary": "Fast, native Git client",
+      "repo": "https://github.com/CheeseSolutions/CheeseGit",
+      "currentRemote": "https://github.com/LPeter1997/CheeseGit",
+      "localPath": "../CheeseGit",
+      "appId": "io.github.CheeseSolutions.CheeseGit",
+      "currentAppId": "io.github.LPeter1997.CheeseGit",
+      "ui": "avalonia",
+      "platforms": ["linux", "windows", "macos"],
+      "status": "reference-migrating",
+      "icon": "permanent"
+    },
+    {
+      "name": "CheeseCAD",
+      "previousNames": [],
+      "summary": "Parametric, scriptable CAD",
+      "repo": "https://github.com/CheeseSolutions/CheeseCAD",
+      "currentRemote": "ssh://git@codeberg.org/LPeter1997/CheeseCAD.git",
+      "localPath": "../CheeseCAD",
+      "appId": "io.github.CheeseSolutions.CheeseCAD",
+      "currentAppId": "io.github.cheesecad.CheeseCAD",
+      "ui": "avalonia",
+      "platforms": ["linux", "windows", "macos"],
+      "status": "migrating",
+      "icon": "placeholder"
+    },
+    {
+      "name": "LocalFM",
+      "pendingName": "TBD (proposed: Fondue)",
+      "previousNames": [],
+      "summary": "Local-first music player and music knowledge base",
+      "repo": null,
+      "currentRemote": "ssh://git@codeberg.org/LPeter1997/LocalFM.git",
+      "localPath": "../LocalFM",
+      "appId": null,
+      "currentAppId": "io.github.LPeter1997.LocalFM",
+      "ui": "avalonia",
+      "platforms": ["linux", "windows", "macos"],
+      "status": "migrating-rename-pending",
+      "icon": "wip"
+    },
+    {
+      "name": "RiffRind",
+      "previousNames": ["Fretbuzz"],
+      "summary": "Guitar amp/effects rig and learn-to-play game",
+      "repo": "https://github.com/CheeseSolutions/RiffRind",
+      "currentRemote": "ssh://git@codeberg.org/LPeter1997/fretbuzz.git",
+      "localPath": "../fretbuzz",
+      "appId": "io.github.CheeseSolutions.RiffRind",
+      "currentAppId": null,
+      "ui": "sdl3-opengl",
+      "platforms": ["linux", "windows", "macos"],
+      "status": "migrating-rename-pending",
+      "icon": "none"
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- CheeseHub icon template / placeholder. 1024x1024 canvas, 80px safe margin (dashed).
+     Replace the placeholder wedge with the app's concept; delete the guide layer before finalizing.
+     See docs/standards/icons-branding.md. -->
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <g id="guides" fill="none" stroke="#a1a1aa" stroke-width="2" stroke-dasharray="12 12" opacity="0.6">
+    <rect x="80" y="80" width="864" height="864" rx="160"/>
+    <line x1="512" y1="80" x2="512" y2="944"/>
+    <line x1="80" y1="512" x2="944" y2="512"/>
+  </g>
+  <g id="placeholder">
+    <path d="M200 700 L824 700 L824 520 L200 380 Z" fill="#f59e0b"/>
+    <path d="M200 380 L824 520 L700 340 Z" fill="#f7d774"/>
+    <circle cx="380" cy="560" r="44" fill="#c9952a"/>
+    <circle cx="620" cy="620" r="30" fill="#c9952a"/>
+    <circle cx="700" cy="580" r="18" fill="#c9952a"/>
+  </g>
+</svg>

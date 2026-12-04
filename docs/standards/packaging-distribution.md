@@ -1,0 +1,38 @@
+# Packaging and distribution
+
+## Platforms and RIDs (MUST for desktop apps)
+`linux-x64`, `linux-arm64`, `win-x64`, `win-arm64`, `osx-arm64`, `osx-x64`. A missing RID is a documented exception, e.g. a native dependency that is not yet ported.
+
+## Build output
+- **SHOULD** use Native AOT (`PublishAot`, `StripSymbols`). If AOT is impossible (Roslyn scripting, plugin JIT), publish self-contained + ReadyToRun + trimmed where safe, and document the exception.
+- **SHOULD** enforce a size budget per RID for the publish folder, kept in `cheese.json` (today: `size-budget.txt` + `check-size.sh`). CI fails when it is exceeded.
+- Native libraries are built by the app's `native/` scripts and cached in CI. LGPL natives stay as separate shared libraries.
+
+## Formats per OS (MUST unless noted)
+| OS | Formats | Updates |
+|---|---|---|
+| Windows | Velopack `Setup.exe`, portable zip; winget manifest | in-app (Setup/portable) |
+| macOS | Velopack `.pkg`, `.dmg`, portable zip; Homebrew cask (SHOULD) | in-app |
+| Linux | AppImage (in-app updates), `.tar.gz`, `.deb`, `.rpm` (nfpm); Flatpak manifest; AUR `-bin` PKGBUILD | AppImage in-app; others notice only |
+
+All of these are produced by `cheese package` (today: per-repo `package.sh` / `package.ps1` + `packaging/fill.sh`).
+
+## Channels (SHOULD, see `docs/guides/linux-distribution.md`)
+1. GitHub Releases (always).
+2. winget, published automatically on stable releases.
+3. Flathub, one submission per app.
+4. AUR `-bin`.
+5. Homebrew tap `CheeseSolutions/homebrew-tap`.
+6. The CheeseHub signed apt/dnf repo (`CheeseSolutions/packages`).
+
+## Signing (SHOULD, open decision)
+- Windows: Authenticode through SignPath Foundation or Azure Trusted Signing.
+- macOS: Developer ID + notarization.
+- Linux repos: the suite GPG key.
+
+See `docs/guides/signing.md`.
+
+## Desktop integration (MUST)
+- The app id is used consistently in the desktop file, metainfo, Flatpak, `StartupWMClass` / X11 WM_CLASS / Wayland app_id, the macOS bundle id and the Windows AUMID.
+- Custom file types are registered: the shared-mime-info XML on Linux, Info.plist `CFBundleDocumentTypes` on macOS, and the installer on Windows.
+- Distro packages install to `/usr/lib/<name>` with `/usr/bin/<name>` as a symlink.

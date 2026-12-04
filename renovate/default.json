@@ -1,0 +1,34 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "description": "CheeseHub shared Renovate preset. Use in app repos: { \"extends\": [\"github>CheeseSolutions/CheeseHub//renovate/default.json\"] }",
+  "extends": ["config:recommended", ":semanticCommitsDisabled"],
+  "labels": ["dependencies", "no-changelog"],
+  "schedule": ["before 6am on monday"],
+  "prConcurrentLimit": 5,
+  "packageRules": [
+    {
+      "description": "CheeseHub shared artifacts (SDK, tool, libraries) move in lockstep and land first.",
+      "matchPackageNames": ["CheeseSolutions.**"],
+      "groupName": "CheeseHub",
+      "schedule": ["at any time"],
+      "prPriority": 10
+    },
+    {
+      "description": "CheeseHub reusable workflows.",
+      "matchManagers": ["github-actions"],
+      "matchPackageNames": ["CheeseSolutions/CheeseHub"],
+      "groupName": "CheeseHub",
+      "schedule": ["at any time"]
+    },
+    { "matchPackageNames": ["Avalonia", "Avalonia.**"], "groupName": "Avalonia" },
+    { "matchPackageNames": ["xunit.v3**", "Avalonia.Headless.XUnit", "Microsoft.Testing.**"], "groupName": "test stack" },
+    { "matchPackageNames": ["Velopack", "vpk"], "groupName": "Velopack" },
+    {
+      "description": ".NET SDK major bumps are a planned global op (docs/guides/global-ops.md), not an automatic PR.",
+      "matchManagers": ["nuget"],
+      "matchDepTypes": ["dotnet-sdk"],
+      "matchUpdateTypes": ["major"],
+      "enabled": false
+    }
+  ]
+}
