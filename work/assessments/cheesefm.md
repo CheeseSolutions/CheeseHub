@@ -1,4 +1,4 @@
-# Assessment: LocalFM (rename pending)
+# Assessment: CheeseFM (formerly LocalFM)
 
 | | |
 |---|---|
@@ -10,7 +10,7 @@
 
 **Summary:** Technically close to CheeseGit, since it ported CheeseGit's pipeline, updater and IconGen and adds CPM and native FFmpeg. The **name is not cheese-related**, the license is MIT, there is no .editorconfig, tests are on xUnit v2, and nothing has been released, so renaming now costs nothing for users.
 
-**Rename gate:** Proposed name **Fondue**, a shared pot that fits "Vibe together" listening with friends. Alternatives: Raclette, CheeseFM. The user decides, and the rename must happen before anything else.
+**Rename:** decided 2026-12-04 → **CheeseFM**. It must happen before any other change.
 
 | Area | Current state | Target | Gap |
 |---|---|---|---|
@@ -41,7 +41,7 @@
 | Metadata | Author Peter Lenkefi (nfpm); desktop `Categories=AudioVideo;Audio;Player;` | SDK metadata | Minor |
 
 ## Immediate actions (identity, do first)
-1. **The user picks the name** (Fondue proposed).
+1. ~~Pick the name~~ → **CheeseFM** (decided 2026-12-04).
 2. One mechanical rename commit: namespaces, projects, slnx, `LocalFMAppId`, `.localfm-kb`, `LOCALFM_*`, `localfm_native`, the MPRIS bus name, install paths, packId and winget id.
 3. Create the GitHub org repo and drop Codeberg.
 4. Relicense to GPL-3.0-or-later and keep the FFmpeg LGPL notice.

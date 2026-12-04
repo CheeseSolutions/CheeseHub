@@ -42,7 +42,7 @@
 1. Move the repo to `github.com/CheeseSolutions/CheeseCAD`; drop Codeberg.
 2. Relicense LGPL-2.1+ → GPL-3.0-or-later; rewrite ADR 0006 (deps must be GPL-3-compatible: OCCT LGPL-2.1 + exception and PlaneGCS LGPL-2.1+ both are).
 3. App id → `io.github.CheeseSolutions.CheeseCAD`.
-4. **Decision:** `.cheese` → `.cheesecad`, and the CLI name `cheese` → `cheesecad`. No releases yet, so it is cheap now.
+4. **Decided 2026-12-04:** `.cheese` → `.cheesecad`. Still proposed (needs approval): CLI name `cheese` → `cheesecad`, which also avoids clashing with the suite's `dotnet cheese` tool. No releases yet, so it is cheap now.
 
 ## Migration backlog
 - [ ] global.json 11.0.100, CheeseSolutions.Sdk, .editorconfig

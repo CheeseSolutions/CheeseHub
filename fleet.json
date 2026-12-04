@@ -12,7 +12,11 @@
       "appId": "io.github.CheeseSolutions.CheeseGit",
       "currentAppId": "io.github.LPeter1997.CheeseGit",
       "ui": "avalonia",
-      "platforms": ["linux", "windows", "macos"],
+      "platforms": [
+        "linux",
+        "windows",
+        "macos"
+      ],
       "status": "reference-migrating",
       "icon": "permanent"
     },
@@ -26,28 +30,39 @@
       "appId": "io.github.CheeseSolutions.CheeseCAD",
       "currentAppId": "io.github.cheesecad.CheeseCAD",
       "ui": "avalonia",
-      "platforms": ["linux", "windows", "macos"],
+      "platforms": [
+        "linux",
+        "windows",
+        "macos"
+      ],
       "status": "migrating",
       "icon": "placeholder"
     },
     {
-      "name": "LocalFM",
-      "pendingName": "TBD (proposed: Fondue)",
-      "previousNames": [],
+      "name": "CheeseFM",
+      "previousNames": [
+        "LocalFM"
+      ],
       "summary": "Local-first music player and music knowledge base",
-      "repo": null,
+      "repo": "https://github.com/CheeseSolutions/CheeseFM",
       "currentRemote": "ssh://git@codeberg.org/LPeter1997/LocalFM.git",
       "localPath": "../LocalFM",
-      "appId": null,
+      "appId": "io.github.CheeseSolutions.CheeseFM",
       "currentAppId": "io.github.LPeter1997.LocalFM",
       "ui": "avalonia",
-      "platforms": ["linux", "windows", "macos"],
-      "status": "migrating-rename-pending",
+      "platforms": [
+        "linux",
+        "windows",
+        "macos"
+      ],
+      "status": "migrating-rename-approved",
       "icon": "wip"
     },
     {
       "name": "RiffRind",
-      "previousNames": ["Fretbuzz"],
+      "previousNames": [
+        "Fretbuzz"
+      ],
       "summary": "Guitar amp/effects rig and learn-to-play game",
       "repo": "https://github.com/CheeseSolutions/RiffRind",
       "currentRemote": "ssh://git@codeberg.org/LPeter1997/fretbuzz.git",
@@ -55,9 +70,14 @@
       "appId": "io.github.CheeseSolutions.RiffRind",
       "currentAppId": null,
       "ui": "sdl3-opengl",
-      "platforms": ["linux", "windows", "macos"],
-      "status": "migrating-rename-pending",
-      "icon": "none"
+      "platforms": [
+        "linux",
+        "windows",
+        "macos"
+      ],
+      "status": "on-hold",
+      "icon": "none",
+      "onHoldReason": "Postponed by the user until they are at their main work PC (2026-12-04)"
     }
   ]
 }

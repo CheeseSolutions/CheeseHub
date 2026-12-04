@@ -24,7 +24,7 @@
 ## Metadata (R18)
 - **MUST** be set in project properties (via the SDK later): `Product`, `Company=CheeseSolutions`, `Authors=CheeseSolutions contributors`, `Copyright`, `PackageLicenseExpression=GPL-3.0-or-later`, `RepositoryUrl`, `Description`.
 - **MUST** be set in packaging: the desktop file and AppStream metainfo (name, summary, categories, license, URLs, screenshots, releases), the macOS Info.plist, Windows version info, and the winget, Flatpak and AUR manifests.
-- The maintainer contact in packages is a role address, not a personal one, once one exists (open decision).
+- Maintainer contact in packages (nfpm, AUR, metainfo, winget): `Peter Lenkefi <lenkefi.peti@gmail.com>` for now (decided 2026-12-04). Swap it suite-wide via `cheese.json`/SDK if a role address is ever set up.
 
 ## On-prem (R19)
 - **MUST** work fully offline for its core function. **MUST NOT** collect telemetry or need an account.

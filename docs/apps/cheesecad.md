@@ -9,7 +9,7 @@ A parametric CAD app with sketch constraints, a feature timeline and C# scriptin
 | Stack | .NET (net10 → net11), Avalonia 12 (code-only UI), Silk.NET OpenGL, Roslyn scripting; native C++23 shims over OpenCASCADE and PlaneGCS |
 | Projects | Kernel, Sketch → Model → Scripting/Api; Rendering; App; Cli |
 | Platforms | Linux, Windows; macOS planned |
-| Document format | `.cheese` (zip) → `.cheesecad` proposed |
+| Document format | `.cheese` (zip) → **`.cheesecad`** (decided 2026-12-04) |
 | Icon | placeholder; design pending |
 | License | LGPL-2.1-or-later → GPL-3.0-or-later (pending) |
 

@@ -1,5 +1,7 @@
 # Assessment: FretBuzz → RiffRind
 
+> **On hold (2026-12-04):** all RiffRind work is postponed until the user is at their main work PC. Do not start any item here, including the rename, until the user resumes it.
+
 | | |
 |---|---|
 | App | Fretbuzz (code spelling), being rebranded as **RiffRind**: guitar amp/effects rig and a learning game in the style of Rocksmith |

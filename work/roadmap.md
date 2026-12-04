@@ -5,7 +5,7 @@ Current phase: **P0 done → P1 next.** Per-app checklists are in `work/migratio
 | Phase | Goal | Exit criteria |
 |---|---|---|
 | **P0 Hub bootstrap** ✅ | Standards, ADRs, assessments, migration checklists, skills, guides | This repo committed; `assess-app` works in a fresh session |
-| **P1 Identity** | Org repos (transfer CheeseGit; push the others), renames (RiffRind, D1), app ids, GPL relicense, DCO, branch protection, standard READMEs (placeholder icons OK), icon concepts; hub published as a plugin marketplace | Every app lives under CheeseSolutions with its final name, id and license |
+| **P1 Identity** | Org repos (transfer CheeseGit; push the others), rename LocalFM → CheeseFM, app ids, GPL relicense, DCO, branch protection, standard READMEs (placeholder icons OK), icon concepts; hub published as a plugin marketplace | Every app lives under CheeseSolutions with its final name, id and license |
 | **P2 SDK & conventions** | `CheeseSolutions.Sdk` (props/targets, package baseline, IconGen), managed `.editorconfig`, net11 / C# 15, xUnit v3 / MTP, `cheese doctor` (warn mode) | CheeseGit pilot green on net11, then the other apps |
 | **P3 Build tool & CI** | `cheese` publish/package/changes/release/nightly/sync/readme; reusable workflows `@v1` | CheeseGit nightly and stable via the tool; the per-repo scripts are deleted |
 | **P4 Runtime packages** | Theme tokens + Avalonia theme + icons, Platform (paths, settings, logging), Updater, Avalonia controls | CheeseGit and LocalFM consume them; CheeseCAD's colours are tokenized; RiffRind uses the C# tokens |
@@ -16,10 +16,11 @@ Current phase: **P0 done → P1 next.** Per-app checklists are in `work/migratio
 Side quest: a TUnit spike on `CheeseGit.Core.Tests` (results go in `work/spikes/tunit.md`).
 
 ## Suggested order inside P1
-1. Answer D1, D2, D7 and D9.
-2. Run the RiffRind mechanical rename while the repo is still private or on Codeberg, then push to the org.
-3. Transfer CheeseGit to the org.
-4. Push CheeseCAD and LocalFM (renamed) to the org.
-5. Relicense, add DCO and branch protection on each.
-6. Write standard READMEs.
-7. Draft icon concepts.
+1. Transfer CheeseGit to the org.
+2. Mechanical rename LocalFM → CheeseFM, then push it to `CheeseSolutions/CheeseFM`.
+3. CheeseCAD: `.cheese` → `.cheesecad` (and the CLI name, pending D11), then push it to the org.
+4. Relicense, add DCO and branch protection on each.
+5. Write standard READMEs.
+6. Draft icon concepts for CheeseCAD and CheeseFM.
+
+**RiffRind is on hold** (see `work/decisions.md`). Nothing happens in that repo until the user resumes it.

@@ -1,6 +1,6 @@
 # Code and package signing
 
-> **Open decisions** (tracked in `work/decisions.md`): the Windows signing route, and whether to buy an Apple Developer Program membership. Until they are decided, releases ship unsigned on Windows and macOS. This is allowed, but the release log warns about it.
+> **Status (2026-12-04):** macOS: no Apple Developer Program for now (ad-hoc signature only, not notarized). Windows: the route is still open (D6). Until they are decided, releases ship unsigned on Windows and macOS. This is allowed, but the release log warns about it.
 
 ## Windows
 Unsigned installers trigger SmartScreen's "Windows protected your PC" warning. winget accepts unsigned packages.
@@ -9,6 +9,8 @@ Unsigned installers trigger SmartScreen's "Windows protected your PC" warning. w
 |---|---|---|---|
 | **SignPath Foundation** (OSS program) | Free | Public OSS repo, OSI licence (GPL-3.0 qualifies), builds from CI with a verified origin, an application and review. The certificate is issued to SignPath Foundation, and the publisher shows as "SignPath Foundation" | Signing runs through their GitHub Action; artifacts are uploaded for signing |
 | **Azure Trusted Signing** | ~USD 10 / month | Azure subscription and identity validation (individual or org, region-dependent availability) | Publisher name is ours. Velopack supports it via `--azureTrustedSignFile` |
+| **Certum Open Source Code Signing** | ~EUR 25–70 / year + a card reader, or the SimplySign cloud | Identity check of an individual open-source developer | The publisher shows *your name*. SmartScreen reputation still builds over time. Using it from CI through SimplySign cloud signing is awkward |
+| Classic OV certificate (DigiCert, Sectigo, …) | ~USD 200–400 / year, HSM or cloud key required since 2023 | Identity or company check | No longer worth it: since 2024, even EV certificates no longer skip SmartScreen reputation |
 | Classic OV/EV certificate | ~USD 200–500 / year + HSM | Hardware token or cloud HSM | Not recommended |
 
 **Recommendation:** apply to SignPath Foundation first; Azure Trusted Signing is the fallback. Velopack signs through `--signTemplate` (an existing `WINDOWS_SIGN_TEMPLATE` secret) or through the Azure options.

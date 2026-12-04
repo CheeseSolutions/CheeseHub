@@ -1,5 +1,7 @@
 # RiffRind (formerly FretBuzz)
 
+> **On hold (2026-12-04):** all RiffRind work is postponed until the user is at their main work PC. Do not start any item here, including the rename, until the user resumes it.
+
 A guitar amp/effects rig and a learning game in the style of Rocksmith. It includes a tuner, effects, NAM amp models, IR cabinets, CLAP/VST3 hosting, song import, note detection, lessons and "ghost hands" (an animated hand showing the fingering).
 
 | | |

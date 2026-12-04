@@ -32,6 +32,8 @@ All of these are produced by `cheese package` (today: per-repo `package.sh` / `p
 
 See `docs/guides/signing.md`.
 
+**Current state (2026-12-04):** releases ship **unsigned** on Windows and macOS. macOS binaries still get a free **ad-hoc signature** (`codesign -s -`), which Apple Silicon requires to run them at all. READMEs and release notes explain the one-time Gatekeeper ("Open Anyway") and SmartScreen ("More info → Run anyway") steps.
+
 ## Desktop integration (MUST)
 - The app id is used consistently in the desktop file, metainfo, Flatpak, `StartupWMClass` / X11 WM_CLASS / Wayland app_id, the macOS bundle id and the Windows AUMID.
 - Custom file types are registered: the shared-mime-info XML on Linux, Info.plist `CFBundleDocumentTypes` on macOS, and the installer on Windows.

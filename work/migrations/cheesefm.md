@@ -1,12 +1,12 @@
-# Migration checklist: LocalFM (rename pending)
-Assessment: [../assessments/localfm.md](../assessments/localfm.md). 🔐 = needs the user's approval. `<Name>` = the chosen new name (proposed: Fondue).
+# Migration checklist: CheeseFM (formerly LocalFM)
+Assessment: [../assessments/cheesefm.md](../assessments/cheesefm.md). 🔐 = needs the user's approval. New name **CheeseFM** decided 2026-12-04.
 
 ## P1: Identity
-- [ ] 🔐 **Choose the name**: Fondue / Raclette / CheeseFM / other
-- [ ] Scripted rename commit: projects, namespaces, slnx, `LocalFMAppId`, `LOCALFM_*` env vars, `-p:LocalFMUpdater`, `localfm_native`, `/usr/lib/localfm`, packId, winget id, MPRIS bus name (`org.mpris.MediaPlayer2.<name>`), `.localfm-kb` → `.<name>-kb`
-- [ ] 🔐 Create `CheeseSolutions/<Name>`, push, drop Codeberg
+- [x] **Name chosen: CheeseFM** (2026-12-04)
+- [ ] Scripted rename commit: projects, namespaces, slnx, `LocalFMAppId`, `LOCALFM_*` env vars, `-p:LocalFMUpdater`, `localfm_native`, `/usr/lib/localfm`, packId, winget id, MPRIS bus name (`org.mpris.MediaPlayer2.cheesefm`), `.localfm-kb` → `.cheesefm-kb`
+- [ ] 🔐 Create `CheeseSolutions/CheeseFM`, push, drop Codeberg
 - [ ] 🔐 Relicense MIT → GPL-3.0-or-later; keep `FFmpeg-COPYING.LGPLv2.1.txt` and the third-party notices
-- [ ] App id `io.github.CheeseSolutions.<Name>` (desktop, metainfo, Flatpak, macOS bundle id, WM_CLASS)
+- [ ] App id `io.github.CheeseSolutions.CheeseFM` (desktop, metainfo, Flatpak, macOS bundle id, WM_CLASS)
 - [ ] CONTRIBUTING (DCO), SECURITY.md, CODE_OF_CONDUCT, branch protection
 - [ ] 🔐 Icon design under the new name
 - [ ] README to the standard skeleton
@@ -29,7 +29,7 @@ Assessment: [../assessments/localfm.md](../assessments/localfm.md). 🔐 = needs
 ## P4: Runtime packages
 - [ ] Theme: `App.axaml` palette → tokens; `AccentTheme.cs` re-tint kept (default amber)
 - [ ] Replace `Updates/*` with `CheeseSolutions.Updater`
-- [ ] `AppPaths` → `CheeseSolutions.Platform` (data root `CheeseHub/<Name>`); SQLite settings unchanged
+- [ ] `AppPaths` → `CheeseSolutions.Platform` (data root `CheeseHub/CheeseFM`); SQLite settings unchanged
 - [ ] `Log`/`LogFile` → offer as the basis for the `CheeseSolutions.Platform` logging
 - [ ] `WindowChrome`/`CaptionButtons`/`MarkdownView` → `CheeseSolutions.Avalonia` (shared with CheeseGit)
 

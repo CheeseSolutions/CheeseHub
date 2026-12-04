@@ -14,7 +14,7 @@ The build enforces as many rules as possible. This file is the source for the ma
 - `var` when the type is obvious. Use expression bodies for one-liners.
 - Allman braces. Braces are always required, except on a single-line guard `if (x) return;`.
 - Naming: PascalCase for types, members and constants; `_camelCase` for private fields; `s_camelCase` is **not** used; `I` prefix for interfaces; `Async` suffix for awaitables.
-- Member qualification with `this.`: **open decision** (CheeseGit uses it, the others do not). Until decided, follow the repo's existing style and do not churn it.
+- **No `this.` qualification** (`dotnet_style_qualification_for_*: false`), except where it disambiguates. Decided 2026-12-04; CheeseGit drops it in its formatting PR in P2, not ad hoc.
 - Prefer `sealed` classes and records for data. Use primary constructors for simple DI-style wiring.
 
 ## Practice (SHOULD)

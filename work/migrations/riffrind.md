@@ -1,4 +1,7 @@
 # Migration checklist: FretBuzz → RiffRind
+
+> **On hold (2026-12-04):** all RiffRind work is postponed until the user is at their main work PC. Do not start any item here, including the rename, until the user resumes it.
+
 Assessment: [../assessments/riffrind.md](../assessments/riffrind.md). 🔐 = needs the user's approval.
 
 ## P1: Identity

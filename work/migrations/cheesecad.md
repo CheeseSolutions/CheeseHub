@@ -5,7 +5,7 @@ Assessment: [../assessments/cheesecad.md](../assessments/cheesecad.md). 🔐 = n
 - [ ] 🔐 Create `CheeseSolutions/CheeseCAD`, push full history, archive/remove the Codeberg repo
 - [ ] 🔐 Relicense LGPL-2.1+ → GPL-3.0-or-later; rewrite `docs/adr/0006-licensing.md`; SPDX headers in all files
 - [ ] App id → `io.github.CheeseSolutions.CheeseCAD` (Flatpak manifest, desktop file, mime.xml, StartupWMClass)
-- [ ] 🔐 File extension `.cheese` → `.cheesecad` (`"format":"cheesecad"` stays); update the MIME type
+- [ ] File extension `.cheese` → `.cheesecad` (approved 2026-12-04) (`"format":"cheesecad"` stays); update the MIME type
 - [ ] 🔐 CLI binary name `cheese` → `cheesecad`
 - [ ] Add CONTRIBUTING (DCO), SECURITY.md, CODE_OF_CONDUCT, branch protection
 - [ ] 🔐 Icon design (design-icon skill), replacing the 🧀 emoji in `TitleBar.cs`

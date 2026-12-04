@@ -1,6 +1,6 @@
 # App icons and branding
 
-**Status:** only **CheeseGit** has a permanent icon, and it is the style reference. CheeseCAD, LocalFM (rename pending) and RiffRind need real icons designed (P1). Each one is a gate before that app's first public release.
+**Status:** only **CheeseGit** has a permanent icon, and it is the style reference. CheeseCAD, CheeseFM (formerly LocalFM) and RiffRind need real icons designed (P1). Each one is a gate before that app's first public release.
 
 ## Icon language (MUST)
 - **Concept**: a **cheese motif** (wedge, slice with holes, wheel, rind) combined with **one** domain glyph (a git branch, a CAD wireframe or caliper, a sound wave or note, a guitar pick or fret). There must be one clear idea per icon. Use no text and no letters, except a single initial if it is essential.

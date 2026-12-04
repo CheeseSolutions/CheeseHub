@@ -18,8 +18,8 @@ CheeseHub ties together a family of open-source, on-prem, cross-platform desktop
 |---|---|---|
 | [CheeseGit](https://github.com/CheeseSolutions/CheeseGit) | Fast, native Git client | Reference app, migrating |
 | [CheeseCAD](https://github.com/CheeseSolutions/CheeseCAD) | Parametric, scriptable CAD | Migrating |
-| LocalFM *(rename pending)* | Local-first music player & knowledge base | Migrating |
-| RiffRind *(formerly FretBuzz)* | Guitar rig and learn-to-play game | Migrating |
+| CheeseFM *(formerly LocalFM)* | Local-first music player & knowledge base | Migrating |
+| RiffRind *(formerly FretBuzz)* | Guitar rig and learn-to-play game | Migration on hold |
 
 The machine-readable list is [`fleet.json`](fleet.json).
 
