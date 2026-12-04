@@ -7,7 +7,7 @@ It is **not** an app.
 ## Read first
 1. `docs/standards/requirements.md`: the master list of MUST / SHOULD / MAY rules, each linking to a topic file.
 2. `fleet.json`: every app, its repo, app id, status and sibling path.
-3. `work/roadmap.md` and `work/decisions.md`: the current phase and open decisions. **Never act on an open decision; ask.**
+3. `work/roadmap.md` (especially **Where we left off**) and `work/decisions.md`: the current phase, the next step and open decisions. **Never act on an open decision; ask.**
 
 ## Workspace layout
 - App repos are cloned as **siblings** of this repo (`../CheeseGit`, `../CheeseCAD`, `../LocalFM`, `../fretbuzz`).
@@ -24,6 +24,10 @@ It is **not** an app.
 ## Skills
 `.claude/skills/`: `assess-app`, `migrate-app`, `scaffold-app`, `global-op`, `design-icon`, `write-changelog-fragment`.
 Use them for those tasks rather than improvising.
+
+## Working style with the user
+- Work **one step at a time**. After each step, report the result, then list the **options**, the **recommended next step** and **why**. Wait for the user's choice before starting the next step.
+- Record every decision in `work/decisions.md` with its date. Keep `work/roadmap.md` → "Where we left off" current at the end of a session.
 
 ## Rules
 - Never change an app repo without the user's approval for that step. Renames, relicensing, repo transfers and app-id
