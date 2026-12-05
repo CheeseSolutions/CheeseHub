@@ -28,7 +28,7 @@ Side quest: a TUnit spike on `CheeseGit.Core.Tests` (results go in `work/spikes/
 ## Where we left off (2026-12-05, end of session)
 - **Done:**
   - P0 hub bootstrap.
-  - Decisions D1–D6, D8 and D12–D16 (see `work/decisions.md`).
+  - Decisions D1–D6, D8 and D12–D17 (see `work/decisions.md`).
   - The hub is published as a **private** repo at `github.com/CheeseSolutions/CheeseHub`; make it public after P1.
 - **CheeseFM** (`CheeseSolutions/CheeseFM`, local `../localfm`): P1 identity work is done.
   - PRs #1–#5 are merged: rename, GPL, Vibe close fix, community files, README/docs/CLAUDE.md. Codeberg is archived.
@@ -39,10 +39,8 @@ Side quest: a TUnit spike on `CheeseGit.Core.Tests` (results go in `work/spikes/
   - PRs #4–#6 are merged: org URLs, GPL relicense (D16), and the CI fixes. **CI is fully green on all 3 OSes** for the first time since at least 2026-12-01.
   - Squash-only and auto-delete head branches are set (D14).
   - `changes/unreleased/` exists, with fragments for the GPL relicense and the history crash fix.
-- **Next step, agreed with the user:** turn on CheeseGit branch protection on `master`.
-  - Require the checks `test (ubuntu-22.04)`, `test (windows-latest)` and `test (macos-latest)`, plus the three `size (…)` checks.
-  - Set it with `gh api` (repo settings only; no code change).
-  - The rule may need setting up again for `main` after the default-branch rename.
+  - Branch protection is on for `master` (D17): PR required, the 3 `test (…)` and 3 `size (…)` checks required, linear history. Set it up again for `main` after the default-branch rename.
+  - PR #7 (CI runs on every PR, so docs-only PRs can merge) is open. Its first run hit two flaky App tests (see the P2 bug in `work/migrations/cheesegit.md`); the failed jobs passed on a re-run, so #7 is green and mergeable.
 - **Then (CheeseGit P1, in order, `work/migrations/cheesegit.md`):**
   - Community files from `templates/`, plus enabling private vulnerability reporting.
   - App id → `io.github.CheeseSolutions.CheeseGit`, keeping packId `CheeseGit`. This needs the user's explicit approval.
