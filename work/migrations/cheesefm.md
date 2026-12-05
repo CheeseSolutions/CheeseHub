@@ -13,6 +13,7 @@ Assessment: [../assessments/cheesefm.md](../assessments/cheesefm.md). 🔐 = nee
 - [ ] CLAUDE.md; move `docs/kinetic-lyrics.md` to `work/`; turn `.claude/skills/ui-review` into a hub skill candidate
 
 ## P2: SDK and conventions
+- [ ] **Bug (found 2026-12-05):** on macOS CI, Vibe sync tests fail with an FFmpeg 8.1.3 built fresh on today's `macos-latest` runner, but pass with the cached November build. Seen: `A_broken_connection_reconnects…` (music stopped while reconnecting; ±80 ms offset) and `Listener_follows_the_host…` (timed out following a seek). Reproduced on unchanged master (diagnostic run 47536285504), so not caused by the rename. The next release builds FFmpeg fresh, so look into it before then. Also: Vibe tests have failed intermittently on Windows CI (master run 45892403343).
 - [ ] global.json 11.0.100, `CheeseSolutions.Sdk`, net11.0
 - [ ] `TreatWarningsAsErrors=true`; fix warnings
 - [ ] xunit v2 → xunit.v3 MTP across 8 test projects; `SkippableFact` → `Assert.Skip`

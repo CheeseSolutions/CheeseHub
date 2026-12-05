@@ -31,6 +31,7 @@ Side quest: a TUnit spike on `CheeseGit.Core.Tests` (results go in `work/spikes/
   - Decisions D1–D6, D8, D12 and D13 (see `work/decisions.md`).
   - The hub is published as a **private** repo at `github.com/CheeseSolutions/CheeseHub`; make it public after P1.
   - **CheeseFM rename and transfer:** the repo is now `CheeseSolutions/CheeseFM` (old URLs redirect). The rename is open as PR https://github.com/CheeseSolutions/CheeseFM/pull/1, and the user merges it. Details are in `work/migrations/cheesefm-rename.md`.
+- **PR #1 CI:** red only on macOS Vibe sync tests. This also happens on unchanged master with a fresh FFmpeg build, so it doesn't come from the rename (the bug is in `work/migrations/cheesefm.md`).
 - **Recommended next step:** once PR #1 is merged, drop the Codeberg `LocalFM` repo (archive or delete it, which is the user's call). Then the CheeseFM relicense (MIT → GPL-3.0-or-later), which needs approval.
 - **Then:**
   - Transfer CheeseGit to the org (a GitHub *transfer*, not a re-creation; v0.8.2 has live users).
