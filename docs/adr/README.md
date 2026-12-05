@@ -15,3 +15,4 @@ App-specific decisions go in the app repo's own `docs/adr/`.
 | 0008 | [Distribution tiers (Linux repos)](0008-distribution-tiers.md) | Accepted |
 | 0009 | [AI workflow: app sessions + hub sessions + plugin](0009-ai-workflow.md) | Accepted |
 | 0010 | [Consistency through pinned shared artifacts, doctor and sync](0010-consistency-mechanism.md) | Accepted |
+| 0011 | [DCO sign-off checked by our own workflow](0011-dco-check.md) | Accepted |

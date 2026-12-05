@@ -6,7 +6,6 @@ Never act on an open decision; ask the user. Once one is decided, move it to **D
 |---|---|---|---|
 | D10 | Icons for CheeseCAD and CheeseFM | pick from `design-icon` concepts | each app's first public release |
 | D11 | CheeseCAD CLI name | rename `cheese` → `cheesecad` (recommended: avoids clashing with the `dotnet cheese` tool) or keep | CheeseCAD P1 |
-| D18 | How DCO sign-off is enforced on PRs (R3 says MUST; no repo checks it yet) | the DCO GitHub App on the org (no code, but a third-party app with repo access) or a small workflow in every repo (a managed file, no third party). Recommended: the workflow | before the repos go public |
 
 ### On hold: RiffRind (formerly FretBuzz)
 **Postponed by the user (2026-12-04)** until they are at their main work PC. Do not touch the RiffRind repo or its items until the user resumes.
@@ -38,3 +37,4 @@ Never act on an open decision; ask the user. Once one is decided, move it to **D
 | 2026-12-05 | D17: required CI checks run on every PR: drop the `paths` filter from `pull_request` (Claude's recommendation, chosen over a gate job or protection without checks). Branch protection: PR required with 0 approvals, required checks pinned to GitHub Actions, not strict, linear history, conversations resolved, no force-push or deletion, admins may bypass. Only maintainers (write access, granted by the owner) merge | docs/standards/versioning-changelog.md, CheeseGit PR #7 |
 | 2026-12-05 | D19: CheeseGit app id → `io.github.CheeseSolutions.CheeseGit` (also the macOS bundle id), winget `CheeseSolutions.CheeseGit`; Velopack packId `CheeseGit` kept; AppStream developer id stays `io.github.lpeter1997` (as CheeseFM) | CheeseGit PR #11, docs/release.md there |
 | 2026-12-05 | D20: the user confirmed holding the copyright on CheeseGit's `diff-expand-context` commits (made under a work email address), merged as PR #13 | work/migrations/cheesegit.md |
+| 2026-12-05 | D18: DCO is checked by our own `dco.yml` workflow (managed, from `templates/`), required in branch protection; web sign-off required org-wide | ADR 0011 |
