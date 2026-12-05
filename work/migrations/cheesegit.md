@@ -12,8 +12,8 @@ Assessment: [../assessments/cheesegit.md](../assessments/cheesegit.md). 🔐 = n
 - [ ] README to the standard skeleton (permanent icon available)
 
 ## P2: SDK and conventions
-- [ ] **Bug: CI red on macOS** (on master since at least 2026-12-01): `MergePhase5Tests.A_file_added_on_both_sides_opens_without_an_empty_base` fails with `Assert.Contains` against an argument list that starts `-a Terminal …`. It looks like the macOS launch path (via `open -a`) passes different arguments than the test expects. Fails the same way on every run.
-- [ ] **Bug: intermittent on Windows CI**: `IOException: cat-file closed its output` escapes a background task in App.Tests, and xUnit reports a catastrophic failure even though every test passed (hit 2 of 3 Windows runs on 2026-12-05: PR #4's first run, and PR #5; PR #4's rerun passed). A background `git cat-file` reader doesn't handle the process exiting early.
+- [x] **Bug: CI red on macOS** (on master since at least 2026-12-01): `MergePhase5Tests.A_file_added_on_both_sides_opens_without_an_empty_base` fails with `Assert.Contains` against an argument list that starts `-a Terminal …`. It looks like the macOS launch path (via `open -a`) passes different arguments than the test expects. Fails the same way on every run.
+- [x] **Bug: intermittent on Windows CI** (both fixed in PR https://github.com/CheeseSolutions/CheeseGit/pull/6: the macOS test now reads the Terminal script, and the history reader survives a dead cat-file; CI fully green): `IOException: cat-file closed its output` escapes a background task in App.Tests, and xUnit reports a catastrophic failure even though every test passed (hit 2 of 3 Windows runs on 2026-12-05: PR #4's first run, and PR #5; PR #4's rerun passed). A background `git cat-file` reader doesn't handle the process exiting early.
 - [ ] Move `src/CheeseGit.slnx` and the projects to the root layout (`src/`, `tests/`, `tools/IconGen`); delete `dotnet/`
 - [ ] Add global.json `11.0.100` + `CheeseSolutions.Sdk`; retarget to net11.0; drop `LangVersion`
 - [ ] Introduce CPM importing `CheeseSolutions.Packages.props`
