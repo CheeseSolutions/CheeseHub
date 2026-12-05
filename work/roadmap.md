@@ -25,21 +25,19 @@ Side quest: a TUnit spike on `CheeseGit.Core.Tests` (results go in `work/spikes/
 
 **RiffRind is on hold** (see `work/decisions.md`). Nothing happens in that repo until the user resumes it.
 
-## Where we left off (2026-12-04)
+## Where we left off (2026-12-05)
 - **Done:**
   - P0 hub bootstrap.
-  - Decisions D1–D6 and D8 (see `work/decisions.md`).
+  - Decisions D1–D6, D8, D12 and D13 (see `work/decisions.md`).
   - The hub is published as a **private** repo at `github.com/CheeseSolutions/CheeseHub`; make it public after P1.
-- **Recommended next step:** the CheeseFM rename (`work/migrations/cheesefm.md`, first P1 items).
-  1. Check that the LocalFM working tree is clean.
-  2. List every rename target.
-  3. Do one scripted rename on branch `hub/rename-cheesefm`.
-  4. Build and test. Push nothing.
+  - **CheeseFM rename:** commit `d3597bd` on branch `hub/rename-cheesefm` in `../localfm`. It is **not pushed**. Build and tests pass, and the app launches. Details and the leftovers kept on purpose are in `work/migrations/cheesefm-rename.md`.
+- **Recommended next step:** move CheeseFM to the org (D12). Transfer `LPeter1997/LocalFM` to CheeseSolutions, rename it to `CheeseFM`, point the `github` remote at it and push `hub/rename-cheesefm`. Then open a PR. Each of these needs the user's approval.
 - **Then:**
   - Transfer CheeseGit to the org (a GitHub *transfer*, not a re-creation; v0.8.2 has live users).
-  - Settle D11 (CheeseCAD CLI name).
+  - CheeseCAD: pull (this PC's clone was 4 commits behind), settle D11, then **create** `CheeseSolutions/CheeseCAD` and push. It has no GitHub repo yet.
+  - Before the first CheeseFM release, test a Velopack update from v0.2.0 to the renamed build.
 - **Setup notes for a new machine:**
   - Clone the app repos as siblings of the hub. Folder names are in `fleet.json` → `localPath`, so adjust them if your folders differ.
   - The `gh` CLI must be logged in as **LPeter1997**, an admin of CheeseSolutions.
   - Before pushing any `.github/workflows` file, run `gh auth refresh -s workflow`.
-- **RiffRind is on hold.** When you resume it on the main PC, start by re-running `assess-app` against that machine's clone, because the assessment was made from an older clone on another PC.
+- **RiffRind is on hold.** The user chose on 2026-12-05 to do the smaller apps first. When you resume it on the main PC (`../fretbuzz`), start by re-running `assess-app` against that machine's clone, because the assessment was made from an older clone on another PC.

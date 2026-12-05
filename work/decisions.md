@@ -30,3 +30,4 @@ Never act on an open decision; ask the user. Once one is decided, move it to **D
 | 2026-12-04 | D3: accent policy **B**, a per-app accent from a curated suite palette with amber as the brand colour | docs/standards/theming.md |
 | 2026-12-04 | D6: ship **unsigned** on Windows for now. Revisit SignPath Foundation (preferred) or Certum once the repos are public with release CI | docs/guides/signing.md |
 | 2026-12-05 | D12: CheeseFM reaches the org by a GitHub **transfer and rename** of `LPeter1997/LocalFM`, not a new repo | work/migrations/cheesefm.md |
+| 2026-12-05 | D13: CheeseFM rename mapping R1–R9 as recommended: keep Velopack `packId LocalFM`; data → `CheeseHub/CheeseFM` with a one-time move; Linux package `cheesefm` (replaces `localfm`); app id in the same commit; Android/webOS/winget ids renamed (none published); `.cheesefm-kb` and still read `.localfm-kb`; `cheesefm-notary` | work/migrations/cheesefm-rename.md |
