@@ -4,8 +4,8 @@ Assessment: [../assessments/cheesefm.md](../assessments/cheesefm.md). 🔐 = nee
 ## P1: Identity
 - [x] **Name chosen: CheeseFM** (2026-12-04)
 - [x] Scripted rename commit (`d3597bd`, PR https://github.com/CheeseSolutions/CheeseFM/pull/1; 2026-12-05): projects, namespaces, slnx, `LocalFMAppId`, `LOCALFM_*` env vars, `-p:LocalFMUpdater`, `localfm_native`, `/usr/lib/localfm`, packId, winget id, MPRIS bus name (`org.mpris.MediaPlayer2.cheesefm`), `.localfm-kb` → `.cheesefm-kb`
-- [x] Transferred and renamed on 2026-12-05; the old web and API URLs redirect with a 301. **Still open:** merge PR #1, drop Codeberg. Plan was: 🔐 Transfer `LPeter1997/LocalFM` to the org and rename it to `CheeseSolutions/CheeseFM` (transfer, not recreate: keeps issues, stars and URL redirects; decided 2026-12-05), push the rename branch, drop Codeberg
-- [ ] 🔐 Relicense MIT → GPL-3.0-or-later; keep `FFmpeg-COPYING.LGPLv2.1.txt` and the third-party notices
+- [x] Transferred and renamed on 2026-12-05; the old web and API URLs redirect with a 301. PR #1 merged 2026-12-05. **Still open:** the user archives the Codeberg repo in the web UI, then remove the `origin` (Codeberg) remote from the local clone. Plan was: 🔐 Transfer `LPeter1997/LocalFM` to the org and rename it to `CheeseSolutions/CheeseFM` (transfer, not recreate: keeps issues, stars and URL redirects; decided 2026-12-05), push the rename branch, drop Codeberg
+- [x] Relicense MIT → GPL-3.0-or-later, approved 2026-12-05: PR https://github.com/CheeseSolutions/CheeseFM/pull/2. Adds THIRD-PARTY-NOTICES.md and ships LICENSE with every build; FFmpeg's LGPL file is kept.
 - [x] (in the rename commit) App id `io.github.CheeseSolutions.CheeseFM` (desktop, metainfo, Flatpak, macOS bundle id, WM_CLASS)
 - [ ] CONTRIBUTING (DCO), SECURITY.md, CODE_OF_CONDUCT, branch protection
 - [ ] 🔐 Icon design under the new name
