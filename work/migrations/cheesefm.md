@@ -10,7 +10,7 @@ Assessment: [../assessments/cheesefm.md](../assessments/cheesefm.md). 🔐 = nee
 - [x] CONTRIBUTING (DCO), SECURITY.md, CODE_OF_CONDUCT: PR https://github.com/CheeseSolutions/CheeseFM/pull/4; private vulnerability reporting is on (2026-12-05)
 - [ ] Branch protection (PR required, CI green). Waits for Vibe CI to be reliable (see the bug below)
 - [ ] 🔐 Icon design under the new name
-- [x] README to the standard skeleton, plus docs/architecture.md and docs/development.md: PR https://github.com/CheeseSolutions/CheeseFM/pull/5. **Screenshots: not yet.** They need a demo library of good-looking, freely licensed music and covers (the ui-review test library looks like a test harness)
+- [x] README to the standard skeleton, plus docs/architecture.md and docs/development.md: PR https://github.com/CheeseSolutions/CheeseFM/pull/5. Screenshots (albums and now playing) come from a copy of the user's own library, with the user's permission (2026-12-05). Stats and lyrics shots were left out (personal listening data, copyrighted lyrics). No "formerly LocalFM" line: the user chose to drop it
 - [x] CLAUDE.md (PR #5). Still open: move `docs/kinetic-lyrics.md` to `work/` (it is only on the `tv-kinetic` branch, so do it when that work lands); turn `.claude/skills/ui-review` into a hub skill candidate
 
 ## P2: SDK and conventions
