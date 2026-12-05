@@ -2,8 +2,8 @@
 Assessment: [../assessments/cheesegit.md](../assessments/cheesegit.md). 🔐 = needs the user's approval.
 
 ## P1: Identity
-- [ ] 🔐 Transfer `LPeter1997/CheeseGit` to `CheeseSolutions/CheeseGit` (transfer, not recreate)
-- [ ] Verify that the redirect for `releases/latest` and the Velopack `GithubSource` still works from an installed build
+- [x] Transferred `LPeter1997/CheeseGit` to `CheeseSolutions/CheeseGit` (2026-12-05). There were no Actions secrets, webhooks, deploy keys or Pages; stars and forks moved along
+- [~] Redirects verified with curl on 2026-12-05: the API `releases/latest` (NoticeOnly), the API release list (Velopack `GithubSource`), web `releases/latest` and asset downloads all reach 200. The update client uses a default `HttpClient`, which follows redirects. Still to do: confirm from an installed v0.8.2 build
 - [ ] Point the updater URL and NoticeOnly API URL at the org repo
 - [ ] 🔐 Relicense to GPL-3.0-or-later (LICENSE, SPDX headers, metainfo `project_license`)
 - [ ] Add CONTRIBUTING (DCO), SECURITY.md, CODE_OF_CONDUCT; enable the DCO check and branch protection on `main`

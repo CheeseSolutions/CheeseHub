@@ -33,9 +33,9 @@ Side quest: a TUnit spike on `CheeseGit.Core.Tests` (results go in `work/spikes/
   - **CheeseFM rename and transfer:** the repo is now `CheeseSolutions/CheeseFM` (old URLs redirect). The rename is open as PR https://github.com/CheeseSolutions/CheeseFM/pull/1, and the user merges it. Details are in `work/migrations/cheesefm-rename.md`.
 - **PR #1 CI:** red only on macOS Vibe sync tests. This also happens on unchanged master with a fresh FFmpeg build, so it doesn't come from the rename (the bug is in `work/migrations/cheesefm.md`).
 - **CheeseFM:** PRs #1–#4 are merged (rename, relicense, Vibe close fix, community files), and Codeberg is archived. PR #5 (README, architecture, development, CLAUDE.md) is open. The pre-rename kinetic-lyrics work is on the `tv-kinetic` branch.
-- **Recommended next step:** the CheeseGit transfer (P1). CheeseFM's P1 still lacks branch protection (it waits for the macOS Vibe flakiness), the icon (D10) and screenshots (a demo library).
+- **CheeseGit transferred** to `CheeseSolutions/CheeseGit` on 2026-12-05; old URLs redirect. Next CheeseGit P1 items, in order: point the updater URLs at the org, relicense, community files, app id, default branch `main`, README.
+- **Recommended next step:** CheeseGit's updater URLs and the remaining P1 items (`work/migrations/cheesegit.md`).
 - **Then:**
-  - Transfer CheeseGit to the org (a GitHub *transfer*, not a re-creation; v0.8.2 has live users).
   - CheeseCAD: pull (this PC's clone was 4 commits behind), settle D11, then **create** `CheeseSolutions/CheeseCAD` and push. It has no GitHub repo yet.
   - Before the first CheeseFM release, test a Velopack update from v0.2.0 to the renamed build.
 - **Setup notes for a new machine:**
