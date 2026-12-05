@@ -40,7 +40,9 @@ Side quest: a TUnit spike on `CheeseGit.Core.Tests` (results go in `work/spikes/
   - Squash-only and auto-delete head branches are set (D14).
   - `changes/unreleased/` exists, with fragments for the GPL relicense and the history crash fix.
   - Branch protection is on for `master` (D17): PR required, the 3 `test (…)` and 3 `size (…)` checks required, linear history. Set it up again for `main` after the default-branch rename.
-  - PR #7 (CI runs on every PR, so docs-only PRs can merge) is open. Its first run hit two flaky App tests (see the P2 bug in `work/migrations/cheesegit.md`); the failed jobs passed on a re-run, so #7 is green and mergeable.
+  - PRs #7 (CI on every PR) and #8 (Askpass port race; "no alerts" asserts print the alerts) are merged.
+  - PR #9 (a cancelled git is reported as cancelled, not failed: the likely cause of the Windows-only alert flakes, and a user-visible bug) is green and waits for the user's merge.
+  - Flaky-test status and the one watch item (`StashTests` timeout on a slow Windows runner) are in `work/migrations/cheesegit.md` → P2.
 - **Then (CheeseGit P1, in order, `work/migrations/cheesegit.md`):**
   - Community files from `templates/`, plus enabling private vulnerability reporting.
   - App id → `io.github.CheeseSolutions.CheeseGit`, keeping packId `CheeseGit`. This needs the user's explicit approval.
