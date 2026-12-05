@@ -13,9 +13,10 @@ Assessment: [../assessments/cheesegit.md](../assessments/cheesegit.md). 🔐 = n
 - [ ] README to the standard skeleton (permanent icon available)
 
 ## P2: SDK and conventions
-- [ ] **Bug: flaky App tests** (seen 2026-12-05; with required checks, every flake blocks a merge until the job is re-run):
-  - `AskpassTests` (`A_fetch_that_needs_credentials…` on Ubuntu, `Cancelling_the_question…` on macOS): `HttpListenerException: Address already in use` thrown from `BasicAuthServer.Dispose()` (`AskpassTests.cs:219`). A port race in the test server, not a product bug.
-  - `LfsTests.Publish_pull_and_switch_carry_lfs_files_both_ways` on Windows: `Assert.Empty` on alerts fails (`LfsTests.cs:324`); the alert text is cut off in the log.
+- [ ] **Bug: flaky App tests** (seen 2026-12-05; with required checks, every flake blocks a merge until the job is re-run). PR https://github.com/CheeseSolutions/CheeseGit/pull/8:
+  - `AskpassTests`: `HttpListenerException: Address already in use` from `BasicAuthServer.Dispose()`. Cause (reproduced): `Stop()` then `Close()` on the managed `HttpListener` binds the port again in `Close`. Fixed in #8 (`Close()` only, plus retry on start). Also failed in 4 runs around 2026-11.
+  - `LfsTests.Publish_pull_and_switch_carry_lfs_files_both_ways` on Windows: unexpected alert, text cut off by xUnit; first failure in 30 runs. #8 makes the 8 "no alerts" asserts print the messages; diagnose on the next failure.
+  - Still open: `SwitchChangesTests.Leaving_changes_keeps_them_on_their_branch_until_switching_back` failed twice in the last 30 runs (not yet looked at).
 - [x] **Bug: CI red on macOS** (on master since at least 2026-12-01): `MergePhase5Tests.A_file_added_on_both_sides_opens_without_an_empty_base` fails with `Assert.Contains` against an argument list that starts `-a Terminal …`. It looks like the macOS launch path (via `open -a`) passes different arguments than the test expects. Fails the same way on every run.
 - [x] **Bug: intermittent on Windows CI** (both fixed in PR https://github.com/CheeseSolutions/CheeseGit/pull/6: the macOS test now reads the Terminal script, and the history reader survives a dead cat-file; CI fully green): `IOException: cat-file closed its output` escapes a background task in App.Tests, and xUnit reports a catastrophic failure even though every test passed (hit 2 of 3 Windows runs on 2026-12-05: PR #4's first run, and PR #5; PR #4's rerun passed). A background `git cat-file` reader doesn't handle the process exiting early.
 - [ ] Move `src/CheeseGit.slnx` and the projects to the root layout (`src/`, `tests/`, `tools/IconGen`); delete `dotnet/`
