@@ -13,7 +13,9 @@ Assessment: [../assessments/cheesefm.md](../assessments/cheesefm.md). 🔐 = nee
 - [ ] CLAUDE.md; move `docs/kinetic-lyrics.md` to `work/`; turn `.claude/skills/ui-review` into a hub skill candidate
 
 ## P2: SDK and conventions
-- [ ] **Bug (found 2026-12-05):** on macOS CI, Vibe sync tests fail with an FFmpeg 8.1.3 built fresh on today's `macos-latest` runner, but pass with the cached November build. Seen: `A_broken_connection_reconnects…` (music stopped while reconnecting; ±80 ms offset) and `Listener_follows_the_host…` (timed out following a seek). Reproduced on unchanged master (diagnostic run 47536285504), so not caused by the rename. The next release builds FFmpeg fresh, so look into it before then. Also: Vibe tests have failed intermittently on Windows CI (master run 45892403343).
+- [ ] **Bug: unreliable Vibe session tests on CI** (found 2026-12-05, all of it also seen on unchanged master):
+  - **Windows:** `Wrong_secret_is_rejected_and_ending_the_vibe_tells_listeners` times out waiting for "The host ended the vibe." Failed on master run 45892403343 and twice on PR #2. Likely cause: `VibeHost.DisposeAsync` sends `Bye`, then disposes the stream right away. With unread client data still buffered, Windows closes with a TCP reset, which can discard the `Bye` before the client reads it. Likely fix: a graceful close (shut down sending, drain briefly, then dispose). **This is a real bug**: listeners can see "connection lost" instead of "the host ended the vibe".
+  - **macOS:** `A_broken_connection_reconnects…` (music stopped while reconnecting; ±80 ms offset) and `Listener_follows_the_host…` (timed out following a seek). Failed twice on PR #1 and once on a master diagnostic run with a fresh FFmpeg build. Passed on PR #2 with that same build, so it's intermittent and timing-sensitive, not caused by FFmpeg alone.
 - [ ] global.json 11.0.100, `CheeseSolutions.Sdk`, net11.0
 - [ ] `TreatWarningsAsErrors=true`; fix warnings
 - [ ] xunit v2 → xunit.v3 MTP across 8 test projects; `SkippableFact` → `Assert.Skip`
