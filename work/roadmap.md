@@ -30,8 +30,8 @@ Side quest: a TUnit spike on `CheeseGit.Core.Tests` (results go in `work/spikes/
   - P0 hub bootstrap.
   - Decisions D1–D6, D8, D12 and D13 (see `work/decisions.md`).
   - The hub is published as a **private** repo at `github.com/CheeseSolutions/CheeseHub`; make it public after P1.
-  - **CheeseFM rename:** commit `d3597bd` on branch `hub/rename-cheesefm` in `../localfm`. It is **not pushed**. Build and tests pass, and the app launches. Details and the leftovers kept on purpose are in `work/migrations/cheesefm-rename.md`.
-- **Recommended next step:** move CheeseFM to the org (D12). Transfer `LPeter1997/LocalFM` to CheeseSolutions, rename it to `CheeseFM`, point the `github` remote at it and push `hub/rename-cheesefm`. Then open a PR. Each of these needs the user's approval.
+  - **CheeseFM rename and transfer:** the repo is now `CheeseSolutions/CheeseFM` (old URLs redirect). The rename is open as PR https://github.com/CheeseSolutions/CheeseFM/pull/1, and the user merges it. Details are in `work/migrations/cheesefm-rename.md`.
+- **Recommended next step:** once PR #1 is merged, drop the Codeberg `LocalFM` repo (archive or delete it, which is the user's call). Then the CheeseFM relicense (MIT → GPL-3.0-or-later), which needs approval.
 - **Then:**
   - Transfer CheeseGit to the org (a GitHub *transfer*, not a re-creation; v0.8.2 has live users).
   - CheeseCAD: pull (this PC's clone was 4 commits behind), settle D11, then **create** `CheeseSolutions/CheeseCAD` and push. It has no GitHub repo yet.
