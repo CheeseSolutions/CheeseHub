@@ -4,7 +4,7 @@ Assessment: [../assessments/cheesefm.md](../assessments/cheesefm.md). 🔐 = nee
 ## P1: Identity
 - [x] **Name chosen: CheeseFM** (2026-12-04)
 - [ ] Scripted rename commit: projects, namespaces, slnx, `LocalFMAppId`, `LOCALFM_*` env vars, `-p:LocalFMUpdater`, `localfm_native`, `/usr/lib/localfm`, packId, winget id, MPRIS bus name (`org.mpris.MediaPlayer2.cheesefm`), `.localfm-kb` → `.cheesefm-kb`
-- [ ] 🔐 Create `CheeseSolutions/CheeseFM`, push, drop Codeberg
+- [ ] 🔐 Transfer `LPeter1997/LocalFM` to the org and rename it to `CheeseSolutions/CheeseFM` (transfer, not recreate: keeps issues, stars and URL redirects; decided 2026-12-05), push the rename branch, drop Codeberg
 - [ ] 🔐 Relicense MIT → GPL-3.0-or-later; keep `FFmpeg-COPYING.LGPLv2.1.txt` and the third-party notices
 - [ ] App id `io.github.CheeseSolutions.CheeseFM` (desktop, metainfo, Flatpak, macOS bundle id, WM_CLASS)
 - [ ] CONTRIBUTING (DCO), SECURITY.md, CODE_OF_CONDUCT, branch protection
