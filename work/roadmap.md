@@ -41,10 +41,10 @@ Side quest: a TUnit spike on `CheeseGit.Core.Tests` (results go in `work/spikes/
   - `changes/unreleased/` exists, with fragments for the GPL relicense and the history crash fix.
   - Branch protection is on for `master` (D17): PR required, the 3 `test (…)` and 3 `size (…)` checks required, linear history. Set it up again for `main` after the default-branch rename.
   - PRs #7 (CI on every PR) and #8 (Askpass port race; "no alerts" asserts print the alerts) are merged.
-  - PR #9 (a cancelled git is reported as cancelled, not failed: the likely cause of the Windows-only alert flakes, and a user-visible bug) is green and waits for the user's merge.
+  - PR #9 (a cancelled git is reported as cancelled, not failed: the likely cause of the Windows-only alert flakes, and a user-visible bug) is merged; the user let Claude merge it.
+  - PR #10 (community files) is open; private vulnerability reporting is on. A DCO check is open as D18.
   - Flaky-test status and the one watch item (`StashTests` timeout on a slow Windows runner) are in `work/migrations/cheesegit.md` → P2.
 - **Then (CheeseGit P1, in order, `work/migrations/cheesegit.md`):**
-  - Community files from `templates/`, plus enabling private vulnerability reporting.
   - App id → `io.github.CheeseSolutions.CheeseGit`, keeping packId `CheeseGit`. This needs the user's explicit approval.
   - Default branch → `main` (fold `rewrite` in first).
   - README to the standard.

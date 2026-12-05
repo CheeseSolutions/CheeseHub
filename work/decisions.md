@@ -6,6 +6,7 @@ Never act on an open decision; ask the user. Once one is decided, move it to **D
 |---|---|---|---|
 | D10 | Icons for CheeseCAD and CheeseFM | pick from `design-icon` concepts | each app's first public release |
 | D11 | CheeseCAD CLI name | rename `cheese` → `cheesecad` (recommended: avoids clashing with the `dotnet cheese` tool) or keep | CheeseCAD P1 |
+| D18 | How DCO sign-off is enforced on PRs (R3 says MUST; no repo checks it yet) | the DCO GitHub App on the org (no code, but a third-party app with repo access) or a small workflow in every repo (a managed file, no third party). Recommended: the workflow | before the repos go public |
 
 ### On hold: RiffRind (formerly FretBuzz)
 **Postponed by the user (2026-12-04)** until they are at their main work PC. Do not touch the RiffRind repo or its items until the user resumes.

@@ -7,7 +7,8 @@ Assessment: [../assessments/cheesegit.md](../assessments/cheesegit.md). 🔐 = n
 - [x] Point the updater URL and NoticeOnly API URL (and every other repo URL) at the org repo: PR https://github.com/CheeseSolutions/CheeseGit/pull/4. Codeberg archived and its remote removed; squash-only and auto-delete set (D14)
 - [x] Relicense to GPL-3.0-or-later, approved 2026-12-05: PR https://github.com/CheeseSolutions/CheeseGit/pull/5 (sole author; adds THIRD-PARTY-NOTICES.md and ships LICENSE with every build). SPDX headers come later through `cheese sync` (licensing standard: never by hand)
 - [x] Branch protection on `master` (2026-12-05, D17): PR required, the 3 `test (…)` and 3 `size (…)` checks required, linear history. CI runs on every PR: https://github.com/CheeseSolutions/CheeseGit/pull/7. **Redo it on `main` after the branch rename** (settings in `work/decisions.md` → D17)
-- [ ] Add CONTRIBUTING (DCO), SECURITY.md, CODE_OF_CONDUCT; enable the DCO check
+- [x] CONTRIBUTING (DCO), SECURITY.md, CODE_OF_CONDUCT from `templates/`: PR https://github.com/CheeseSolutions/CheeseGit/pull/10; private vulnerability reporting is on (2026-12-05)
+- [ ] Enable a DCO check: how is open (D18 in `work/decisions.md`); CheeseFM has none either
 - [ ] App id `io.github.CheeseSolutions.CheeseGit` in the desktop file, metainfo, Flatpak and StartupWMClass; winget id `CheeseSolutions.CheeseGit`; **keep packId `CheeseGit`**
 - [ ] Rename the default branch to `main` (fold `rewrite` into it first)
 - [ ] README to the standard skeleton (permanent icon available)
