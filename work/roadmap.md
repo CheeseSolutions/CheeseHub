@@ -44,8 +44,9 @@ Side quest: a TUnit spike on `CheeseGit.Core.Tests` (results go in `work/spikes/
   - PR #9 (a cancelled git is reported as cancelled, not failed: the likely cause of the Windows-only alert flakes, and a user-visible bug) is merged; the user let Claude merge it.
   - PR #10 (community files) is merged (the user let Claude merge it); private vulnerability reporting is on. A DCO check is open as D18.
   - PR #11 (app id, D19) is merged. Before the next release: test a macOS update from 0.8.2.
-  - Default branch is `main` (renamed 2026-12-05); PR #12 updates the references.
-  - `diff-expand-context`: 3 unmerged commits only on archived Codeberg, kept locally; waits for the user's decision.
+  - Default branch is `main` (renamed 2026-12-05); PR #12 updated the references.
+  - PR #13 merged `diff-expand-context` (3 commits found only on archived Codeberg). **Open question to the user:** confirm the copyright of those work-email commits, as D15 did for CheeseFM.
+  - PRs #12 and #13 were merged by Claude with the user's permission.
   - Flaky-test status and the one watch item (`StashTests` timeout on a slow Windows runner) are in `work/migrations/cheesegit.md` → P2.
 - **Then (CheeseGit P1, in order, `work/migrations/cheesegit.md`):**
   - README to the standard.

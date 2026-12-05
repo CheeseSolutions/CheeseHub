@@ -10,8 +10,8 @@ Assessment: [../assessments/cheesegit.md](../assessments/cheesegit.md). 🔐 = n
 - [x] CONTRIBUTING (DCO), SECURITY.md, CODE_OF_CONDUCT from `templates/`: PR https://github.com/CheeseSolutions/CheeseGit/pull/10; private vulnerability reporting is on (2026-12-05)
 - [ ] Enable a DCO check: how is open (D18 in `work/decisions.md`); CheeseFM has none either
 - [x] App id `io.github.CheeseSolutions.CheeseGit` (desktop file, metainfo, Flatpak, WM_CLASS/Wayland id, macOS bundle id); winget id `CheeseSolutions.CheeseGit`; packId `CheeseGit` kept. Approved 2026-12-05 (D19). PR https://github.com/CheeseSolutions/CheeseGit/pull/11, script `cheesegit-app-id.sh`. AppImage menu entries from 0.8.x are rewritten at start. Still to do: test a macOS update from an installed 0.8.2 (new bundle id) before the next release
-- [x] Default branch renamed `master` → `main` (2026-12-05). `rewrite` was already merged (Codeberg `master` is in `main`). Branch protection moved with the rename; the check pinning was lost and re-applied (D17). References updated in PR https://github.com/CheeseSolutions/CheeseGit/pull/12
-- [ ] **Unmerged work on archived Codeberg:** `diff-expand-context` (3 commits, 2026-12-04: expand hidden diff lines between and after hunks) is on neither `main` nor GitHub. Kept as a local branch in `../CheeseGit`. The user decides what happens to it
+- [x] Default branch renamed `master` → `main` (2026-12-05). `rewrite` was already merged (Codeberg `master` is in `main`). Branch protection moved with the rename; the check pinning was lost and re-applied (D17). References updated in PR https://github.com/CheeseSolutions/CheeseGit/pull/12 (merged)
+- [x] Unmerged work found on archived Codeberg: `diff-expand-context` (3 commits, 2026-12-04, expand hidden diff lines). Rebased, signed off and merged as PR https://github.com/CheeseSolutions/CheeseGit/pull/13 at the user's request. Its commits were authored under a work email; the user has not yet confirmed the copyright (as D15 did for CheeseFM)
 - [ ] README to the standard skeleton (permanent icon available)
 
 ## P2: SDK and conventions
