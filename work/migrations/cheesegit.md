@@ -26,7 +26,7 @@ Assessment: [../assessments/cheesegit.md](../assessments/cheesegit.md). 🔐 = n
 - [ ] Add `cheese.json` (rids, formats, size budget 60 MB linux-x64, updater flags)
 - [ ] Replace `ci.yml`/`release.yml` with hub reusable workflows
 - [ ] Remove `package.sh/.ps1`, `fill.sh`, `check-size.sh`, `size-budget.txt`
-- [ ] Add a `changes/` folder; turn the backlog of unreleased work into fragments
+- [ ] Add a `changes/` folder; turn the backlog of unreleased work into fragments (`changes/unreleased/` started in PRs #5–#6; the backlog is not yet turned into fragments)
 - [ ] Enable nightly; run one test nightly and verify a Velopack update from a stable build
 - [ ] First stable release through `cheese` (🔐)
 

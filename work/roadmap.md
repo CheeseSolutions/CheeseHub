@@ -25,21 +25,39 @@ Side quest: a TUnit spike on `CheeseGit.Core.Tests` (results go in `work/spikes/
 
 **RiffRind is on hold** (see `work/decisions.md`). Nothing happens in that repo until the user resumes it.
 
-## Where we left off (2026-12-05)
+## Where we left off (2026-12-05, end of session)
 - **Done:**
   - P0 hub bootstrap.
-  - Decisions D1–D6, D8, D12 and D13 (see `work/decisions.md`).
+  - Decisions D1–D6, D8 and D12–D16 (see `work/decisions.md`).
   - The hub is published as a **private** repo at `github.com/CheeseSolutions/CheeseHub`; make it public after P1.
-  - **CheeseFM rename and transfer:** the repo is now `CheeseSolutions/CheeseFM` (old URLs redirect). The rename is open as PR https://github.com/CheeseSolutions/CheeseFM/pull/1, and the user merges it. Details are in `work/migrations/cheesefm-rename.md`.
-- **PR #1 CI:** red only on macOS Vibe sync tests. This also happens on unchanged master with a fresh FFmpeg build, so it doesn't come from the rename (the bug is in `work/migrations/cheesefm.md`).
-- **CheeseFM:** PRs #1–#4 are merged (rename, relicense, Vibe close fix, community files), and Codeberg is archived. PR #5 (README, architecture, development, CLAUDE.md) is open. The pre-rename kinetic-lyrics work is on the `tv-kinetic` branch.
-- **CheeseGit transferred** to `CheeseSolutions/CheeseGit` on 2026-12-05; old URLs redirect. Next CheeseGit P1 items, in order: point the updater URLs at the org, relicense, community files, app id, default branch `main`, README.
-- **Recommended next step:** CheeseGit's updater URLs and the remaining P1 items (`work/migrations/cheesegit.md`).
-- **Then:**
+- **CheeseFM** (`CheeseSolutions/CheeseFM`, local `../localfm`): P1 identity work is done.
+  - PRs #1–#5 are merged: rename, GPL, Vibe close fix, community files, README/docs/CLAUDE.md. Codeberg is archived.
+  - Open: branch protection (waits until the macOS Vibe timing tests stop failing), icon (D10), and a Velopack update test from v0.2.0 before the first release.
+  - The pre-rename kinetic-lyrics work is on the `tv-kinetic` branch.
+- **CheeseGit** (`CheeseSolutions/CheeseGit`, local `../CheeseGit`, default branch still `master`):
+  - Transferred 2026-12-05; old URLs redirect. The Codeberg origin is archived and removed locally.
+  - PRs #4–#6 are merged: org URLs, GPL relicense (D16), and the CI fixes. **CI is fully green on all 3 OSes** for the first time since at least 2026-12-01.
+  - Squash-only and auto-delete head branches are set (D14).
+  - `changes/unreleased/` exists, with fragments for the GPL relicense and the history crash fix.
+- **Next step, agreed with the user:** turn on CheeseGit branch protection on `master`.
+  - Require the checks `test (ubuntu-22.04)`, `test (windows-latest)` and `test (macos-latest)`, plus the three `size (…)` checks.
+  - Set it with `gh api` (repo settings only; no code change).
+  - The rule may need setting up again for `main` after the default-branch rename.
+- **Then (CheeseGit P1, in order, `work/migrations/cheesegit.md`):**
+  - Community files from `templates/`, plus enabling private vulnerability reporting.
+  - App id → `io.github.CheeseSolutions.CheeseGit`, keeping packId `CheeseGit`. This needs the user's explicit approval.
+  - Default branch → `main` (fold `rewrite` in first).
+  - README to the standard.
+- **Later:**
   - CheeseCAD: pull (this PC's clone was 4 commits behind), settle D11, then **create** `CheeseSolutions/CheeseCAD` and push. It has no GitHub repo yet.
-  - Before the first CheeseFM release, test a Velopack update from v0.2.0 to the renamed build.
+  - Confirm a CheeseGit update check from an installed v0.8.2 build (redirect works by curl).
 - **Setup notes for a new machine:**
   - Clone the app repos as siblings of the hub. Folder names are in `fleet.json` → `localPath`, so adjust them if your folders differ.
   - The `gh` CLI must be logged in as **LPeter1997**, an admin of CheeseSolutions.
-  - Before pushing any `.github/workflows` file, run `gh auth refresh -s workflow`.
+  - Pushes go over SSH, so pushing `.github/workflows` files needs no extra token scope. If HTTPS is used, run `gh auth refresh -h github.com -s workflow`.
+- **Working pattern:**
+  - One item = one branch `hub/<slug>` = one PR.
+  - The user merges PRs; never merge them yourself.
+  - Every commit uses `-s`.
+  - Watch CI after opening a PR, and report the result before suggesting the next step.
 - **RiffRind is on hold.** The user chose on 2026-12-05 to do the smaller apps first. When you resume it on the main PC (`../fretbuzz`), start by re-running `assess-app` against that machine's clone, because the assessment was made from an older clone on another PC.
