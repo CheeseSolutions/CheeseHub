@@ -9,7 +9,7 @@ Assessment: [../assessments/cheesegit.md](../assessments/cheesegit.md). 🔐 = n
 - [x] Branch protection on `master` (2026-12-05, D17): PR required, the 3 `test (…)` and 3 `size (…)` checks required, linear history. CI runs on every PR: https://github.com/CheeseSolutions/CheeseGit/pull/7. **Redo it on `main` after the branch rename** (settings in `work/decisions.md` → D17)
 - [x] CONTRIBUTING (DCO), SECURITY.md, CODE_OF_CONDUCT from `templates/`: PR https://github.com/CheeseSolutions/CheeseGit/pull/10; private vulnerability reporting is on (2026-12-05)
 - [ ] Enable a DCO check: how is open (D18 in `work/decisions.md`); CheeseFM has none either
-- [ ] App id `io.github.CheeseSolutions.CheeseGit` in the desktop file, metainfo, Flatpak and StartupWMClass; winget id `CheeseSolutions.CheeseGit`; **keep packId `CheeseGit`**
+- [x] App id `io.github.CheeseSolutions.CheeseGit` (desktop file, metainfo, Flatpak, WM_CLASS/Wayland id, macOS bundle id); winget id `CheeseSolutions.CheeseGit`; packId `CheeseGit` kept. Approved 2026-12-05 (D19). PR https://github.com/CheeseSolutions/CheeseGit/pull/11, script `cheesegit-app-id.sh`. AppImage menu entries from 0.8.x are rewritten at start. Still to do: test a macOS update from an installed 0.8.2 (new bundle id) before the next release
 - [ ] Rename the default branch to `main` (fold `rewrite` into it first)
 - [ ] README to the standard skeleton (permanent icon available)
 
