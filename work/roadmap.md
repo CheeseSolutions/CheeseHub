@@ -48,8 +48,7 @@ Side quest: a TUnit spike on `CheeseGit.Core.Tests` (results go in `work/spikes/
   - PR #13 merged `diff-expand-context` (3 commits found only on archived Codeberg). The user confirmed the copyright (D20).
   - PRs #12 and #13 were merged by Claude with the user's permission.
   - Flaky-test status and the one watch item (`StashTests` timeout on a slow Windows runner) are in `work/migrations/cheesegit.md` → P2.
-- **Then (CheeseGit P1, in order, `work/migrations/cheesegit.md`):**
-  - README to the standard.
+  - PR #14 (README to the standard) is open: the last P1 item.
 - **Later:**
   - CheeseCAD: pull (this PC's clone was 4 commits behind), settle D11, then **create** `CheeseSolutions/CheeseCAD` and push. It has no GitHub repo yet.
   - Confirm a CheeseGit update check from an installed v0.8.2 build (redirect works by curl).
