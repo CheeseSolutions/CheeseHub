@@ -32,8 +32,8 @@ Side quest: a TUnit spike on `CheeseGit.Core.Tests` (results go in `work/spikes/
   - The hub is published as a **private** repo at `github.com/CheeseSolutions/CheeseHub`; make it public after P1.
   - **CheeseFM rename and transfer:** the repo is now `CheeseSolutions/CheeseFM` (old URLs redirect). The rename is open as PR https://github.com/CheeseSolutions/CheeseFM/pull/1, and the user merges it. Details are in `work/migrations/cheesefm-rename.md`.
 - **PR #1 CI:** red only on macOS Vibe sync tests. This also happens on unchanged master with a fresh FFmpeg build, so it doesn't come from the rename (the bug is in `work/migrations/cheesefm.md`).
-- **CheeseFM:** the rename (#1) and the relicense (#2) are merged, and Codeberg is archived. Open PRs: #3 (Vibe Windows close fix, green) and #4 (community files). The `experimental-kinematic-lyrics` and `tv-kinetic` branches are pushed; they hold the pre-rename kinetic-lyrics work.
-- **Recommended next step:** once #3 and #4 are merged, the CheeseFM README to the standard skeleton (`docs/standards/readme.md`), then CLAUDE.md. Branch protection waits for the macOS Vibe flakiness to be fixed.
+- **CheeseFM:** PRs #1–#4 are merged (rename, relicense, Vibe close fix, community files), and Codeberg is archived. PR #5 (README, architecture, development, CLAUDE.md) is open. The pre-rename kinetic-lyrics work is on the `tv-kinetic` branch.
+- **Recommended next step:** the CheeseGit transfer (P1). CheeseFM's P1 still lacks branch protection (it waits for the macOS Vibe flakiness), the icon (D10) and screenshots (a demo library).
 - **Then:**
   - Transfer CheeseGit to the org (a GitHub *transfer*, not a re-creation; v0.8.2 has live users).
   - CheeseCAD: pull (this PC's clone was 4 commits behind), settle D11, then **create** `CheeseSolutions/CheeseCAD` and push. It has no GitHub repo yet.
