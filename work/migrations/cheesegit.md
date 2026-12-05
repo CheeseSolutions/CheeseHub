@@ -5,7 +5,7 @@ Assessment: [../assessments/cheesegit.md](../assessments/cheesegit.md). 🔐 = n
 - [x] Transferred `LPeter1997/CheeseGit` to `CheeseSolutions/CheeseGit` (2026-12-05). There were no Actions secrets, webhooks, deploy keys or Pages; stars and forks moved along
 - [~] Redirects verified with curl on 2026-12-05: the API `releases/latest` (NoticeOnly), the API release list (Velopack `GithubSource`), web `releases/latest` and asset downloads all reach 200. The update client uses a default `HttpClient`, which follows redirects. Still to do: confirm from an installed v0.8.2 build
 - [x] Point the updater URL and NoticeOnly API URL (and every other repo URL) at the org repo: PR https://github.com/CheeseSolutions/CheeseGit/pull/4. Codeberg archived and its remote removed; squash-only and auto-delete set (D14)
-- [ ] 🔐 Relicense to GPL-3.0-or-later (LICENSE, SPDX headers, metainfo `project_license`)
+- [x] Relicense to GPL-3.0-or-later, approved 2026-12-05: PR https://github.com/CheeseSolutions/CheeseGit/pull/5 (sole author; adds THIRD-PARTY-NOTICES.md and ships LICENSE with every build). SPDX headers come later through `cheese sync` (licensing standard: never by hand)
 - [ ] Add CONTRIBUTING (DCO), SECURITY.md, CODE_OF_CONDUCT; enable the DCO check and branch protection on `main`
 - [ ] App id `io.github.CheeseSolutions.CheeseGit` in the desktop file, metainfo, Flatpak and StartupWMClass; winget id `CheeseSolutions.CheeseGit`; **keep packId `CheeseGit`**
 - [ ] Rename the default branch to `main` (fold `rewrite` into it first)
