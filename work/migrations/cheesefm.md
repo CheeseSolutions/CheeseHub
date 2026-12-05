@@ -7,7 +7,8 @@ Assessment: [../assessments/cheesefm.md](../assessments/cheesefm.md). 🔐 = nee
 - [x] Transferred and renamed on 2026-12-05; the old web and API URLs redirect with a 301. PR #1 merged 2026-12-05. **Still open:** the user archives the Codeberg repo in the web UI, then remove the `origin` (Codeberg) remote from the local clone. Plan was: 🔐 Transfer `LPeter1997/LocalFM` to the org and rename it to `CheeseSolutions/CheeseFM` (transfer, not recreate: keeps issues, stars and URL redirects; decided 2026-12-05), push the rename branch, drop Codeberg
 - [x] Relicense MIT → GPL-3.0-or-later, approved 2026-12-05: PR https://github.com/CheeseSolutions/CheeseFM/pull/2. Adds THIRD-PARTY-NOTICES.md and ships LICENSE with every build; FFmpeg's LGPL file is kept.
 - [x] (in the rename commit) App id `io.github.CheeseSolutions.CheeseFM` (desktop, metainfo, Flatpak, macOS bundle id, WM_CLASS)
-- [ ] CONTRIBUTING (DCO), SECURITY.md, CODE_OF_CONDUCT, branch protection
+- [x] CONTRIBUTING (DCO), SECURITY.md, CODE_OF_CONDUCT: PR https://github.com/CheeseSolutions/CheeseFM/pull/4; private vulnerability reporting is on (2026-12-05)
+- [ ] Branch protection (PR required, CI green). Waits for Vibe CI to be reliable (see the bug below)
 - [ ] 🔐 Icon design under the new name
 - [ ] README to the standard skeleton
 - [ ] CLAUDE.md; move `docs/kinetic-lyrics.md` to `work/`; turn `.claude/skills/ui-review` into a hub skill candidate

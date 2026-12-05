@@ -12,6 +12,7 @@
   cheese.json                 # app manifest for the cheese tool (ids, RIDs, size budget, exceptions)
   .editorconfig .gitattributes .gitignore   # managed by cheese sync
   LICENSE  README.md  CLAUDE.md  CHANGELOG.md  THIRD-PARTY-NOTICES
+  CONTRIBUTING.md  SECURITY.md  CODE_OF_CONDUCT.md   # from the hub's templates/ ({{App}} replaced)
   src/        <Name>.Core, <Name>.App, <Name>.Cli, other libraries
   tests/      <Name>.<Project>.Tests
   tools/      dev-only tools (IconGen until the SDK ships it, probes, benches)
