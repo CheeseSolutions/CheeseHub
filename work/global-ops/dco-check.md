@@ -1,4 +1,6 @@
 # Global op: dco-check
+**Status:** done for CheeseGit and CheeseFM (2026-12-05); CheeseCAD when its repo exists.
+
 **Goal:** every PR in every app repo is checked for a DCO sign-off (D18, ADR 0011).
 
 ## Exact change
@@ -16,7 +18,7 @@ CheeseGit (pilot), then CheeseFM. CheeseCAD gets the file when its GitHub repo i
 ## Status
 | App | Branch | Build | Tests | PR | Notes |
 |---|---|---|---|---|---|
-| CheeseGit | hub/dco-check | n/a (workflow only) | `dco` passed on the PR | https://github.com/CheeseSolutions/CheeseGit/pull/15 | then require `dco` on `main` |
-| CheeseFM | hub/dco-check | n/a | `dco` on the PR | https://github.com/CheeseSolutions/CheeseFM/pull/6 | no branch protection yet (waits for Vibe tests) |
+| CheeseGit | hub/dco-check | n/a (workflow only) | `dco` passed on the PR | https://github.com/CheeseSolutions/CheeseGit/pull/15 (merged) | `dco` required on `main` |
+| CheeseFM | hub/dco-check | n/a | `dco` passed on the PR | https://github.com/CheeseSolutions/CheeseFM/pull/6 (merged) | no branch protection yet (waits for Vibe tests) |
 | CheeseCAD | | | | | no GitHub repo yet |
 | RiffRind | | | | | on hold |

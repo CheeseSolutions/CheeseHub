@@ -48,7 +48,9 @@ Side quest: a TUnit spike on `CheeseGit.Core.Tests` (results go in `work/spikes/
   - PR #13 merged `diff-expand-context` (3 commits found only on archived Codeberg). The user confirmed the copyright (D20).
   - PRs #12 and #13 were merged by Claude with the user's permission.
   - Flaky-test status and the one watch item (`StashTests` timeout on a slow Windows runner) are in `work/migrations/cheesegit.md` → P2.
-  - PR #14 (README to the standard) is open: the last P1 item.
+  - PR #14 (README) is merged: **CheeseGit P1 is done.**
+  - DCO: `dco.yml` is in CheeseGit (#15) and CheeseFM (#6); `dco` is required on CheeseGit `main` (7 required checks). Web sign-off is required org-wide.
+  - #15 was merged with a red macOS job by mistake (Claude's merge script's guard was broken; admins may bypass protection). The failure is a new flake from #13, see `work/migrations/cheesegit.md` → P2.
 - **Later:**
   - CheeseCAD: pull (this PC's clone was 4 commits behind), settle D11, then **create** `CheeseSolutions/CheeseCAD` and push. It has no GitHub repo yet.
   - Confirm a CheeseGit update check from an installed v0.8.2 build (redirect works by curl).
