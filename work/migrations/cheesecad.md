@@ -3,12 +3,14 @@ Assessment: [../assessments/cheesecad.md](../assessments/cheesecad.md). 🔐 = n
 
 ## P1: Identity
 - [x] Pull first (2026-12-05): the clone is in sync with Codeberg at `d795408`. Codeberg has only `main` (no other branches, tags or stashes), so nothing is lost by archiving. The assessment is still current. CI already runs on every PR (no `paths` filter). Commit authors: the user's personal address (27) and a work address (4); confirm copyright before relicensing, as for CheeseFM (D15)
-- [ ] 🔐 Create `CheeseSolutions/CheeseCAD` with default branch `main`, push full history and the branches the user wants kept, archive/remove the Codeberg repo
-- [ ] Repo settings from `docs/guides/repo-settings.md`: squash-only, auto-delete, private vulnerability reporting
-- [ ] 🔐 Relicense LGPL-2.1+ → GPL-3.0-or-later; rewrite `docs/adr/0006-licensing.md`; SPDX headers in all files
+- [x] 🔐 Create `CheeseSolutions/CheeseCAD` (2026-12-05): private, default branch `main`, full history (31 commits) pushed; local remotes are `origin` = GitHub, `codeberg` = old
+- [ ] 🔐 Archive/remove the Codeberg repo, after the user has checked the GitHub repo
+- [x] Repo settings from `docs/guides/repo-settings.md` (2026-12-05): squash-only, auto-delete done
+- [ ] Private vulnerability reporting: GitHub refuses it on a private repo (404); enable it when the repo goes public
+- [ ] Relicense LGPL-2.1+ → GPL-3.0-or-later (approved 2026-12-05, D21); rewrite `docs/adr/0006-licensing.md`; SPDX headers in all own files (vendored PlaneGCS keeps LGPL-2.1+)
 - [ ] App id → `io.github.CheeseSolutions.CheeseCAD` (Flatpak manifest, desktop file, mime.xml, StartupWMClass)
 - [ ] File extension `.cheese` → `.cheesecad` (approved 2026-12-04, D2) (`"format":"cheesecad"` stays); update the MIME type
-- [ ] 🔐 CLI binary name `cheese` → `cheesecad` (open decision D11; ask first)
+- [ ] CLI binary name `cheese` → `cheesecad` (approved 2026-12-05, D11)
 - [ ] Add CONTRIBUTING (DCO), SECURITY.md, CODE_OF_CONDUCT from `templates/`; add `.github/workflows/dco.yml` from `templates/` (global op `dco-check`)
 - [ ] CI runs on every PR (no `paths` filter on `pull_request`); then branch protection per `docs/guides/repo-settings.md`, including `dco`
 - [ ] 🔐 Icon design (design-icon skill), replacing the 🧀 emoji in `TitleBar.cs`

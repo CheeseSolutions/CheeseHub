@@ -5,7 +5,6 @@ Never act on an open decision; ask the user. Once one is decided, move it to **D
 | # | Decision | Options / recommendation | Blocks |
 |---|---|---|---|
 | D10 | Icons for CheeseCAD and CheeseFM | pick from `design-icon` concepts | each app's first public release |
-| D11 | CheeseCAD CLI name | rename `cheese` → `cheesecad` (recommended: avoids clashing with the `dotnet cheese` tool) or keep | CheeseCAD P1 |
 
 ### On hold: RiffRind (formerly FretBuzz)
 **Postponed by the user (2026-12-04)** until they are at their main work PC. Do not touch the RiffRind repo or its items until the user resumes.
@@ -38,3 +37,7 @@ Never act on an open decision; ask the user. Once one is decided, move it to **D
 | 2026-12-05 | D19: CheeseGit app id → `io.github.CheeseSolutions.CheeseGit` (also the macOS bundle id), winget `CheeseSolutions.CheeseGit`; Velopack packId `CheeseGit` kept; AppStream developer id stays `io.github.lpeter1997` (as CheeseFM) | CheeseGit PR #11, docs/release.md there |
 | 2026-12-05 | D20: the user confirmed holding the copyright on CheeseGit's `diff-expand-context` commits (made under a work email address), merged as PR #13 | work/migrations/cheesegit.md |
 | 2026-12-05 | D18: DCO is checked by our own `dco.yml` workflow (managed, from `templates/`), required in branch protection; web sign-off required org-wide | ADR 0011 |
+
+| 2026-12-05 | D11: CheeseCAD CLI binary `cheese` → `cheesecad` (avoids the clash with the `cheese` build tool) | work/migrations/cheesecad.md |
+| 2026-12-05 | D21: CheeseCAD relicensed LGPL-2.1-or-later → GPL-3.0-or-later; the user confirmed holding the copyright on every commit, including 4 made under a work email address. Vendored PlaneGCS stays LGPL-2.1+ | work/migrations/cheesecad.md |
+| 2026-12-05 | CheeseCAD: create `CheeseSolutions/CheeseCAD` (private, `main`) as a new repo with full history; archive Codeberg after the user checks it | work/migrations/cheesecad.md |

@@ -41,10 +41,10 @@ Side quest: a TUnit spike on `CheeseGit.Core.Tests` (results go in `work/spikes/
   - PRs #1–#6 are merged: rename, GPL, Vibe close fix, community files, README/docs/CLAUDE.md, DCO check.
   - Open: branch protection (waits until the macOS Vibe timing tests stop failing; then follow `docs/guides/repo-settings.md`), icon (D10), the `main` rename, and a Velopack update test from v0.2.0 before the first release.
   - The pre-rename kinetic-lyrics work is on the `tv-kinetic` branch.
-- **Next step, agreed with the user: CheeseCAD P1** (`work/migrations/cheesecad.md`, assessment `work/assessments/cheesecad.md`).
-  1. Read-only first: pull `../CheeseCAD` (origin is still Codeberg; it was 4 commits behind), list every Codeberg branch and which are not in its main branch, and refresh the assessment if it is stale.
-  2. Ask the user about D11 (CLI name `cheese` → `cheesecad`, recommended) and about creating `CheeseSolutions/CheeseCAD`; both need explicit approval.
-  3. Then follow the checklist: create with default branch `main`, settings and protection per `docs/guides/repo-settings.md`, community files and `dco.yml` from `templates/`, relicense (LGPL-2.1+ → GPL; ask), app id, `.cheesecad`, README.
+- **CheeseCAD** (`CheeseSolutions/CheeseCAD`, private, local `../CheeseCAD`, default branch `main`): P1 in progress (`work/migrations/cheesecad.md`).
+  - Done: Codeberg check (only `main`), repo created with full history, squash-only and auto-delete set. The local remote `codeberg` still points at the old repo.
+  - Decided 2026-12-05: D11 (CLI → `cheesecad`), D21 (relicense to GPL-3.0-or-later).
+  - Next: the P1 PRs, one per item (community files + `dco.yml` first, then relicense, app id + `.cheesecad`, CLI name, README, CLAUDE.md), then branch protection. Archiving Codeberg waits for the user.
 - **Undecided:** "enforce for admins" in branch protection (refuses red merges even from admins, but removes the emergency bypass).
 - **Later:** confirm a CheeseGit update check from an installed v0.8.2 build (redirect works by curl).
 - **Setup notes for a new machine:**

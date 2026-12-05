@@ -26,7 +26,7 @@
       "previousNames": [],
       "summary": "Parametric, scriptable CAD",
       "repo": "https://github.com/CheeseSolutions/CheeseCAD",
-      "currentRemote": "ssh://git@codeberg.org/LPeter1997/CheeseCAD.git",
+      "currentRemote": "https://github.com/CheeseSolutions/CheeseCAD",
       "localPath": "../CheeseCAD",
       "appId": "io.github.CheeseSolutions.CheeseCAD",
       "currentAppId": "io.github.cheesecad.CheeseCAD",
