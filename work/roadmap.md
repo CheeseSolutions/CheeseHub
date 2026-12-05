@@ -27,33 +27,26 @@ Side quest: a TUnit spike on `CheeseGit.Core.Tests` (results go in `work/spikes/
 
 ## Where we left off (2026-12-05, end of session)
 - **Done:**
-  - P0 hub bootstrap.
-  - Decisions D1–D6, D8 and D12–D17 (see `work/decisions.md`).
+  - P0 hub bootstrap. Decisions D1–D6, D8 and D12–D20 (see `work/decisions.md`). ADR 0011 (DCO check).
   - The hub is published as a **private** repo at `github.com/CheeseSolutions/CheeseHub`; make it public after P1.
-- **CheeseFM** (`CheeseSolutions/CheeseFM`, local `../localfm`): P1 identity work is done.
-  - PRs #1–#5 are merged: rename, GPL, Vibe close fix, community files, README/docs/CLAUDE.md. Codeberg is archived.
-  - Open: branch protection (waits until the macOS Vibe timing tests stop failing), icon (D10), and a Velopack update test from v0.2.0 before the first release.
+  - Org: web-based commits require a sign-off.
+- **CheeseGit** (`CheeseSolutions/CheeseGit`, local `../CheeseGit`, default branch `main`): **P1 is done** (PRs #4–#16).
+  - Org transfer, GPL (D16), community files, app id (D19), `main`, README, DCO check.
+  - Branch protection on `main` with 7 required checks (3 `test`, 3 `size`, `dco`); settings in `docs/guides/repo-settings.md`.
+  - Open, in `work/migrations/cheesegit.md`:
+    - Before the next release: test a macOS update from an installed 0.8.2 (new bundle id), and an update check from 0.8.2.
+    - Reproducible dark/light screenshots (a script for the demo repository).
+    - P2 watch item: the `StashTests` timeout seen once on a slow Windows runner.
+- **CheeseFM** (`CheeseSolutions/CheeseFM`, local `../localfm`, default branch still `master`): P1 identity work is done.
+  - PRs #1–#6 are merged: rename, GPL, Vibe close fix, community files, README/docs/CLAUDE.md, DCO check.
+  - Open: branch protection (waits until the macOS Vibe timing tests stop failing; then follow `docs/guides/repo-settings.md`), icon (D10), the `main` rename, and a Velopack update test from v0.2.0 before the first release.
   - The pre-rename kinetic-lyrics work is on the `tv-kinetic` branch.
-- **CheeseGit** (`CheeseSolutions/CheeseGit`, local `../CheeseGit`, default branch `main`):
-  - Transferred 2026-12-05; old URLs redirect. The Codeberg origin is archived and removed locally.
-  - PRs #4–#6 are merged: org URLs, GPL relicense (D16), and the CI fixes. **CI is fully green on all 3 OSes** for the first time since at least 2026-12-01.
-  - Squash-only and auto-delete head branches are set (D14).
-  - `changes/unreleased/` exists, with fragments for the GPL relicense and the history crash fix.
-  - Branch protection is on for `master` (D17): PR required, the 3 `test (…)` and 3 `size (…)` checks required, linear history. It moved to `main` with the rename (pinning re-applied).
-  - PRs #7 (CI on every PR) and #8 (Askpass port race; "no alerts" asserts print the alerts) are merged.
-  - PR #9 (a cancelled git is reported as cancelled, not failed: the likely cause of the Windows-only alert flakes, and a user-visible bug) is merged; the user let Claude merge it.
-  - PR #10 (community files) is merged (the user let Claude merge it); private vulnerability reporting is on. A DCO check is open as D18.
-  - PR #11 (app id, D19) is merged. Before the next release: test a macOS update from 0.8.2.
-  - Default branch is `main` (renamed 2026-12-05); PR #12 updated the references.
-  - PR #13 merged `diff-expand-context` (3 commits found only on archived Codeberg). The user confirmed the copyright (D20).
-  - PRs #12 and #13 were merged by Claude with the user's permission.
-  - Flaky-test status and the one watch item (`StashTests` timeout on a slow Windows runner) are in `work/migrations/cheesegit.md` → P2.
-  - PR #14 (README) is merged: **CheeseGit P1 is done.**
-  - DCO: `dco.yml` is in CheeseGit (#15) and CheeseFM (#6); `dco` is required on CheeseGit `main` (7 required checks). Web sign-off is required org-wide.
-  - #15 was merged with a red macOS job by mistake (Claude's merge script's guard was broken; admins may bypass protection). The failure is a new flake from #13, see `work/migrations/cheesegit.md` → P2.
-- **Later:**
-  - CheeseCAD: pull (this PC's clone was 4 commits behind), settle D11, then **create** `CheeseSolutions/CheeseCAD` and push. It has no GitHub repo yet.
-  - Confirm a CheeseGit update check from an installed v0.8.2 build (redirect works by curl).
+- **Next step, agreed with the user: CheeseCAD P1** (`work/migrations/cheesecad.md`, assessment `work/assessments/cheesecad.md`).
+  1. Read-only first: pull `../CheeseCAD` (origin is still Codeberg; it was 4 commits behind), list every Codeberg branch and which are not in its main branch, and refresh the assessment if it is stale.
+  2. Ask the user about D11 (CLI name `cheese` → `cheesecad`, recommended) and about creating `CheeseSolutions/CheeseCAD`; both need explicit approval.
+  3. Then follow the checklist: create with default branch `main`, settings and protection per `docs/guides/repo-settings.md`, community files and `dco.yml` from `templates/`, relicense (LGPL-2.1+ → GPL; ask), app id, `.cheesecad`, README.
+- **Undecided:** "enforce for admins" in branch protection (refuses red merges even from admins, but removes the emergency bypass).
+- **Later:** confirm a CheeseGit update check from an installed v0.8.2 build (redirect works by curl).
 - **Setup notes for a new machine:**
   - Clone the app repos as siblings of the hub. Folder names are in `fleet.json` → `localPath`, so adjust them if your folders differ.
   - The `gh` CLI must be logged in as **LPeter1997**, an admin of CheeseSolutions.
@@ -64,4 +57,5 @@ Side quest: a TUnit spike on `CheeseGit.Core.Tests` (results go in `work/spikes/
   - **Hub commits:** Claude may push them to `CheeseSolutions/CheeseHub` `main` without asking (user, 2026-12-05). This covers the hub only; app repos still go through PRs.
   - Every commit uses `-s`.
   - Watch CI after opening a PR, and report the result before suggesting the next step.
+  - Before merging (with permission), confirm every check **succeeded**: `gh pr view <n> --json statusCheckRollup`. Admins can bypass protection, so GitHub does not stop a red merge.
 - **RiffRind is on hold.** The user chose on 2026-12-05 to do the smaller apps first. When you resume it on the main PC (`../fretbuzz`), start by re-running `assess-app` against that machine's clone, because the assessment was made from an older clone on another PC.

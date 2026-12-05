@@ -2,12 +2,15 @@
 Assessment: [../assessments/cheesecad.md](../assessments/cheesecad.md). 🔐 = needs the user's approval.
 
 ## P1: Identity
-- [ ] 🔐 Create `CheeseSolutions/CheeseCAD`, push full history, archive/remove the Codeberg repo
+- [ ] Pull first: this PC's clone (`../CheeseCAD`, origin = Codeberg) was 4 commits behind. List every Codeberg branch and check which ones are not in `main` before archiving (CheeseGit had unmerged work there)
+- [ ] 🔐 Create `CheeseSolutions/CheeseCAD` with default branch `main`, push full history and the branches the user wants kept, archive/remove the Codeberg repo
+- [ ] Repo settings from `docs/guides/repo-settings.md`: squash-only, auto-delete, private vulnerability reporting
 - [ ] 🔐 Relicense LGPL-2.1+ → GPL-3.0-or-later; rewrite `docs/adr/0006-licensing.md`; SPDX headers in all files
 - [ ] App id → `io.github.CheeseSolutions.CheeseCAD` (Flatpak manifest, desktop file, mime.xml, StartupWMClass)
-- [ ] File extension `.cheese` → `.cheesecad` (approved 2026-12-04) (`"format":"cheesecad"` stays); update the MIME type
-- [ ] 🔐 CLI binary name `cheese` → `cheesecad`
-- [ ] Add CONTRIBUTING (DCO), SECURITY.md, CODE_OF_CONDUCT, branch protection
+- [ ] File extension `.cheese` → `.cheesecad` (approved 2026-12-04, D2) (`"format":"cheesecad"` stays); update the MIME type
+- [ ] 🔐 CLI binary name `cheese` → `cheesecad` (open decision D11; ask first)
+- [ ] Add CONTRIBUTING (DCO), SECURITY.md, CODE_OF_CONDUCT from `templates/`; add `.github/workflows/dco.yml` from `templates/` (global op `dco-check`)
+- [ ] CI runs on every PR (no `paths` filter on `pull_request`); then branch protection per `docs/guides/repo-settings.md`, including `dco`
 - [ ] 🔐 Icon design (design-icon skill), replacing the 🧀 emoji in `TitleBar.cs`
 - [ ] README to the standard skeleton (placeholder icon allowed)
 - [ ] CLAUDE.md (permanent), enabling the cheesehub plugin

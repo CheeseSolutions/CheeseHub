@@ -1,0 +1,58 @@
+# GitHub settings for an app repo
+
+Apply these once per app repo (`gh` logged in as an org admin). They follow D14, D17, D18 and R29.
+
+## Repository
+```sh
+R=CheeseSolutions/<App>
+# Squash merge only, delete head branches after merge (D14).
+gh api -X PATCH repos/$R -F allow_squash_merge=true -F allow_merge_commit=false -F allow_rebase_merge=false \
+  -F delete_branch_on_merge=true
+# GitHub private vulnerability reporting, which SECURITY.md points to (R29).
+gh api -X PUT repos/$R/private-vulnerability-reporting
+```
+- The default branch is `main` from the start. Renaming later works (`gh api -X POST repos/$R/branches/master/rename
+  -f new_name=main`), but the rename dropped the checks' app pinning: re-apply the protection below afterwards.
+- Org-wide, once (already set): web-based commits require a sign-off (`gh api -X PATCH orgs/CheeseSolutions -F
+  web_commit_signoff_required=true`).
+
+## Branch protection on `main` (D17)
+Every required check must run on **every** PR: no `paths` filter on the `pull_request` trigger. `dco` comes from the
+managed `.github/workflows/dco.yml` (ADR 0011). Replace the CI check names with the app's own job names; 15368 is the
+GitHub Actions app, so no other app can report these checks.
+
+```json
+{
+  "required_status_checks": {
+    "strict": false,
+    "checks": [
+      {"context": "test (ubuntu-22.04)", "app_id": 15368},
+      {"context": "test (windows-latest)", "app_id": 15368},
+      {"context": "test (macos-latest)", "app_id": 15368},
+      {"context": "dco", "app_id": 15368}
+    ]
+  },
+  "enforce_admins": false,
+  "required_pull_request_reviews": {"required_approving_review_count": 0, "dismiss_stale_reviews": false, "require_code_owner_reviews": false},
+  "restrictions": null,
+  "required_linear_history": true,
+  "allow_force_pushes": false,
+  "allow_deletions": false,
+  "required_conversation_resolution": true
+}
+```
+
+```sh
+gh api -X PUT repos/$R/branches/main/protection --input protection.json
+# Verify, including the pinning:
+gh api repos/$R/branches/main/protection/required_status_checks --jq '[.checks[] | "\(.context) @\(.app_id)"]'
+```
+
+- Only maintainers merge: a maintainer is someone the owner grants write access. The org's default member permission
+  stays `read`.
+- `enforce_admins` is off, so admins can bypass in an emergency. This also means GitHub accepts an admin's merge with a
+  red check: check that every check succeeded before merging (`gh pr view <n> --json statusCheckRollup`).
+- A check that is newly required (such as `dco`) blocks every open PR that has not run it: add it after the PR that
+  introduces the workflow is merged.
+
+CheeseGit's current set: the 3 `test (…)` jobs, the 3 `size (…)` jobs and `dco`.
