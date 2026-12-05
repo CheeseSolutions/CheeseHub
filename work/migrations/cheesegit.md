@@ -6,11 +6,12 @@ Assessment: [../assessments/cheesegit.md](../assessments/cheesegit.md). 🔐 = n
 - [~] Redirects verified with curl on 2026-12-05: the API `releases/latest` (NoticeOnly), the API release list (Velopack `GithubSource`), web `releases/latest` and asset downloads all reach 200. The update client uses a default `HttpClient`, which follows redirects. Still to do: confirm from an installed v0.8.2 build
 - [x] Point the updater URL and NoticeOnly API URL (and every other repo URL) at the org repo: PR https://github.com/CheeseSolutions/CheeseGit/pull/4. Codeberg archived and its remote removed; squash-only and auto-delete set (D14)
 - [x] Relicense to GPL-3.0-or-later, approved 2026-12-05: PR https://github.com/CheeseSolutions/CheeseGit/pull/5 (sole author; adds THIRD-PARTY-NOTICES.md and ships LICENSE with every build). SPDX headers come later through `cheese sync` (licensing standard: never by hand)
-- [x] Branch protection on `master` (2026-12-05, D17): PR required, the 3 `test (…)` and 3 `size (…)` checks required, linear history. CI runs on every PR: https://github.com/CheeseSolutions/CheeseGit/pull/7. **Redo it on `main` after the branch rename** (settings in `work/decisions.md` → D17)
+- [x] Branch protection on `master`, now `main` (2026-12-05, D17): PR required, the 3 `test (…)` and 3 `size (…)` checks required, linear history. CI runs on every PR: https://github.com/CheeseSolutions/CheeseGit/pull/7. Moved to `main` with the rename
 - [x] CONTRIBUTING (DCO), SECURITY.md, CODE_OF_CONDUCT from `templates/`: PR https://github.com/CheeseSolutions/CheeseGit/pull/10; private vulnerability reporting is on (2026-12-05)
 - [ ] Enable a DCO check: how is open (D18 in `work/decisions.md`); CheeseFM has none either
 - [x] App id `io.github.CheeseSolutions.CheeseGit` (desktop file, metainfo, Flatpak, WM_CLASS/Wayland id, macOS bundle id); winget id `CheeseSolutions.CheeseGit`; packId `CheeseGit` kept. Approved 2026-12-05 (D19). PR https://github.com/CheeseSolutions/CheeseGit/pull/11, script `cheesegit-app-id.sh`. AppImage menu entries from 0.8.x are rewritten at start. Still to do: test a macOS update from an installed 0.8.2 (new bundle id) before the next release
-- [ ] Rename the default branch to `main` (fold `rewrite` into it first)
+- [x] Default branch renamed `master` → `main` (2026-12-05). `rewrite` was already merged (Codeberg `master` is in `main`). Branch protection moved with the rename; the check pinning was lost and re-applied (D17). References updated in PR https://github.com/CheeseSolutions/CheeseGit/pull/12
+- [ ] **Unmerged work on archived Codeberg:** `diff-expand-context` (3 commits, 2026-12-04: expand hidden diff lines between and after hunks) is on neither `main` nor GitHub. Kept as a local branch in `../CheeseGit`. The user decides what happens to it
 - [ ] README to the standard skeleton (permanent icon available)
 
 ## P2: SDK and conventions

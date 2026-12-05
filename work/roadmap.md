@@ -34,20 +34,20 @@ Side quest: a TUnit spike on `CheeseGit.Core.Tests` (results go in `work/spikes/
   - PRs #1–#5 are merged: rename, GPL, Vibe close fix, community files, README/docs/CLAUDE.md. Codeberg is archived.
   - Open: branch protection (waits until the macOS Vibe timing tests stop failing), icon (D10), and a Velopack update test from v0.2.0 before the first release.
   - The pre-rename kinetic-lyrics work is on the `tv-kinetic` branch.
-- **CheeseGit** (`CheeseSolutions/CheeseGit`, local `../CheeseGit`, default branch still `master`):
+- **CheeseGit** (`CheeseSolutions/CheeseGit`, local `../CheeseGit`, default branch `main`):
   - Transferred 2026-12-05; old URLs redirect. The Codeberg origin is archived and removed locally.
   - PRs #4–#6 are merged: org URLs, GPL relicense (D16), and the CI fixes. **CI is fully green on all 3 OSes** for the first time since at least 2026-12-01.
   - Squash-only and auto-delete head branches are set (D14).
   - `changes/unreleased/` exists, with fragments for the GPL relicense and the history crash fix.
-  - Branch protection is on for `master` (D17): PR required, the 3 `test (…)` and 3 `size (…)` checks required, linear history. Set it up again for `main` after the default-branch rename.
+  - Branch protection is on for `master` (D17): PR required, the 3 `test (…)` and 3 `size (…)` checks required, linear history. It moved to `main` with the rename (pinning re-applied).
   - PRs #7 (CI on every PR) and #8 (Askpass port race; "no alerts" asserts print the alerts) are merged.
   - PR #9 (a cancelled git is reported as cancelled, not failed: the likely cause of the Windows-only alert flakes, and a user-visible bug) is merged; the user let Claude merge it.
   - PR #10 (community files) is merged (the user let Claude merge it); private vulnerability reporting is on. A DCO check is open as D18.
-  - PR #11 (app id, D19) is open. Before the next release: test a macOS update from 0.8.2.
-- **Merging:** Claude merges a PR only when the user gives permission for that PR; there is no standing permission.
+  - PR #11 (app id, D19) is merged. Before the next release: test a macOS update from 0.8.2.
+  - Default branch is `main` (renamed 2026-12-05); PR #12 updates the references.
+  - `diff-expand-context`: 3 unmerged commits only on archived Codeberg, kept locally; waits for the user's decision.
   - Flaky-test status and the one watch item (`StashTests` timeout on a slow Windows runner) are in `work/migrations/cheesegit.md` → P2.
 - **Then (CheeseGit P1, in order, `work/migrations/cheesegit.md`):**
-  - Default branch → `main` (fold `rewrite` in first).
   - README to the standard.
 - **Later:**
   - CheeseCAD: pull (this PC's clone was 4 commits behind), settle D11, then **create** `CheeseSolutions/CheeseCAD` and push. It has no GitHub repo yet.
@@ -58,7 +58,7 @@ Side quest: a TUnit spike on `CheeseGit.Core.Tests` (results go in `work/spikes/
   - Pushes go over SSH, so pushing `.github/workflows` files needs no extra token scope. If HTTPS is used, run `gh auth refresh -h github.com -s workflow`.
 - **Working pattern:**
   - One item = one branch `hub/<slug>` = one PR.
-  - The user merges PRs; never merge them yourself.
+  - The user merges PRs. Claude merges one only when the user gives permission for that PR; there is no standing permission.
   - Every commit uses `-s`.
   - Watch CI after opening a PR, and report the result before suggesting the next step.
 - **RiffRind is on hold.** The user chose on 2026-12-05 to do the smaller apps first. When you resume it on the main PC (`../fretbuzz`), start by re-running `assess-app` against that machine's clone, because the assessment was made from an older clone on another PC.
