@@ -2,7 +2,7 @@
 Assessment: [../assessments/cheesecad.md](../assessments/cheesecad.md). 🔐 = needs the user's approval.
 
 ## P1: Identity
-- [ ] Pull first: this PC's clone (`../CheeseCAD`, origin = Codeberg) was 4 commits behind. List every Codeberg branch and check which ones are not in `main` before archiving (CheeseGit had unmerged work there)
+- [x] Pull first (2026-12-05): the clone is in sync with Codeberg at `d795408`. Codeberg has only `main` (no other branches, tags or stashes), so nothing is lost by archiving. The assessment is still current. CI already runs on every PR (no `paths` filter). Commit authors: the user's personal address (27) and a work address (4); confirm copyright before relicensing, as for CheeseFM (D15)
 - [ ] 🔐 Create `CheeseSolutions/CheeseCAD` with default branch `main`, push full history and the branches the user wants kept, archive/remove the Codeberg repo
 - [ ] Repo settings from `docs/guides/repo-settings.md`: squash-only, auto-delete, private vulnerability reporting
 - [ ] 🔐 Relicense LGPL-2.1+ → GPL-3.0-or-later; rewrite `docs/adr/0006-licensing.md`; SPDX headers in all files
