@@ -7,6 +7,7 @@ Assessment: [../assessments/cheesecad.md](../assessments/cheesecad.md). 🔐 = n
 - [ ] 🔐 Archive/remove the Codeberg repo, after the user has checked the GitHub repo
 - [x] Repo settings from `docs/guides/repo-settings.md` (2026-12-05): squash-only, auto-delete done
 - [ ] Private vulnerability reporting: GitHub refuses it on a private repo (404); enable it when the repo goes public
+- [ ] 🔐 Make the repo public once the identity PRs are merged (D22); then private vulnerability reporting and branch protection
 - [ ] Relicense LGPL-2.1+ → GPL-3.0-or-later (approved 2026-12-05, D21); rewrite `docs/adr/0006-licensing.md`; SPDX headers in all own files (vendored PlaneGCS keeps LGPL-2.1+)
 - [ ] App id → `io.github.CheeseSolutions.CheeseCAD` (Flatpak manifest, desktop file, mime.xml, StartupWMClass)
 - [ ] File extension `.cheese` → `.cheesecad` (approved 2026-12-04, D2) (`"format":"cheesecad"` stays); update the MIME type

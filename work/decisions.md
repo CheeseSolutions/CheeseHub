@@ -41,3 +41,4 @@ Never act on an open decision; ask the user. Once one is decided, move it to **D
 | 2026-12-05 | D11: CheeseCAD CLI binary `cheese` → `cheesecad` (avoids the clash with the `cheese` build tool) | work/migrations/cheesecad.md |
 | 2026-12-05 | D21: CheeseCAD relicensed LGPL-2.1-or-later → GPL-3.0-or-later; the user confirmed holding the copyright on every commit, including 4 made under a work email address. Vendored PlaneGCS stays LGPL-2.1+ | work/migrations/cheesecad.md |
 | 2026-12-05 | CheeseCAD: create `CheeseSolutions/CheeseCAD` (private, `main`) as a new repo with full history; archive Codeberg after the user checks it | work/migrations/cheesecad.md |
+| 2026-12-06 | D22: CheeseCAD stays private until the P1 identity PRs are merged (relicense, app id + `.cheesecad`, CLI name, README); then it goes public and gets branch protection and private vulnerability reporting. Until then every check is confirmed green before a merge | work/migrations/cheesecad.md |
