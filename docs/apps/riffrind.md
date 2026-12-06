@@ -12,7 +12,7 @@ A guitar amp/effects rig and a learning game in the style of Rocksmith. It inclu
 | Audio | PipeWire/JACK (Linux), WASAPI/ASIO (Windows), CoreAudio (stub) |
 | Projects | Music → Songs → Charts → Play/Learn; Dsp → Audio.Engine.*; Devices.*; Render → Ui → Views → AppCore → App; Sdk + analyzers; tools Probe/Bench |
 | Platforms | Linux, Windows; macOS later |
-| Icon | none; design pending |
+| Icon | designed (2026-12-06), in the hub's `branding/riffrind/` until the repo is migrated: `icon.svg` (a cheese pick with a cut-out double-cut guitar) and `icon-single-cut.svg`, an alternate for players of single-cut guitars that the app switches to automatically where the platform allows changing the app icon |
 | License | MIT → GPL-3.0-or-later with a plugin exception; `RiffRind.Sdk` MIT/LGPL (pending) |
 
 ## Exceptions to standards (proposed)
@@ -23,6 +23,7 @@ A guitar amp/effects rig and a learning game in the style of Rocksmith. It inclu
 
 ## Open issues
 - Legal review of the Rocksmith PSARC import, which uses decryption keys.
+- Before the first public release: never name the alternate icon or its setting after a guitar model ("Les Paul" is a Gibson trademark), and consider making both headstocks less like a specific brand's (guitar body and headstock shapes are trademarks too).
 
 ## Links
 - Assessment: [work/assessments/riffrind.md](../../work/assessments/riffrind.md)

@@ -4,13 +4,12 @@ Never act on an open decision; ask the user. Once one is decided, move it to **D
 
 | # | Decision | Options / recommendation | Blocks |
 |---|---|---|---|
-| D10 | Icons for CheeseCAD and CheeseFM | pick from `design-icon` concepts | each app's first public release |
 
 ### On hold: RiffRind (formerly FretBuzz)
 **Postponed by the user (2026-12-04)** until they are at their main work PC. Do not touch the RiffRind repo or its items until the user resumes.
 - D7: legal review of the Rocksmith PSARC decryption and `rocksmith-keys.json`.
 - D9: license for the plugin SDK (MIT recommended) plus a GPL plugin exception.
-- The mechanical rename, relicensing, repo move and icon.
+- The mechanical rename, relicensing and repo move. (Its icon is designed; it waits in `branding/riffrind/`.)
 
 ## Decided
 | Date | Decision | Where recorded |
@@ -43,3 +42,4 @@ Never act on an open decision; ask the user. Once one is decided, move it to **D
 | 2026-12-05 | CheeseCAD: create `CheeseSolutions/CheeseCAD` (private, `main`) as a new repo with full history; archive Codeberg after the user checks it | work/migrations/cheesecad.md |
 | 2026-12-06 | D22: CheeseCAD stays private until the P1 identity PRs are merged (relicense, app id + `.cheesecad`, CLI name, README); then it goes public and gets branch protection and private vulnerability reporting. Until then every check is confirmed green before a merge | work/migrations/cheesecad.md |
 | 2026-12-06 | D11 detail: one `cheesecad` command on PATH; with no arguments or a design it runs the app (a separate `CheeseCAD.App` executable, because a Windows GUI program cannot write to the console), with `info`/`export`/`set` it runs headless | work/migrations/cheesecad.md |
+| 2026-12-06 | D10: the icons for CheeseCAD, CheeseFM and RiffRind (plus a single-cut alternate) are an artist's designs, traced to SVG with five shared colour roles | docs/standards/icons-branding.md, branding/ |

@@ -1,21 +1,36 @@
 # App icons and branding
 
-**Status:** only **CheeseGit** has a permanent icon, and it is the style reference. CheeseCAD, CheeseFM (formerly LocalFM) and RiffRind need real icons designed (P1). Each one is a gate before that app's first public release.
+**Status:** every app has a permanent icon. CheeseGit's (a 512 px PNG, no SVG yet) was the first and set the style; CheeseCAD, CheeseFM and RiffRind (with an alternate) came from an artist as raster images on 2026-12-06 and were traced to SVG.
 
 ## Icon language (MUST)
 - **Concept**: a **cheese motif** (wedge, slice with holes, wheel, rind) combined with **one** domain glyph (a git branch, a CAD wireframe or caliper, a sound wave or note, a guitar pick or fret). There must be one clear idea per icon. Use no text and no letters, except a single initial if it is essential.
-- **Palette**: the cheese amber family `#f7d774` / `#f59e0b` / `#e9b93c` / `#c9952a` for the cheese, with the domain glyph in a single contrasting tone (dark zinc `#27272a` or white) or the app's documented accent.
-- **Shape**: a 1024×1024 canvas with an 80 px safe margin. Use simple shapes, flat fills and at most one subtle gradient. Do not use photorealism or drop shadows on the master.
-- **Legibility**: the icon must be recognizable at **16 and 32 px** and must read on both light and dark backgrounds. Check it at 16/32/64/256 before sign-off.
-- **Consistency**: the same perspective and stroke weight as CheeseGit's icon, so the icons look like one family side by side.
+- **Palette**: five colour roles, shared by every icon:
+
+  | Role | Colour | Used for |
+  |---|---|---|
+  | `body` | `#fccc41` | the cheese |
+  | `rim` | `#e88a01` | its outline and the outlines of the cut-outs |
+  | `shadow` | `#bd6b01` | the cheese's side and the shaded inside of holes |
+  | `hole` | `#f69d04` | the holes |
+  | `highlight` | `#f9e5ba` | the lit edge of holes and bites |
+
+  The domain glyph is a **cut-out** (transparent), so it shows the background in both light and dark themes.
+- **Shape**: a 1024×1024 canvas with an 80 px safe margin. A cheese silhouette with a rim, a bite on the left, two or three holes, and the glyph cut out. Flat fills, no gradients, no photorealism, no drop shadows.
+- **Legibility**: the icon must be recognizable at **32 px** (SHOULD at 16 px) and must read on both light and dark backgrounds. Check it at 16/32/64/256 before sign-off.
+- **Consistency**: the same rim weight, hole style and palette roles, so the icons look like one family side by side.
 - **Don't**: no emoji as an icon (CheeseCAD's 🧀 title-bar logo goes), no third-party logos (Git logo, Rocksmith, guitar brands), no stock art.
 
 ## Files
-- Per app: a master `packaging/icon/icon.svg` (plain SVG, no embedded raster images). For now `icon.png` (1024) can be exported from the SVG; later the SDK IconGen task creates `.ico`, `.icns`, the PNG sizes and the Linux hicolor set at build time. Generated sizes are not committed.
-- Hub `branding/`: `cheesegit-reference.png` (copied from CheeseGit), `icon-template.svg` (grid, safe area, placeholder), and the suite mark (later).
+- Per app (MUST): a master `icon.svg`: plain SVG, no embedded raster images, every path's colour set by its role class in one `<style>` block. Where it lives follows the app's build (CheeseFM: `src/CheeseFM.UI/Assets/`; CheeseCAD: `packaging/icon/`). Until the SDK IconGen task (P2) renders `.ico`, `.icns` and the PNG sizes at build time, a 1024 px `icon.png` rendered from the SVG MAY be committed next to it.
+- Hub `branding/`:
+  - `sources/<app>.png`: the artist's raster originals, cleaned (opaque body, stray pixels removed) and fitted to 1024 px. Keep them: they are what a re-trace starts from.
+  - `trace-icon.py`: traces a source into the master SVG with the role palette and prints how far the result is from the source.
+  - `riffrind/`: RiffRind's icons until its repo is migrated.
+  - `cheesegit-reference.png` (copied from CheeseGit) and `icon-template.svg` (grid, safe area, placeholder).
 - In-app: the window icon and About dialog use the app icon. The title bar may use a monochrome version.
 
 ## Process
-1. Run the `design-icon` skill, which creates 3–4 concepts in `work/icons/<app>/` with previews.
-2. The user picks one or asks for changes. **The user's sign-off is required.**
-3. Put the final file in the app's `packaging/icon/icon.svg`, then update the README header and `fleet.json` `icon: "permanent"`.
+1. Either the artist delivers a raster design, or the `design-icon` skill drafts 3–4 concepts in `work/icons/<app>/`.
+2. For a raster design: clean it and fit it to 1024 px (`branding/sources/`), then run `branding/trace-icon.py`. Compare the render with the source on light and dark, and up close on fine details.
+3. **The user's sign-off is required.**
+4. Put the SVG in the app (see Files), point the window, desktop file and README header at it, and set `fleet.json` `icon: "permanent"`.
