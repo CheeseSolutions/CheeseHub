@@ -25,7 +25,7 @@ Assessment: [../assessments/cheesegit.md](../assessments/cheesegit.md). 🔐 = n
 - [x] **Bug: intermittent on Windows CI** (both fixed in PR https://github.com/CheeseSolutions/CheeseGit/pull/6: the macOS test now reads the Terminal script, and the history reader survives a dead cat-file; CI fully green): `IOException: cat-file closed its output` escapes a background task in App.Tests, and xUnit reports a catastrophic failure even though every test passed (hit 2 of 3 Windows runs on 2026-12-05: PR #4's first run, and PR #5; PR #4's rerun passed). A background `git cat-file` reader doesn't handle the process exiting early.
 - [ ] Move `src/CheeseGit.slnx` and the projects to the root layout (`src/`, `tests/`, `tools/IconGen`); delete `dotnet/`
   - Done locally on branch `hub/root-layout` (commit `42f4c97`, not pushed): slnx, `Directory.Build.*`, `dotnet-tools.json` at the root; `tests/`; `tools/CheeseGit.IconGen` and the scripts (`package.*`, `check-size.sh`, `size-budget.txt`, `test-matrix.sh`, `playground.*`) in `tools/`; `packaging/` at the root. Local `dotnet/` (only `.idea`) deleted. Verified locally: build, both test suites (566 + 283), AOT publish + size check, `playground.sh`, full Linux `package.sh`. Not run: `package.ps1`, macOS packaging, `release.yml`.
-  - Next: push and open the PR (needs the user's OK), watch CI on three OSes.
+  - PR https://github.com/CheeseSolutions/CheeseGit/pull/17 opened 2026-12-06; all 7 required checks green. Waits for the user's merge.
 - [ ] Add global.json `11.0.100` + `CheeseSolutions.Sdk`; retarget to net11.0; drop `LangVersion`
 - [ ] Introduce CPM importing `CheeseSolutions.Packages.props`
 - [ ] `CheeseGit.Core.Tests` xunit v2 → xunit.v3 on MTP
