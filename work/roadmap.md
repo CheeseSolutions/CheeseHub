@@ -42,10 +42,10 @@ Side quest: a TUnit spike on `CheeseGit.Core.Tests` (results go in `work/spikes/
   - Open: branch protection (waits until the macOS Vibe timing tests stop failing; then follow `docs/guides/repo-settings.md`), icon (D10), the `main` rename, and a Velopack update test from v0.2.0 before the first release.
   - The pre-rename kinetic-lyrics work is on the `tv-kinetic` branch.
 - **CheeseCAD** (`CheeseSolutions/CheeseCAD`, private, local `../CheeseCAD`, default branch `main`): P1 in progress (`work/migrations/cheesecad.md`).
-  - Merged: #1 community files + `dco.yml`, #2 GPL relicense + THIRD-PARTY-NOTICES (D21), #3 app id + `.cheesecad` (D2), #4 one `cheesecad` command (D11), #5 README to the standard (manual in `docs/usage.md`).
+  - Merged: #1 community files + `dco.yml`, #2 GPL relicense + THIRD-PARTY-NOTICES (D21), #3 app id + `.cheesecad` (D2), #4 one `cheesecad` command (D11), #5 README to the standard (manual in `docs/usage.md`), #6 CLAUDE.md + cheesehub plugin. All P1 identity PRs are merged.
   - GitHub Free refuses branch protection and private vulnerability reporting on private repos; D22: go public once the identity PRs are merged, then apply both (`docs/guides/repo-settings.md`, checks `linux`, `windows`, `dco`). Until then confirm every check is green before merging.
   - Windows CI relies on the vcpkg cache (cold: about 4 h; warm: about 8 min). It is saved only when the whole job succeeds.
-  - Next: CLAUDE.md (permanent, enabling the cheesehub plugin); then 🔐 make public + protection, 🔐 archive Codeberg (local remote `codeberg` still points there), 🔐 icon (D10).
+  - Next (each needs the user): 🔐 make public + protection, 🔐 archive Codeberg (local remote `codeberg` still points there), 🔐 icon (D10).
 - **Undecided:** "enforce for admins" in branch protection (refuses red merges even from admins, but removes the emergency bypass).
 - **Later:** confirm a CheeseGit update check from an installed v0.8.2 build (redirect works by curl).
 - **Setup notes for a new machine:**

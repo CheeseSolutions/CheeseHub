@@ -16,7 +16,7 @@ Assessment: [../assessments/cheesecad.md](../assessments/cheesecad.md). 🔐 = n
 - [ ] CI runs on every PR (done: no `paths` filter). Branch protection (checks `linux`, `windows`, `dco`; `protection.json` per `docs/guides/repo-settings.md`) is refused while the repo is private on GitHub Free (403): apply it when the repo goes public. Windows CI depends on the vcpkg cache: a cold OCCT build took 3 h 56 min (2026-12-05), a warm run 7 min 45 s. P3: save the cache even when later steps fail
 - [ ] 🔐 Icon design (design-icon skill), replacing the 🧀 emoji in `TitleBar.cs`
 - [x] README to the standard skeleton (placeholder icon allowed). PR [#5](https://github.com/CheeseSolutions/CheeseCAD/pull/5) merged 2026-12-06 (`5b1529a`): manual → `docs/usage.md`, build → `docs/development.md`
-- [ ] CLAUDE.md (permanent), enabling the cheesehub plugin. Branch `hub/claude-md` (`c925b53`, local) with `.claude/settings.json` (first app repo to enable the plugin; CheeseGit and CheeseFM still lack it); waits for push approval. The architecture diagram in `docs/ARCHITECTURE.md` shows dependencies that differ from the real project references (CLAUDE.md lists the real ones)
+- [x] CLAUDE.md (permanent), enabling the cheesehub plugin. PR [#6](https://github.com/CheeseSolutions/CheeseCAD/pull/6) merged 2026-12-06 (`208bb00`) with `.claude/settings.json` (first app repo to enable the plugin; CheeseGit and CheeseFM still lack it). The architecture diagram in `docs/ARCHITECTURE.md` shows dependencies that differ from the real project references (CLAUDE.md lists the real ones)
 
 ## P2: SDK and conventions
 - [ ] global.json 11.0.100, `CheeseSolutions.Sdk`, net11.0, drop `LangVersion`
