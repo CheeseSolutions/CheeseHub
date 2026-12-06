@@ -27,8 +27,10 @@ Assessment: [../assessments/cheesegit.md](../assessments/cheesegit.md). 🔐 = n
   - Done locally on branch `hub/root-layout` (commit `42f4c97`, not pushed): slnx, `Directory.Build.*`, `dotnet-tools.json` at the root; `tests/`; `tools/CheeseGit.IconGen` and the scripts (`package.*`, `check-size.sh`, `size-budget.txt`, `test-matrix.sh`, `playground.*`) in `tools/`; `packaging/` at the root. Local `dotnet/` (only `.idea`) deleted. Verified locally: build, both test suites (566 + 283), AOT publish + size check, `playground.sh`, full Linux `package.sh`. Not run: `package.ps1`, macOS packaging, `release.yml`.
   - PR https://github.com/CheeseSolutions/CheeseGit/pull/17, CI green, squash-merged 2026-12-06 by Claude with the user's permission (`105e39d`).
 - [ ] Add global.json `11.0.100` + `CheeseSolutions.Sdk`; retarget to net11.0; drop `LangVersion`
-  - .NET 11 part done locally on branch `hub/net11` (commit `5c749a0`, not pushed): SDK pin, `net11.0`, no `LangVersion`, CI installs from `global.json`. The ILCompiler CVE pin (`Directory.Build.targets`) is removed: SDK 11.0.100's pack 11.0.0 passes the NuGet audit. Size: linux-x64 56.1 MB, +0.4 MB against CI's 55.7 MB on net10. (The 39.5 MB quoted for #17/#18 came from the distro SDK, which builds a smaller binary; CI's numbers are the reference.) The `CheeseSolutions.Sdk` part comes in step 6.
-  - Not covered locally: Windows/macOS AOT (CI's `size` jobs), an in-app update from a net10 build to a net11 build (needs a release).
+  - .NET 11 part merged 2026-12-06 (PR https://github.com/CheeseSolutions/CheeseGit/pull/20, CI green on SDK 11; squash-merged by Claude with the user's permission): SDK pin, `net11.0`, no `LangVersion`, CI installs from `global.json`. The ILCompiler CVE pin (`Directory.Build.targets`) is removed: SDK 11.0.100's pack 11.0.0 passes the NuGet audit. Size: linux-x64 56.1 MB, +0.4 MB against CI's 55.7 MB on net10. (The 39.5 MB quoted for #17/#18 came from the distro SDK, which builds a smaller binary; CI's numbers are the reference.) The `CheeseSolutions.Sdk` part comes in step 6.
+  - CI on net11: linux-x64 56.1 MB, osx-arm64 54.7 MB, win-x64 162.4 MB (same as on net10; the Windows publish folder against a ~31 MB Setup.exe is worth a look when it gets a budget).
+  - #20 first failed twice on Ubuntu: a race in `Askpass.AskAsync` (broken pipe when the app hangs up on a wrong token while the prompt is still being sent). Fixed in PR https://github.com/CheeseSolutions/CheeseGit/pull/21 with a test that makes the race certain.
+  - Still open: an in-app update from a net10 build to a net11 build (needs a release; do it with the 0.8.2 update test).
 - [ ] Introduce CPM importing `CheeseSolutions.Packages.props` (CPM done; the import comes with the SDK)
   - CPM itself merged 2026-12-06 (PR https://github.com/CheeseSolutions/CheeseGit/pull/18, CI green, squash-merged by Claude with the user's permission): `Directory.Packages.props`, same versions, no transitive pinning; the resolved graph (transitive included) is identical. Build, tests, AOT size checked. The import of the suite baseline comes with the SDK (P2 step 6).
 - [x] `CheeseGit.Core.Tests` xunit v2 → xunit.v3 on MTP
@@ -36,7 +38,7 @@ Assessment: [../assessments/cheesegit.md](../assessments/cheesegit.md). 🔐 = n
   - Follow-up: thread `TestContext.Current.CancellationToken` through Core.Tests (~650 calls) and remove the xUnit1051 suppression.
 - [ ] Add the suite `.editorconfig`; fix violations in a separate formatting-only PR
 - [ ] Add `cheese doctor` (warn) to CI
-- [ ] Icon SVG master (`packaging/icon/icon.svg`, `Assets/icon.png` rendered from it): signed off 2026-12-06; committed locally on `hub/icon-svg` (`ed4edd2`), PR after #20/#21.
+- [ ] Icon SVG master (`packaging/icon/icon.svg`, `Assets/icon.png` rendered from it): signed off 2026-12-06; committed locally on `hub/icon-svg` (rebased on main after #20), PR awaits the user's OK.
 - [ ] Side spike: TUnit port of Core.Tests, results written to `CheeseHub/work/spikes/tunit.md`
 
 ## P3: Build tool and CI
