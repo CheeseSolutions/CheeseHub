@@ -54,6 +54,10 @@ Side quest: a TUnit spike on `CheeseGit.Core.Tests` (results go in `work/spikes/
 - **Setup notes for a new machine:**
   - Clone the app repos as siblings of the hub. Folder names are in `fleet.json` → `localPath`, so adjust them if your folders differ.
   - The `gh` CLI must be logged in as **LPeter1997**, an admin of CheeseSolutions.
+  - .NET SDKs 11.0.100 and 10.0.404, per user, until the distro ships them: `curl -sSfL -o dotnet-install.sh https://dot.net/v1/dotnet-install.sh`, then
+    `bash dotnet-install.sh --version 11.0.100` and `--version 10.0.404` (both into `~/.dotnet`). Put them first in
+    `~/.bashrc`: `export DOTNET_ROOT="$HOME/.dotnet"` and `export PATH="$HOME/.dotnet:$PATH"`. Apps pinned to `10.0.100`
+    with `latestFeature` then use 10.0.404; unpinned ones get SDK 11.
   - Commit as `Peter Lenkefi <lenkefi.peti@gmail.com>` in every suite repo. On a machine whose global `user.email` is another address (e.g. a work PC), set it for the suite folder: `git config --global includeIf.gitdir:~/Development/.path ~/.gitconfig-cheese` with `user.email` in that file. Commits of 2026-12-04 carry a work address; they stay (user, 2026-12-06).
   - Pushes go over SSH, so pushing `.github/workflows` files needs no extra token scope. If HTTPS is used, run `gh auth refresh -h github.com -s workflow`.
 - **Working pattern:**
