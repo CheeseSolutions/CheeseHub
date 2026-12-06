@@ -29,8 +29,8 @@ Assessment: [../assessments/cheesegit.md](../assessments/cheesegit.md). 🔐 = n
 - [ ] Add global.json `11.0.100` + `CheeseSolutions.Sdk`; retarget to net11.0; drop `LangVersion`
 - [ ] Introduce CPM importing `CheeseSolutions.Packages.props` (CPM done; the import comes with the SDK)
   - CPM itself merged 2026-12-06 (PR https://github.com/CheeseSolutions/CheeseGit/pull/18, CI green, squash-merged by Claude with the user's permission): `Directory.Packages.props`, same versions, no transitive pinning; the resolved graph (transitive included) is identical. Build, tests, AOT size checked. The import of the suite baseline comes with the SDK (P2 step 6).
-- [ ] `CheeseGit.Core.Tests` xunit v2 → xunit.v3 on MTP
-  - Done locally on branch `hub/core-tests-xunit-v3` (commit `4507b94`, not pushed). Both suites now on MTP (App.Tests was xunit.v3 but still ran through VSTest). A static Avalonia `Pen` in `GraphCorpusImageTests` made 179 App tests fail to start under the v3 runner, and `dotnet test` exited 0 anyway; fixed, and CI/test-matrix now use `--minimum-expected-tests` per project. xUnit1051 is off in Core.Tests.
+- [x] `CheeseGit.Core.Tests` xunit v2 → xunit.v3 on MTP
+  - Merged 2026-12-06 (PR https://github.com/CheeseSolutions/CheeseGit/pull/19, CI green, per-suite counts equal to the VSTest run on every OS; squash-merged by Claude with the user's permission). Both suites now on MTP (App.Tests was xunit.v3 but still ran through VSTest). A static Avalonia `Pen` in `GraphCorpusImageTests` made 179 App tests fail to start under the v3 runner, and `dotnet test` exited 0 anyway; fixed, and CI/test-matrix now use `--minimum-expected-tests` per project. xUnit1051 is off in Core.Tests.
   - Follow-up: thread `TestContext.Current.CancellationToken` through Core.Tests (~650 calls) and remove the xUnit1051 suppression.
 - [ ] Add the suite `.editorconfig`; fix violations in a separate formatting-only PR
 - [ ] Add `cheese doctor` (warn) to CI
