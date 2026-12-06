@@ -1,6 +1,6 @@
 # Roadmap
 
-Current phase: **P2 (SDK & conventions), starting.** P1 is done for CheeseGit, CheeseFM and CheeseCAD (RiffRind on hold). Per-app checklists are in `work/migrations/`, and open decisions are in `work/decisions.md`.
+Current phase: **P2 (SDK & conventions)**: CheeseGit steps 1–5 done; next is the SDK (step 6). P1 is done for CheeseGit, CheeseFM and CheeseCAD (RiffRind on hold). Per-app checklists are in `work/migrations/`, and open decisions are in `work/decisions.md`.
 
 | Phase | Goal | Exit criteria |
 |---|---|---|
@@ -33,17 +33,19 @@ CheeseGit pilots; one item = one branch = one PR; each push/PR/merge in an app r
 
 **RiffRind is on hold** (see `work/decisions.md`). Nothing happens in that repo until the user resumes it.
 
-## Where we left off (2026-12-06)
-- **Next:** P2 step 6, the hub's `CheeseSolutions.Sdk` (🔐 nuget.org publishing needs the user). CheeseGit P2 steps 1–5 are merged (#17 layout, #18 CPM, #19 xunit.v3 + MTP, #20 .NET 11, #21 askpass race, #22 icon SVG, #23 formatting, #24 style enforcement). Smaller CheeseGit follow-ups: `AnalysisLevel latest-recommended`; the test cancellation token (xUnit1051); a release to test updates (0.8.2 and net10 → net11). Steps 1–4 are merged (#17 layout, #18 CPM, #19 xunit.v3 + MTP, #20 .NET 11; #21 askpass race; #22 icon SVG). Steps 1–3 are merged (layout #17, CPM #18, xunit.v3 + MTP #19). Follow-up from #19: thread the test cancellation token through Core.Tests and drop the xUnit1051 suppression.
-- **This machine:** .NET SDK 11.0.100 and 10.0.404 in `~/.dotnet`, first on PATH (`~/.bashrc`). All three apps build cleanly with them.
+## Where we left off (2026-12-06, end of session)
+- **Next:** P2 step 6, the hub's `CheeseSolutions.Sdk` (props/targets, package baseline, IconGen) from CheeseGit's settings. Plan: build it in the hub and let CheeseGit consume it from a **local package source** first; 🔐 publishing to nuget.org needs the user (account, `CheeseSolutions.*` prefix reservation, `NUGET_API_KEY` secret).
+- **Alternatives the user may pick instead** (CheeseGit follow-ups, each its own PR): `AnalysisLevel latest-recommended` (~100 CA findings, CA1707 off for `tests/**`); thread `TestContext.Current.CancellationToken` through Core.Tests and drop the xUnit1051 suppression; a test release to check updates (from 0.8.2, and a net10 build → net11).
+- **Home PC:** .NET SDK 11.0.100 and 10.0.404 in `~/.dotnet`. All three apps build cleanly with them. The next session is likely on the **work PC**: see the setup notes below.
 - **Done:**
-  - P0 hub bootstrap. Decisions D1–D6, D8 and D12–D20 (see `work/decisions.md`). ADR 0011 (DCO check).
+  - P0 hub bootstrap. Decisions D1–D6, D8 and D10–D22 (see `work/decisions.md`; D7 and D9 wait with RiffRind). ADR 0011 (DCO check).
   - The hub is **public** since 2026-12-06 at `github.com/CheeseSolutions/CheeseHub` (squash only, private vulnerability reporting, `main` protected against force-push and deletion, linear history; no required PRs, so hub commits still go straight to `main`). The plugin marketplace is readable without login.
   - Icons (D10): the artist's designs, traced to SVG (`branding/`, `docs/standards/icons-branding.md`). RiffRind's pair waits in `branding/riffrind/`.
   - Org: web-based commits require a sign-off.
 - **CheeseGit** (`CheeseSolutions/CheeseGit`, local `../CheeseGit`, default branch `main`): **P1 is done** (PRs #4–#16).
   - Org transfer, GPL (D16), community files, app id (D19), `main`, README, DCO check.
   - Branch protection on `main` with 7 required checks (3 `test`, 3 `size`, `dco`); settings in `docs/guides/repo-settings.md`.
+  - **P2 steps 1–5 are done** (PRs #17–#24, 2026-12-06): root layout (`src/`, `tests/`, `tools/`, `packaging/`), CPM, both test suites on xunit.v3 + MTP (CI runs each with `--minimum-expected-tests`), .NET 11 (`global.json` 11.0.100), askpass race fix, icon SVG master (`packaging/icon/icon.svg`), suite `.editorconfig` + formatting, style enforced in build and CI. Details and follow-ups: `work/migrations/cheesegit.md`.
   - Open, in `work/migrations/cheesegit.md`:
     - Before the next release: test a macOS update from an installed 0.8.2 (new bundle id), and an update check from 0.8.2.
     - Reproducible dark/light screenshots (a script for the demo repository).
@@ -67,8 +69,11 @@ CheeseGit pilots; one item = one branch = one PR; each push/PR/merge in an app r
   - Claude's Bash tool does not read `~/.bashrc`, so it gets the distro's `dotnet` (this PC: 10.0.113 and 11.0.100-rc.3). Prefix commands with `export DOTNET_ROOT=$HOME/.dotnet PATH=$HOME/.dotnet:$PATH` to use the per-user SDKs.
   - .NET SDKs 11.0.100 and 10.0.404, per user, until the distro ships them: `curl -sSfL -o dotnet-install.sh https://dot.net/v1/dotnet-install.sh`, then
     `bash dotnet-install.sh --version 11.0.100` and `--version 10.0.404` (both into `~/.dotnet`). Put them first in
-    `~/.bashrc`: `export DOTNET_ROOT="$HOME/.dotnet"` and `export PATH="$HOME/.dotnet:$PATH"`. Apps pinned to `10.0.100`
-    with `latestFeature` then use 10.0.404; unpinned ones get SDK 11.
+    `~/.bashrc`: `export DOTNET_ROOT="$HOME/.dotnet"` and `export PATH="$HOME/.dotnet:$PATH"`. CheeseGit pins `11.0.100`
+    (`latestFeature`); apps still pinned to `10.0.100` use 10.0.404. On Windows, the installers for both SDKs work the same.
+  - Check with `dotnet --list-sdks` in Claude's shell before building: a distro SDK may come first (see above).
+  - Optional tools: `nfpm` or podman/docker (`tools/package.sh` builds `.deb`/`.rpm`), `squashfs-tools` (AppImage). Icon tracing (`branding/trace-icon.py`) needs a Python venv with `vtracer resvg-py pillow numpy`. `tools/rename-private-fields` (hub) needs only the .NET SDK.
+  - In Claude's Bash tool on the home PC, `grep` is a ugrep wrapper whose `-q`/`-v` behave differently: use `command grep` in scripts and checks.
   - Commit as `Peter Lenkefi <lenkefi.peti@gmail.com>` in every suite repo. On a machine whose global `user.email` is another address (e.g. a work PC), set it for the suite folder: `git config --global includeIf.gitdir:~/Development/.path ~/.gitconfig-cheese` with `user.email` in that file. Commits of 2026-12-04 carry a work address; they stay (user, 2026-12-06).
   - Pushes go over SSH, so pushing `.github/workflows` files needs no extra token scope. If HTTPS is used, run `gh auth refresh -h github.com -s workflow`.
 - **Working pattern:**
