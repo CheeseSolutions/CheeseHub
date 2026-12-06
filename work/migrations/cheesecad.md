@@ -15,7 +15,7 @@ Assessment: [../assessments/cheesecad.md](../assessments/cheesecad.md). 🔐 = n
 - [x] Add CONTRIBUTING (DCO), SECURITY.md, CODE_OF_CONDUCT from `templates/`; add `.github/workflows/dco.yml` from `templates/` (global op `dco-check`). PR [#1](https://github.com/CheeseSolutions/CheeseCAD/pull/1), merged 2026-12-06 (`b875b56`), CI green (dco, linux, windows)
 - [ ] CI runs on every PR (done: no `paths` filter). Branch protection (checks `linux`, `windows`, `dco`; `protection.json` per `docs/guides/repo-settings.md`) is refused while the repo is private on GitHub Free (403): apply it when the repo goes public. Windows CI depends on the vcpkg cache: a cold OCCT build took 3 h 56 min (2026-12-05), a warm run 7 min 45 s. P3: save the cache even when later steps fail
 - [ ] 🔐 Icon design (design-icon skill), replacing the 🧀 emoji in `TitleBar.cs`
-- [ ] README to the standard skeleton (placeholder icon allowed). Branch `hub/readme` (`c86fc27`, local): manual → `docs/usage.md`, build → `docs/development.md`; waits for push approval
+- [x] README to the standard skeleton (placeholder icon allowed). PR [#5](https://github.com/CheeseSolutions/CheeseCAD/pull/5) merged 2026-12-06 (`5b1529a`): manual → `docs/usage.md`, build → `docs/development.md`
 - [ ] CLAUDE.md (permanent), enabling the cheesehub plugin
 
 ## P2: SDK and conventions
