@@ -21,7 +21,7 @@
 - **Don't**: no emoji as an icon (CheeseCAD's 🧀 title-bar logo goes), no third-party logos (Git logo, Rocksmith, guitar brands), no stock art.
 
 ## Files
-- Per app (MUST): a master `icon.svg`: plain SVG, no embedded raster images, every path's colour set by its role class in one `<style>` block. Where it lives follows the app's build (CheeseFM: `src/CheeseFM.UI/Assets/`; CheeseCAD: `packaging/icon/`). Until the SDK IconGen task (P2) renders `.ico`, `.icns` and the PNG sizes at build time, a 1024 px `icon.png` rendered from the SVG MAY be committed next to it.
+- Per app (MUST): a master `icon.svg`: plain SVG, no embedded raster images, every path's colour set by its role class in one `<style>` block. Where it lives follows the app's build (CheeseFM: `src/CheeseFM.UI/Assets/`; CheeseCAD: `packaging/icon/`). Until the SDK IconGen task (P2) renders `.ico`, `.icns` and the PNG sizes at build time, an `icon.png` rendered from the SVG (512 px in CheeseFM and CheeseCAD: Linux installs it as the 512×512 icon) MAY be committed next to it.
 - Hub `branding/`:
   - `sources/<app>.png`: the artist's raster originals, cleaned (opaque body, stray pixels removed) and fitted to 1024 px. Keep them: they are what a re-trace starts from.
   - `trace-icon.py`: traces a source into the master SVG with the role palette and prints how far the result is from the source.

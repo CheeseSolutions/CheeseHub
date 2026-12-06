@@ -13,7 +13,7 @@ Assessment: [../assessments/riffrind.md](../assessments/riffrind.md). 🔐 = nee
 - [ ] 🔐 **Rocksmith import legal decision**: keep with user-supplied keys / split into a separate plugin / remove
 - [ ] App id `io.github.CheeseSolutions.RiffRind`
 - [ ] CONTRIBUTING (DCO), SECURITY.md, CODE_OF_CONDUCT, branch protection
-- [ ] 🔐 Icon design (none exists)
+- [ ] 🔐 Icon: designed (D10), in `branding/riffrind/` (`icon.svg`, `icon-single-cut.svg`); move it into the repo after the rename
 - [ ] README (none exists) to the standard skeleton
 - [ ] Split the 74 KB CLAUDE.md: permanent (rules, architecture, commands) vs `work/status.md` (milestones)
 - [ ] Delete `imgui.ini`; move `spikes/` reports to `work/` or archive

@@ -10,7 +10,7 @@ Assessment: [../assessments/cheesefm.md](../assessments/cheesefm.md). 🔐 = nee
 - [x] CONTRIBUTING (DCO), SECURITY.md, CODE_OF_CONDUCT: PR https://github.com/CheeseSolutions/CheeseFM/pull/4; private vulnerability reporting is on (2026-12-05)
 - [x] 🔐 Default branch `master` → `main` (approved and renamed 2026-12-06 via the API; local clone updated). References (CI push trigger, README badge, docs/release.md, winget LicenseUrl): PR https://github.com/CheeseSolutions/CheeseFM/pull/7 merged 2026-12-06 (`5376490`; macOS needed one re-run, see the PlayerTests flake below). Note for protection: `ci.yml` still has `paths-ignore` on `pull_request`, which D17 says to drop first
 - [x] Branch protection on `main` (2026-12-06), per `docs/guides/repo-settings.md`: 10 required checks (3 `test`, `android`, 5 `ffmpeg / build`, `dco`) pinned to GitHub Actions. Before it: PR #8 fixed two timing-test flakes, PR #9 made CI run on every PR (D17)
-- [ ] 🔐 Icon design under the new name
+- [ ] 🔐 Icon: the artist's design, traced (D10). Branch `hub/icon` (`eda0b6e`, not pushed): `Assets/icon.svg` and `icon.png` (512 px), webOS icons
 - [x] README to the standard skeleton, plus docs/architecture.md and docs/development.md: PR https://github.com/CheeseSolutions/CheeseFM/pull/5. Screenshots (albums and now playing) come from a copy of the user's own library, with the user's permission (2026-12-05). Stats and lyrics shots were left out (personal listening data, copyrighted lyrics). No "formerly LocalFM" line: the user chose to drop it
 - [x] CLAUDE.md (PR #5). Still open: move `docs/kinetic-lyrics.md` to `work/` (it is only on the `tv-kinetic` branch, so do it when that work lands); turn `.claude/skills/ui-review` into a hub skill candidate
 
