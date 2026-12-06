@@ -65,6 +65,7 @@ gh api repos/$R/branches/main/protection/required_status_checks --jq '[.checks[]
   a required name that never runs blocks every PR.
 
 Current sets:
+- CheeseHub: no required checks or PRs (hub commits go straight to `main`); only linear history, no force-push, no deletion.
 - CheeseGit: the 3 `test (…)` jobs, the 3 `size (…)` jobs and `dco`.
 - CheeseCAD: `linux`, `windows`, `dco`.
 - CheeseFM: the 3 `test (…)` jobs, `android`, the 5 `ffmpeg / build (…)` jobs and `dco`.

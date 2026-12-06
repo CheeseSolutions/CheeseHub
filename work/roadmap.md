@@ -28,7 +28,7 @@ Side quest: a TUnit spike on `CheeseGit.Core.Tests` (results go in `work/spikes/
 ## Where we left off (2026-12-06)
 - **Done:**
   - P0 hub bootstrap. Decisions D1–D6, D8 and D12–D20 (see `work/decisions.md`). ADR 0011 (DCO check).
-  - The hub is published as a **private** repo at `github.com/CheeseSolutions/CheeseHub`; make it public after P1 (now due: P1 is done for CheeseGit, CheeseFM and CheeseCAD; RiffRind is on hold).
+  - The hub is **public** since 2026-12-06 at `github.com/CheeseSolutions/CheeseHub` (squash only, private vulnerability reporting, `main` protected against force-push and deletion, linear history; no required PRs, so hub commits still go straight to `main`). The plugin marketplace is readable without login.
   - Icons (D10): the artist's designs, traced to SVG (`branding/`, `docs/standards/icons-branding.md`). RiffRind's pair waits in `branding/riffrind/`.
   - Org: web-based commits require a sign-off.
 - **CheeseGit** (`CheeseSolutions/CheeseGit`, local `../CheeseGit`, default branch `main`): **P1 is done** (PRs #4–#16).
