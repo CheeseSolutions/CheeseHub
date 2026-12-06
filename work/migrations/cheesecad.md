@@ -8,7 +8,7 @@ Assessment: [../assessments/cheesecad.md](../assessments/cheesecad.md). 🔐 = n
 - [x] Repo settings from `docs/guides/repo-settings.md` (2026-12-05): squash-only, auto-delete done
 - [ ] Private vulnerability reporting: GitHub refuses it on a private repo (404); enable it when the repo goes public
 - [ ] 🔐 Make the repo public once the identity PRs are merged (D22); then private vulnerability reporting and branch protection
-- [ ] Relicense LGPL-2.1+ → GPL-3.0-or-later (approved 2026-12-05, D21); rewrite `docs/adr/0006-licensing.md`; SPDX headers in all own files (vendored PlaneGCS keeps LGPL-2.1+). PR [#2](https://github.com/CheeseSolutions/CheeseCAD/pull/2) open, CI green (dco, linux, windows); adds THIRD-PARTY-NOTICES.md and ships it with LICENSE in every build; tick when merged. SPDX: only the 2 existing headers were switched; adding headers to the other files waits for `cheese sync` (licensing standard: never by hand)
+- [x] Relicense LGPL-2.1+ → GPL-3.0-or-later (approved 2026-12-05, D21); rewrite `docs/adr/0006-licensing.md`; SPDX headers in all own files (vendored PlaneGCS keeps LGPL-2.1+). PR [#2](https://github.com/CheeseSolutions/CheeseCAD/pull/2) merged 2026-12-06 (`9f598e4`), CI green (dco, linux, windows); adds THIRD-PARTY-NOTICES.md and ships it with LICENSE in every build. SPDX: only the 2 existing headers were switched; adding headers to the other files waits for `cheese sync` (licensing standard: never by hand)
 - [ ] App id → `io.github.CheeseSolutions.CheeseCAD` (Flatpak manifest, desktop file, mime.xml, StartupWMClass)
 - [ ] File extension `.cheese` → `.cheesecad` (approved 2026-12-04, D2) (`"format":"cheesecad"` stays); update the MIME type
 - [ ] CLI binary name `cheese` → `cheesecad` (approved 2026-12-05, D11)
