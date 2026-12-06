@@ -38,9 +38,10 @@ Side quest: a TUnit spike on `CheeseGit.Core.Tests` (results go in `work/spikes/
     - Reproducible dark/light screenshots (a script for the demo repository).
     - P2 watch item: the `StashTests` timeout seen once on a slow Windows runner.
 - **CheeseFM** (`CheeseSolutions/CheeseFM`, local `../localfm`, default branch `main` since 2026-12-06): P1 identity work is done.
-  - PRs #1–#7 are merged: rename, GPL, Vibe close fix, community files, README/docs/CLAUDE.md, DCO check, `main` references.
-  - Before protection: drop `paths-ignore` from `pull_request` in `ci.yml` (D17); macOS has intermittent timing failures (Vibe tests, and `PlayerTests.Changed_is_never_raised…` since 2026-12-06).
-  - Open: branch protection (waits until the macOS Vibe timing tests stop failing; then follow `docs/guides/repo-settings.md`), icon (D10), and a Velopack update test from v0.2.0 before the first release.
+  - PRs #1–#9 are merged: rename, GPL, Vibe close fix, community files, README/docs/CLAUDE.md, DCO check, `main` references, two timing-test fixes, CI on every PR.
+  - Branch protection on `main` since 2026-12-06 (10 checks, see `docs/guides/repo-settings.md`).
+  - Watch item: `A_broken_connection_reconnects…` failed once on macOS (2026-12-05) and did not reproduce locally.
+  - Open: icon (D10), and a Velopack update test from v0.2.0 before the first release.
   - The pre-rename kinetic-lyrics work is on the `tv-kinetic` branch.
 - **CheeseCAD** (`CheeseSolutions/CheeseCAD`, public, local `../CheeseCAD`, default branch `main`): P1 in progress (`work/migrations/cheesecad.md`).
   - Merged: #1 community files + `dco.yml`, #2 GPL relicense + THIRD-PARTY-NOTICES (D21), #3 app id + `.cheesecad` (D2), #4 one `cheesecad` command (D11), #5 README to the standard (manual in `docs/usage.md`), #6 CLAUDE.md + cheesehub plugin. All P1 identity PRs are merged.

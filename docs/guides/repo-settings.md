@@ -59,4 +59,12 @@ gh api repos/$R/branches/main/protection/required_status_checks --jq '[.checks[]
 - A check that is newly required (such as `dco`) blocks every open PR that has not run it: add it after the PR that
   introduces the workflow is merged.
 
-CheeseGit's current set: the 3 `test (…)` jobs, the 3 `size (…)` jobs and `dco`.
+- Require every job that runs on a PR, including jobs others depend on (e.g. a reusable `ffmpeg / build`): when such
+  a job fails, the jobs that need it are *skipped*, and GitHub counts a skipped required check as passing.
+- Check the names against a real PR run (`gh pr view <n> --json statusCheckRollup --jq '[.statusCheckRollup[].name]'`):
+  a required name that never runs blocks every PR.
+
+Current sets:
+- CheeseGit: the 3 `test (…)` jobs, the 3 `size (…)` jobs and `dco`.
+- CheeseCAD: `linux`, `windows`, `dco`.
+- CheeseFM: the 3 `test (…)` jobs, `android`, the 5 `ffmpeg / build (…)` jobs and `dco`.
