@@ -1,6 +1,6 @@
 # App icons and branding
 
-**Status:** every app has a permanent icon. CheeseGit's (a 512 px PNG, no SVG yet) was the first and set the style; CheeseCAD, CheeseFM and RiffRind (with an alternate) came from an artist as raster images on 2026-12-06 and were traced to SVG.
+**Status:** every app has a permanent icon. CheeseGit's (a 512 px PNG) was the first and set the style; CheeseCAD, CheeseFM and RiffRind (with an alternate) came from an artist as raster images on 2026-12-06 and were traced to SVG. CheeseGit's was traced too on 2026-12-06, from its PNG upscaled to 1024 px; tracing snapped it to the five roles (cream highlights instead of bright yellow).
 
 ## Icon language (MUST)
 - **Concept**: a **cheese motif** (wedge, slice with holes, wheel, rind) combined with **one** domain glyph (a git branch, a CAD wireframe or caliper, a sound wave or note, a guitar pick or fret). There must be one clear idea per icon. Use no text and no letters, except a single initial if it is essential.
@@ -21,9 +21,9 @@
 - **Don't**: no emoji as an icon (CheeseCAD's 🧀 title-bar logo goes), no third-party logos (Git logo, Rocksmith, guitar brands), no stock art.
 
 ## Files
-- Per app (MUST): a master `icon.svg`: plain SVG, no embedded raster images, every path's colour set by its role class in one `<style>` block. Where it lives follows the app's build (CheeseFM: `src/CheeseFM.UI/Assets/`; CheeseCAD: `packaging/icon/`). Until the SDK IconGen task (P2) renders `.ico`, `.icns` and the PNG sizes at build time, an `icon.png` rendered from the SVG (512 px in CheeseFM and CheeseCAD: Linux installs it as the 512×512 icon) MAY be committed next to it.
+- Per app (MUST): a master `icon.svg`: plain SVG, no embedded raster images, every path's colour set by its role class in one `<style>` block. Where it lives follows the app's build (CheeseFM: `src/CheeseFM.UI/Assets/`; CheeseCAD and CheeseGit: `packaging/icon/`). Until the SDK IconGen task (P2) renders `.ico`, `.icns` and the PNG sizes at build time, an `icon.png` rendered from the SVG (512 px in CheeseFM and CheeseCAD: Linux installs it as the 512×512 icon) MAY be committed next to it.
 - Hub `branding/`:
-  - `sources/<app>.png`: the artist's raster originals, cleaned (opaque body, stray pixels removed) and fitted to 1024 px. Keep them: they are what a re-trace starts from.
+  - `sources/<app>.png`: the artist's raster originals, cleaned (opaque body, stray pixels removed) and fitted to 1024 px; `cheesegit.png` is CheeseGit's original 512 px icon upscaled. Keep them: they are what a re-trace starts from.
   - `trace-icon.py`: traces a source into the master SVG with the role palette and prints how far the result is from the source.
   - `riffrind/`: RiffRind's icons until its repo is migrated.
   - `cheesegit-reference.png` (copied from CheeseGit) and `icon-template.svg` (grid, safe area, placeholder).
