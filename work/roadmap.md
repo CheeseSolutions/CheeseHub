@@ -25,8 +25,8 @@ CheeseGit pilots; one item = one branch = one PR; each push/PR/merge in an app r
 3. ✅ (PR #19, merged 2026-12-06) `CheeseGit.Core.Tests` xUnit v2 → xunit.v3 on MTP. `App.Tests` used the xunit.v3 packages but still ran through VSTest; both suites move to MTP.
 4. ✅ (PR #20, merged 2026-12-06; race fix #21) .NET 11 (ADR 0006): `global.json` `11.0.100` + `latestFeature`, `net11.0`, drop `LangVersion`; re-check the ILCompiler
    CVE pin in `Directory.Build.targets`, AOT, the size budget and a Velopack update.
-5. **In progress** (`templates/.editorconfig` in the hub; CheeseGit `hub/editorconfig` committed locally, PR not opened yet): suite `.editorconfig`, then a formatting-only PR (drops `this.`, D4).
-6. Hub: `CheeseSolutions.Sdk` (props/targets, package baseline, IconGen) from CheeseGit's proven settings. 🔐 Publishing to
+5. ✅ (`templates/.editorconfig`; CheeseGit PRs #23 formatting, #24 enforcement, merged 2026-12-06) Suite `.editorconfig`, then a formatting-only PR (drops `this.`, D4).
+6. **Next:** Hub: `CheeseSolutions.Sdk` (props/targets, package baseline, IconGen) from CheeseGit's proven settings. 🔐 Publishing to
    nuget.org needs the user: account, `CheeseSolutions.*` prefix reservation, `NUGET_API_KEY` secret. Then CheeseGit
    consumes it.
 7. `cheese doctor` (warn). Then CheeseFM and CheeseCAD.
@@ -34,7 +34,7 @@ CheeseGit pilots; one item = one branch = one PR; each push/PR/merge in an app r
 **RiffRind is on hold** (see `work/decisions.md`). Nothing happens in that repo until the user resumes it.
 
 ## Where we left off (2026-12-06)
-- **Next:** P2 step 5: CheeseGit `hub/editorconfig` (`.editorconfig` + formatting) awaits the user's OK to push; then the enforcement PR. Steps 1–4 are merged (#17 layout, #18 CPM, #19 xunit.v3 + MTP, #20 .NET 11; #21 askpass race; #22 icon SVG). Steps 1–3 are merged (layout #17, CPM #18, xunit.v3 + MTP #19). Follow-up from #19: thread the test cancellation token through Core.Tests and drop the xUnit1051 suppression.
+- **Next:** P2 step 6, the hub's `CheeseSolutions.Sdk` (🔐 nuget.org publishing needs the user). CheeseGit P2 steps 1–5 are merged (#17 layout, #18 CPM, #19 xunit.v3 + MTP, #20 .NET 11, #21 askpass race, #22 icon SVG, #23 formatting, #24 style enforcement). Smaller CheeseGit follow-ups: `AnalysisLevel latest-recommended`; the test cancellation token (xUnit1051); a release to test updates (0.8.2 and net10 → net11). Steps 1–4 are merged (#17 layout, #18 CPM, #19 xunit.v3 + MTP, #20 .NET 11; #21 askpass race; #22 icon SVG). Steps 1–3 are merged (layout #17, CPM #18, xunit.v3 + MTP #19). Follow-up from #19: thread the test cancellation token through Core.Tests and drop the xUnit1051 suppression.
 - **This machine:** .NET SDK 11.0.100 and 10.0.404 in `~/.dotnet`, first on PATH (`~/.bashrc`). All three apps build cleanly with them.
 - **Done:**
   - P0 hub bootstrap. Decisions D1–D6, D8 and D12–D20 (see `work/decisions.md`). ADR 0011 (DCO check).

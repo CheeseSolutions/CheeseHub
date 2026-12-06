@@ -36,9 +36,10 @@ Assessment: [../assessments/cheesegit.md](../assessments/cheesegit.md). 🔐 = n
 - [x] `CheeseGit.Core.Tests` xunit v2 → xunit.v3 on MTP
   - Merged 2026-12-06 (PR https://github.com/CheeseSolutions/CheeseGit/pull/19, CI green, per-suite counts equal to the VSTest run on every OS; squash-merged by Claude with the user's permission). Both suites now on MTP (App.Tests was xunit.v3 but still ran through VSTest). A static Avalonia `Pen` in `GraphCorpusImageTests` made 179 App tests fail to start under the v3 runner, and `dotnet test` exited 0 anyway; fixed, and CI/test-matrix now use `--minimum-expected-tests` per project. xUnit1051 is off in Core.Tests.
   - Follow-up: thread `TestContext.Current.CancellationToken` through Core.Tests (~650 calls) and remove the xUnit1051 suppression.
-- [ ] Add the suite `.editorconfig`; fix violations in a separate formatting-only PR
-  - `.editorconfig` + generated formatting committed locally on `hub/editorconfig` (`acfbb79`, not pushed): 234 fields renamed, `this.` removed, whitespace and braces; one hand edit. Test matrix, AOT size and start checked.
-  - Next PR: enforcement (`EnforceCodeStyleInBuild` in `Directory.Build.props`, `dotnet format --verify-no-changes` in CI).
+- [x] Add the suite `.editorconfig`; fix violations in a separate formatting-only PR
+  - PR https://github.com/CheeseSolutions/CheeseGit/pull/23 (merged 2026-12-06): `.editorconfig` + generated formatting (234 fields renamed, `this.` removed, whitespace and braces; one hand edit).
+  - PR https://github.com/CheeseSolutions/CheeseGit/pull/24 (merged 2026-12-06): `EnforceCodeStyleInBuild`, CI `dotnet format --verify-no-changes` (Linux, in the `test` job), naming enforced in the build.
+- [ ] `AnalysisLevel latest-recommended` (coding.md MUST): ~100 code-analysis findings to fix plus CA1707 off for `tests/**`; its own PR.
 - [ ] Add `cheese doctor` (warn) to CI
 - [x] Icon SVG master (`packaging/icon/icon.svg`, `Assets/icon.png` rendered from it): signed off 2026-12-06, merged as PR https://github.com/CheeseSolutions/CheeseGit/pull/22.
 - [ ] Side spike: TUnit port of Core.Tests, results written to `CheeseHub/work/spikes/tunit.md`
