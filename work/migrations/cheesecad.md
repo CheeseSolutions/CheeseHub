@@ -15,7 +15,7 @@ Assessment: [../assessments/cheesecad.md](../assessments/cheesecad.md). 🔐 = n
 - [x] Add CONTRIBUTING (DCO), SECURITY.md, CODE_OF_CONDUCT from `templates/`; add `.github/workflows/dco.yml` from `templates/` (global op `dco-check`). PR [#1](https://github.com/CheeseSolutions/CheeseCAD/pull/1), merged 2026-12-06 (`b875b56`), CI green (dco, linux, windows)
 - [ ] CI runs on every PR (done: no `paths` filter). Branch protection (checks `linux`, `windows`, `dco`; `protection.json` per `docs/guides/repo-settings.md`) is refused while the repo is private on GitHub Free (403): apply it when the repo goes public. Windows CI depends on the vcpkg cache: a cold OCCT build took 3 h 56 min (2026-12-05), a warm run 7 min 45 s. P3: save the cache even when later steps fail
 - [ ] 🔐 Icon design (design-icon skill), replacing the 🧀 emoji in `TitleBar.cs`
-- [ ] README to the standard skeleton (placeholder icon allowed)
+- [ ] README to the standard skeleton (placeholder icon allowed). Branch `hub/readme` (`c86fc27`, local): manual → `docs/usage.md`, build → `docs/development.md`; waits for push approval
 - [ ] CLAUDE.md (permanent), enabling the cheesehub plugin
 
 ## P2: SDK and conventions
@@ -29,6 +29,7 @@ Assessment: [../assessments/cheesecad.md](../assessments/cheesecad.md). 🔐 = n
 - [ ] Reusable CI on Linux/Windows; add macOS once the native build works
 - [ ] macOS native build of `cheese_occt`/`cheese_gcs`
 - [ ] Self-contained R2R publish; measure and set the size budget
+- [ ] Windows: link OCCT dynamically (vcpkg `x64-windows` instead of `x64-windows-static-md` in `native/CMakeLists.txt`, ship the `TK*.dll`s) before the first Windows package; the licensing standard requires LGPL components to stay dynamically linked. Then update THIRD-PARTY-NOTICES and ADR-0006, which describe the current static link
 - [ ] Packaging: AppImage (port the `ldd` bundling into `cheese`), deb/rpm, Flatpak, Setup/zip, pkg/dmg; file association on all OSes
 - [ ] Versioning + `changes/`; nightly
 - [ ] 🔐 First release v0.1
