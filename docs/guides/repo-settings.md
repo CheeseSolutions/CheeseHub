@@ -2,6 +2,10 @@
 
 Apply these once per app repo (`gh` logged in as an org admin). They follow D14, D17, D18 and R29.
 
+**Private repos:** the org is on GitHub Free, which offers neither branch protection nor private vulnerability
+reporting for private repos (HTTP 403 / 404). Apply those two when the repo goes public. Until then, check every
+PR's checks by hand before merging.
+
 ## Repository
 ```sh
 R=CheeseSolutions/<App>
