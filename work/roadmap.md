@@ -25,7 +25,7 @@ Side quest: a TUnit spike on `CheeseGit.Core.Tests` (results go in `work/spikes/
 
 **RiffRind is on hold** (see `work/decisions.md`). Nothing happens in that repo until the user resumes it.
 
-## Where we left off (2026-12-05, end of session)
+## Where we left off (2026-12-06)
 - **Done:**
   - P0 hub bootstrap. Decisions D1–D6, D8 and D12–D20 (see `work/decisions.md`). ADR 0011 (DCO check).
   - The hub is published as a **private** repo at `github.com/CheeseSolutions/CheeseHub`; make it public after P1.
@@ -42,9 +42,10 @@ Side quest: a TUnit spike on `CheeseGit.Core.Tests` (results go in `work/spikes/
   - Open: branch protection (waits until the macOS Vibe timing tests stop failing; then follow `docs/guides/repo-settings.md`), icon (D10), the `main` rename, and a Velopack update test from v0.2.0 before the first release.
   - The pre-rename kinetic-lyrics work is on the `tv-kinetic` branch.
 - **CheeseCAD** (`CheeseSolutions/CheeseCAD`, private, local `../CheeseCAD`, default branch `main`): P1 in progress (`work/migrations/cheesecad.md`).
-  - Done: Codeberg check (only `main`), repo created with full history, squash-only and auto-delete set. The local remote `codeberg` still points at the old repo.
-  - Decided 2026-12-05: D11 (CLI → `cheesecad`), D21 (relicense to GPL-3.0-or-later).
-  - Next: the P1 PRs, one per item (community files + `dco.yml` first, then relicense, app id + `.cheesecad`, CLI name, README, CLAUDE.md), then branch protection. Archiving Codeberg waits for the user.
+  - Merged: #1 community files + `dco.yml`, #2 GPL relicense + THIRD-PARTY-NOTICES (D21), #3 app id + `.cheesecad` (D2), #4 one `cheesecad` command (D11).
+  - GitHub Free refuses branch protection and private vulnerability reporting on private repos; D22: go public once the identity PRs are merged, then apply both (`docs/guides/repo-settings.md`, checks `linux`, `windows`, `dco`). Until then confirm every check is green before merging.
+  - Windows CI relies on the vcpkg cache (cold: about 4 h; warm: about 8 min). It is saved only when the whole job succeeds.
+  - Next: README to the standard skeleton, then CLAUDE.md; then 🔐 make public + protection, 🔐 archive Codeberg (local remote `codeberg` still points there), 🔐 icon (D10).
 - **Undecided:** "enforce for admins" in branch protection (refuses red merges even from admins, but removes the emergency bypass).
 - **Later:** confirm a CheeseGit update check from an installed v0.8.2 build (redirect works by curl).
 - **Setup notes for a new machine:**
