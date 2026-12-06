@@ -51,7 +51,7 @@
 | Analyzer id | 16 | `FB0001` | `RR0001` |
 | Tool names in docs | – | `fbprobe`, `fbbench` | `rrprobe`, `rrbench` |
 | Env vars | 12 | `FRETBUZZ_{FIT,FRAME_STATS,GAPS,GUITARSET,GUI_TESTS,KEYS,NAM_REF_DIR,PALM,SCREENSHOT,STILLS,UPDATE_BASELINE,VSYNC}` | `RIFFRIND_*` |
-| Config/data dirs | 5 | `AppPaths.cs:10`, `AppPaths.cs:44` (`~/Music/Fretbuzz`), `RocksmithKeys.cs:16`, `samples/install-plugin.sh:9`, `~/.cache/fretbuzz` | CheeseHub paths, `~/Music/RiffRind` |
+| Config/data dirs | 5 | `AppPaths.cs:10`, `AppPaths.cs:44` (`~/Music/Fretbuzz`), the song-import settings, `samples/install-plugin.sh:9`, `~/.cache/fretbuzz` | CheeseHub paths, `~/Music/RiffRind` |
 | File extension | 1 | `.fretbuzz.json` (`Songs/Sync/AddedAudio.cs:50`) | `.riffrind.json` |
 | Audio/window ids | ~7 | PipeWire `fretbuzz`/`fretbuzz-pw`; JACK `fretbuzz`, `fretbuzz-probe`, `fretbuzz-list`; `FretbuzzPluginWindow`; VST3 host name `Vst3.cs:309` | `riffrind*` |
 | On-screen text | ~10 | `AppWindow.cs:40`, `MainMenuScreen.cs:27`, `Screens/Texts.cs:409`, lessons E4/T5, "Fretbuzz demo" charts, thread names | RiffRind |
@@ -66,7 +66,7 @@ Totals: 3,346 occurrences in 730 files (Fretbuzz ×3179, fretbuzz ×123, FRETBUZ
 1. **Single scripted rename commit** (git mv plus a case-preserving replace: Fretbuzz→RiffRind, fretbuzz→riffrind, FRETBUZZ→RIFFRIND, `fb_`→`rr_`, `FB0001`→`RR0001`), checked with build + test. Exclude `third_party/`.
 2. Create the GitHub org repo and drop Codeberg.
 3. License decision: app GPL-3.0-or-later with a plugin linking exception; `RiffRind.Sdk`, the plugin template and samples MIT (or LGPL-3.0).
-4. **Legal review** of the Rocksmith import (below) before the repo goes public under the org.
+4. **Legal review** of the song import (D7) before the repo goes public under the org.
 
 ## Migration backlog
 - [ ] Split CLAUDE.md: permanent rules/architecture vs `work/status.md`
@@ -85,7 +85,7 @@ Totals: 3,346 occurrences in 730 files (Fretbuzz ×3179, fretbuzz ×123, FRETBUZ
 - **Real-time rules:** audio-thread analyzer RR0001 kept app-local (it may move to `CheeseSolutions.Analyzers` as opt-in).
 
 ## Risks
-- **Rocksmith PSARC/SNG import with decryption keys (`rocksmith-keys.json`, `RocksmithKeys.cs`):** shipping or documenting circumvention of an encryption scheme may fall under DMCA §1201 / EU anti-circumvention rules even for user-owned content. Options: users supply keys themselves, the importer ships as a separate plugin, or it is removed. Needs a user decision before going public.
+- **Song import:** legal review pending (D7); needs a user decision before the RiffRind repo goes public.
 - **Plugin licensing:** under plain GPL, in-process C# plugins and CLAP/VST3 hosting can make third-party plugins derivative works. Mitigate with a plugin exception plus a permissively licensed SDK. CLAP (MIT) and the VST3 C API (BSD-3) are compatible.
 - **Platform audio:** PipeWire/JACK/ASIO behaviour can't be covered in CI; tests rely on synthesized signals.
 - The rename churn invalidates any open branches; merge them first.

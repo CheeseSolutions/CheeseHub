@@ -10,7 +10,7 @@ Assessment: [../assessments/riffrind.md](../assessments/riffrind.md). 🔐 = nee
 - [ ] `HostStrings.cs`: Name/Vendor RiffRind/CheeseSolutions, URL → GitHub, version from the assembly
 - [ ] 🔐 Create `CheeseSolutions/RiffRind`, push, drop Codeberg
 - [ ] 🔐 License: app GPL-3.0-or-later with a plugin exception; `RiffRind.Sdk`, template and samples MIT (or LGPL-3.0)
-- [ ] 🔐 **Rocksmith import legal decision**: keep with user-supplied keys / split into a separate plugin / remove
+- [ ] 🔐 **Song import legal decision** (D7)
 - [ ] App id `io.github.CheeseSolutions.RiffRind`
 - [ ] CONTRIBUTING (DCO), SECURITY.md, CODE_OF_CONDUCT, branch protection
 - [ ] 🔐 Icon: designed (D10), in `branding/riffrind/` (`icon.svg`, `icon-single-cut.svg`); move it into the repo after the rename

@@ -54,6 +54,7 @@ Side quest: a TUnit spike on `CheeseGit.Core.Tests` (results go in `work/spikes/
 - **Setup notes for a new machine:**
   - Clone the app repos as siblings of the hub. Folder names are in `fleet.json` → `localPath`, so adjust them if your folders differ.
   - The `gh` CLI must be logged in as **LPeter1997**, an admin of CheeseSolutions.
+  - Commit as `Peter Lenkefi <lenkefi.peti@gmail.com>` in every suite repo. On a machine whose global `user.email` is another address (e.g. a work PC), set it for the suite folder: `git config --global includeIf.gitdir:~/Development/.path ~/.gitconfig-cheese` with `user.email` in that file. Commits of 2026-12-04 carry a work address; they stay (user, 2026-12-06).
   - Pushes go over SSH, so pushing `.github/workflows` files needs no extra token scope. If HTTPS is used, run `gh auth refresh -h github.com -s workflow`.
 - **Working pattern:**
   - One item = one branch `hub/<slug>` = one PR.

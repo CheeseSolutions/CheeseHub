@@ -7,7 +7,7 @@ Never act on an open decision; ask the user. Once one is decided, move it to **D
 
 ### On hold: RiffRind (formerly FretBuzz)
 **Postponed by the user (2026-12-04)** until they are at their main work PC. Do not touch the RiffRind repo or its items until the user resumes.
-- D7: legal review of the Rocksmith PSARC decryption and `rocksmith-keys.json`.
+- D7: legal review of the song import.
 - D9: license for the plugin SDK (MIT recommended) plus a GPL plugin exception.
 - The mechanical rename, relicensing and repo move. (Its icon is designed; it waits in `branding/riffrind/`.)
 

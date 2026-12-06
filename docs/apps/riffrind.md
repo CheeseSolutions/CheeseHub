@@ -22,7 +22,7 @@ A guitar amp/effects rig and a learning game in the style of Rocksmith. It inclu
 - **Analyzer:** RR0001 (no allocation on the audio thread) stays local to the app.
 
 ## Open issues
-- Legal review of the Rocksmith PSARC import, which uses decryption keys.
+- Song import: legal review pending (D7).
 - Before the first public release: never name the alternate icon or its setting after a guitar model ("Les Paul" is a Gibson trademark), and consider making both headstocks less like a specific brand's (guitar body and headstock shapes are trademarks too).
 
 ## Links
