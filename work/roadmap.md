@@ -54,7 +54,7 @@ Side quest: a TUnit spike on `CheeseGit.Core.Tests` (results go in `work/spikes/
 - **Working pattern:**
   - One item = one branch `hub/<slug>` = one PR.
   - The user merges PRs. Claude merges one only when the user gives permission for that PR; there is no standing permission.
-  - **Hub commits:** Claude may push them to `CheeseSolutions/CheeseHub` `main` without asking (user, 2026-12-05). This covers the hub only; app repos still go through PRs.
+  - **Hub commits:** Claude may push them to `CheeseSolutions/CheeseHub` `main` without asking, in every session (user, 2026-12-06; recorded in CLAUDE.md → Rules). This covers the hub only; app repos still go through PRs.
   - Every commit uses `-s`.
   - Watch CI after opening a PR, and report the result before suggesting the next step.
   - Before merging (with permission), confirm every check **succeeded**: `gh pr view <n> --json statusCheckRollup`. Admins can bypass protection, so GitHub does not stop a red merge.

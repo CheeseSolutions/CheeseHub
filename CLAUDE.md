@@ -32,7 +32,9 @@ Use them for those tasks rather than improvising.
 ## Rules
 - Never change an app repo without the user's approval for that step. Renames, relicensing, repo transfers and app-id
   changes **always** need explicit approval.
-- Never push, publish packages or create releases unless asked.
+- Never push, publish packages or create releases unless asked. **Exception:** commits to this hub repo may be pushed to
+  `CheeseSolutions/CheeseHub` `main` without asking, in every session (standing permission from the user, 2026-12-06).
+  App repos always need the user's explicit approval for each push, PR, merge or settings change.
 - Commits use a DCO sign-off (`git commit -s`).
 - New suite-level decisions become an ADR in `docs/adr/` (next free number; follow the format of the existing ones).
 - Writing style for docs: concise and factual. Tag each rule MUST / SHOULD / MAY.
