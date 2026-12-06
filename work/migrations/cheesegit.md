@@ -27,9 +27,11 @@ Assessment: [../assessments/cheesegit.md](../assessments/cheesegit.md). 🔐 = n
   - Done locally on branch `hub/root-layout` (commit `42f4c97`, not pushed): slnx, `Directory.Build.*`, `dotnet-tools.json` at the root; `tests/`; `tools/CheeseGit.IconGen` and the scripts (`package.*`, `check-size.sh`, `size-budget.txt`, `test-matrix.sh`, `playground.*`) in `tools/`; `packaging/` at the root. Local `dotnet/` (only `.idea`) deleted. Verified locally: build, both test suites (566 + 283), AOT publish + size check, `playground.sh`, full Linux `package.sh`. Not run: `package.ps1`, macOS packaging, `release.yml`.
   - PR https://github.com/CheeseSolutions/CheeseGit/pull/17, CI green, squash-merged 2026-12-06 by Claude with the user's permission (`105e39d`).
 - [ ] Add global.json `11.0.100` + `CheeseSolutions.Sdk`; retarget to net11.0; drop `LangVersion`
-- [ ] Introduce CPM importing `CheeseSolutions.Packages.props`
+- [ ] Introduce CPM importing `CheeseSolutions.Packages.props` (CPM done; the import comes with the SDK)
   - CPM itself merged 2026-12-06 (PR https://github.com/CheeseSolutions/CheeseGit/pull/18, CI green, squash-merged by Claude with the user's permission): `Directory.Packages.props`, same versions, no transitive pinning; the resolved graph (transitive included) is identical. Build, tests, AOT size checked. The import of the suite baseline comes with the SDK (P2 step 6).
 - [ ] `CheeseGit.Core.Tests` xunit v2 → xunit.v3 on MTP
+  - Done locally on branch `hub/core-tests-xunit-v3` (commit `4507b94`, not pushed). Both suites now on MTP (App.Tests was xunit.v3 but still ran through VSTest). A static Avalonia `Pen` in `GraphCorpusImageTests` made 179 App tests fail to start under the v3 runner, and `dotnet test` exited 0 anyway; fixed, and CI/test-matrix now use `--minimum-expected-tests` per project. xUnit1051 is off in Core.Tests.
+  - Follow-up: thread `TestContext.Current.CancellationToken` through Core.Tests (~650 calls) and remove the xUnit1051 suppression.
 - [ ] Add the suite `.editorconfig`; fix violations in a separate formatting-only PR
 - [ ] Add `cheese doctor` (warn) to CI
 - [ ] Side spike: TUnit port of Core.Tests, results written to `CheeseHub/work/spikes/tunit.md`

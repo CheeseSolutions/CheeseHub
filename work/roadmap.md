@@ -22,7 +22,7 @@ CheeseGit pilots; one item = one branch = one PR; each push/PR/merge in an app r
    …). Target: `src/` projects, `tests/` test projects, `tools/IconGen`, scripts and solution at the root. Moves only.
    Watch CI paths, `package.*`, `release.yml` and docs that name `src/...`.
 2. ✅ (PR #18, merged 2026-12-06) Central package versions (`Directory.Packages.props`).
-3. **Next:** `CheeseGit.Core.Tests` xUnit v2 → xunit.v3 on MTP (`App.Tests` already is).
+3. **In progress** (branch `hub/core-tests-xunit-v3`, committed locally, PR not opened yet): `CheeseGit.Core.Tests` xUnit v2 → xunit.v3 on MTP. `App.Tests` used the xunit.v3 packages but still ran through VSTest; both suites move to MTP.
 4. .NET 11 (ADR 0006): `global.json` `11.0.100` + `latestFeature`, `net11.0`, drop `LangVersion`; re-check the ILCompiler
    CVE pin in `Directory.Build.targets`, AOT, the size budget and a Velopack update.
 5. Suite `.editorconfig`, then a formatting-only PR (drops `this.`, D4).
@@ -34,7 +34,7 @@ CheeseGit pilots; one item = one branch = one PR; each push/PR/merge in an app r
 **RiffRind is on hold** (see `work/decisions.md`). Nothing happens in that repo until the user resumes it.
 
 ## Where we left off (2026-12-06)
-- **Next:** P2 step 3, CheeseGit `Core.Tests` → xunit.v3 on MTP. Steps 1 (layout, PR #17) and 2 (CPM, PR #18) are merged.
+- **Next:** P2 step 3, CheeseGit tests on xunit.v3 + MTP: done locally on `hub/core-tests-xunit-v3`; push + PR await the user's OK. Steps 1 (layout, PR #17) and 2 (CPM, PR #18) are merged.
 - **This machine:** .NET SDK 11.0.100 and 10.0.404 in `~/.dotnet`, first on PATH (`~/.bashrc`). All three apps build cleanly with them.
 - **Done:**
   - P0 hub bootstrap. Decisions D1–D6, D8 and D12–D20 (see `work/decisions.md`). ADR 0011 (DCO check).
@@ -64,6 +64,7 @@ CheeseGit pilots; one item = one branch = one PR; each push/PR/merge in an app r
 - **Setup notes for a new machine:**
   - Clone the app repos as siblings of the hub. Folder names are in `fleet.json` → `localPath`, so adjust them if your folders differ.
   - The `gh` CLI must be logged in as **LPeter1997**, an admin of CheeseSolutions.
+  - Claude's Bash tool does not read `~/.bashrc`, so it gets the distro's `dotnet` (this PC: 10.0.113 and 11.0.100-rc.3). Prefix commands with `export DOTNET_ROOT=$HOME/.dotnet PATH=$HOME/.dotnet:$PATH` to use the per-user SDKs.
   - .NET SDKs 11.0.100 and 10.0.404, per user, until the distro ships them: `curl -sSfL -o dotnet-install.sh https://dot.net/v1/dotnet-install.sh`, then
     `bash dotnet-install.sh --version 11.0.100` and `--version 10.0.404` (both into `~/.dotnet`). Put them first in
     `~/.bashrc`: `export DOTNET_ROOT="$HOME/.dotnet"` and `export PATH="$HOME/.dotnet:$PATH"`. Apps pinned to `10.0.100`
