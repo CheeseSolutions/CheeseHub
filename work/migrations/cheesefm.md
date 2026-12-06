@@ -8,6 +8,7 @@ Assessment: [../assessments/cheesefm.md](../assessments/cheesefm.md). 🔐 = nee
 - [x] Relicense MIT → GPL-3.0-or-later, approved 2026-12-05: PR https://github.com/CheeseSolutions/CheeseFM/pull/2. Adds THIRD-PARTY-NOTICES.md and ships LICENSE with every build; FFmpeg's LGPL file is kept.
 - [x] (in the rename commit) App id `io.github.CheeseSolutions.CheeseFM` (desktop, metainfo, Flatpak, macOS bundle id, WM_CLASS)
 - [x] CONTRIBUTING (DCO), SECURITY.md, CODE_OF_CONDUCT: PR https://github.com/CheeseSolutions/CheeseFM/pull/4; private vulnerability reporting is on (2026-12-05)
+- [x] 🔐 Default branch `master` → `main` (approved and renamed 2026-12-06 via the API; local clone updated). References (CI push trigger, README badge, docs/release.md, winget LicenseUrl): branch `hub/main-branch` (`2a06741` amended), waits for push approval. Note for protection: `ci.yml` still has `paths-ignore` on `pull_request`, which D17 says to drop first
 - [ ] Branch protection (PR required, CI green). Waits for Vibe CI to be reliable (see the bug below)
 - [ ] 🔐 Icon design under the new name
 - [x] README to the standard skeleton, plus docs/architecture.md and docs/development.md: PR https://github.com/CheeseSolutions/CheeseFM/pull/5. Screenshots (albums and now playing) come from a copy of the user's own library, with the user's permission (2026-12-05). Stats and lyrics shots were left out (personal listening data, copyrighted lyrics). No "formerly LocalFM" line: the user chose to drop it
