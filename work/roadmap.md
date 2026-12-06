@@ -17,7 +17,7 @@ Side quest: a TUnit spike on `CheeseGit.Core.Tests` (results go in `work/spikes/
 
 ## Order inside P2 (agreed with the user, 2026-12-06)
 CheeseGit pilots; one item = one branch = one PR; each push/PR/merge in an app repo needs the user's OK.
-1. **Next step:** CheeseGit layout move to the standard (`docs/standards/repo-layout.md`): today everything, including
+1. **In progress** (branch `hub/root-layout`, committed locally, PR not opened yet): CheeseGit layout move to the standard (`docs/standards/repo-layout.md`): today everything, including
    scripts and packaging, is under `src/` (`src/CheeseGit.slnx`, `src/Directory.Build.*`, `package.sh`, `size-budget.txt`,
    …). Target: `src/` projects, `tests/` test projects, `tools/IconGen`, scripts and solution at the root. Moves only.
    Watch CI paths, `package.*`, `release.yml` and docs that name `src/...`.
@@ -34,7 +34,7 @@ CheeseGit pilots; one item = one branch = one PR; each push/PR/merge in an app r
 **RiffRind is on hold** (see `work/decisions.md`). Nothing happens in that repo until the user resumes it.
 
 ## Where we left off (2026-12-06)
-- **Next:** P2 step 1, CheeseGit's layout move (see "Order inside P2" above).
+- **Next:** P2 step 1, CheeseGit's layout move: done locally on `hub/root-layout` (see `work/migrations/cheesegit.md`); push + PR await the user's OK, then CI, then merge (user). After that, step 2 (CPM).
 - **This machine:** .NET SDK 11.0.100 and 10.0.404 in `~/.dotnet`, first on PATH (`~/.bashrc`). All three apps build cleanly with them.
 - **Done:**
   - P0 hub bootstrap. Decisions D1–D6, D8 and D12–D20 (see `work/decisions.md`). ADR 0011 (DCO check).
