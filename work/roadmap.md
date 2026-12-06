@@ -34,7 +34,7 @@ CheeseGit pilots; one item = one branch = one PR; each push/PR/merge in an app r
 **RiffRind is on hold** (see `work/decisions.md`). Nothing happens in that repo until the user resumes it.
 
 ## Where we left off (2026-12-06)
-- **Next:** CheeseGit icon PR (`hub/icon-svg`, local, awaits the user's OK), then P2 step 5 (suite `.editorconfig`, then the formatting-only PR). Steps 1–4 are merged (#17 layout, #18 CPM, #19 xunit.v3 + MTP, #20 .NET 11; #21 askpass race). Steps 1–3 are merged (layout #17, CPM #18, xunit.v3 + MTP #19). Follow-up from #19: thread the test cancellation token through Core.Tests and drop the xUnit1051 suppression.
+- **Next:** P2 step 5 (suite `.editorconfig`, then the formatting-only PR). Steps 1–4 are merged (#17 layout, #18 CPM, #19 xunit.v3 + MTP, #20 .NET 11; #21 askpass race; #22 icon SVG). Steps 1–3 are merged (layout #17, CPM #18, xunit.v3 + MTP #19). Follow-up from #19: thread the test cancellation token through Core.Tests and drop the xUnit1051 suppression.
 - **This machine:** .NET SDK 11.0.100 and 10.0.404 in `~/.dotnet`, first on PATH (`~/.bashrc`). All three apps build cleanly with them.
 - **Done:**
   - P0 hub bootstrap. Decisions D1–D6, D8 and D12–D20 (see `work/decisions.md`). ADR 0011 (DCO check).

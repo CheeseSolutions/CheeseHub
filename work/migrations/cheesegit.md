@@ -38,7 +38,7 @@ Assessment: [../assessments/cheesegit.md](../assessments/cheesegit.md). 🔐 = n
   - Follow-up: thread `TestContext.Current.CancellationToken` through Core.Tests (~650 calls) and remove the xUnit1051 suppression.
 - [ ] Add the suite `.editorconfig`; fix violations in a separate formatting-only PR
 - [ ] Add `cheese doctor` (warn) to CI
-- [ ] Icon SVG master (`packaging/icon/icon.svg`, `Assets/icon.png` rendered from it): signed off 2026-12-06; committed locally on `hub/icon-svg` (rebased on main after #20), PR awaits the user's OK.
+- [x] Icon SVG master (`packaging/icon/icon.svg`, `Assets/icon.png` rendered from it): signed off 2026-12-06, merged as PR https://github.com/CheeseSolutions/CheeseGit/pull/22.
 - [ ] Side spike: TUnit port of Core.Tests, results written to `CheeseHub/work/spikes/tunit.md`
 
 ## P3: Build tool and CI
