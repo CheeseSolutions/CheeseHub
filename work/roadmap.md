@@ -17,11 +17,11 @@ Side quest: a TUnit spike on `CheeseGit.Core.Tests` (results go in `work/spikes/
 
 ## Order inside P2 (agreed with the user, 2026-12-06)
 CheeseGit pilots; one item = one branch = one PR; each push/PR/merge in an app repo needs the user's OK.
-1. **In progress** (PR #17, CI green, awaiting the user's merge): CheeseGit layout move to the standard (`docs/standards/repo-layout.md`): today everything, including
+1. ✅ (PR #17, merged 2026-12-06) CheeseGit layout move to the standard (`docs/standards/repo-layout.md`): today everything, including
    scripts and packaging, is under `src/` (`src/CheeseGit.slnx`, `src/Directory.Build.*`, `package.sh`, `size-budget.txt`,
    …). Target: `src/` projects, `tests/` test projects, `tools/IconGen`, scripts and solution at the root. Moves only.
    Watch CI paths, `package.*`, `release.yml` and docs that name `src/...`.
-2. Central package versions (`Directory.Packages.props`).
+2. **In progress** (branch `hub/central-packages`, committed locally, PR not opened yet): central package versions (`Directory.Packages.props`).
 3. `CheeseGit.Core.Tests` xUnit v2 → xunit.v3 on MTP (`App.Tests` already is).
 4. .NET 11 (ADR 0006): `global.json` `11.0.100` + `latestFeature`, `net11.0`, drop `LangVersion`; re-check the ILCompiler
    CVE pin in `Directory.Build.targets`, AOT, the size budget and a Velopack update.
@@ -34,7 +34,7 @@ CheeseGit pilots; one item = one branch = one PR; each push/PR/merge in an app r
 **RiffRind is on hold** (see `work/decisions.md`). Nothing happens in that repo until the user resumes it.
 
 ## Where we left off (2026-12-06)
-- **Next:** P2 step 1, CheeseGit's layout move: PR #17, CI green, awaiting the user's merge (see `work/migrations/cheesegit.md`). After that, step 2 (CPM).
+- **Next:** P2 step 2, CheeseGit CPM: done locally on `hub/central-packages`; push + PR await the user's OK. Then step 3 (Core.Tests → xunit.v3 on MTP). Step 1 (layout, PR #17) is merged.
 - **This machine:** .NET SDK 11.0.100 and 10.0.404 in `~/.dotnet`, first on PATH (`~/.bashrc`). All three apps build cleanly with them.
 - **Done:**
   - P0 hub bootstrap. Decisions D1–D6, D8 and D12–D20 (see `work/decisions.md`). ADR 0011 (DCO check).
