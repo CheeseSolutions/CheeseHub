@@ -48,7 +48,8 @@ To use the suite skills from any repo, install the Claude Code plugin with `/plu
 ## Contributing
 
 Contributions are accepted under the project license with a [DCO](https://developercertificate.org/) sign-off
-(`git commit -s`). There is no CLA, so contributed code stays open source.
+(`git commit -s`). There is no CLA, so contributed code stays open source. See [CONTRIBUTING.md](CONTRIBUTING.md); report security problems as
+[SECURITY.md](SECURITY.md) describes.
 
 ## License
 
