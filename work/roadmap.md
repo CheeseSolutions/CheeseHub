@@ -1,11 +1,11 @@
 # Roadmap
 
-Current phase: **P1 (identity) in progress.** Per-app checklists are in `work/migrations/`, and open decisions are in `work/decisions.md`.
+Current phase: **P2 (SDK & conventions), starting.** P1 is done for CheeseGit, CheeseFM and CheeseCAD (RiffRind on hold). Per-app checklists are in `work/migrations/`, and open decisions are in `work/decisions.md`.
 
 | Phase | Goal | Exit criteria |
 |---|---|---|
 | **P0 Hub bootstrap** ✅ | Standards, ADRs, assessments, migration checklists, skills, guides | This repo committed; `assess-app` works in a fresh session |
-| **P1 Identity** | Org repos (transfer CheeseGit; push the others), rename LocalFM → CheeseFM, app ids, GPL relicense, DCO, branch protection, standard READMEs (placeholder icons OK), icon concepts; hub published as a plugin marketplace | Every app lives under CheeseSolutions with its final name, id and license |
+| **P1 Identity** ✅ | Org repos (transfer CheeseGit; push the others), rename LocalFM → CheeseFM, app ids, GPL relicense, DCO, branch protection, standard READMEs (placeholder icons OK), icon concepts; hub published as a plugin marketplace | Every app lives under CheeseSolutions with its final name, id and license |
 | **P2 SDK & conventions** | `CheeseSolutions.Sdk` (props/targets, package baseline, IconGen), managed `.editorconfig`, net11 / C# 15, xUnit v3 / MTP, `cheese doctor` (warn mode) | CheeseGit pilot green on net11, then the other apps |
 | **P3 Build tool & CI** | `cheese` publish/package/changes/release/nightly/sync/readme; reusable workflows `@v1` | CheeseGit nightly and stable via the tool; the per-repo scripts are deleted |
 | **P4 Runtime packages** | Theme tokens + Avalonia theme + icons, Platform (paths, settings, logging), Updater, Avalonia controls | CheeseGit and LocalFM consume them; CheeseCAD's colours are tokenized; RiffRind uses the C# tokens |
@@ -15,17 +15,27 @@ Current phase: **P1 (identity) in progress.** Per-app checklists are in `work/mi
 
 Side quest: a TUnit spike on `CheeseGit.Core.Tests` (results go in `work/spikes/tunit.md`).
 
-## Suggested order inside P1
-1. Transfer CheeseGit to the org.
-2. Mechanical rename LocalFM → CheeseFM, then push it to `CheeseSolutions/CheeseFM`.
-3. CheeseCAD: `.cheese` → `.cheesecad` (and the CLI name, pending D11), then push it to the org.
-4. Relicense, add DCO and branch protection on each.
-5. Write standard READMEs.
-6. Draft icon concepts for CheeseCAD and CheeseFM.
+## Order inside P2 (agreed with the user, 2026-12-06)
+CheeseGit pilots; one item = one branch = one PR; each push/PR/merge in an app repo needs the user's OK.
+1. **Next step:** CheeseGit layout move to the standard (`docs/standards/repo-layout.md`): today everything, including
+   scripts and packaging, is under `src/` (`src/CheeseGit.slnx`, `src/Directory.Build.*`, `package.sh`, `size-budget.txt`,
+   …). Target: `src/` projects, `tests/` test projects, `tools/IconGen`, scripts and solution at the root. Moves only.
+   Watch CI paths, `package.*`, `release.yml` and docs that name `src/...`.
+2. Central package versions (`Directory.Packages.props`).
+3. `CheeseGit.Core.Tests` xUnit v2 → xunit.v3 on MTP (`App.Tests` already is).
+4. .NET 11 (ADR 0006): `global.json` `11.0.100` + `latestFeature`, `net11.0`, drop `LangVersion`; re-check the ILCompiler
+   CVE pin in `Directory.Build.targets`, AOT, the size budget and a Velopack update.
+5. Suite `.editorconfig`, then a formatting-only PR (drops `this.`, D4).
+6. Hub: `CheeseSolutions.Sdk` (props/targets, package baseline, IconGen) from CheeseGit's proven settings. 🔐 Publishing to
+   nuget.org needs the user: account, `CheeseSolutions.*` prefix reservation, `NUGET_API_KEY` secret. Then CheeseGit
+   consumes it.
+7. `cheese doctor` (warn). Then CheeseFM and CheeseCAD.
 
 **RiffRind is on hold** (see `work/decisions.md`). Nothing happens in that repo until the user resumes it.
 
 ## Where we left off (2026-12-06)
+- **Next:** P2 step 1, CheeseGit's layout move (see "Order inside P2" above).
+- **This machine:** .NET SDK 11.0.100 and 10.0.404 in `~/.dotnet`, first on PATH (`~/.bashrc`). All three apps build cleanly with them.
 - **Done:**
   - P0 hub bootstrap. Decisions D1–D6, D8 and D12–D20 (see `work/decisions.md`). ADR 0011 (DCO check).
   - The hub is **public** since 2026-12-06 at `github.com/CheeseSolutions/CheeseHub` (squash only, private vulnerability reporting, `main` protected against force-push and deletion, linear history; no required PRs, so hub commits still go straight to `main`). The plugin marketplace is readable without login.
