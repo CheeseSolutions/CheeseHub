@@ -11,8 +11,8 @@ Assessment: [../assessments/cheesecad.md](../assessments/cheesecad.md). 🔐 = n
 - [ ] App id → `io.github.CheeseSolutions.CheeseCAD` (Flatpak manifest, desktop file, mime.xml, StartupWMClass)
 - [ ] File extension `.cheese` → `.cheesecad` (approved 2026-12-04, D2) (`"format":"cheesecad"` stays); update the MIME type
 - [ ] CLI binary name `cheese` → `cheesecad` (approved 2026-12-05, D11)
-- [ ] Add CONTRIBUTING (DCO), SECURITY.md, CODE_OF_CONDUCT from `templates/`; add `.github/workflows/dco.yml` from `templates/` (global op `dco-check`)
-- [ ] CI runs on every PR (no `paths` filter on `pull_request`); then branch protection per `docs/guides/repo-settings.md`, including `dco`
+- [ ] Add CONTRIBUTING (DCO), SECURITY.md, CODE_OF_CONDUCT from `templates/`; add `.github/workflows/dco.yml` from `templates/` (global op `dco-check`). PR [#1](https://github.com/CheeseSolutions/CheeseCAD/pull/1) open, CI green (dco, linux, windows); tick when merged
+- [ ] CI runs on every PR (already true: no `paths` filter); then branch protection per `docs/guides/repo-settings.md` with checks `linux`, `windows`, `dco` (after PR #1 merges). Windows CI depends on the vcpkg cache: a cold OCCT build took 3 h 56 min (2026-12-05), a warm run 7 min 45 s. P3: save the cache even when later steps fail
 - [ ] 🔐 Icon design (design-icon skill), replacing the 🧀 emoji in `TitleBar.cs`
 - [ ] README to the standard skeleton (placeholder icon allowed)
 - [ ] CLAUDE.md (permanent), enabling the cheesehub plugin
