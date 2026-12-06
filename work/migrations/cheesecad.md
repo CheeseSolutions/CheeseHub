@@ -4,7 +4,7 @@ Assessment: [../assessments/cheesecad.md](../assessments/cheesecad.md). 🔐 = n
 ## P1: Identity
 - [x] Pull first (2026-12-05): the clone is in sync with Codeberg at `d795408`. Codeberg has only `main` (no other branches, tags or stashes), so nothing is lost by archiving. The assessment is still current. CI already runs on every PR (no `paths` filter). Commit authors: the user's personal address (27) and a work address (4); confirm copyright before relicensing, as for CheeseFM (D15)
 - [x] 🔐 Create `CheeseSolutions/CheeseCAD` (2026-12-05): private, default branch `main`, full history (31 commits) pushed; local remotes are `origin` = GitHub, `codeberg` = old
-- [ ] 🔐 Archive/remove the Codeberg repo, after the user has checked the GitHub repo
+- [x] 🔐 Archive the Codeberg repo: archived by the user on 2026-12-06 (its `main`, `d795408`, is in GitHub's history); local `codeberg` remote removed
 - [x] Repo settings from `docs/guides/repo-settings.md` (2026-12-05): squash-only, auto-delete done
 - [x] Private vulnerability reporting: enabled 2026-12-06 when the repo went public
 - [x] 🔐 Make the repo public (D22): done 2026-12-06 with the user's approval, after all identity PRs (#1–#6) merged; no secrets in the history
