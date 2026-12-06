@@ -11,7 +11,7 @@ A parametric CAD app with sketch constraints, a feature timeline and C# scriptin
 | Command | `cheesecad` (the Cli project): no arguments or a design runs the app (`CheeseCAD.App`, waited for); `info`/`export`/`set` run headless (D11) |
 | Platforms | Linux, Windows; macOS planned |
 | Document format | `.cheesecad` (zip; was `.cheese`), MIME `application/x-cheesecad` |
-| Icon | placeholder; design pending |
+| Icon | permanent: a cheese hexagon with a cube cut out (`packaging/icon/icon.svg`) |
 | License | GPL-3.0-or-later since 2026-12-06 (was LGPL-2.1-or-later); `THIRD-PARTY-NOTICES.md` ships with every build |
 
 ## Exceptions to standards (proposed)

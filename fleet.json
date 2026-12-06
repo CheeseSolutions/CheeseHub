@@ -37,7 +37,7 @@
         "macos"
       ],
       "status": "migrating",
-      "icon": "placeholder",
+      "icon": "permanent",
       "accent": "blue"
     },
     {
@@ -58,7 +58,7 @@
         "macos"
       ],
       "status": "migrating-rename-approved",
-      "icon": "wip",
+      "icon": "permanent",
       "accent": "rose"
     },
     {

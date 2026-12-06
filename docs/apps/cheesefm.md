@@ -10,7 +10,7 @@ A local-first music player and music knowledge base. Features: gapless playback,
 | Stack | .NET (net10 → net11), Avalonia 12, SQLite, FFmpeg (LGPL audio-only build) + miniaudio C shim, Velopack, Native AOT |
 | Projects | Core → Native → Playback/Library → Metadata/Ingest → App → Desktop (MPRIS)/Vibe → UI; EngineCli/KineticCli/VibeCli |
 | Platforms | linux-x64/arm64, win-x64/arm64, osx-arm64/x64 |
-| Icon | work in progress; final design after the rename |
+| Icon | permanent: a cheese wedge with a play button (`src/CheeseFM.UI/Assets/icon.svg`) |
 | License | MIT → GPL-3.0-or-later (pending); bundles LGPL FFmpeg |
 
 ## Exceptions to standards (proposed)

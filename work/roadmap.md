@@ -28,7 +28,8 @@ Side quest: a TUnit spike on `CheeseGit.Core.Tests` (results go in `work/spikes/
 ## Where we left off (2026-12-06)
 - **Done:**
   - P0 hub bootstrap. Decisions D1–D6, D8 and D12–D20 (see `work/decisions.md`). ADR 0011 (DCO check).
-  - The hub is published as a **private** repo at `github.com/CheeseSolutions/CheeseHub`; make it public after P1.
+  - The hub is published as a **private** repo at `github.com/CheeseSolutions/CheeseHub`; make it public after P1 (now due: P1 is done for CheeseGit, CheeseFM and CheeseCAD; RiffRind is on hold).
+  - Icons (D10): the artist's designs, traced to SVG (`branding/`, `docs/standards/icons-branding.md`). RiffRind's pair waits in `branding/riffrind/`.
   - Org: web-based commits require a sign-off.
 - **CheeseGit** (`CheeseSolutions/CheeseGit`, local `../CheeseGit`, default branch `main`): **P1 is done** (PRs #4–#16).
   - Org transfer, GPL (D16), community files, app id (D19), `main`, README, DCO check.
@@ -38,16 +39,16 @@ Side quest: a TUnit spike on `CheeseGit.Core.Tests` (results go in `work/spikes/
     - Reproducible dark/light screenshots (a script for the demo repository).
     - P2 watch item: the `StashTests` timeout seen once on a slow Windows runner.
 - **CheeseFM** (`CheeseSolutions/CheeseFM`, local `../localfm`, default branch `main` since 2026-12-06): P1 identity work is done.
-  - PRs #1–#9 are merged: rename, GPL, Vibe close fix, community files, README/docs/CLAUDE.md, DCO check, `main` references, two timing-test fixes, CI on every PR.
+  - PRs #1–#10 are merged: rename, GPL, Vibe close fix, community files, README/docs/CLAUDE.md, DCO check, `main` references, two timing-test fixes, CI on every PR, the new icon (D10).
   - Branch protection on `main` since 2026-12-06 (10 checks, see `docs/guides/repo-settings.md`).
   - Watch item: `A_broken_connection_reconnects…` failed once on macOS (2026-12-05) and did not reproduce locally.
-  - Open: icon (D10), and a Velopack update test from v0.2.0 before the first release.
+  - Open: a Velopack update test from v0.2.0 before the first release.
   - The pre-rename kinetic-lyrics work is on the `tv-kinetic` branch.
 - **CheeseCAD** (`CheeseSolutions/CheeseCAD`, public, local `../CheeseCAD`, default branch `main`): P1 in progress (`work/migrations/cheesecad.md`).
-  - Merged: #1 community files + `dco.yml`, #2 GPL relicense + THIRD-PARTY-NOTICES (D21), #3 app id + `.cheesecad` (D2), #4 one `cheesecad` command (D11), #5 README to the standard (manual in `docs/usage.md`), #6 CLAUDE.md + cheesehub plugin. All P1 identity PRs are merged.
+  - Merged: #1 community files + `dco.yml`, #2 GPL relicense + THIRD-PARTY-NOTICES (D21), #3 app id + `.cheesecad` (D2), #4 one `cheesecad` command (D11), #5 README to the standard (manual in `docs/usage.md`), #6 CLAUDE.md + cheesehub plugin, #7 app icon (D10). **P1 is done.**
   - Windows CI relies on the vcpkg cache (cold: about 4 h; warm: about 8 min). It is saved only when the whole job succeeds.
   - **Public since 2026-12-06**, with private vulnerability reporting and branch protection (`linux`, `windows`, `dco`).
-  - Codeberg repo archived (2026-12-06). P1 left: 🔐 icon (D10). Later: fix the dependency diagram in `docs/ARCHITECTURE.md`; P3 includes dynamic OCCT on Windows.
+  - Codeberg repo archived (2026-12-06). Later: fix the dependency diagram in `docs/ARCHITECTURE.md`; an icon embedded in the Windows `.exe` (needs IconGen, P2); P3 includes dynamic OCCT on Windows.
 - **Undecided:** "enforce for admins" in branch protection (refuses red merges even from admins, but removes the emergency bypass).
 - **Later:** confirm a CheeseGit update check from an installed v0.8.2 build (redirect works by curl).
 - **Setup notes for a new machine:**
