@@ -14,7 +14,7 @@ The build enforces as many rules as possible. This file is the source for the ma
 - `var` when the type is obvious. Use expression bodies for one-liners.
 - Allman braces. Braces are always required, except on a single-line guard `if (x) return;`.
 - Naming: PascalCase for types, members, constants and `static readonly` fields; `_camelCase` for other private fields (static ones too: `s_camelCase` is **not** used); `I` prefix for interfaces; `Async` suffix for awaitables.
-  - The `Async` suffix is only a hint in the IDE: an `.editorconfig` matches `async` methods, not awaitables (`async void` event handlers need no suffix; a `Task`-returning method without `async` does). Checked in review.
+  - The `Async` suffix is checked in review, not by a rule: an `.editorconfig` matches `async` methods, not awaitables (`async void` event handlers need no suffix; a `Task`-returning method without `async` does). The rule exists but is `none`, because the build enforces naming only through `dotnet_diagnostic.IDE1006.severity`, which raises every naming rule that is not `none` to that severity.
   - Test projects (`tests/**`) are exempt from method naming: test names are sentences (`A_wrong_token_is_never_asked`).
 - **No `this.` qualification** (`dotnet_style_qualification_for_*: false`), except where it disambiguates. Decided 2026-12-04; CheeseGit drops it in its formatting PR in P2, not ad hoc.
 - Prefer `sealed` classes and records for data. Use primary constructors for simple DI-style wiring.
@@ -30,7 +30,8 @@ The build enforces as many rules as possible. This file is the source for the ma
 
 ## Enforcement
 - CI runs `dotnet format --verify-no-changes` and builds with warnings as errors.
-  - Some rules are only checked by `dotnet format`, not by the build: `this.` qualification (IDE0003) is one (checked 2026-12-06). The CI format check is therefore required, not optional.
+  - Some rules are only checked by `dotnet format`, not by the build: `this.` qualification (IDE0003) is one (checked 2026-12-06). The CI format check is therefore required, not optional. Apps set `EnforceCodeStyleInBuild` (later: the SDK).
+  - `AnalysisLevel latest-recommended` is not on in CheeseGit yet: it adds code-analysis findings (CA1707 for test names with underscores, ~100 others) that need code changes. Adopt it per app in its own PR, with CA1707 off for `tests/**`.
   - `dotnet format` does not apply field renames (IDE1006). For a bulk rename use `tools/rename-private-fields` (Roslyn's `Renamer`), never search-and-replace.
 - New rules arrive as suggestions in one hub release and become warnings in the next, rolled out through the `global-op` playbook.
 - Suite-specific analyzers go in `CheeseSolutions.Analyzers` later.
