@@ -4,7 +4,7 @@ A parametric CAD app with sketch constraints, a feature timeline and C# scriptin
 
 | | |
 |---|---|
-| Repo | `github.com/CheeseSolutions/CheeseCAD` (private until P1 is done, D22; Codeberg repo to be archived) |
+| Repo | `github.com/CheeseSolutions/CheeseCAD` (public since 2026-12-06; the Codeberg repo is to be archived) |
 | App id | `io.github.CheeseSolutions.CheeseCAD` (was `io.github.cheesecad.CheeseCAD`); also X11 WM_CLASS and Wayland app_id |
 | Stack | .NET (net10 → net11), Avalonia 12 (code-only UI), Silk.NET OpenGL, Roslyn scripting; native C++23 shims over OpenCASCADE and PlaneGCS |
 | Projects | Kernel, Sketch → Model → Scripting/Api; Rendering; App; Cli |
