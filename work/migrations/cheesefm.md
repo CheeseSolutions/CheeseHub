@@ -15,7 +15,7 @@ Assessment: [../assessments/cheesefm.md](../assessments/cheesefm.md). 🔐 = nee
 - [x] CLAUDE.md (PR #5). Still open: move `docs/kinetic-lyrics.md` to `work/` (it is only on the `tv-kinetic` branch, so do it when that work lands); turn `.claude/skills/ui-review` into a hub skill candidate
 
 ## P2: SDK and conventions
-- [ ] **Bug: unreliable Vibe session tests on CI** (found 2026-12-05, all of it also seen on unchanged master):
+- [x] **Bug: unreliable Vibe session tests on CI** (all known causes fixed; #11 and #12 merged 2026-12-07 by Claude with the user's permission, `347ce0b`, `02896e8`) (found 2026-12-05, all of it also seen on unchanged master):
   - **Windows:** `Wrong_secret_is_rejected_and_ending_the_vibe_tells_listeners` times out waiting for "The host ended the vibe." Failed on master run 45892403343 and twice on PR #2. Likely cause: `VibeHost.DisposeAsync` sends `Bye`, then disposes the stream right away. With unread client data still buffered, Windows closes with a TCP reset, which can discard the `Bye` before the client reads it. **Fixed in PR https://github.com/CheeseSolutions/CheeseFM/pull/3** (graceful close; all CI green on the first run). **Resolved:** every failure predates PR #3; all 5 CI runs after it (2026-12-05/06) were green on Windows.
   - **macOS:** `A_broken_connection_reconnects…` (music stopped while reconnecting; ±80 ms offset) and `Listener_follows_the_host…` (timed out following a seek). Failed twice on PR #1 and once on a master diagnostic run with a fresh FFmpeg build. Passed on PR #2 with that same build, so it's intermittent and timing-sensitive, not caused by FFmpeg alone.
     - 2026-12-06: reproduced `Listener_follows…` locally (one CPU via `taskset -c 0` plus a competing busy loop, about 1 in 10 runs): the follower corrected 1.08 s after the seek and landed at 4.016 s, in sync with the host but outside the test's 2.9–4 s window. A test bug, fixed in PR #8 (`50adc9f`; waits for 'within 300 ms of the host' instead). `A_broken_connection…` did not reproduce in 25 loaded runs; keep watching
@@ -25,6 +25,7 @@ Assessment: [../assessments/cheesefm.md](../assessments/cheesefm.md). 🔐 = nee
 - [ ] global.json 11.0.100, `CheeseSolutions.Sdk`, net11.0
 - [ ] `TreatWarningsAsErrors=true`; fix warnings
 - [ ] xunit v2 → xunit.v3 MTP across 8 test projects; `SkippableFact` → `Assert.Skip`
+  - Ready on local branch `hub/xunit-v3` (2026-12-07, not pushed): xunit.v3 3.2.2 (the suite baseline), `OutputType Exe`, global.json `test.runner` MTP; coverlet, Test.Sdk, runner.visualstudio and SkippableFact dropped. 76 `Skip.If/IfNot` → `Assert.SkipWhen/SkipUnless` (65 got the reason "needs the ffmpeg CLI"). `WebGatewayTests` `IAsyncLifetime` → `ValueTask`; `SoundTests` `.Wait()` → `await` (xUnit1031). xUnit1051 off per project (206 calls; threading the token is a separate change). CI runs each suite with `--minimum-expected-tests`, `--long-running 300 --xunit-diagnostics on --timeout 10m` (replaces `--blame-hang`). Per-suite counts equal to the VSTest run (272: App 26, Desktop 1, Ingest 23, Library 74, Metadata 25, Playback 33, UI 31, Vibe 59); 0 warnings; without ffmpeg, Library skips 25 with the reason shown.
 - [ ] Suite `.editorconfig` + formatting PR
 - [ ] `cheese doctor` (warn); exceptions: accent tint, ICU
 
