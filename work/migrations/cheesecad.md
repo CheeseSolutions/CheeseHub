@@ -21,6 +21,8 @@ Assessment: [../assessments/cheesecad.md](../assessments/cheesecad.md). 🔐 = n
 ## P2: SDK and conventions
 - [ ] global.json 11.0.100, `CheeseSolutions.Sdk`, net11.0, drop `LangVersion`
 - [ ] CPM imports the package baseline (Avalonia → suite version)
+  - Both items: PR https://github.com/CheeseSolutions/CheeseCAD/pull/8 (branch `hub/sdk`, 2026-12-07), all checks green (linux, windows, dco), waiting for the user's merge permission. Build 0 warnings, 183 tests, `examples/bracket` runs. Exceptions: `AnalysisLevel latest` (21 findings in `src/`: 13 CA1859, 4 CA1822, 3 CA1001, 1 CA1854; the 302 CA1707 in `tests/` go away with the managed `.editorconfig`); xunit.v3 4.0.3 (no Avalonia.Headless). `InvariantGlobalization` stays on (the code already uses `InvariantCulture`). Windows `.exe` icon from the SDK (closes the P1 icon gap). Linux CI: Fedora's `dotnet-sdk-11.0`. Flatpak draft → `dotnet11` on 26.08; the offline sources must also hold `CheeseSolutions.Sdk` (untested)
+- [ ] `AnalysisLevel latest-recommended`: fix the 21 findings in `src/` (own PR, after the `.editorconfig` one)
 - [ ] Suite `.editorconfig` and `.gitattributes` (LF; without it the Windows CI format check can fail on CRLF); formatting-only PR
 - [ ] Remove the `TestResults/` stray; `cheese doctor` (warn) with exceptions in `cheese.json` (aot)
 
