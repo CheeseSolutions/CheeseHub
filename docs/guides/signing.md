@@ -37,7 +37,7 @@ Unsigned installers trigger SmartScreen's "Windows protected your PC" warning. w
 | `APPLE_ID`, `APPLE_TEAM_ID`, `APPLE_APP_PASSWORD` (or `APPLE_API_KEY*`) | Notarization |
 | `PACKAGES_GPG_KEY`, `PACKAGES_GPG_PASSPHRASE` | apt/dnf repo signing |
 | `WINGET_TOKEN`, `AUR_SSH_KEY`, `HOMEBREW_TAP_TOKEN`, `PACKAGES_DEPLOY_TOKEN` | Publishing to channels |
-| `NUGET_API_KEY` | Hub packages to nuget.org (hub repo only) |
+| `NUGET_USER` | nuget.org profile name for trusted publishing of hub packages (hub repo only; no API key is stored) |
 
 - Restrict secrets to the repos that need them (org secret → "selected repositories").
 - Only `release.yml` and the hub's publish workflows use secrets, and they run in a protected `release` environment.

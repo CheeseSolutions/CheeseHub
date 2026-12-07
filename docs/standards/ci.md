@@ -24,4 +24,4 @@ All build, package and release logic lives in C#: the `cheese` dotnet tool, publ
 ## Hub CI
 - Builds and tests every hub package on all three OSes (`.github/workflows/ci.yml`), and builds a smoke app against the packed SDK (`tools/sdk-smoke.sh`).
 - Template smoke test: `dotnet new cheese-app` → build → test → `cheese doctor`.
-- Packages are published to nuget.org (prefix `CheeseSolutions.*` reserved) when a `v*` tag is pushed.
+- Packages are published to nuget.org by trusted publishing (`publish.yml`, no stored API key) when a `v*` tag is pushed. The `CheeseSolutions.*` prefix is reserved later, once there are several packages.

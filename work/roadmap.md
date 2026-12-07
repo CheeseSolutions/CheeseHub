@@ -28,15 +28,16 @@ CheeseGit pilots; one item = one branch = one PR; each push/PR/merge in an app r
 5. ✅ (`templates/.editorconfig`; CheeseGit PRs #23 formatting, #24 enforcement, merged 2026-12-06) Suite `.editorconfig`, then a formatting-only PR (drops `this.`, D4).
 6. ✅ (hub, 2026-12-07; ADR 0012, `docs/guides/sdk.md`) Hub: `CheeseSolutions.Sdk` 0.1.0 (props/targets, package baseline, IconGen
    rendering the master SVG) with hub CI and a smoke test. CheeseGit verified against it locally (throwaway clone).
-   **Remaining:** 🔐 publish to nuget.org (the user: account, `CheeseSolutions.*` prefix reservation, `NUGET_API_KEY`
-   org secret, then a publish workflow on `v*` tags), then the CheeseGit adoption PR.
+   Publishing: trusted publishing via `.github/workflows/publish.yml` on `v*` tags (2026-12-07).
+   **Remaining:** 🔐 the user sets up the nuget.org policy and the `NUGET_USER` secret (`docs/guides/sdk.md` → Releasing),
+   then tag `v0.1.0`, then the CheeseGit adoption PR.
 7. `cheese doctor` (warn). Then CheeseFM and CheeseCAD.
 
 **RiffRind is on hold** (see `work/decisions.md`). Nothing happens in that repo until the user resumes it.
 
 ## Where we left off (2026-12-07)
 - **Done today:** `CheeseSolutions.Sdk` 0.1.0 in the hub (`src/`, ADR 0012, `docs/guides/sdk.md`, hub CI `.github/workflows/ci.yml`). CheeseGit builds and passes its tests on it in a throwaway clone (details in `work/migrations/cheesegit.md`). The baseline pins xunit.v3 3.2.2 because Avalonia.Headless.XUnit 12.2 fails on 4.x.
-- **Next:** 🔐 nuget.org publishing (the user: nuget.org account/org, `CheeseSolutions.*` prefix reservation, `NUGET_API_KEY` org secret), then a hub publish workflow on `v*` tags, then the CheeseGit adoption PR. Meanwhile, work that doesn't need the published SDK can go ahead: CheeseFM's flaky Vibe tests and its xUnit v3 move, or the CheeseGit follow-ups below.
+- **Next:** 🔐 the user finishes the nuget.org setup for trusted publishing (policy for `CheeseSolutions/CheeseHub` `publish.yml`, repo secret `NUGET_USER`; see `docs/guides/sdk.md` → Releasing). Then tag `v0.1.0` (with the user's OK), then the CheeseGit adoption PR. The prefix reservation waits (user, 2026-12-07). Meanwhile, work that doesn't need the published SDK can go ahead: CheeseFM's flaky Vibe tests and its xUnit v3 move, or the CheeseGit follow-ups below.
 - **Alternatives the user may pick instead** (CheeseGit follow-ups, each its own PR): `AnalysisLevel latest-recommended` (~100 CA findings, CA1707 off for `tests/**`); thread `TestContext.Current.CancellationToken` through Core.Tests and drop the xUnit1051 suppression; a test release to check updates (from 0.8.2, and a net10 build → net11).
 - **Home PC:** .NET SDK 11.0.100 and 10.0.404 in `~/.dotnet`. All three apps build cleanly with them. The next session is likely on the **work PC**: see the setup notes below.
 - **Done:**

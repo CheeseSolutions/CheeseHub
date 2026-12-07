@@ -1,0 +1,48 @@
+# Publishes the hub packages to nuget.org when a v* tag is pushed (docs/guides/sdk.md → Releasing).
+# Trusted publishing: nuget.org trusts this workflow file (policy: CheeseSolutions/CheeseHub, publish.yml) and trades
+# GitHub's OIDC token for a NuGet API key that lives one hour. No API key is stored anywhere.
+name: publish
+
+on:
+  push:
+    tags: ["v*"]
+
+concurrency:
+  group: publish
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: read
+      id-token: write # the OIDC token that NuGet/login exchanges
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          global-json-file: global.json
+      - name: Version from the tag
+        id: version
+        run: |
+          version="${GITHUB_REF_NAME#v}"
+          [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z.-]+)?$ ]] || { echo "::error::tag $GITHUB_REF_NAME is not v<semver>"; exit 1; }
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+      - run: dotnet build CheeseHub.slnx -c Release -p:CheeseHubVersion=${{ steps.version.outputs.version }}
+      - run: dotnet test --project tests/CheeseSolutions.IconGen.Tests -c Release --no-build --minimum-expected-tests 17
+      - run: dotnet pack src/CheeseSolutions.Sdk -c Release -p:CheeseHubVersion=${{ steps.version.outputs.version }}
+      - name: SDK smoke test
+        run: tools/sdk-smoke.sh
+      # Right before the push: the key is valid for one hour.
+      - name: NuGet login (OIDC → temporary API key)
+        id: login
+        uses: NuGet/login@v1
+        with:
+          user: ${{ secrets.NUGET_USER }} # the nuget.org profile name (not an email address)
+      - name: Push to nuget.org
+        run: >-
+          dotnet nuget push "artifacts/packages/*.nupkg"
+          --api-key "${{ steps.login.outputs.NUGET_API_KEY }}"
+          --source https://api.nuget.org/v3/index.json
+          --skip-duplicate

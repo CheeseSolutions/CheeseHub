@@ -82,4 +82,11 @@ The hub's own projects build with `Sdk.props`, `Sdk.targets` and the baseline, i
 To try an unpublished SDK in an app, add a `nuget.config` with the hub's `artifacts/packages` folder as a source and set the version in `global.json` (do not commit either). A package rebuilt under the **same version** is not picked up: NuGet keeps the cached copy (`~/.nuget/packages/cheesesolutions.sdk/<version>`) and the MSBuild build server keeps the imported files. Delete that folder, run `dotnet build-server shutdown`, then `dotnet restore --force`.
 
 ## Releasing
-Hub packages share one version (`CheeseHubVersion` in the hub's `Directory.Build.props`). 🔐 Publishing to nuget.org needs the `CheeseSolutions.*` prefix reservation and the `NUGET_API_KEY` org secret; until then, apps cannot consume the SDK in CI.
+Hub packages share one version. A `v<semver>` tag on `main` runs `.github/workflows/publish.yml`: build, test, pack with `-p:CheeseHubVersion=<tag version>`, smoke test, push to nuget.org. `CheeseHubVersion` in `Directory.Build.props` is only the default for local builds; raise it after a release.
+
+Publishing uses nuget.org **trusted publishing** (no stored API key). Setup, done once:
+- nuget.org organization `CheeseSolutions`, with the publishing user as a member.
+- A trusted publishing policy owned by that organization: repository owner `CheeseSolutions`, repository `CheeseHub`, workflow file `publish.yml`, no environment. A new policy is temporary for 7 days until the first publish makes it permanent.
+- Repository secret `NUGET_USER`: the nuget.org profile name of a member of the organization (not an email address).
+
+The `CheeseSolutions.*` ID prefix is not reserved yet (user, 2026-12-07): reserve it once several packages are published.
