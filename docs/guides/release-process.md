@@ -15,7 +15,7 @@ The model:
 - `dotnet cheese nightly` reports `due=false` when `main`'s HEAD already carries a release tag (the last nightly, or a stable release); the workflow then stops.
 - **Version:** `X.Y.Z-nightly.YYYYMMDD`, where X.Y.Z is the *next* stable version computed from the pending fragments. A second run on the same day appends `.N`.
 - It builds every RID and publishes a **GitHub prerelease**. The notes are a preview of the pending fragments plus the commit list since the last nightly.
-- The Velopack channel is `<rid>-nightly`, so stable installs never see nightlies. Users opt in with a "Nightly builds" toggle in settings, or by installing a nightly build.
+- The Velopack channel is `<rid>-nightly`, so stable installs never see nightlies. Users opt in by installing a nightly build; a nightly install checks prereleases and stays on its nightly channel. A "Nightly builds" setting for stable installs comes with `CheeseSolutions.Updater` (P4): turning it off **stays put** on the installed nightly until a stable release is newer (no downgrade), and the setting says so.
 - **Retention:** keep the newest **14** nightly releases and tags; `cheese nightly` lists the older ones and the workflow deletes them in the same run.
 - Nightlies are not pushed to winget, Flathub, AUR, Homebrew or the apt/dnf repos.
 
