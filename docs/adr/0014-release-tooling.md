@@ -1,5 +1,5 @@
 # 0014 — Release tooling: `cheese` commands, `cheese.json` and reusable workflows
-**Status:** Proposed (2026-12-07)
+**Status:** Accepted (2026-12-07)
 
 ## Context
 ADR 0003 moves build, package and release logic into the `cheese` tool, and ADR 0004 sets the cycle: fragments, a
@@ -15,10 +15,11 @@ All run from the repo root and work the same locally and in CI.
 
 | Command | Does |
 |---|---|
-| `cheese changes new <slug> --type <t>` | Writes a fragment `changes/unreleased/<slug>.md` |
+| `cheese changes add --type <t> --summary <text>` | Writes a fragment `changes/unreleased/<slug>.md` |
 | `cheese changes check --base <ref> [--skip]` | Fails when `src/` changed since `<ref>` and no fragment was added. CI passes `--skip` for the `no-changelog` label |
-| `cheese changes preview` | Prints the next version and the pending notes (Markdown) |
-| `cheese changes release [--version <v>]` | Works out the version, prepends the `CHANGELOG.md` section, writes the release notes file and deletes the fragments |
+| `cheese changes preview` | Prints the pending notes (Markdown) |
+| `cheese changes release [--version <v>]` | Works out the version, prepends its `CHANGELOG.md` section, deletes the fragments and prints the version |
+| `cheese changes notes [<v>]` | Prints a version's `CHANGELOG.md` section: the GitHub release body and the vpk release notes |
 | `cheese version [--nightly]` | Prints the next version (`X.Y.Z`, or `X.Y.Z-nightly.YYYYMMDD[.N]`) |
 | `cheese publish -r <rid> [--version <v>]` | `dotnet publish` of the app project for a RID, then the size budget check |
 | `cheese package -r <rid> --version <v> [--notes <f>] [--previous <dir>]` | Publishes and builds every format the RID's OS has (`packaging-distribution.md`): vpk with a delta against `--previous`, the Linux distro tarball, `.deb`/`.rpm` (nfpm, or its container), the macOS `.dmg`. Runs on the RID's OS |
@@ -69,14 +70,16 @@ Everything else for packaging is in `cheese.json`, next to `exceptions` (ADR 001
   tag could get ahead of an app's pinned tool.
 - `app-release.yml` has a `dry_run` input: build every RID and upload the artifacts, but tag and release nothing.
 
-### The release commit (open: see `work/decisions.md`)
-`cheese changes release` changes `CHANGELOG.md` and deletes fragments, and `main` requires a PR. To be decided before
-step 5 builds `app-release.yml`:
-- **A, release PR (recommended):** running `release.yml` opens a PR "Release vX.Y.Z" with the changelog and the fragment
-  deletions. CI runs on it, and the maintainer reads the notes before merging. The merge triggers the tag, the build and
-  the GitHub release. No bypass token, and the protection stays as it is.
-- **B, direct commit:** the workflow pushes "Release vX.Y.Z" to `main` itself, through a GitHub App allowed to bypass
-  branch protection. This takes one step, but needs an org App, its key as a secret, and a bypass actor in every repo.
+### The release commit: a release PR (D23, user, 2026-12-07)
+`cheese changes release` changes `CHANGELOG.md` and deletes fragments, and `main` requires a PR. So a stable release
+takes two steps:
+1. Running `release.yml` (optional version override) runs `cheese changes release` on a branch `release/vX.Y.Z` and
+   opens the PR "Release vX.Y.Z". CI runs on it, and the maintainer reads the notes before merging.
+2. Merging it starts the release: `CHANGELOG.md`'s newest section names a version that has no tag yet, so the workflow
+   tags the merge commit, builds every RID and creates the GitHub release with `cheese changes notes` as its body.
+
+No token bypasses branch protection. The rejected alternative was a direct push through a GitHub App allowed to
+bypass protection: one step, but an org App, its key as a secret and a bypass actor in every repo.
 
 ## Consequences
 - Per-app scripts disappear. What differs between apps is data (`cheese.json`, `packaging/`), so a new app needs no copy

@@ -26,3 +26,19 @@ A finding the app accepts goes in `cheese.json` with its reason:
 
 Warn mode: doctor exits 0 whatever it finds. `--strict` exits 1 when a finding is not excepted, or an exception no
 longer matches a finding.
+
+## changes and version
+
+```sh
+dotnet cheese changes add --type <added|changed|deprecated|removed|fixed|security> --summary <text> [--slug <slug>] [--breaking]
+dotnet cheese changes check --base <ref> [--skip]
+dotnet cheese changes preview
+dotnet cheese changes release [--version <x.y.z>] [--date <yyyy-mm-dd>]
+dotnet cheese changes notes [<x.y.z>]
+dotnet cheese version [--nightly]
+```
+
+Changelog fragments in `changes/unreleased/` become a [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) section
+in `CHANGELOG.md` at release. The version is the latest `vX.Y.Z` tag bumped by the fragment types: breaking → major
+(minor before 1.0), added/changed/deprecated/removed → minor, fixed/security → patch. Nightlies are
+`X.Y.Z-nightly.YYYYMMDD`. `check` fails a PR that changes `src/` without a fragment.

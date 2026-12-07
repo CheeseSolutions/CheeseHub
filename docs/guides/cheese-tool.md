@@ -1,7 +1,7 @@
 # The `cheese` tool
 
-`CheeseSolutions.Build` is the suite's dotnet tool (ADR 0003): `dotnet cheese <command>`. Its first command is `doctor`
-(ADR 0013). Source: `src/CheeseSolutions.Build`. It is released with `CheeseSolutions.Sdk` at the same version
+`CheeseSolutions.Build` is the suite's dotnet tool (ADR 0003): `dotnet cheese <command>`. Commands: `doctor`
+(ADR 0013), `changes` and `version` (ADR 0014; from 0.3.0). Source: `src/CheeseSolutions.Build`. It is released with `CheeseSolutions.Sdk` at the same version
 ([sdk.md → Releasing](sdk.md#releasing)).
 
 ## Using it in an app (SHOULD, R11)
@@ -67,6 +67,26 @@ An accepted finding goes in `cheese.json` in the repo root, with its reason. Doc
 Add it to `src/CheeseSolutions.Build/Doctor/Checks.cs` with a stable id and its requirement row, add a test in
 `tests/CheeseSolutions.Build.Tests` (the `AppRepo` fixture is a repo that passes every check), and add a row above.
 A new check warns in every app that misses it, so say so in the release's notes.
+
+## changes and version (from 0.3.0)
+They run in the repo root and need git. Fragments: `changes/unreleased/<slug>.md` ([versioning-changelog.md](../standards/versioning-changelog.md)).
+
+```sh
+dotnet cheese changes add --type fixed --summary "Long lines in the diff view wrap."   # [--slug s] [--breaking]
+dotnet cheese changes check --base origin/main     # CI on a PR; --skip when it has the no-changelog label
+dotnet cheese changes preview                      # the pending notes
+dotnet cheese version                              # next stable: latest vX.Y.Z tag bumped by the fragments
+dotnet cheese version --nightly                    # X.Y.Z-nightly.YYYYMMDD[.N]
+dotnet cheese changes release [--version 1.0.0]    # CHANGELOG.md section, fragments deleted, prints the version
+dotnet cheese changes notes [1.0.0]                # a section of CHANGELOG.md (default: newest): the release notes
+```
+- A fragment's first paragraph is its entry (it may be wrapped); further paragraphs are detail, indented under the
+  entry. Front matter keys other than `type` and `breaking` are errors, so typos don't pass silently.
+- Only tags `v<semver>` count; the latest **stable** one is the base. Before the first release the base is 0.0.0.
+- `changes check` compares `<base>...HEAD`, so CI needs the base commit (`fetch-depth: 0`). Every fragment must parse,
+  even with `--skip`.
+- `release` refuses without fragments unless `--version` is given; it then writes "No user-visible changes.".
+- Exit codes: 0 done, 1 a problem in the repo (on stderr), 2 a usage error.
 
 ## Developing
 ```sh

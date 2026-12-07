@@ -1,6 +1,6 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <!-- The `cheese` dotnet tool (ADR 0003): pinned per app repo in dotnet-tools.json, run as `dotnet cheese <command>`.
-       Released in lockstep with CheeseSolutions.Sdk (CheeseHubVersion). First command: doctor (ADR 0013). -->
+       Released in lockstep with CheeseSolutions.Sdk (CheeseHubVersion). Commands: doctor (ADR 0013), changes and version (ADR 0014). -->
   <PropertyGroup>
     <OutputType>Exe</OutputType>
     <AssemblyName>cheese</AssemblyName>
@@ -8,7 +8,7 @@
     <PackAsTool>true</PackAsTool>
     <ToolCommandName>cheese</ToolCommandName>
     <PackageId>CheeseSolutions.Build</PackageId>
-    <Description>The CheeseSolutions build tool: `dotnet cheese doctor` checks an app repo against the CheeseHub standards.</Description>
+    <Description>The CheeseSolutions build tool: `dotnet cheese doctor` checks an app repo against the CheeseHub standards; `changes` and `version` turn changelog fragments into versions and release notes.</Description>
     <PackageReadmeFile>README.md</PackageReadmeFile>
     <!-- Any newer runtime will do: an app may pin a newer SDK than the one this was built with. -->
     <RollForward>Major</RollForward>

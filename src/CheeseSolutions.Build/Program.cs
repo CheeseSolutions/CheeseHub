@@ -1,13 +1,18 @@
 using System.Reflection;
+using CheeseSolutions.Build.Changes;
 using CheeseSolutions.Build.Doctor;
 
 // dotnet cheese <command>. Usage errors exit 2.
-const string Usage = """
+var usage = $"""
     usage: cheese doctor [<repo>] [--format text|md] [--strict]
+    {ChangesCommand.Usage}
            cheese --version
 
     doctor   Checks an app repo (default: the current folder) against the CheeseHub standards.
              Warn mode: exits 0 whatever it finds; --strict exits 1 when anything is not excepted in cheese.json.
+    {ChangesCommand.Help}
+
+    The commands other than doctor run in the repo root (the current folder).
     """;
 
 if (args is ["--version"])
@@ -15,9 +20,13 @@ if (args is ["--version"])
     Console.WriteLine(typeof(Report).Assembly.GetCustomAttribute<AssemblyInformationalVersionAttribute>()?.InformationalVersion.Split('+')[0]);
     return 0;
 }
+if (args is ["changes", ..] or ["version", ..])
+{
+    return new ChangesCommand(Directory.GetCurrentDirectory(), Console.Out, Console.Error, TimeProvider.System).Run(args);
+}
 if (args is not ["doctor", .. var rest])
 {
-    Console.Error.WriteLine(Usage);
+    Console.Error.WriteLine(usage);
     return args is [] or ["--help"] or ["-h"] ? 0 : 2;
 }
 
@@ -38,7 +47,7 @@ for (var i = 0; i < rest.Length; i++)
             path = a;
             break;
         default:
-            Console.Error.WriteLine(Usage);
+            Console.Error.WriteLine(usage);
             return 2;
     }
 }

@@ -10,7 +10,7 @@ Every PR with a user-visible change adds **one file per change** to `changes/unr
 Purely internal changes (refactors, CI, tests, docs for developers) need no fragment.
 
 ## Steps
-1. If `dotnet cheese changes add --type fixed --summary "..."` exists, use it. **Fallback:** write the file by hand as below.
+1. If the repo pins `cheesesolutions.build` 0.3.0 or later in `dotnet-tools.json`, run `dotnet cheese changes add --type fixed --summary "..."` (`--slug`, `--breaking` optional), then add detail paragraphs to the file it prints. **Otherwise** write the file by hand as below. `dotnet cheese changes preview` shows how the entries will read.
 2. Name the file `changes/unreleased/<short-kebab-slug>.md` (e.g. `diff-wrap-long-lines.md`). The slug must be unique, so add the PR number if it collides.
 3. Content:
 

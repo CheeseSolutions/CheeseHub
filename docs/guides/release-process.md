@@ -8,7 +8,7 @@ The model:
 
 ## Day to day
 - Branch from `main`, open a PR, and wait for CI to pass (build, tests on Linux/Windows/macOS, size budget, `cheese doctor`).
-- If the change is visible to users, add `changes/unreleased/<slug>.md` (`write-changelog-fragment` skill). CI warns when a PR touches `src/` and adds no fragment; the `no-changelog` label silences it.
+- If the change is visible to users, add `changes/unreleased/<slug>.md` (`write-changelog-fragment` skill). CI fails when a PR touches `src/` and adds no fragment (`cheese changes check`); the `no-changelog` label skips the check.
 
 ## Nightly (prerelease feed)
 - `nightly.yml` runs on cron at 02:00 UTC and can also be started by hand.
@@ -21,17 +21,19 @@ The model:
 
 ## Stable release
 1. Run the `release.yml` workflow by hand, with an optional version override.
-2. `dotnet cheese changes release` works out the SemVer bump from the fragment types:
-   - **major:** `breaking`
+2. It runs `dotnet cheese changes release` on a branch `release/vX.Y.Z`, which works out the SemVer bump from the fragment types:
+   - **major:** `breaking` (minor before 1.0)
    - **minor:** `added` / `changed` / `removed` / `deprecated`
    - **patch:** `fixed` / `security`
 
-   It then writes the new `CHANGELOG.md` section (Keep a Changelog format), deletes the fragments and commits `Release vX.Y.Z` to `main` together with tag `vX.Y.Z`.
+   It writes the new `CHANGELOG.md` section (Keep a Changelog format), deletes the fragments and opens the PR
+   "Release vX.Y.Z". Read the notes in it, fix wording there if needed, and merge it when CI is green.
+   Merging tags the merge commit `vX.Y.Z` and starts the build ([ADR 0014](../adr/0014-release-tooling.md)).
 3. Build matrix:
    - Each RID: linux-x64, linux-arm64, win-x64, win-arm64, osx-arm64, osx-x64.
    - Each leg runs `dotnet cheese package -r <rid>`, which uses Velopack deltas against the previous release, then a size-budget check.
 4. Signing uses the org secrets described in [signing.md](signing.md). An unsigned build is allowed but logged as a warning.
-5. The GitHub release is created with the changelog section as its body. The same notes are embedded for the in-app "What's new".
+5. The GitHub release is created with the changelog section (`dotnet cheese changes notes`) as its body. The same notes are embedded for the in-app "What's new".
 
 ## Artifacts per OS
 | OS | Artifacts |

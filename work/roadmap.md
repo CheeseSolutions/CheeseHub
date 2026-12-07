@@ -34,8 +34,8 @@ CheeseGit pilots; one item = one branch = one PR; each push/PR/merge in an app r
 
 ## Order inside P3 (agreed with the user, 2026-12-07)
 CheeseGit pilots; same working pattern as P2. Design: ADR 0014.
-1. Hub: ADR 0014 (commands, `cheese.json`, workflow refs = hub release tag). Proposed 2026-12-07; D23 open.
-2. Hub: `cheese changes` (new/check/preview/release) + `cheese version`. CheeseGit PR: backlog → fragments, fragment check in CI.
+1. ✅ Hub: ADR 0014 (commands, `cheese.json`, workflow refs = hub release tag, release PR = D23). Accepted 2026-12-07.
+2. Hub ✅ (2026-12-07, unreleased: ships in hub 0.3.0): `cheese changes` (add/check/preview/release/notes) + `cheese version`. CheeseGit PR (after 0.3.0, or with step 6): backlog → fragments, fragment check in CI.
 3. Hub: `cheese publish` + size budget from `cheese.json`. CheeseGit PR: `cheese.json`, the `size` job uses it; delete `check-size.sh`, `size-budget.txt`.
 4. Hub: `cheese package -r <rid>` + `cheese manifests` (replace `package.sh`/`.ps1`, `fill.sh`).
 5. Hub: reusable `app-ci.yml`, `app-nightly.yml`, `app-release.yml` (with `dry_run`), `cheese nightly`; hub release `v0.3.0` (🔐).
@@ -54,7 +54,7 @@ Optional before step 7 (🔐): a test release to prove an installed 0.8.2 update
   - runs xUnit v3 on MTP, with no xUnit1051 suppression;
   - runs `cheese doctor --strict` in CI (tool `CheeseSolutions.Build` 0.2.0 pinned). Remaining exceptions in `cheese.json`: CheeseFM `InvariantGlobalization` (ICU), CheeseCAD `xunit.v3` 4.x. CheeseGit has none.
 - **Hub:** `v0.2.0` on nuget.org (SDK + `cheese` tool with `doctor` only). Local hub builds default to 0.3.0. The PR history per app is in `work/migrations/<app>.md`.
-- **P3 started** (2026-12-07): the order is above; ADR 0014 is Proposed. **Next:** the user decides D23 (release PR recommended), then ADR 0014 → Accepted and step 2 (`cheese changes`).
+- **P3 in progress** (2026-12-07): order above. Steps 1 and 2 (hub side) are done: ADR 0014 accepted, `cheese changes` + `cheese version` in `src/CheeseSolutions.Build` (tested, dogfooded on a CheeseGit clone: 6 fragments → 0.9.0). Not released yet: hub 0.3.0 ships after step 5. **Next:** step 3, `cheese publish` + size budget from `cheese.json`. The CheeseGit PRs for steps 2 and 3 wait for a released tool (0.3.0), unless the user wants an earlier hub release.
 - **Recommended before or early in P3:** a CheeseGit test release on the current scripts, to prove an installed 0.8.2 updates to a .NET 11 build (macOS: new bundle id). Creating a release needs the user's explicit go-ahead.
 - **Open watch items:** CheeseGit's flaky Windows LFS/switch tests (`work/migrations/cheesegit.md`, P2); CheeseFM's `A_broken_connection_reconnects…` (once, macOS).
 - **Home PC:** .NET SDK 11.0.100 and 10.0.404 in `~/.dotnet`. All three apps build cleanly with them. The next session is likely on the **work PC**: see the setup notes below.
