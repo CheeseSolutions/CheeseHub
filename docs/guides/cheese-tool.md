@@ -35,11 +35,13 @@ then fails the build until it is fixed or excepted with a reason in `cheese.json
 | `tests` | R14 | no test projects under `tests/` |
 | `test-runner` | R15 | `global.json` doesn't select `Microsoft.Testing.Platform` |
 | `test-framework` | R15 | a test project references xUnit v2, `Microsoft.NET.Test.Sdk`, the VSTest runner or coverlet |
-| `managed-file:<path>` | R24 | `.editorconfig`, `.gitattributes` or `.github/workflows/dco.yml` is missing or differs from the hub's `templates/` (line endings ignored) |
-| `community-file:<file>` | R29 | `CONTRIBUTING.md`, `SECURITY.md` or `CODE_OF_CONDUCT.md` is missing or differs from the template with `{{App}}` = `CheeseAppName` |
+| `managed-file:<path>` | R24 | `.editorconfig`, `.gitattributes` or `.github/workflows/dco.yml` is missing or differs from the hub's `templates/` (line endings ignored); `cheese sync` fixes it |
+| `community-file:<file>` | R29 | `CONTRIBUTING.md`, `SECURITY.md` or `CODE_OF_CONDUCT.md` is missing or differs from the template with `{{App}}` = `CheeseAppName`; `cheese sync` fixes it |
 | `license` | R3 | `LICENSE` is missing or not the GPL v3 text |
 | `app-icon` | R17 | no project sets `CheeseAppIcon` |
 | `readme` | R23 | no `README.md` |
+| `readme-sections` | R23 | a standard heading (Features, Screenshots, Install, Updating, Development, Contributing, License) is missing or out of order |
+| `readme-block:<name>` | R23 | the `cheese:badges`, `cheese:install` or `cheese:footer` block is missing, or differs from what `cheese readme` writes |
 | `ai-docs` | R20 | no `CLAUDE.md` |
 | `changelog` | R26 | no `changes/` folder |
 | `layout` | R25 | no `src/` or no `.slnx` in the root |
@@ -144,6 +146,30 @@ dotnet cheese manifests --version 1.2.3 [--allow-missing] artifacts/package/linu
 winget), `@SHA256_OSX_ARM64@`/`_X64@` (`.dmg`). A token left over (a missing file or an unknown token) is an error;
 `--allow-missing` makes it a warning, for a local build of one OS.
 
+## sync and readme (from 0.4.0)
+```sh
+dotnet cheese sync [repo] [--check]      # the hub-owned files
+dotnet cheese readme [repo] [--check]    # README.md's cheese:* blocks
+```
+Both write files and never commit: review the diff and commit it in a PR. `--check` writes nothing and exits 1 when
+something would change. They fix what doctor reports as `managed-file`, `community-file` and `readme-block`.
+
+- `sync` writes `.editorconfig`, `.gitattributes` and `.github/workflows/dco.yml` exactly as in the hub's `templates/`,
+  and `CONTRIBUTING.md`, `SECURITY.md` and `CODE_OF_CONDUCT.md` with `{{App}}` = `CheeseAppName`. A file excepted in
+  `cheese.json` (`managed-file:<path>`, `community-file:<file>`) is skipped; any other local change is overwritten. A
+  deliberate change goes into the hub's copy, or becomes an exception with its reason. Version pins and the thin
+  workflow callers are not synced.
+- `readme` regenerates the inside of each `<!-- cheese:NAME -->` … `<!-- /cheese:NAME -->` block; text outside them is
+  the app's own. It never adds a block: a missing one is an error. What the blocks hold:
+  - `badges`: CI; Latest release once a stable `vX.Y.Z` tag exists; Nightly when `.github/workflows/nightly.yml`
+    exists; License; Platforms from `rids`.
+  - `install`: "Not yet: there are no releases" before the first stable tag; then the download link and the table
+    (Windows, macOS, Linux, as far as `rids` has them). Channels in `channels` are recommended; the standard ones
+    that are not live are listed as "not yet". A nightly line when `nightly.yml` exists.
+  - `footer`: the licence line and the CheeseHub link.
+- Every input is local: `CheeseAppName`, `app.repo`, the git tags, the workflow files, `rids`, `channels`.
+- An app moving to a hub version with new doctor checks runs both in the same PR, so `doctor --strict` stays green.
+
 ### All `cheese.json` fields
 | Field | Used by | Default |
 |---|---|---|
@@ -153,9 +179,11 @@ winget), `@SHA256_OSX_ARM64@`/`_X64@` (`.dmg`). A token left over (a missing fil
 | `app.packId` | package, manifests | `CheeseAppName` |
 | `app.linuxName` | package, manifests | `CheeseAppName` in lower case |
 | `app.categories` | package (AppImage) | none |
-| `rids` | publish, package | the six standard RIDs |
+| `rids` | publish, package, readme | the six standard RIDs |
 | `sizeBudgetMB` | publish, package | none (measured only) |
 | `distroProperties` | publish `--distro`, package (Linux) | none |
+| `app.repo` | readme, doctor | `CheeseSolutions/<CheeseAppName>` |
+| `channels` | readme, doctor | none: the live install channels and their ids, any of `winget`, `homebrew`, `flathub`, `aur`, `apt` (e.g. `{"winget": "CheeseSolutions.CheeseGit"}`) |
 
 ## Developing
 ```sh

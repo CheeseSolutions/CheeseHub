@@ -1,4 +1,6 @@
 using CheeseSolutions.Build.Doctor;
+using CheeseSolutions.Build.Readme;
+using CheeseSolutions.Build.Sync;
 
 namespace CheeseSolutions.Build.Tests;
 
@@ -33,23 +35,49 @@ internal sealed class AppRepo : IDisposable
               <ItemGroup><PackageReference Include="xunit.v3" /></ItemGroup>
             </Project>
             """);
-        foreach (var file in Checks.ManagedFiles)
+        foreach (var file in SyncedFiles.Managed)
         {
             Write(file, Templates.Read("templates/" + file));
         }
-        foreach (var file in Checks.CommunityFiles)
+        foreach (var file in SyncedFiles.Community)
         {
             Write(file, Templates.Read("templates/" + file).Replace("{{App}}", "CheeseTest", StringComparison.Ordinal));
         }
         Write("LICENSE", "                    GNU GENERAL PUBLIC LICENSE\n                       Version 3, 29 June 2007\n");
-        Write("README.md", "# CheeseTest\n");
+        Write("README.md", ReadmeBlocks.Render(StandardReadme, new("CheeseTest", "CheeseSolutions/CheeseTest", CheeseJson.DefaultRids, new Dictionary<string, string>(), false, false)).Text);
         Write("CLAUDE.md", "# CheeseTest\n");
         Write("changes/unreleased/.gitkeep", "");
         Write("CheeseTest.slnx", "<Solution />\n");
         Write("dotnet-tools.json", """{ "version": 1, "tools": { "cheesesolutions.build": { "version": "0.2.0", "commands": ["cheese"] } } }""");
     }
 
+    /// <summary>The README standard's skeleton with empty blocks; the constructor fills the blocks as cheese readme does.</summary>
+    public const string StandardReadme = """
+        <div align="center">
+          # CheeseTest
+
+          <!-- cheese:badges -->
+          <!-- /cheese:badges -->
+        </div>
+
+        ## Features
+        ## Screenshots
+        ## Install
+        <!-- cheese:install -->
+        <!-- /cheese:install -->
+
+        ## Updating
+        ## Development
+        ## Contributing
+        ## License
+        <!-- cheese:footer -->
+        <!-- /cheese:footer -->
+
+        """;
+
     public string Root { get; }
+
+    public string Read(string path) => File.ReadAllText(Path.Combine(Root, path));
 
     public void Write(string path, string text)
     {

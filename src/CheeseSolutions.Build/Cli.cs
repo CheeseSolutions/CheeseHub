@@ -4,6 +4,8 @@ using CheeseSolutions.Build.Changes;
 using CheeseSolutions.Build.Doctor;
 using CheeseSolutions.Build.Package;
 using CheeseSolutions.Build.Publish;
+using CheeseSolutions.Build.Readme;
+using CheeseSolutions.Build.Sync;
 
 namespace CheeseSolutions.Build;
 
@@ -51,6 +53,8 @@ internal static class Cli
         root.Subcommands.Add(Publish(c));
         root.Subcommands.Add(Package(c));
         root.Subcommands.Add(Manifests(c));
+        root.Subcommands.Add(Sync(c));
+        root.Subcommands.Add(ReadmeBlocksCommand(c));
         return root;
     }
 
@@ -182,6 +186,40 @@ internal static class Cli
         var command = new Command("manifests", "Fills packaging/**/*.in with the version and checksums into <dir>/manifests/.") { dir, version, allowMissing };
         command.SetAction(r => Handle(c, "manifests", () =>
             new ManifestsCommand(c.Root, c.Output, c.Runner, c.Clock).Fill(r.GetValue(version)!, r.GetValue(dir)!, r.GetValue(allowMissing))));
+        return command;
+    }
+
+    private static Command Sync(CliContext c) =>
+        Writer(c, "sync", "Writes the hub-owned files (.editorconfig, .gitattributes, dco.yml, community files); cheese.json exceptions are left alone.",
+            (root, check) => new SyncCommand(root, c.Output).Run(check), "file(s) differ from the hub; run cheese sync.");
+
+    private static Command ReadmeBlocksCommand(CliContext c) =>
+        Writer(c, "readme", "Regenerates README.md's cheese:badges, cheese:install and cheese:footer blocks.",
+            (root, check) => new ReadmeCommand(root, c.Output).Run(check), "README.md block(s) are out of date; run cheese readme.");
+
+    /// <summary>A command that writes files in [repo], or with --check only reports and exits 1 when one would change.</summary>
+    private static Command Writer(CliContext c, string name, string description, Func<string, bool, bool> run, string stale)
+    {
+        var repo = new Argument<string?>("repo") { Description = "The app repo (default: the current folder).", Arity = ArgumentArity.ZeroOrOne };
+        var check = new Option<bool>("--check") { Description = "Write nothing; exit 1 when something would change." };
+        var command = new Command(name, description) { repo, check };
+        command.SetAction(r =>
+        {
+            var path = Path.GetFullPath(r.GetValue(repo) ?? c.Root, c.Root);
+            if (!File.Exists(Path.Combine(path, "global.json")) && !Directory.Exists(Path.Combine(path, ".git")))
+            {
+                c.Error.WriteLine($"cheese {name}: {path} is not a repo root (no global.json or .git).");
+                return 2;
+            }
+            var differs = false;
+            var code = Handle(c, name, () => differs = run(path, r.GetValue(check)));
+            if (code == 0 && differs && r.GetValue(check))
+            {
+                c.Error.WriteLine($"cheese {name}: {stale}");
+                return 1;
+            }
+            return code;
+        });
         return command;
     }
 

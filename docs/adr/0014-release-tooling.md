@@ -101,7 +101,7 @@ dispatching CI on the release branch from the workflow (the required `dco` check
 No token bypasses branch protection. The rejected alternative was a direct push through a GitHub App allowed to
 bypass protection: one step, but an org App, its key as a secret and a bypass actor in every repo.
 
-### `cheese sync` and `cheese readme` (step 8): **Proposed**, 2026-12-07
+### `cheese sync` and `cheese readme` (step 8): Accepted 2026-12-07
 Both write files in the app repo and never commit; the caller (a person, the `global-op` skill, later `cheese fleet`)
 reviews the diff and opens the PR. `doctor` stays the check; these commands are the fix.
 

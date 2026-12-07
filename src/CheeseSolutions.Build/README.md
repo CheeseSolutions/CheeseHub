@@ -62,3 +62,14 @@ dotnet cheese manifests --version <x.y.z> [--allow-missing] <dir>
 `package` builds every format of a RID on its own OS: Velopack (AppImage, Setup.exe, .pkg, portable zip, .nupkg), the
 Linux distro tarball with `.deb`/`.rpm`, and the macOS `.dmg`. `manifests` fills `packaging/**/*.in` (Flatpak, AUR,
 winget) with the version and the release files' checksums. `dotnet cheese --help` lists every command.
+
+## sync and readme
+
+```sh
+dotnet cheese sync [repo] [--check]
+dotnet cheese readme [repo] [--check]
+```
+
+`sync` writes the files the hub owns (`.editorconfig`, `.gitattributes`, `dco.yml`, the community files), skipping
+those excepted in `cheese.json`. `readme` regenerates README.md's `cheese:badges`, `cheese:install` and `cheese:footer`
+blocks. Both leave committing to you; `--check` only reports and exits 1 when something would change.

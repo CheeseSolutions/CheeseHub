@@ -1,0 +1,33 @@
+using CheeseSolutions.Build.Doctor;
+
+namespace CheeseSolutions.Build.Sync;
+
+/// <summary>A file the hub owns: its doctor id, its path in the app repo and the content it must have.</summary>
+/// <param name="Expected">Null when the content cannot be known (a community file in an app without CheeseAppName).</param>
+internal sealed record SyncedFile(string Id, string Requirement, string Path, string? Expected);
+
+/// <summary>
+/// The hub-owned files of an app repo (ADR 0014, step 8): doctor checks them, <c>cheese sync</c> writes them. One list,
+/// so the two never disagree.
+/// </summary>
+internal static class SyncedFiles
+{
+    /// <summary>Copied unchanged from the hub's templates/.</summary>
+    public static readonly string[] Managed = [".editorconfig", ".gitattributes", ".github/workflows/dco.yml"];
+
+    /// <summary>Copied from the hub's templates/ with {{App}} replaced by the app's name.</summary>
+    public static readonly string[] Community = ["CONTRIBUTING.md", "SECURITY.md", "CODE_OF_CONDUCT.md"];
+
+    public static IEnumerable<SyncedFile> For(string? app)
+    {
+        foreach (var file in Managed)
+        {
+            yield return new($"managed-file:{file}", "R24", file, Templates.Read("templates/" + file));
+        }
+        foreach (var file in Community)
+        {
+            yield return new($"community-file:{file}", "R29", file,
+                app is null ? null : Templates.Read("templates/" + file).Replace("{{App}}", app, StringComparison.Ordinal));
+        }
+    }
+}

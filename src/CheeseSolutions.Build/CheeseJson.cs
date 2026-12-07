@@ -16,6 +16,8 @@ namespace CheeseSolutions.Build;
 /// <item><c>rids</c>: the RIDs the app ships (default: all six of packaging-distribution.md).</item>
 /// <item><c>sizeBudgetMB</c>: RID → the most the publish folder may weigh, in MB (10^6 bytes).</item>
 /// <item><c>distroProperties</c>: MSBuild properties for builds that a package manager updates.</item>
+/// <item><c>app.repo</c>: the GitHub repo <c>owner/name</c> the README links to (default: CheeseSolutions/CheeseAppName).</item>
+/// <item><c>channels</c>: the live install channels and their ids (winget, homebrew, flathub, aur, apt), for the README.</item>
 /// </list>
 /// Other keys are left for later commands.
 /// </summary>
@@ -42,6 +44,10 @@ internal sealed class CheeseJson
     public IReadOnlyDictionary<string, double> SizeBudgetMB { get; private init; } = new Dictionary<string, double>();
 
     public IReadOnlyDictionary<string, string> DistroProperties { get; private init; } = new Dictionary<string, string>();
+
+    public string? AppRepo { get; private init; }
+
+    public IReadOnlyDictionary<string, string> Channels { get; private init; } = new Dictionary<string, string>();
 
     /// <summary>Null and a message when the file exists but cannot be used.</summary>
     public static (CheeseJson? Manifest, string? Problem) Load(Repo repo)
@@ -95,6 +101,24 @@ internal sealed class CheeseJson
             throw new FormatException("\"app.linuxName\" must be a lower-case package name.");
         }
 
+        var repo = AppString("repo");
+        if (repo is not null && (repo.Split('/') is not [{ Length: > 0 }, { Length: > 0 }] || repo.Contains(' ', StringComparison.Ordinal)))
+        {
+            throw new FormatException("\"app.repo\" must be a GitHub repo, owner/name.");
+        }
+        var channels = Strings(root["channels"], "\"channels\" must map install channels to their ids");
+        foreach (var (channel, id) in channels)
+        {
+            if (!Readme.ReadmeBlocks.ChannelNames.Contains(channel))
+            {
+                throw new FormatException($"unknown channel \"{channel}\" in \"channels\" (known: {string.Join(", ", Readme.ReadmeBlocks.ChannelNames)}).");
+            }
+            if (id.Length == 0)
+            {
+                throw new FormatException($"the channel \"{channel}\" needs its id.");
+            }
+        }
+
         var rids = DefaultRids;
         if (root["rids"] is { } r)
         {
@@ -133,6 +157,8 @@ internal sealed class CheeseJson
             Rids = rids,
             SizeBudgetMB = budgets,
             DistroProperties = Strings(root["distroProperties"], "\"distroProperties\" must map MSBuild properties to values"),
+            AppRepo = repo,
+            Channels = channels,
         };
     }
 

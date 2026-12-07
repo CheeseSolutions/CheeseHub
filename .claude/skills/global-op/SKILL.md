@@ -33,7 +33,8 @@ For each app:
 1. `git -C ../<repo> switch -c hub/<slug>`
 2. Apply the change.
    - Prefer bumping a pin: SDK version in `global.json`, `dotnet-tools.json`, CPM in `Directory.Packages.props`, workflow `@vN`.
-   - When `dotnet cheese sync` exists, use it to update managed files. **Fallback:** copy the file from the hub, keeping its `managed by CheeseHub` marker.
+   - Managed and community files: `dotnet cheese sync` (tool ≥ 0.4.0), then review the diff. **Fallback** for an app on an older tool: copy the file from the hub, keeping its `managed by CheeseHub` marker.
+   - README blocks (badges, install, footer): `dotnet cheese readme` (tool ≥ 0.4.0). A hub-version bump PR runs both, so `doctor --strict` stays green.
 3. Verify with `dotnet build -c Release` and `dotnet test`, plus the app-specific checks listed in its CLAUDE.md (snapshot mode, size budget).
 4. If the change is visible to users (a runtime upgrade, a UI library bump), add `changes/unreleased/<slug>.md` with `type: changed`.
 5. Commit with the message `<Op title> (CheeseHub global op <slug>)` and a DCO sign-off.

@@ -1,5 +1,7 @@
 using System.Text.Json.Nodes;
 using System.Xml.Linq;
+using CheeseSolutions.Build.Readme;
+using CheeseSolutions.Build.Sync;
 
 namespace CheeseSolutions.Build.Doctor;
 
@@ -14,12 +16,6 @@ internal static class Checks
     public const string SdkMajor = "11";
     public const string TestRunner = "Microsoft.Testing.Platform";
     public const string ToolPackage = "cheesesolutions.build";
-
-    /// <summary>Files with a "managed by CheeseHub" marker: copied unchanged (cheese sync, later).</summary>
-    public static readonly string[] ManagedFiles = [".editorconfig", ".gitattributes", ".github/workflows/dco.yml"];
-
-    /// <summary>Copied from the hub's templates/ with {{App}} replaced by the app's name.</summary>
-    public static readonly string[] CommunityFiles = ["CONTRIBUTING.md", "SECURITY.md", "CODE_OF_CONDUCT.md"];
 
     private static readonly string[] BuildFiles = ["Directory.Build.props", "Directory.Build.targets"];
 
@@ -137,27 +133,19 @@ internal static class Checks
 
     private static IEnumerable<Finding> Files(Repo repo)
     {
-        foreach (var file in ManagedFiles)
-        {
-            var text = repo.Read(file);
-            if (text != Templates.Read("templates/" + file))
-            {
-                yield return new($"managed-file:{file}", "R24", text is null
-                    ? $"{file} is missing; copy it from CheeseHub templates/{file}."
-                    : $"{file} differs from CheeseHub templates/{file} (managed: change the hub's copy, then roll it out).");
-            }
-        }
         var app = AppName(repo);
-        foreach (var file in CommunityFiles)
+        foreach (var file in SyncedFiles.For(app))
         {
-            var text = repo.Read(file);
+            var text = repo.Read(file.Path);
             if (text is null)
             {
-                yield return new($"community-file:{file}", "R29", $"{file} is missing; copy it from CheeseHub templates/{file}.");
+                yield return new(file.Id, file.Requirement, $"{file.Path} is missing; run cheese sync.");
             }
-            else if (app is not null && text != Templates.Read("templates/" + file).Replace("{{App}}", app, StringComparison.Ordinal))
+            else if (file.Expected is not null && text != file.Expected)
             {
-                yield return new($"community-file:{file}", "R29", $"{file} differs from CheeseHub templates/{file} with {{{{App}}}} = {app}.");
+                yield return new(file.Id, file.Requirement, $"{file.Path} differs from CheeseHub templates/{file.Path}"
+                    + (SyncedFiles.Managed.Contains(file.Path) ? "" : $" with {{{{App}}}} = {app}")
+                    + "; run cheese sync (a deliberate change goes into the hub's copy, or becomes an exception).");
             }
         }
         var license = repo.Read("LICENSE");
@@ -173,9 +161,16 @@ internal static class Checks
 
     private static IEnumerable<Finding> Layout(Repo repo)
     {
-        if (!repo.Exists("README.md"))
+        if (repo.Read("README.md") is not { } readme)
         {
             yield return new("readme", "R23", "README.md is missing.");
+        }
+        else
+        {
+            foreach (var finding in Readme(repo, readme))
+            {
+                yield return finding;
+            }
         }
         if (!repo.Exists("CLAUDE.md"))
         {
@@ -198,6 +193,33 @@ internal static class Checks
         if (tools?["tools"] is not JsonObject pinned || !pinned.Any(t => string.Equals(t.Key, ToolPackage, StringComparison.OrdinalIgnoreCase)))
         {
             yield return new("cheese-tool", "R11", $"dotnet-tools.json does not pin {ToolPackage} (the cheese tool).");
+        }
+    }
+
+    /// <summary>The standard headings, and the generated blocks against what cheese readme would write.</summary>
+    private static IEnumerable<Finding> Readme(Repo repo, string readme)
+    {
+        if (ReadmeBlocks.SectionProblems(readme) is { Count: > 0 } sections)
+        {
+            yield return new("readme-sections", "R23", $"README.md lacks the standard heading(s) {string.Join(", ", sections)} (docs/standards/readme.md).");
+        }
+        var (manifest, _) = CheeseJson.Load(repo);
+        var (inputs, _) = manifest is null ? (null, null) : ReadmeInputs.For(repo, manifest);
+        if (inputs is null)
+        {
+            yield break; // cheese-json or the app name is reported on its own
+        }
+        var (_, changed, missing) = ReadmeBlocks.Render(readme, inputs);
+        foreach (var name in ReadmeBlocks.Names)
+        {
+            if (missing.Contains(name))
+            {
+                yield return new($"readme-block:{name}", "R23", $"README.md has no <!-- cheese:{name} --> block (docs/standards/readme.md).");
+            }
+            else if (changed.Contains(name))
+            {
+                yield return new($"readme-block:{name}", "R23", $"README.md's {name} block is out of date; run cheese readme.");
+            }
         }
     }
 
