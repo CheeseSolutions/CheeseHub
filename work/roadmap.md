@@ -38,9 +38,9 @@ CheeseGit pilots; same working pattern as P2. Design: ADR 0014.
 2. Hub ✅ (2026-12-07, unreleased: ships in hub 0.3.0): `cheese changes` (add/check/preview/release/notes) + `cheese version`. CheeseGit PR (after 0.3.0, or with step 6): backlog → fragments, fragment check in CI.
 3. Hub ✅ (2026-12-07, ships in 0.3.0): `cheese publish` + size budget from `cheese.json` (CheeseGit linux-x64: 56.8 MB of 60, same as `check-size.sh`). CheeseGit PR (after 0.3.0): `cheese.json`, the `size` job uses it; delete `check-size.sh`, `size-budget.txt`.
 4. Hub ✅ (2026-12-07, ships in 0.3.0): `cheese package -r <rid>` + `cheese manifests` (replace `package.sh`/`.ps1`, `fill.sh`); the tool's CLI moved to System.CommandLine. Verified: CheeseGit linux-x64 end to end on a clone (AppImage, nupkg, tarball, deb, rpm; metainfo validates); hub CI packages the smoke app on all three OSes. CheeseGit's switch (step 6) renames its manifest tokens (`@SHA256_X64@` → `@SHA256_LINUX_X64@`, `@SHA256_ARM64@` → `@SHA256_LINUX_ARM64@`).
-5. Hub: reusable `app-ci.yml`, `app-release.yml` (nightly, release PR, release, dry run; no separate `app-nightly.yml`), `cheese nightly`; hub release `v0.3.0` (🔐). Built and linted 2026-12-07. **`v0.3.0-preview.1` published** (2026-12-07) for the CheeseGit trial; `v0.3.0` follows once CheeseGit's CI, nightly dry run and release dry run are green (step 6). Needs the release GitHub App (D24): the user creates it from `docs/guides/release-app.md` (🔐).
-6. CheeseGit PR: thin `ci.yml`/`nightly.yml`/`release.yml` at `@v0.3.0`; delete the scripts; a release dry run. The 0.6.2 floor and the `latest.json` carry-forward go away.
-7. CheeseGit PR: nightly opt-in (a nightly install stays on `<rid>-nightly`). First nightly, a Velopack update check, then the first stable release through `cheese` (🔐).
+5. ✅ Hub: reusable `app-ci.yml`, `app-release.yml` (nightly, release PR, release, dry run; no separate `app-nightly.yml`), `cheese nightly`; hub release `v0.3.0` (🔐). Built and linted 2026-12-07. **`v0.3.0-preview.1` published** (2026-12-07) for the CheeseGit trial; `v0.3.0` follows once CheeseGit's CI, nightly dry run and release dry run are green (step 6). Needs the release GitHub App (D24): the user creates it from `docs/guides/release-app.md` (🔐).
+6. ✅ (PRs #30–#32) CheeseGit PR: thin `ci.yml`/`nightly.yml`/`release.yml` at `@v0.3.0`; delete the scripts; a release dry run. The 0.6.2 floor and the `latest.json` carry-forward go away.
+7. 🟡 (PR #33 merged; first nightly pending) CheeseGit PR: nightly opt-in (a nightly install stays on `<rid>-nightly`). First nightly, a Velopack update check, then the first stable release through `cheese` (🔐).
 8. Hub: `cheese sync` and `cheese readme`.
 
 Optional before step 7 (🔐): a test release to prove an installed 0.8.2 updates to a .NET 11 build (macOS: new bundle id).
@@ -48,6 +48,7 @@ Optional before step 7 (🔐): a test release to prove an installed 0.8.2 update
 **RiffRind is on hold** (see `work/decisions.md`). Nothing happens in that repo until the user resumes it.
 
 ## Where we left off (2026-12-07)
+- **⏰ To check after 02:00 UTC 2026-12-08:** CheeseGit's first scheduled nightly (`nightly.yml`, expected `v0.9.0-nightly.20261208`, a GitHub prerelease with all six RIDs, Velopack channel `<rid>-nightly`). Then, with the user's OK: a second nightly by hand (`…20261208.2`), install nightly 1's AppImage on Linux and check it finds and applies nightly 2. If the run failed, fix before the next 02:00.
 - **P2 is done** for CheeseGit, CheeseFM and CheeseCAD (RiffRind on hold). Each app:
   - is on .NET 11 / C# 15 and `CheeseSolutions.Sdk` 0.2.0, with the package baseline and the managed `.editorconfig`, `.gitattributes`, `dco.yml` and community files;
   - builds with `AnalysisLevel latest-recommended` and warnings as errors at 0 warnings;
