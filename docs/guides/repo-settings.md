@@ -22,17 +22,22 @@ gh api -X PUT repos/$R/private-vulnerability-reporting
 
 ## Branch protection on `main` (D17)
 Every required check must run on **every** PR: no `paths` filter on the `pull_request` trigger. `dco` comes from the
-managed `.github/workflows/dco.yml` (ADR 0011). Replace the CI check names with the app's own job names; 15368 is the
-GitHub Actions app, so no other app can report these checks.
+managed `.github/workflows/dco.yml` (ADR 0011). The CI checks come from the hub's reusable `app-ci.yml`, called as job
+`ci` (`docs/standards/ci.md`), so their names carry the `ci / ` prefix; list every `test` and `size` matrix entry the app
+runs. 15368 is the GitHub Actions app, so no other app can report these checks.
 
 ```json
 {
   "required_status_checks": {
     "strict": false,
     "checks": [
-      {"context": "test (ubuntu-22.04)", "app_id": 15368},
-      {"context": "test (windows-latest)", "app_id": 15368},
-      {"context": "test (macos-latest)", "app_id": 15368},
+      {"context": "ci / checks", "app_id": 15368},
+      {"context": "ci / test (ubuntu-22.04)", "app_id": 15368},
+      {"context": "ci / test (windows-latest)", "app_id": 15368},
+      {"context": "ci / test (macos-latest)", "app_id": 15368},
+      {"context": "ci / size (ubuntu-22.04, linux-x64)", "app_id": 15368},
+      {"context": "ci / size (windows-latest, win-x64)", "app_id": 15368},
+      {"context": "ci / size (macos-latest, osx-arm64)", "app_id": 15368},
       {"context": "dco", "app_id": 15368}
     ]
   },
@@ -52,6 +57,9 @@ gh api -X PUT repos/$R/branches/main/protection --input protection.json
 gh api repos/$R/branches/main/protection/required_status_checks --jq '[.checks[] | "\(.context) @\(.app_id)"]'
 ```
 
+- Switching an app to `app-ci.yml` renames its checks: open the PR, wait until the new checks pass, then replace the
+  list (`gh api -X PATCH repos/$R/branches/main/protection/required_status_checks --input checks.json`), so the
+  old names never block it. Done for CheeseGit on 2026-12-07 (PR #30).
 - Only maintainers merge: a maintainer is someone the owner grants write access. The org's default member permission
   stays `read`.
 - `enforce_admins` is off, so admins can bypass in an emergency. This also means GitHub accepts an admin's merge with a
