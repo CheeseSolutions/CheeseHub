@@ -26,7 +26,7 @@ everything. Exit codes for every command: 0 done, 1 a problem in the repo or a f
 | `cheese publish -r <rid> [--version <v>] [--distro]` | `dotnet publish` of the app project for a RID, then the size budget check |
 | `cheese package -r <rid> --version <v> [--notes <f>] [--previous <dir>]` | Publishes and builds every format the RID's OS has (`packaging-distribution.md`): vpk with a delta against `--previous`, the Linux distro tarball, `.deb`/`.rpm` (nfpm, or its container), the macOS `.dmg`. Runs on the RID's OS |
 | `cheese manifests --version <v> <dir>` | Fills `packaging/**/*.in` (Flatpak, AUR, winget, later Homebrew) with `@VERSION@`, `@DATE@` and `@SHA256_<OS>_<ARCH>@`, the checksums of the files in `<dir>` (distro tarballs, `Setup.exe`, `.dmg`). A token left over is an error |
-| `cheese nightly` | Exits early when `main` has not changed since the last nightly; prunes nightlies to the newest 14 |
+| `cheese nightly` | Tells whether a nightly is due (`main` changed since the last nightly tag) and its version; lists the nightly tags beyond the newest 14, which the workflow deletes |
 | `cheese sync` / `cheese readme` | Write the managed files that doctor checks; generate or check the README's standard sections (designed in their own P3 step) |
 
 Signing keeps going through vpk's own environment variables (`VPK_SIGN_*`), so no secret passes through `cheese`.
@@ -67,6 +67,12 @@ Everything else for packaging is in `cheese.json`, next to `exceptions` (ADR 001
 - `distroProperties` are the MSBuild properties for builds that the system's package manager updates (distro tarball, `.deb`, `.rpm`, AUR, Flatpak). Until P4's `CheeseSolutions.Updater`, each app names its own switch.
 - Doctor validates the fields (`cheese-json`). A check that an app packages through `cheese` (an `app` section) comes with the app switch-over (P3 step 6), so it does not fail the `--strict` CI of apps that have not switched.
 
+### Platform boundary
+`cheese` never calls a hosting platform's API (user, 2026-12-07). It computes and builds: versions, notes, packages,
+manifests, whether a nightly is due. The workflow YAML does the hosting operations: release PRs, tags, GitHub
+releases, uploads, pruning (`gh`), downloading the previous release (`vpk download github`). Moving off GitHub then
+means rewriting the YAML and the in-app updater's update source (P4), not the tool.
+
 ### Reusable workflows
 - The hub holds `app-ci.yml`, `app-nightly.yml` and `app-release.yml`. Each calls `dotnet cheese …` from the app's pinned
   tool, so its YAML stays thin.
@@ -84,6 +90,12 @@ takes two steps:
    opens the PR "Release vX.Y.Z". CI runs on it, and the maintainer reads the notes before merging.
 2. Merging it starts the release: `CHANGELOG.md`'s newest section names a version that has no tag yet, so the workflow
    tags the merge commit, builds every RID and creates the GitHub release with `cheese changes notes` as its body.
+
+The PR is opened with a token of the org's GitHub App **CheeseSolutions Release** (D24, user, 2026-12-07;
+`docs/guides/release-app.md`): a PR opened with the workflow's `GITHUB_TOKEN` would trigger no workflow, so its required
+checks would never run. The App has contents and pull-request write access and is on no bypass list. P6's cross-repo
+pushes (Homebrew tap, `packages`) use the same App. Rejected: a personal access token (tied to one account, expires) and
+dispatching CI on the release branch from the workflow (the required `dco` check only runs on PRs).
 
 No token bypasses branch protection. The rejected alternative was a direct push through a GitHub App allowed to
 bypass protection: one step, but an org App, its key as a secret and a bypass actor in every repo.
