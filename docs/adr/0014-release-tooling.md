@@ -101,6 +101,43 @@ dispatching CI on the release branch from the workflow (the required `dco` check
 No token bypasses branch protection. The rejected alternative was a direct push through a GitHub App allowed to
 bypass protection: one step, but an org App, its key as a secret and a bypass actor in every repo.
 
+### `cheese sync` and `cheese readme` (step 8): **Proposed**, 2026-12-07
+Both write files in the app repo and never commit; the caller (a person, the `global-op` skill, later `cheese fleet`)
+reviews the diff and opens the PR. `doctor` stays the check; these commands are the fix.
+
+**`cheese sync [repo] [--check]`** writes the files `doctor` compares with the hub (one list, shared with doctor):
+- Managed, copied exactly: `.editorconfig`, `.gitattributes`, `.github/workflows/dco.yml`.
+- Community, with `{{App}}` replaced: `CONTRIBUTING.md`, `SECURITY.md`, `CODE_OF_CONDUCT.md`.
+- A file whose doctor id is in `cheese.json` → `exceptions` (`managed-file:<path>`, `community-file:<path>`) is left
+  alone and reported as skipped. Any other difference is overwritten: a local change to a managed file either goes
+  into the hub's copy or becomes an exception. No merging.
+- Output: one line per file (`written`, `unchanged`, `skipped (exception)`). `--check` writes nothing and exits 1 when
+  a file would change.
+- Not synced: version pins (`global.json`, `dotnet-tools.json`, workflow `@vX.Y.Z` refs), which Renovate bumps
+  (ADR 0010), and the thin workflow callers, which carry app-specific inputs.
+
+**`cheese readme [repo] [--check]`** regenerates the inside of each `<!-- cheese:NAME -->` … `<!-- /cheese:NAME -->`
+block of `README.md` and leaves everything outside them alone. Blocks:
+- `badges`: CI (`ci.yml`); Latest release, only once a stable `v*` tag exists; Nightly, only when `nightly.yml`
+  exists; License; Platforms from `rids`.
+- `install`: before the first stable tag, "Not yet: there are no releases. Build from source (see
+  [Development](#development))."; after it, the download link and the table for the platforms in `rids`. Channels
+  listed in `cheese.json` → `channels` are named as recommended; the standard ones that are not are listed as
+  "not yet".
+- `footer`: the licence line and the link to CheeseHub.
+- Inputs, all local (platform boundary): the app name (MSBuild `CheeseAppName`), the GitHub repo (`cheese.json` →
+  `app.repo`, default `CheeseSolutions/<CheeseAppName>`), the git tags, the workflow files, `rids`, `channels`.
+- A missing block is an error naming it; the tool never adds a block itself. `--check` exits 1 when a block would change.
+
+New `cheese.json` fields: `app.repo` (optional) and `channels` (optional object, the live distribution channels and
+their ids: `winget`, `homebrew`, `flathub`, `aur`, `apt`; e.g. `{"winget": "CheeseSolutions.CheeseGit"}`). Until P6
+none are live.
+
+Doctor gains `readme-block:<name>` (missing or stale, = `cheese readme --check`) and `readme-sections` (the standard
+headings Features, Screenshots, Install, Updating, Development, Contributing, License, in order). Because CI runs
+`doctor --strict`, the PR that moves an app to the hub version with these checks also runs `cheese readme` and
+`cheese sync`.
+
 ## Consequences
 - Per-app scripts disappear. What differs between apps is data (`cheese.json`, `packaging/`), so a new app needs no copy
   of release logic.
