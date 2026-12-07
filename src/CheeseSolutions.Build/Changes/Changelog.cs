@@ -71,7 +71,7 @@ internal static class Changelog
         var text = changelog is null ? Header : Templates.Normalize(changelog);
         if (Versions(text).Contains(version))
         {
-            throw new ChangesException($"{FileName} already has a section for {version}.");
+            throw new CommandException($"{FileName} already has a section for {version}.");
         }
         var section = $"{Heading(version, date)}\n\n{notes.TrimEnd('\n')}\n\n";
         var first = FirstVersionHeading(text);
@@ -85,7 +85,7 @@ internal static class Changelog
         var start = Array.FindIndex(lines, l => ParseHeading(l) is { } v && (version is null || v == version));
         if (start < 0)
         {
-            throw new ChangesException(version is null ? $"{FileName} has no version section." : $"{FileName} has no section for {version}.");
+            throw new CommandException(version is null ? $"{FileName} has no version section." : $"{FileName} has no section for {version}.");
         }
         var end = Array.FindIndex(lines, start + 1, l => l.StartsWith("## ", StringComparison.Ordinal));
         var body = lines[(start + 1)..(end < 0 ? lines.Length : end)];

@@ -1,7 +1,7 @@
 # The `cheese` tool
 
 `CheeseSolutions.Build` is the suite's dotnet tool (ADR 0003): `dotnet cheese <command>`. Commands: `doctor`
-(ADR 0013), `changes` and `version` (ADR 0014; from 0.3.0). Source: `src/CheeseSolutions.Build`. It is released with `CheeseSolutions.Sdk` at the same version
+(ADR 0013), `changes`, `version` and `publish` (ADR 0014; from 0.3.0). Source: `src/CheeseSolutions.Build`. It is released with `CheeseSolutions.Sdk` at the same version
 ([sdk.md → Releasing](sdk.md#releasing)).
 
 ## Using it in an app (SHOULD, R11)
@@ -87,6 +87,30 @@ dotnet cheese changes notes [1.0.0]                # a section of CHANGELOG.md (
   even with `--skip`.
 - `release` refuses without fragments unless `--version` is given; it then writes "No user-visible changes.".
 - Exit codes: 0 done, 1 a problem in the repo (on stderr), 2 a usage error.
+
+## publish (from 0.3.0)
+```sh
+dotnet cheese publish -r linux-x64                     # artifacts/publish/linux-x64/, then the size budget
+dotnet cheese publish -r win-x64 --version 1.2.3 -o "$RUNNER_TEMP/publish"   # -o must be new or empty
+dotnet cheese publish -r linux-x64 --distro            # + distroProperties, into artifacts/publish/linux-x64-distro/
+```
+`dotnet publish` of `app.project` in Release for one RID, then the folder's size against `sizeBudgetMB` (R8). Over the
+budget exits 1 (on GitHub Actions also as an `::error::` annotation); a RID without a budget is measured and reported.
+Sizes are the sum of the files' lengths in MB of 10^6 bytes. Native AOT does not cross-compile between operating
+systems, so publish runs on the RID's OS.
+
+The `cheese.json` fields it reads (ADR 0014; `package` will add more):
+```json
+{
+  "app": { "project": "src/CheeseGit.App" },
+  "rids": ["linux-x64", "linux-arm64", "win-x64", "win-arm64", "osx-arm64", "osx-x64"],
+  "sizeBudgetMB": { "linux-x64": 60 },
+  "distroProperties": { "CheeseGitUpdater": "false" }
+}
+```
+- `rids` defaults to the six of `packaging-distribution.md`; `-r` must be one of them. A budget for a RID outside the
+  list is an error.
+- Set a budget once a RID has been measured, with about 10% headroom.
 
 ## Developing
 ```sh

@@ -52,7 +52,7 @@ internal sealed class ChangesCommand(string root, TextWriter output, TextWriter 
                 _ => UsageError(),
             };
         }
-        catch (ChangesException e)
+        catch (CommandException e)
         {
             error.WriteLine($"cheese {args[0]}: {e.Message}");
             return 1;
@@ -79,17 +79,17 @@ internal sealed class ChangesCommand(string root, TextWriter output, TextWriter 
         }
         if (!Fragment.Types.Contains(type))
         {
-            throw new ChangesException($"type '{type}' is not one of {string.Join(", ", Fragment.Types)}.");
+            throw new CommandException($"type '{type}' is not one of {string.Join(", ", Fragment.Types)}.");
         }
         var slug = o.TryGetValue("--slug", out var s) ? s : Slugify(summary);
         if (slug.Length == 0 || !slug.All(c => char.IsAsciiLetterLower(c) || char.IsAsciiDigit(c) || c == '-'))
         {
-            throw new ChangesException($"slug '{slug}' must be lower-case letters, digits and dashes.");
+            throw new CommandException($"slug '{slug}' must be lower-case letters, digits and dashes.");
         }
         var path = Path.Combine(root, Fragment.Folder, slug + ".md");
         if (File.Exists(path))
         {
-            throw new ChangesException($"{Fragment.Folder}/{slug}.md already exists; pass another --slug.");
+            throw new CommandException($"{Fragment.Folder}/{slug}.md already exists; pass another --slug.");
         }
         var text = Fragment.Render(type, o.ContainsKey("--breaking"), summary);
         Fragment.Parse(slug, text);
@@ -126,7 +126,7 @@ internal sealed class ChangesCommand(string root, TextWriter output, TextWriter 
             output.WriteLine($"src/ changed ({source.Count} file(s)); fragment(s): {string.Join(", ", added)}.");
             return 0;
         }
-        throw new ChangesException(
+        throw new CommandException(
             $"src/ changed ({source.Count} file(s)) but no fragment was added in {Fragment.Folder}/. Add one for a "
             + "user-visible change (dotnet cheese changes add), or label the PR no-changelog if users see no difference.");
     }
@@ -162,12 +162,12 @@ internal sealed class ChangesCommand(string root, TextWriter output, TextWriter 
         }
         else
         {
-            throw new ChangesException($"there are no fragments in {Fragment.Folder}/; pass --version to release anyway.");
+            throw new CommandException($"there are no fragments in {Fragment.Folder}/; pass --version to release anyway.");
         }
         var date = Today;
         if (o.TryGetValue("--date", out var d) && !DateOnly.TryParseExact(d, "yyyy-MM-dd", CultureInfo.InvariantCulture, DateTimeStyles.None, out date))
         {
-            throw new ChangesException($"--date '{d}' is not yyyy-mm-dd.");
+            throw new CommandException($"--date '{d}' is not yyyy-mm-dd.");
         }
 
         var path = Path.Combine(root, Changelog.FileName);
@@ -186,12 +186,12 @@ internal sealed class ChangesCommand(string root, TextWriter output, TextWriter 
         var path = Path.Combine(root, Changelog.FileName);
         if (!File.Exists(path))
         {
-            throw new ChangesException($"there is no {Changelog.FileName}.");
+            throw new CommandException($"there is no {Changelog.FileName}.");
         }
         SemVer? v = null;
         if (version is not null)
         {
-            v = SemVer.Parse(version.StartsWith('v') ? version[1..] : version) ?? throw new ChangesException($"'{version}' is not a version.");
+            v = SemVer.Parse(version.StartsWith('v') ? version[1..] : version) ?? throw new CommandException($"'{version}' is not a version.");
         }
         output.Write(Changelog.NotesOf(File.ReadAllText(path), v));
         return 0;

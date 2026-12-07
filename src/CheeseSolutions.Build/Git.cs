@@ -3,7 +3,7 @@ using CheeseSolutions.Build.Changes;
 
 namespace CheeseSolutions.Build;
 
-/// <summary>Runs git in a repo. A failing git command throws <see cref="ChangesException"/> with git's own message.</summary>
+/// <summary>Runs git in a repo. A failing git command throws <see cref="CommandException"/> with git's own message.</summary>
 internal sealed class Git(string root)
 {
     public string Run(params string[] args)
@@ -19,13 +19,13 @@ internal sealed class Git(string root)
         {
             info.ArgumentList.Add(arg);
         }
-        using var process = Process.Start(info) ?? throw new ChangesException("could not start git.");
+        using var process = Process.Start(info) ?? throw new CommandException("could not start git.");
         var stderr = process.StandardError.ReadToEndAsync();
         var stdout = process.StandardOutput.ReadToEnd();
         process.WaitForExit();
         if (process.ExitCode != 0)
         {
-            throw new ChangesException($"git {string.Join(' ', args)} failed: {stderr.Result.Trim()}");
+            throw new CommandException($"git {string.Join(' ', args)} failed: {stderr.Result.Trim()}");
         }
         return stdout;
     }

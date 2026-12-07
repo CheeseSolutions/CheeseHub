@@ -5,7 +5,7 @@
 
 ## Build output
 - **SHOULD** use Native AOT (`PublishAot`, `StripSymbols`). If AOT is impossible (Roslyn scripting, plugin JIT), publish self-contained + ReadyToRun + trimmed where safe, and document the exception.
-- **SHOULD** enforce a size budget per RID for the publish folder, kept in `cheese.json` (today: `size-budget.txt` + `check-size.sh`). CI fails when it is exceeded.
+- **SHOULD** enforce a size budget per RID for the publish folder, kept in `cheese.json` (`sizeBudgetMB`) and checked by `cheese publish`. CI fails when it is exceeded.
 - Native libraries are built by the app's `native/` scripts and cached in CI. LGPL natives stay as separate shared libraries.
 
 ## Formats per OS (MUST unless noted)

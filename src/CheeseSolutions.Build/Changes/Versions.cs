@@ -32,12 +32,12 @@ internal sealed class Versions(Git git, string root)
     public SemVer Override(string text)
     {
         var version = SemVer.Parse(text.StartsWith('v') ? text[1..] : text)
-            ?? throw new ChangesException($"'{text}' is not a version like 1.2.3.");
+            ?? throw new CommandException($"'{text}' is not a version like 1.2.3.");
         if (!version.IsStable)
         {
-            throw new ChangesException($"{version}: a stable release has no prerelease part.");
+            throw new CommandException($"{version}: a stable release has no prerelease part.");
         }
         var latest = LatestStable();
-        return version > latest ? version : throw new ChangesException($"{version} is not above the latest release, {latest}.");
+        return version > latest ? version : throw new CommandException($"{version} is not above the latest release, {latest}.");
     }
 }

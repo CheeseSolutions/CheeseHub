@@ -63,7 +63,7 @@ public sealed class FragmentTests
     [InlineData("---\ntype: fixed\nText\n", "unclosed", "no closing")]
     public void Malformed_fragments_name_the_file_and_the_problem(string text, string why, string message)
     {
-        var e = Assert.Throws<ChangesException>(() => Fragment.Parse("x", text));
+        var e = Assert.Throws<CommandException>(() => Fragment.Parse("x", text));
 
         Assert.Contains("changes/unreleased/x.md", e.Message, StringComparison.Ordinal);
         Assert.True(e.Message.Contains(message, StringComparison.Ordinal), $"{why}: {e.Message}");
@@ -126,7 +126,7 @@ public sealed class ChangelogTests
     {
         var text = Changelog.Prepend(null, new(1, 0, 0), new(2026, 12, 7), "x\n");
 
-        Assert.Throws<ChangesException>(() => Changelog.Prepend(text, new(1, 0, 0), new(2026, 12, 7), "x\n"));
+        Assert.Throws<CommandException>(() => Changelog.Prepend(text, new(1, 0, 0), new(2026, 12, 7), "x\n"));
     }
 }
 

@@ -16,19 +16,19 @@ internal sealed record Fragment(string Slug, string Type, bool Breaking, string 
 
     public Bump Bump => Breaking ? Bump.Major : Type is "fixed" or "security" ? Bump.Patch : Bump.Minor;
 
-    /// <summary>Parses one fragment; throws <see cref="ChangesException"/> naming the file when it is malformed.</summary>
+    /// <summary>Parses one fragment; throws <see cref="CommandException"/> naming the file when it is malformed.</summary>
     public static Fragment Parse(string slug, string text)
     {
         var file = $"{Folder}/{slug}.md";
         var lines = Templates.Normalize(text).Split('\n');
         if (lines is not ["---", ..])
         {
-            throw new ChangesException($"{file}: must start with a '---' front matter line.");
+            throw new CommandException($"{file}: must start with a '---' front matter line.");
         }
         var end = Array.IndexOf(lines, "---", 1);
         if (end < 0)
         {
-            throw new ChangesException($"{file}: the front matter has no closing '---' line.");
+            throw new CommandException($"{file}: the front matter has no closing '---' line.");
         }
 
         string? type = null;
@@ -50,25 +50,25 @@ internal sealed record Fragment(string Slug, string Type, bool Breaking, string 
                     type = value;
                     break;
                 case "type":
-                    throw new ChangesException($"{file}: type '{value}' is not one of {string.Join(", ", Types)}.");
+                    throw new CommandException($"{file}: type '{value}' is not one of {string.Join(", ", Types)}.");
                 case "breaking" when value is "true" or "false":
                     breaking = value == "true";
                     break;
                 case "breaking":
-                    throw new ChangesException($"{file}: breaking must be true or false (got '{value}').");
+                    throw new CommandException($"{file}: breaking must be true or false (got '{value}').");
                 default:
-                    throw new ChangesException($"{file}: unknown front matter key '{key}' (allowed: type, breaking).");
+                    throw new CommandException($"{file}: unknown front matter key '{key}' (allowed: type, breaking).");
             }
         }
         if (type is null)
         {
-            throw new ChangesException($"{file}: the front matter has no type.");
+            throw new CommandException($"{file}: the front matter has no type.");
         }
 
         var paragraphs = Paragraphs(lines[(end + 1)..]);
         if (paragraphs.Count == 0)
         {
-            throw new ChangesException($"{file}: has no entry text after the front matter.");
+            throw new CommandException($"{file}: has no entry text after the front matter.");
         }
         var summary = string.Join(' ', paragraphs[0].Select(l => l.Trim()));
         var detail = paragraphs.Count > 1 ? string.Join("\n\n", paragraphs.Skip(1).Select(p => string.Join('\n', p))) : null;
@@ -122,6 +122,3 @@ internal sealed record Fragment(string Slug, string Type, bool Breaking, string 
         return result;
     }
 }
-
-/// <summary>A problem with the repo's fragments, changelog or tags that the user has to fix; exits 1.</summary>
-internal sealed class ChangesException(string message) : Exception(message);

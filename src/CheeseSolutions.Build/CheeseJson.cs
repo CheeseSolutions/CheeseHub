@@ -1,0 +1,145 @@
+using System.Text.Json;
+using System.Text.Json.Nodes;
+using CheeseSolutions.Build.Doctor;
+
+namespace CheeseSolutions.Build;
+
+/// <summary>
+/// The app manifest, cheese.json in the repo root (ADR 0013, ADR 0014):
+/// <list type="bullet">
+/// <item><c>exceptions</c>: doctor check id → the written reason a finding is accepted.</item>
+/// <item><c>app.project</c>: the app project that <c>publish</c> and <c>package</c> build.</item>
+/// <item><c>rids</c>: the RIDs the app ships (default: all six of packaging-distribution.md).</item>
+/// <item><c>sizeBudgetMB</c>: RID → the most the publish folder may weigh, in MB (10^6 bytes).</item>
+/// <item><c>distroProperties</c>: MSBuild properties for builds that a package manager updates.</item>
+/// </list>
+/// Other keys are left for later commands.
+/// </summary>
+internal sealed class CheeseJson
+{
+    public const string FileName = "cheese.json";
+
+    public static readonly IReadOnlyList<string> DefaultRids = ["linux-x64", "linux-arm64", "win-x64", "win-arm64", "osx-arm64", "osx-x64"];
+
+    public IReadOnlyDictionary<string, string> Exceptions { get; private init; } = new Dictionary<string, string>();
+
+    public string? AppProject { get; private init; }
+
+    public IReadOnlyList<string> Rids { get; private init; } = DefaultRids;
+
+    public IReadOnlyDictionary<string, double> SizeBudgetMB { get; private init; } = new Dictionary<string, double>();
+
+    public IReadOnlyDictionary<string, string> DistroProperties { get; private init; } = new Dictionary<string, string>();
+
+    /// <summary>Null and a message when the file exists but cannot be used.</summary>
+    public static (CheeseJson? Manifest, string? Problem) Load(Repo repo)
+    {
+        if (!repo.Exists(FileName))
+        {
+            return (new CheeseJson(), null);
+        }
+        if (repo.Json(FileName) is not JsonObject root)
+        {
+            return (null, $"{FileName} is not a JSON object.");
+        }
+        try
+        {
+            return (Parse(root), null);
+        }
+        catch (FormatException e)
+        {
+            return (null, $"{FileName}: {e.Message}");
+        }
+    }
+
+    /// <summary>Loads the manifest for a command other than doctor; a manifest that cannot be used is an error.</summary>
+    public static CheeseJson LoadOrThrow(string root)
+    {
+        var (manifest, problem) = Load(new Repo(root));
+        return manifest ?? throw new CommandException(problem!);
+    }
+
+    private static CheeseJson Parse(JsonObject root)
+    {
+        var exceptions = Strings(root["exceptions"], "\"exceptions\" must map check ids to reasons");
+        foreach (var (id, reason) in exceptions)
+        {
+            if (reason.Trim().Length == 0)
+            {
+                throw new FormatException($"the exception for \"{id}\" needs a written reason.");
+            }
+        }
+
+        string? project = null;
+        if (root["app"] is { } app)
+        {
+            if (app is not JsonObject appObject)
+            {
+                throw new FormatException("\"app\" must be an object.");
+            }
+            project = appObject["project"] is { } p ? String(p, "\"app.project\" must be a path") : null;
+        }
+
+        var rids = DefaultRids;
+        if (root["rids"] is { } r)
+        {
+            rids = r is JsonArray array && array.Count > 0
+                ? [.. array.Select(n => String(n ?? throw new FormatException("\"rids\" must not hold null."), "\"rids\" must be a list of RIDs"))]
+                : throw new FormatException("\"rids\" must be a non-empty list of RIDs.");
+        }
+
+        var budgets = new Dictionary<string, double>(StringComparer.Ordinal);
+        if (root["sizeBudgetMB"] is { } b)
+        {
+            if (b is not JsonObject map)
+            {
+                throw new FormatException("\"sizeBudgetMB\" must map RIDs to sizes in MB.");
+            }
+            foreach (var (rid, value) in map)
+            {
+                budgets[rid] = value is JsonValue v && v.TryGetValue<double>(out var mb) && mb > 0
+                    ? mb
+                    : throw new FormatException($"the size budget for {rid} must be a positive number of MB.");
+                if (!rids.Contains(rid))
+                {
+                    throw new FormatException($"the size budget names {rid}, which is not in \"rids\".");
+                }
+            }
+        }
+
+        return new CheeseJson
+        {
+            Exceptions = exceptions,
+            AppProject = project,
+            Rids = rids,
+            SizeBudgetMB = budgets,
+            DistroProperties = Strings(root["distroProperties"], "\"distroProperties\" must map MSBuild properties to values"),
+        };
+    }
+
+    private static Dictionary<string, string> Strings(JsonNode? node, string problem)
+    {
+        var result = new Dictionary<string, string>(StringComparer.Ordinal);
+        if (node is null)
+        {
+            return result;
+        }
+        if (node is not JsonObject map)
+        {
+            throw new FormatException(problem + ".");
+        }
+        foreach (var (key, value) in map)
+        {
+            result[key] = value switch
+            {
+                JsonValue v when v.GetValueKind() is JsonValueKind.String => v.GetValue<string>().Trim(),
+                JsonValue v when v.GetValueKind() is JsonValueKind.Number or JsonValueKind.True or JsonValueKind.False => v.ToJsonString(),
+                _ => throw new FormatException($"{problem}; \"{key}\" is not a single value."),
+            };
+        }
+        return result;
+    }
+
+    private static string String(JsonNode node, string problem) =>
+        node is JsonValue v && v.TryGetValue<string>(out var s) && s.Trim().Length > 0 ? s.Trim() : throw new FormatException(problem + ".");
+}

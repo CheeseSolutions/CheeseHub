@@ -42,3 +42,12 @@ Changelog fragments in `changes/unreleased/` become a [Keep a Changelog](https:/
 in `CHANGELOG.md` at release. The version is the latest `vX.Y.Z` tag bumped by the fragment types: breaking → major
 (minor before 1.0), added/changed/deprecated/removed → minor, fixed/security → patch. Nightlies are
 `X.Y.Z-nightly.YYYYMMDD`. `check` fails a PR that changes `src/` without a fragment.
+
+## publish
+
+```sh
+dotnet cheese publish -r <rid> [--version <x.y.z>] [-o <dir>] [--distro]
+```
+
+Publishes `cheese.json`'s `app.project` for a RID and checks the folder against its size budget (`sizeBudgetMB`, in MB).
+`--distro` adds `distroProperties`, for builds that a package manager updates.
