@@ -52,7 +52,7 @@ Assessment: [../assessments/cheesegit.md](../assessments/cheesegit.md). 🔐 = n
 ## P3: Build tool and CI
 - [x] Add `cheese.json` (rids, formats, size budget 60 MB linux-x64, updater flags) (PR #30, 2026-12-07)
 - [x] Replace `ci.yml`/`release.yml` with hub reusable workflows (PR #30, 2026-12-07)
-- [ ] Remove `package.sh/.ps1`, `fill.sh`, `check-size.sh`, `size-budget.txt`
+- [x] Remove `package.sh/.ps1`, `fill.sh`, `check-size.sh`, `size-budget.txt` (PR #30, 2026-12-07). Release dry run green on all six RIDs with hub `v0.3.0-preview.2` (PR #31, run 47893489211)
 - [ ] Add a `changes/` folder; turn the backlog of unreleased work into fragments (`changes/unreleased/` started in PRs #5–#6; the backlog is not yet turned into fragments)
 - [ ] Enable nightly; run one test nightly and verify a Velopack update from a stable build
 - [ ] First stable release through `cheese` (🔐)
