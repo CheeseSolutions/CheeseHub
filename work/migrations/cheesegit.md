@@ -31,6 +31,8 @@ Assessment: [../assessments/cheesegit.md](../assessments/cheesegit.md). 🔐 = n
   - CI on net11: linux-x64 56.1 MB, osx-arm64 54.7 MB, win-x64 162.4 MB (same as on net10; the Windows publish folder against a ~31 MB Setup.exe is worth a look when it gets a budget).
   - #20 first failed twice on Ubuntu: a race in `Askpass.AskAsync` (broken pipe when the app hangs up on a wrong token while the prompt is still being sent). Fixed in PR https://github.com/CheeseSolutions/CheeseGit/pull/21 with a test that makes the race certain.
   - Still open: an in-app update from a net10 build to a net11 build (needs a release; do it with the 0.8.2 update test).
+  - **SDK adoption verified locally 2026-12-07** in a throwaway clone (not in `../CheeseGit`), against SDK 0.1.0 from a local package source: `global.json` msbuild-sdks; `Directory.Build.props` = SDK import + `CheeseAppName`, `AllowUnsafeBlocks`, `AnalysisLevel latest` (exception until the AnalysisLevel PR); `Directory.Build.targets` = SDK import; `Directory.Packages.props` = baseline import + `TextMateSharp.Grammars` only; `CheeseGit.App.csproj` sets `CheeseAppIcon` (packaging/icon/icon.svg) instead of the IconGen project reference and targets; `tools/CheeseGit.IconGen` deleted; managed `.editorconfig` refreshed (CA1707 line). Result: build clean, `dotnet format` clean, Core 567/567, App 283 + 3 skipped, `obj/CheeseGit.ico`/`.icns` at the paths `tools/package.*` use, linux-x64 AOT 56.8 MB (56.1 before; Avalonia 12.1.4 → 12.2.1 from the baseline).
+  - The PR waits for the SDK on nuget.org (🔐): CI cannot restore it from a local source. The PR also drops the IconGen format step from `ci.yml`.
 - [ ] Introduce CPM importing `CheeseSolutions.Packages.props` (CPM done; the import comes with the SDK)
   - CPM itself merged 2026-12-06 (PR https://github.com/CheeseSolutions/CheeseGit/pull/18, CI green, squash-merged by Claude with the user's permission): `Directory.Packages.props`, same versions, no transitive pinning; the resolved graph (transitive included) is identical. Build, tests, AOT size checked. The import of the suite baseline comes with the SDK (P2 step 6).
 - [x] `CheeseGit.Core.Tests` xunit v2 → xunit.v3 on MTP
@@ -39,7 +41,7 @@ Assessment: [../assessments/cheesegit.md](../assessments/cheesegit.md). 🔐 = n
 - [x] Add the suite `.editorconfig`; fix violations in a separate formatting-only PR
   - PR https://github.com/CheeseSolutions/CheeseGit/pull/23 (merged 2026-12-06): `.editorconfig` + generated formatting (234 fields renamed, `this.` removed, whitespace and braces; one hand edit).
   - PR https://github.com/CheeseSolutions/CheeseGit/pull/24 (merged 2026-12-06): `EnforceCodeStyleInBuild`, CI `dotnet format --verify-no-changes` (Linux, in the `test` job), naming enforced in the build.
-- [ ] `AnalysisLevel latest-recommended` (coding.md MUST): ~100 code-analysis findings to fix plus CA1707 off for `tests/**`; its own PR.
+- [ ] `AnalysisLevel latest-recommended` (coding.md MUST): ~100 code-analysis findings to fix; its own PR. CA1707 for `tests/**` is off in the managed `.editorconfig` (hub, 2026-12-07). Once on the SDK, this PR removes the `AnalysisLevel latest` override.
 - [ ] Add `cheese doctor` (warn) to CI
 - [x] Icon SVG master (`packaging/icon/icon.svg`, `Assets/icon.png` rendered from it): signed off 2026-12-06, merged as PR https://github.com/CheeseSolutions/CheeseGit/pull/22.
 - [ ] Side spike: TUnit port of Core.Tests, results written to `CheeseHub/work/spikes/tunit.md`

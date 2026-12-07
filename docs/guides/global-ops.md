@@ -7,7 +7,7 @@ Everything shared reaches an app as a **pinned version**, and an app changes onl
 
 | Shared thing | Where an app pins it | Bumped by |
 |---|---|---|
-| MSBuild SDK `CheeseSolutions.Sdk` (props/targets, package baseline, analyzers, IconGen) | `global.json` → `msbuild-sdks` | Renovate PR |
+| MSBuild SDK `CheeseSolutions.Sdk` (props/targets, package baseline, IconGen; [guide](sdk.md)) | `global.json` → `msbuild-sdks` | Renovate PR |
 | `cheese` build tool | `dotnet-tools.json` | Renovate PR |
 | Runtime libraries (`CheeseSolutions.Theme`, `.Updater`, …) | `Directory.Packages.props` (CPM) | Renovate PR |
 | Reusable workflows | `uses: CheeseSolutions/CheeseHub/.github/workflows/app-ci.yml@v1` | Renovate PR (major tag moves) |
@@ -24,7 +24,7 @@ Rollout order is always **CheeseGit pilot first**, then the rest. A failure in o
 ## Worked examples
 
 ### Bump Avalonia (e.g. 12.2 → 12.3)
-1. In the hub, edit `src/CheeseSolutions.Sdk/CheeseSolutions.Packages.props` (Avalonia.*, Avalonia.Headless.XUnit), run the hub tests and release SDK `vX.Y+1`.
+1. In the hub, edit `src/CheeseSolutions.Sdk/Sdk/CheeseSolutions.Packages.props` (Avalonia.*, Avalonia.Headless.XUnit), run the hub tests and release SDK `vX.Y+1`.
 2. Renovate opens "Update CheeseSolutions.Sdk to X.Y+1" in each app.
 3. Each app's CI runs the build, the tests (headless UI included) and a snapshot.
 4. Merge CheeseGit first. Fix any breakage there, and if the fix belongs in a shared package, release the hub again.

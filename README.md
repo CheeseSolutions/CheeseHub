@@ -34,7 +34,8 @@ The machine-readable list is [`fleet.json`](fleet.json).
 | [`work/`](work/) | Temporary material: assessments, migration checklists, open decisions, roadmap |
 | [`.claude/skills/`](.claude/skills/) | AI playbooks: assess, migrate, scaffold, global op, icon design |
 | `branding/`, `theme/` | Suite brand assets and design tokens *(filled in phase P4)* |
-| `src/`, `templates/` | Shared packages, the `cheese` build tool and the `dotnet new` template *(phases P2–P5)* |
+| [`src/`](src/), [`tests/`](tests/) | Shared packages: [`CheeseSolutions.Sdk`](docs/guides/sdk.md) (build settings, package baseline, IconGen); later the `cheese` build tool and runtime packages *(P3–P4)* |
+| [`templates/`](templates/) | Managed files copied into every app (`.editorconfig`, community files, `dco.yml`); later the `dotnet new` template *(P5)* |
 
 The roadmap is [`work/roadmap.md`](work/roadmap.md).
 

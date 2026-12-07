@@ -1,0 +1,45 @@
+# Builds and tests the hub packages on all three OSes, then builds a small app against the packed SDK (tools/sdk-smoke.sh).
+name: ci
+
+on:
+  push:
+    branches: [main]
+    paths: ["src/**", "tests/**", "tools/sdk-smoke.sh", "templates/.editorconfig", ".editorconfig", "*.slnx", "Directory.*", "global.json", ".github/workflows/ci.yml"]
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          global-json-file: global.json
+      # The managed .editorconfig must stay the one in templates/ (the hub builds with it).
+      - name: Code style
+        if: runner.os == 'Linux'
+        run: |
+          diff templates/.editorconfig .editorconfig
+          dotnet format CheeseHub.slnx --verify-no-changes --severity warn
+      - run: dotnet build CheeseHub.slnx -c Release
+      - run: dotnet test --project tests/CheeseSolutions.IconGen.Tests -c Release --no-build --minimum-expected-tests 17
+      - run: dotnet pack src/CheeseSolutions.Sdk -c Release
+      - name: SDK smoke test
+        shell: bash
+        run: tools/sdk-smoke.sh
+      - uses: actions/upload-artifact@v4
+        if: runner.os == 'Linux'
+        with:
+          name: packages
+          path: artifacts/packages/*.nupkg
+          retention-days: 14

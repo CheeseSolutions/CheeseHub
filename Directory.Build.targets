@@ -1,0 +1,3 @@
+<Project>
+  <Import Project="src/CheeseSolutions.Sdk/Sdk/Sdk.targets" />
+</Project>

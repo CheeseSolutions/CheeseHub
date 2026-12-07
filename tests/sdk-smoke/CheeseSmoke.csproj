@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Smoke test for CheeseSolutions.Sdk, built by tools/sdk-smoke.sh against the packed SDK. -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <AssemblyName>cheesesmoke</AssemblyName>
+    <CheeseAppIcon>icon.svg</CheeseAppIcon>
+  </PropertyGroup>
+  <!-- The script builds once more with this on, to prove a warning fails the build. -->
+  <ItemGroup Condition="'$(SmokeWarning)' != 'true'">
+    <Compile Remove="Warning.cs" />
+  </ItemGroup>
+</Project>

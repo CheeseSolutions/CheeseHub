@@ -1,0 +1,51 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- The MSBuild SDK package: Sdk/ (props, targets, the package baseline) and tools/icongen/ (IconGen, framework-dependent).
+       No assembly of its own. Apps pin it in global.json → msbuild-sdks; see docs/guides/sdk.md. -->
+  <PropertyGroup>
+    <PackageId>CheeseSolutions.Sdk</PackageId>
+    <PackageType>MSBuildSdk</PackageType>
+    <Description>CheeseSolutions suite build settings, package baseline and IconGen.</Description>
+    <PackageTags>msbuild sdk cheesesolutions</PackageTags>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <IncludeBuildOutput>false</IncludeBuildOutput>
+    <IncludeSymbols>false</IncludeSymbols>
+    <SuppressDependenciesWhenPacking>true</SuppressDependenciesWhenPacking>
+    <NoDefaultExcludes>true</NoDefaultExcludes>
+    <!-- No lib/ folder on purpose (NU5128); an SDK package has none. -->
+    <NoWarn>$(NoWarn);NU5128</NoWarn>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <IconGenPublishDir>$(BaseIntermediateOutputPath)icongen/</IconGenPublishDir>
+    <BeforePack>$(BeforePack);PublishIconGen</BeforePack>
+  </PropertyGroup>
+  <ItemGroup>
+    <None Include="Sdk/**" Pack="true" PackagePath="Sdk/" />
+    <None Include="README.md" Pack="true" PackagePath="/" />
+  </ItemGroup>
+  <ItemGroup>
+    <!-- Built first, published into the package below; never referenced. -->
+    <ProjectReference Include="../CheeseSolutions.IconGen/CheeseSolutions.IconGen.csproj" ReferenceOutputAssembly="false" Private="false" />
+  </ItemGroup>
+
+  <!-- IconGen runs on the build machine: keep the Skia natives of the hosts we build on and drop the rest (size). -->
+  <PropertyGroup>
+    <IconGenHostRids>;linux-x64;linux-arm64;osx;win-x64;win-arm64;</IconGenHostRids>
+  </PropertyGroup>
+  <Target Name="PublishIconGen">
+    <PropertyGroup>
+      <_IconGenDir>$([MSBuild]::NormalizeDirectory('$(MSBuildProjectDirectory)', '$(IconGenPublishDir)'))</_IconGenDir>
+    </PropertyGroup>
+    <RemoveDir Directories="$(_IconGenDir)" />
+    <MSBuild Projects="../CheeseSolutions.IconGen/CheeseSolutions.IconGen.csproj" Targets="Publish"
+             Properties="Configuration=$(Configuration);PublishDir=$(_IconGenDir)" />
+    <ItemGroup>
+      <_IconGenRuntimeDir Include="$([System.IO.Directory]::GetDirectories('$(_IconGenDir)runtimes'))" />
+      <_IconGenRuntimeDropped Include="@(_IconGenRuntimeDir)" Condition="!$(IconGenHostRids.Contains(';%(Filename);'))" />
+    </ItemGroup>
+    <RemoveDir Directories="@(_IconGenRuntimeDropped)" />
+    <ItemGroup>
+      <!-- Skia's native .pdb files are 85 MB each. NuGet appends each file's RecursiveDir to the PackagePath. -->
+      <None Include="$(_IconGenDir)**" Exclude="$(_IconGenDir)**/*.pdb" Pack="true" PackagePath="tools/icongen/" />
+    </ItemGroup>
+    <Error Condition="!Exists('$(_IconGenDir)CheeseSolutions.IconGen.dll')" Text="IconGen did not publish." />
+  </Target>
+</Project>

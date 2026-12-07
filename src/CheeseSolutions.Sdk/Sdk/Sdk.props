@@ -1,0 +1,26 @@
+<Project>
+  <!-- CheeseSolutions.Sdk: the suite build settings (CheeseHub docs/standards/coding.md, naming-branding.md).
+       An app imports this first in its Directory.Build.props:
+         <Import Project="Sdk.props" Sdk="CheeseSolutions.Sdk" />
+       and pins the version in global.json (msbuild-sdks). Anything set after the import overrides these defaults;
+       a lasting override is an exception recorded in the app's docs/apps profile (later cheese.json). -->
+  <PropertyGroup>
+    <TargetFramework>net11.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <!-- Zero-warning policy: AOT and trim warnings fail the build instead of scrolling by. -->
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <!-- The managed .editorconfig is checked in every build; CI also runs dotnet format, which checks a few more rules. -->
+    <EnforceCodeStyleInBuild>true</EnforceCodeStyleInBuild>
+    <AnalysisLevel>latest-recommended</AnalysisLevel>
+    <InvariantGlobalization>true</InvariantGlobalization>
+    <!-- Line numbers in stack traces without loose .pdb files in publish output. -->
+    <DebugType>embedded</DebugType>
+    <ManagePackageVersionsCentrally>true</ManagePackageVersionsCentrally>
+
+    <!-- Metadata (R18). Product, Copyright and RepositoryUrl follow CheeseAppName in Sdk.targets. -->
+    <Company>CheeseSolutions</Company>
+    <Authors>CheeseSolutions contributors</Authors>
+    <PackageLicenseExpression>GPL-3.0-or-later</PackageLicenseExpression>
+  </PropertyGroup>
+</Project>

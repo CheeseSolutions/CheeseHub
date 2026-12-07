@@ -16,7 +16,7 @@ Whether a rule applies is decided per app. Every exception needs a written reaso
 | R3 | Licensed GPL-3.0-or-later; libraries meant for third parties may use LGPL-3.0/MIT; DCO (checked on every PR), no CLA | MUST | [licensing](licensing.md) |
 | R4 | .NET + C# on the suite's current SDK (`net11.0`, C# 15) | MUST | [coding](coding.md) |
 | R5 | Native AOT where possible, otherwise an exception with the reason | SHOULD | [packaging-distribution](packaging-distribution.md) |
-| R6 | Central Package Management; shared settings in `Directory.Build.props` (later the CheeseSolutions.Sdk) | MUST | [repo-layout](repo-layout.md) |
+| R6 | Central Package Management; shared settings from `CheeseSolutions.Sdk` | MUST | [repo-layout](repo-layout.md) |
 | R7 | Headless domain layer (`<App>.Core`) usable as an API, with no UI dependencies | MUST | [repo-layout](repo-layout.md) |
 | R8 | Small distributed binaries; size budget per RID enforced in CI | SHOULD | [packaging-distribution](packaging-distribution.md) |
 | R9 | Shared theme (tokens, accent, iconography, base layout); deviations documented | MUST | [theming](theming.md) |

@@ -22,7 +22,7 @@
 - **MUST NOT** use generic suite-wide words as app-specific identifiers (e.g. `.cheese` for one app's documents).
 
 ## Metadata (R18)
-- **MUST** be set in project properties (via the SDK later): `Product`, `Company=CheeseSolutions`, `Authors=CheeseSolutions contributors`, `Copyright`, `PackageLicenseExpression=GPL-3.0-or-later`, `RepositoryUrl`, `Description`.
+- **MUST** be set in project properties (`CheeseSolutions.Sdk` sets the suite values and derives `Product`, `Copyright` and `RepositoryUrl` from `CheeseAppName`): `Product`, `Company=CheeseSolutions`, `Authors=CheeseSolutions contributors`, `Copyright`, `PackageLicenseExpression=GPL-3.0-or-later`, `RepositoryUrl`, `Description`.
 - **MUST** be set in packaging: the desktop file and AppStream metainfo (name, summary, categories, license, URLs, screenshots, releases), the macOS Info.plist, Windows version info, and the winget, Flatpak and AUR manifests.
 - Maintainer contact in packages (nfpm, AUR, metainfo, winget): `Peter Lenkefi <lenkefi.peti@gmail.com>` for now (decided 2026-12-04). Swap it suite-wide via `cheese.json`/SDK if a role address is ever set up.
 

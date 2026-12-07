@@ -1,0 +1,4 @@
+<Project>
+  <!-- The suite package baseline, imported by path; apps import it from the SDK package. -->
+  <Import Project="src/CheeseSolutions.Sdk/Sdk/CheeseSolutions.Packages.props" />
+</Project>

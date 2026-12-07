@@ -1,0 +1,13 @@
+<Project>
+  <!-- The hub's own packages build with the suite settings they ship: the SDK's props, imported by path. -->
+  <Import Project="src/CheeseSolutions.Sdk/Sdk/Sdk.props" />
+  <PropertyGroup>
+    <!-- All hub packages share one version (ADR 0010). Releases pass -p:CheeseHubVersion=. -->
+    <CheeseHubVersion Condition="'$(CheeseHubVersion)' == ''">0.1.0</CheeseHubVersion>
+    <Version>$(CheeseHubVersion)</Version>
+    <Product>CheeseHub</Product>
+    <RepositoryUrl>https://github.com/CheeseSolutions/CheeseHub</RepositoryUrl>
+    <PackageProjectUrl>https://github.com/CheeseSolutions/CheeseHub</PackageProjectUrl>
+    <PackageOutputPath>$(MSBuildThisFileDirectory)artifacts/packages/</PackageOutputPath>
+  </PropertyGroup>
+</Project>

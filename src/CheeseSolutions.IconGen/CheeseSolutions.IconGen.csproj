@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Build-time tool shipped inside CheeseSolutions.Sdk (tools/icongen/): Sdk.targets runs it to turn an app's master
+       icon.svg into the .ico, .icns and .png, so those are never committed. Framework-dependent; it runs on the dotnet
+       that runs the build. -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <AssemblyName>CheeseSolutions.IconGen</AssemblyName>
+    <RootNamespace>CheeseSolutions.IconGen</RootNamespace>
+    <!-- Any newer runtime will do: the SDK that runs the build may be ahead of the one this was built with. -->
+    <RollForward>Major</RollForward>
+    <IsPackable>false</IsPackable>
+    <!-- Run as `dotnet CheeseSolutions.IconGen.dll`: no native launcher in the package. -->
+    <UseAppHost>false</UseAppHost>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="SkiaSharp" />
+    <PackageReference Include="SkiaSharp.NativeAssets.Linux" />
+  </ItemGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="CheeseSolutions.IconGen.Tests" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,3 @@
+<Project>
+  <Import Project="CheeseSolutions.Packages.props" Sdk="CheeseSolutions.Sdk" />
+</Project>

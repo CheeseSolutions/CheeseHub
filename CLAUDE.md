@@ -1,7 +1,7 @@
 # CheeseHub — guidance for AI sessions
 
 CheeseHub is the hub repo of the **CheeseSolutions** suite (GitHub org `CheeseSolutions`). It holds suite-wide
-standards, decisions, playbooks and (later) shared packages, the `cheese` build tool and the app template.
+standards, decisions, playbooks and shared packages (`CheeseSolutions.Sdk` in `src/`; later the `cheese` build tool and the app template).
 It is **not** an app.
 
 ## Read first

@@ -1,0 +1,7 @@
+<Project>
+  <!-- An app's Directory.Build.props: the SDK first, then the app's own settings. -->
+  <Import Project="Sdk.props" Sdk="CheeseSolutions.Sdk" />
+  <PropertyGroup>
+    <CheeseAppName>CheeseSmoke</CheeseAppName>
+  </PropertyGroup>
+</Project>

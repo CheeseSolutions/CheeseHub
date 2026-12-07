@@ -1,0 +1,36 @@
+<Project>
+  <!-- CheeseSolutions.Sdk targets. An app imports this in its Directory.Build.targets:
+         <Import Project="Sdk.targets" Sdk="CheeseSolutions.Sdk" /> -->
+
+  <!-- Metadata from the app's name (set CheeseAppName in Directory.Build.props). -->
+  <PropertyGroup Condition="'$(CheeseAppName)' != ''">
+    <!-- Microsoft.NET.Sdk has already defaulted Product to the assembly name: replace only that default. -->
+    <Product Condition="'$(Product)' == '' Or '$(Product)' == '$(AssemblyName)'">$(CheeseAppName)</Product>
+    <Copyright Condition="'$(Copyright)' == ''">Copyright © CheeseSolutions contributors</Copyright>
+    <RepositoryUrl Condition="'$(RepositoryUrl)' == ''">https://github.com/CheeseSolutions/$(CheeseAppName)</RepositoryUrl>
+  </PropertyGroup>
+
+  <!-- IconGen: CheeseAppIcon (the master icon.svg, or a PNG) becomes obj/<AssemblyName>.ico, .icns and .png (512 px) at
+       build time, so none of them is committed. The .ico is the ApplicationIcon unless the project sets one: Avalonia
+       embeds it as the default window icon and the compiler as the Windows exe icon. -->
+  <PropertyGroup Condition="'$(CheeseAppIcon)' != ''">
+    <CheeseIconDir Condition="'$(CheeseIconDir)' == ''">$([MSBuild]::NormalizeDirectory('$(MSBuildProjectDirectory)', '$(BaseIntermediateOutputPath)'))</CheeseIconDir>
+    <CheeseAppIco>$(CheeseIconDir)$(AssemblyName).ico</CheeseAppIco>
+    <CheeseAppIcns>$(CheeseIconDir)$(AssemblyName).icns</CheeseAppIcns>
+    <CheeseAppPng>$(CheeseIconDir)$(AssemblyName).png</CheeseAppPng>
+    <ApplicationIcon Condition="'$(ApplicationIcon)' == ''">$(CheeseAppIco)</ApplicationIcon>
+    <CheeseIconGenPath Condition="'$(CheeseIconGenPath)' == ''">$(MSBuildThisFileDirectory)../tools/icongen/CheeseSolutions.IconGen.dll</CheeseIconGenPath>
+    <!-- The SDK sets DOTNET_HOST_PATH to the dotnet that runs the build; PATH may not have one. -->
+    <CheeseDotnetHost>$(DOTNET_HOST_PATH)</CheeseDotnetHost>
+    <CheeseDotnetHost Condition="'$(CheeseDotnetHost)' == ''">dotnet</CheeseDotnetHost>
+  </PropertyGroup>
+
+  <Target Name="CheeseGenerateIcons" Condition="'$(CheeseAppIcon)' != ''" BeforeTargets="GenerateAvaloniaResources;CoreCompile"
+          Inputs="$(CheeseAppIcon);$(CheeseIconGenPath)" Outputs="$(CheeseAppIco);$(CheeseAppIcns);$(CheeseAppPng)">
+    <Error Condition="!Exists('$(CheeseAppIcon)')" Code="CHEESE0001" Text="CheeseAppIcon '$(CheeseAppIcon)' does not exist." />
+    <Exec Command="&quot;$(CheeseDotnetHost)&quot; &quot;$(CheeseIconGenPath)&quot; &quot;$(CheeseAppIcon)&quot; &quot;$(CheeseAppIco)&quot; &quot;$(CheeseAppIcns)&quot; &quot;$(CheeseAppPng)&quot;" />
+    <ItemGroup>
+      <FileWrites Include="$(CheeseAppIco);$(CheeseAppIcns);$(CheeseAppPng)" />
+    </ItemGroup>
+  </Target>
+</Project>

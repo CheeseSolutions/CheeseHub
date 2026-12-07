@@ -30,8 +30,8 @@ The build enforces as many rules as possible. This file is the source for the ma
 
 ## Enforcement
 - CI runs `dotnet format --verify-no-changes` and builds with warnings as errors.
-  - Some rules are only checked by `dotnet format`, not by the build: `this.` qualification (IDE0003) is one (checked 2026-12-06). The CI format check is therefore required, not optional. Apps set `EnforceCodeStyleInBuild` (later: the SDK).
-  - `AnalysisLevel latest-recommended` is not on in CheeseGit yet: it adds code-analysis findings (CA1707 for test names with underscores, ~100 others) that need code changes. Adopt it per app in its own PR, with CA1707 off for `tests/**`.
+  - Some rules are only checked by `dotnet format`, not by the build: `this.` qualification (IDE0003) is one (checked 2026-12-06). The CI format check is therefore required, not optional. `CheeseSolutions.Sdk` sets `EnforceCodeStyleInBuild` and the other build settings above ([guide](../guides/sdk.md)).
+  - `AnalysisLevel latest-recommended` is not on in CheeseGit yet: it adds code-analysis findings (CA1707 for test names with underscores, ~100 others) that need code changes. Adopt it per app in its own PR. CA1707 is off for `tests/**` in the managed `.editorconfig`. The SDK sets it, so an app not yet ready overrides it to `latest` after the SDK import, as a recorded exception.
   - `dotnet format` does not apply field renames (IDE1006). For a bulk rename use `tools/rename-private-fields` (Roslyn's `Renamer`), never search-and-replace.
 - New rules arrive as suggestions in one hub release and become warnings in the next, rolled out through the `global-op` playbook.
 - Suite-specific analyzers go in `CheeseSolutions.Analyzers` later.

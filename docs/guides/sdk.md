@@ -1,0 +1,85 @@
+# CheeseSolutions.Sdk
+
+The suite's MSBuild SDK ([ADR 0012](../adr/0012-sdk-package.md)). One NuGet package holds:
+- `Sdk/Sdk.props`: the build settings of [coding.md](../standards/coding.md) and the metadata of [naming-branding.md](../standards/naming-branding.md);
+- `Sdk/Sdk.targets`: metadata derived from `CheeseAppName`, and IconGen;
+- `Sdk/CheeseSolutions.Packages.props`: the package baseline (CPM);
+- `tools/icongen/`: IconGen, run by the build.
+
+Source: `src/CheeseSolutions.Sdk/` and `src/CheeseSolutions.IconGen/` in the hub.
+
+## Using it in an app (MUST once an app is on the SDK)
+`global.json` pins the version (Renovate bumps it):
+```json
+{
+  "sdk": { "version": "11.0.100", "rollForward": "latestFeature" },
+  "test": { "runner": "Microsoft.Testing.Platform" },
+  "msbuild-sdks": { "CheeseSolutions.Sdk": "0.1.0" }
+}
+```
+`Directory.Build.props`: the SDK first, then the app's own settings, which override it:
+```xml
+<Project>
+  <Import Project="Sdk.props" Sdk="CheeseSolutions.Sdk" />
+  <PropertyGroup>
+    <CheeseAppName>CheeseGit</CheeseAppName>
+  </PropertyGroup>
+</Project>
+```
+`Directory.Build.targets`:
+```xml
+<Project>
+  <Import Project="Sdk.targets" Sdk="CheeseSolutions.Sdk" />
+</Project>
+```
+`Directory.Packages.props`: the baseline, then the app's own packages:
+```xml
+<Project>
+  <Import Project="CheeseSolutions.Packages.props" Sdk="CheeseSolutions.Sdk" />
+  <ItemGroup>
+    <PackageVersion Include="TextMateSharp.Grammars" Version="2.0.4" />
+  </ItemGroup>
+</Project>
+```
+- A package in the baseline MUST NOT get its own `PackageVersion Include` (duplicate, NU1506). To deviate, use `PackageVersion Update="X" Version="…"` and write the reason next to it.
+- An override of an SDK setting after the import is an exception: give the reason in a comment and in `docs/apps/<app>.md` (later `cheese.json`).
+
+## What it sets
+| Property | Value |
+|---|---|
+| `TargetFramework` | `net11.0` |
+| `ImplicitUsings`, `Nullable` | `enable` |
+| `TreatWarningsAsErrors`, `EnforceCodeStyleInBuild` | `true` |
+| `AnalysisLevel` | `latest-recommended` |
+| `InvariantGlobalization` | `true` |
+| `DebugType` | `embedded` |
+| `ManagePackageVersionsCentrally` | `true` |
+| `Company`, `Authors`, `PackageLicenseExpression` | `CheeseSolutions`, `CheeseSolutions contributors`, `GPL-3.0-or-later` |
+| `Product`, `Copyright`, `RepositoryUrl` | from `CheeseAppName`, unless the project sets them |
+
+CA1707 (underscores in test names) is off for `tests/**` in the managed `.editorconfig`, not in the SDK.
+
+## IconGen
+Set `CheeseAppIcon` in the project that produces the app's executable:
+```xml
+<PropertyGroup>
+  <CheeseAppIcon>$(MSBuildThisFileDirectory)../../packaging/icon/icon.svg</CheeseAppIcon>
+</PropertyGroup>
+```
+Before `CoreCompile` (and Avalonia's resource step), the build writes `obj/<AssemblyName>.ico`, `.icns` and `.png` (512 px), and sets `ApplicationIcon` to the `.ico` unless the project sets one. The files are build outputs: do not commit them.
+- The source is the master `icon.svg` in the plain form of [icons-branding.md](../standards/icons-branding.md): a square `viewBox`, one `<style>` block of `.role { fill: #rrggbb; }` rules, and `<path d class>` elements. Anything else fails the build (`CHEESE0002`), so a master that strays from the standard is caught. A `.png` source also works (never upscaled), for apps without an SVG master yet.
+- IconGen runs on the `dotnet` that runs the build. The package carries Skia natives for linux-x64, linux-arm64, osx, win-x64 and win-arm64 build hosts.
+
+## Developing the SDK
+```sh
+dotnet build CheeseHub.slnx
+dotnet test --project tests/CheeseSolutions.IconGen.Tests
+dotnet pack src/CheeseSolutions.Sdk -c Release     # artifacts/packages/
+tools/sdk-smoke.sh                                 # builds tests/sdk-smoke against the package
+```
+The hub's own projects build with `Sdk.props`, `Sdk.targets` and the baseline, imported by path.
+
+To try an unpublished SDK in an app, add a `nuget.config` with the hub's `artifacts/packages` folder as a source and set the version in `global.json` (do not commit either). A package rebuilt under the **same version** is not picked up: NuGet keeps the cached copy (`~/.nuget/packages/cheesesolutions.sdk/<version>`) and the MSBuild build server keeps the imported files. Delete that folder, run `dotnet build-server shutdown`, then `dotnet restore --force`.
+
+## Releasing
+Hub packages share one version (`CheeseHubVersion` in the hub's `Directory.Build.props`). 🔐 Publishing to nuget.org needs the `CheeseSolutions.*` prefix reservation and the `NUGET_API_KEY` org secret; until then, apps cannot consume the SDK in CI.
