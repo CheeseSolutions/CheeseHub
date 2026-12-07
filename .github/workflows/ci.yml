@@ -1,10 +1,11 @@
-# Builds and tests the hub packages on all three OSes, then builds a small app against the packed SDK (tools/sdk-smoke.sh).
+# Builds and tests the hub packages on all three OSes, then builds a small app against the packed SDK and runs the packed
+# cheese tool on it (tools/sdk-smoke.sh). The tool embeds templates/, so template changes run CI too.
 name: ci
 
 on:
   push:
     branches: [main]
-    paths: ["src/**", "tests/**", "tools/sdk-smoke.sh", "templates/.editorconfig", ".editorconfig", "templates/.gitattributes", ".gitattributes", "*.slnx", "Directory.*", "global.json", ".github/workflows/ci.yml"]
+    paths: ["src/**", "tests/**", "tools/sdk-smoke.sh", "templates/**", ".editorconfig", ".gitattributes", "*.slnx", "Directory.*", "global.json", ".github/workflows/ci.yml"]
   pull_request:
   workflow_dispatch:
 
@@ -34,7 +35,9 @@ jobs:
           dotnet format CheeseHub.slnx --verify-no-changes --severity warn
       - run: dotnet build CheeseHub.slnx -c Release
       - run: dotnet test --project tests/CheeseSolutions.IconGen.Tests -c Release --no-build --minimum-expected-tests 17
+      - run: dotnet test --project tests/CheeseSolutions.Build.Tests -c Release --no-build --minimum-expected-tests 16
       - run: dotnet pack src/CheeseSolutions.Sdk -c Release
+      - run: dotnet pack src/CheeseSolutions.Build -c Release
       - name: SDK smoke test
         shell: bash
         run: tools/sdk-smoke.sh

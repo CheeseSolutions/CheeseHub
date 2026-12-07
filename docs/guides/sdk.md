@@ -42,7 +42,7 @@ Source: `src/CheeseSolutions.Sdk/` and `src/CheeseSolutions.IconGen/` in the hub
 </Project>
 ```
 - A package in the baseline MUST NOT get its own `PackageVersion Include` (duplicate, NU1506). To deviate, use `PackageVersion Update="X" Version="…"` and write the reason next to it.
-- An override of an SDK setting after the import is an exception: give the reason in a comment and in `docs/apps/<app>.md` (later `cheese.json`).
+- An override of an SDK setting after the import is an exception: give the reason in a comment and as an exception in `cheese.json` (`cheese doctor` reports it; [cheese-tool.md](cheese-tool.md)).
 
 ## What it sets
 | Property | Value |
@@ -75,14 +75,15 @@ Before `CoreCompile` (and Avalonia's resource step), the build writes `obj/<Asse
 dotnet build CheeseHub.slnx
 dotnet test --project tests/CheeseSolutions.IconGen.Tests
 dotnet pack src/CheeseSolutions.Sdk -c Release     # artifacts/packages/
-tools/sdk-smoke.sh                                 # builds tests/sdk-smoke against the package
+dotnet pack src/CheeseSolutions.Build -c Release   # the cheese tool (cheese-tool.md)
+tools/sdk-smoke.sh                                 # builds tests/sdk-smoke against the package, runs the packed tool
 ```
 The hub's own projects build with `Sdk.props`, `Sdk.targets` and the baseline, imported by path.
 
 To try an unpublished SDK in an app, add a `nuget.config` with the hub's `artifacts/packages` folder as a source and set the version in `global.json` (do not commit either). A package rebuilt under the **same version** is not picked up: NuGet keeps the cached copy (`~/.nuget/packages/cheesesolutions.sdk/<version>`) and the MSBuild build server keeps the imported files. Delete that folder, run `dotnet build-server shutdown`, then `dotnet restore --force`.
 
 ## Releasing
-Hub packages share one version. A `v<semver>` tag on `main` runs `.github/workflows/publish.yml`: build, test, pack with `-p:CheeseHubVersion=<tag version>`, smoke test, push to nuget.org. `CheeseHubVersion` in `Directory.Build.props` is only the default for local builds; raise it after a release.
+Hub packages (`CheeseSolutions.Sdk`, `CheeseSolutions.Build`) share one version. A `v<semver>` tag on `main` runs `.github/workflows/publish.yml`: build, test, pack both with `-p:CheeseHubVersion=<tag version>`, smoke test, push to nuget.org. `CheeseHubVersion` in `Directory.Build.props` is only the default for local builds; raise it after a release.
 
 Publishing uses nuget.org **trusted publishing** (no stored API key). Setup, done once:
 - nuget.org organization `CheeseSolutions`, with the publishing user as a member.

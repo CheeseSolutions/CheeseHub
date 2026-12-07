@@ -4,7 +4,7 @@ This is the master list of what a CheeseHub app is expected to do. Each row link
 
 **Levels**
 - **MUST** is required before an app's first stable release under the org.
-- **SHOULD** is expected. A deviation is a documented exception in `docs/apps/<app>.md`, and later in `cheese.json` `exceptions`.
+- **SHOULD** is expected. A deviation is a documented exception, with its reason, in the app's `cheese.json` `exceptions` when `cheese doctor` checks the rule ([ADR 0013](../adr/0013-cheese-doctor.md)), otherwise in `docs/apps/<app>.md`.
 - **MAY** is optional.
 
 Whether a rule applies is decided per app. Every exception needs a written reason.

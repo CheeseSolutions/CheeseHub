@@ -1,0 +1,33 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- The `cheese` dotnet tool (ADR 0003): pinned per app repo in dotnet-tools.json, run as `dotnet cheese <command>`.
+       Released in lockstep with CheeseSolutions.Sdk (CheeseHubVersion). First command: doctor (ADR 0013). -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <AssemblyName>cheese</AssemblyName>
+    <RootNamespace>CheeseSolutions.Build</RootNamespace>
+    <PackAsTool>true</PackAsTool>
+    <ToolCommandName>cheese</ToolCommandName>
+    <PackageId>CheeseSolutions.Build</PackageId>
+    <Description>The CheeseSolutions build tool: `dotnet cheese doctor` checks an app repo against the CheeseHub standards.</Description>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <!-- Any newer runtime will do: an app may pin a newer SDK than the one this was built with. -->
+    <RollForward>Major</RollForward>
+  </PropertyGroup>
+  <ItemGroup>
+    <None Include="README.md" Pack="true" PackagePath="/" />
+  </ItemGroup>
+  <!-- What doctor compares an app against comes from the hub itself, so it cannot drift: the managed files, the
+       community-file templates and the SDK's own settings. -->
+  <ItemGroup>
+    <EmbeddedResource Include="$(MSBuildThisFileDirectory)../../templates/.editorconfig" LogicalName="templates/.editorconfig" />
+    <EmbeddedResource Include="$(MSBuildThisFileDirectory)../../templates/.gitattributes" LogicalName="templates/.gitattributes" />
+    <EmbeddedResource Include="$(MSBuildThisFileDirectory)../../templates/.github/workflows/dco.yml" LogicalName="templates/.github/workflows/dco.yml" />
+    <EmbeddedResource Include="$(MSBuildThisFileDirectory)../../templates/CONTRIBUTING.md" LogicalName="templates/CONTRIBUTING.md" />
+    <EmbeddedResource Include="$(MSBuildThisFileDirectory)../../templates/SECURITY.md" LogicalName="templates/SECURITY.md" />
+    <EmbeddedResource Include="$(MSBuildThisFileDirectory)../../templates/CODE_OF_CONDUCT.md" LogicalName="templates/CODE_OF_CONDUCT.md" />
+    <EmbeddedResource Include="$(MSBuildThisFileDirectory)../CheeseSolutions.Sdk/Sdk/Sdk.props" LogicalName="sdk/Sdk.props" />
+  </ItemGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="CheeseSolutions.Build.Tests" />
+  </ItemGroup>
+</Project>

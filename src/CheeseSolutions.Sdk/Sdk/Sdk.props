@@ -3,7 +3,7 @@
        An app imports this first in its Directory.Build.props:
          <Import Project="Sdk.props" Sdk="CheeseSolutions.Sdk" />
        and pins the version in global.json (msbuild-sdks). Anything set after the import overrides these defaults;
-       a lasting override is an exception recorded in the app's docs/apps profile (later cheese.json). -->
+       a lasting override is an exception with its reason in the app's cheese.json (cheese doctor reports it). -->
   <PropertyGroup>
     <TargetFramework>net11.0</TargetFramework>
     <ImplicitUsings>enable</ImplicitUsings>

@@ -82,7 +82,7 @@ Then skip to step 5. **Fallback (template not available yet):** follow steps 1â€
 
 ## 5. Verify and register
 - `dotnet build -c Release`, `dotnet test`, `dotnet run --project src/<App>.App`.
-- `dotnet cheese doctor` is clean. **Fallback:** check the scaffold against `docs/standards/requirements.md`.
+- `dotnet cheese doctor --strict` passes (pin the tool in `dotnet-tools.json`). Also check the scaffold against `docs/standards/requirements.md` for what doctor can't see.
 - Add the app to the hub's `fleet.json`, `docs/apps/<app>.md` and `work/decisions.md` (name decision).
 - Ask the user before `gh repo create CheeseSolutions/<App> --public` and pushing.
 - Start the `design-icon` skill when the user is ready.

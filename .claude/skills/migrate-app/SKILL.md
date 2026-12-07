@@ -24,7 +24,7 @@ Record each decision in `work/decisions.md` with the date.
    - `dotnet build -c Release` with warnings as errors.
    - `dotnet test`.
    - For UI changes, use the app's snapshot or screenshot mode if it has one.
-   - `dotnet cheese doctor` once it exists. **Fallback:** re-check the areas the item touched against `docs/standards/*`.
+   - `cheese doctor` (`dotnet cheese doctor` in the app, or `dotnet run --project src/CheeseSolutions.Build -- doctor ../<App>` from the hub); a finding the item accepts goes in `cheese.json` with its reason. **Also:** re-check the areas the item touched against `docs/standards/*`.
 4. Add a changelog fragment for user-visible changes (`write-changelog-fragment` skill; fallback: write `changes/unreleased/<slug>.md` by hand).
 5. Commit (DCO `Signed-off-by:` trailer, plus any attribution lines the session requires). Push and open a PR with `gh pr create` **only after the user agrees**.
 6. Tick the item in `work/migrations/<app>.md` and note the PR URL.

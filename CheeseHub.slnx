@@ -1,9 +1,11 @@
 <Solution>
   <Folder Name="/src/">
+    <Project Path="src/CheeseSolutions.Build/CheeseSolutions.Build.csproj" />
     <Project Path="src/CheeseSolutions.IconGen/CheeseSolutions.IconGen.csproj" />
     <Project Path="src/CheeseSolutions.Sdk/CheeseSolutions.Sdk.csproj" />
   </Folder>
   <Folder Name="/tests/">
+    <Project Path="tests/CheeseSolutions.Build.Tests/CheeseSolutions.Build.Tests.csproj" />
     <Project Path="tests/CheeseSolutions.IconGen.Tests/CheeseSolutions.IconGen.Tests.csproj" />
   </Folder>
 </Solution>

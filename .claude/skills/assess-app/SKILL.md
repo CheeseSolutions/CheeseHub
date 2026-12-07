@@ -11,7 +11,7 @@ Output: `work/assessments/<app>.md` in the **hub** repo. Read-only on the app re
 1. Hub root = the repo containing `fleet.json` and `docs/standards/`. If you run from an app repo with the hub plugin, the hub is usually `../CheeseHub`; if it isn't there, ask the user for the path.
 2. App repo = `../<RepoName>` from `fleet.json` (`apps[].repo`), or the path the user gives you. For a new candidate that isn't listed in `fleet.json` yet, use the path the user gives you.
 3. Read `docs/standards/requirements.md` first. It is the list of areas and their MUST/SHOULD/MAY. Then read each topic file when you assess that area.
-4. If `dotnet cheese doctor` exists (`dotnet tool list` in the app shows `cheesesolutions.build`), run `dotnet cheese doctor --format md` and use its output as the starting point. **Fallback:** do the manual inspection below.
+4. Run `dotnet cheese doctor --format md` in the app (if `dotnet tool list` there shows `cheesesolutions.build`), otherwise from the hub: `dotnet run --project src/CheeseSolutions.Build -- doctor ../<App> --format md`, and use its output as the starting point. Doctor checks only what the files show; the inspection below covers the rest.
 
 ## 1. Inspect each area
 | Area | Look at | Grep / commands |

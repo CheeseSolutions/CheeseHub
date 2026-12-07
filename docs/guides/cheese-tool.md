@@ -1,0 +1,75 @@
+# The `cheese` tool
+
+`CheeseSolutions.Build` is the suite's dotnet tool (ADR 0003): `dotnet cheese <command>`. Its first command is `doctor`
+(ADR 0013). Source: `src/CheeseSolutions.Build`. It is released with `CheeseSolutions.Sdk` at the same version
+([sdk.md → Releasing](sdk.md#releasing)).
+
+## Using it in an app (SHOULD, R11)
+```sh
+dotnet new tool-manifest                                   # once: dotnet-tools.json
+dotnet tool install CheeseSolutions.Build --version <hub version>
+dotnet cheese doctor                                       # the current folder is the repo root
+dotnet cheese doctor --format md                           # Markdown, for an assessment or a PR
+dotnet cheese doctor --strict                              # exit 1 on any warning (CI after migration)
+```
+Before the tool is pinned in an app, run it from the hub against the app's sibling folder:
+`dotnet run --project src/CheeseSolutions.Build -- doctor ../<App>`.
+
+## doctor
+Doctor checks what the files show. Warn mode is the default: it exits 0 whatever it finds. With `--strict` it exits 1
+when a finding is not excepted. A usage error exits 2.
+
+| Check id | Req. | Finds |
+|---|---|---|
+| `sdk-version` | R4 | `global.json` pins a .NET SDK other than 11.0.x |
+| `sdk-pin` | R6 | `global.json` → `msbuild-sdks` has no `CheeseSolutions.Sdk` |
+| `sdk-import` | R6 | `Directory.Build.props` / `.targets` don't import `Sdk.props` / `Sdk.targets` from the SDK |
+| `package-baseline` | R6 | `Directory.Packages.props` doesn't import `CheeseSolutions.Packages.props` |
+| `app-name` | R18 | `Directory.Build.props` doesn't set `CheeseAppName` |
+| `tfm` | R4 | a project targets something other than `net11.0` or `net11.0-<platform>` |
+| `sdk-override:<Property>` | R24 | `Directory.Build.*` or a project sets a property the SDK's `Sdk.props` sets (the message names every file) |
+| `package-override:<Package>` | R6 | `Directory.Packages.props` moves a baseline package with `PackageVersion Update` |
+| `tests` | R14 | no test projects under `tests/` |
+| `test-runner` | R15 | `global.json` doesn't select `Microsoft.Testing.Platform` |
+| `test-framework` | R15 | a test project references xUnit v2, `Microsoft.NET.Test.Sdk`, the VSTest runner or coverlet |
+| `managed-file:<path>` | R24 | `.editorconfig`, `.gitattributes` or `.github/workflows/dco.yml` is missing or differs from the hub's `templates/` (line endings ignored) |
+| `community-file:<file>` | R29 | `CONTRIBUTING.md`, `SECURITY.md` or `CODE_OF_CONDUCT.md` is missing or differs from the template with `{{App}}` = `CheeseAppName` |
+| `license` | R3 | `LICENSE` is missing or not the GPL v3 text |
+| `app-icon` | R17 | no project sets `CheeseAppIcon` |
+| `readme` | R23 | no `README.md` |
+| `ai-docs` | R20 | no `CLAUDE.md` |
+| `changelog` | R26 | no `changes/` folder |
+| `layout` | R25 | no `src/` or no `.slnx` in the root |
+| `layout-root-scripts` | R25 | `*.sh` or `*.ps1` in the root (they go in `tools/`) |
+| `cheese-tool` | R11 | `dotnet-tools.json` doesn't pin `cheesesolutions.build` |
+| `cheese-json` | R25 | `cheese.json` can't be used (not JSON, an exception without a reason) |
+| `unused-exception:<id>` | R25 | `cheese.json` excepts something doctor no longer finds |
+
+The managed files, the templates and `Sdk.props` are embedded in the tool when it is built, so a tool version checks
+against the hub as it was at that version.
+
+### Exceptions (`cheese.json`)
+An accepted finding goes in `cheese.json` in the repo root, with its reason. Doctor lists it as excepted:
+```json
+{
+  "exceptions": {
+    "sdk-override:InvariantGlobalization": "Culture data is needed to sort names and titles in the library.",
+    "package-override:xunit.v3": "4.x: the tests don't use Avalonia.Headless.XUnit, which needs 3.2.2."
+  }
+}
+```
+- **MUST** give a reason that says why, not what.
+- **SHOULD** keep the comment at the override itself too (`Directory.Build.props`), so a reader of the build file sees it.
+- Remove an exception when its finding is fixed: doctor reports it as `unused-exception:<id>` otherwise.
+
+### Adding a check
+Add it to `src/CheeseSolutions.Build/Doctor/Checks.cs` with a stable id and its requirement row, add a test in
+`tests/CheeseSolutions.Build.Tests` (the `AppRepo` fixture is a repo that passes every check), and add a row above.
+A new check warns in every app that misses it, so say so in the release's notes.
+
+## Developing
+```sh
+dotnet test --project tests/CheeseSolutions.Build.Tests
+dotnet run --project src/CheeseSolutions.Build -- doctor ../CheeseFM
+dotnet pack src/CheeseSolutions.Build -c Release     # artifacts/packages/; tools/sdk-smoke.sh installs and runs it
+```

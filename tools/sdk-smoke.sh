@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 # Builds tests/sdk-smoke against the packed CheeseSolutions.Sdk (artifacts/packages), the way an app consumes it:
-# global.json msbuild-sdks + a package source. Checks the settings, the metadata and IconGen's outputs.
-# Usage: tools/sdk-smoke.sh   (after: dotnet pack src/CheeseSolutions.Sdk -c Release)
+# global.json msbuild-sdks + a package source. Checks the settings, the metadata and IconGen's outputs. Then installs
+# the packed cheese tool (CheeseSolutions.Build) from a tool manifest and runs doctor on the smoke app.
+# Usage: tools/sdk-smoke.sh   (after: dotnet pack src/CheeseSolutions.Sdk and src/CheeseSolutions.Build -c Release)
 set -euo pipefail
 root=$(cd "$(dirname "$0")/.." && pwd)
 packages="$root/artifacts/packages"
@@ -52,3 +53,14 @@ if dotnet build -c Release -nologo -v q --disable-build-servers -p:SmokeWarning=
 fi
 grep -q "error CS0219" build.log || { cat build.log >&2; echo "FAIL: the build failed, but not on CS0219" >&2; exit 1; }
 echo "OK: CheeseSolutions.Sdk $version"
+
+echo "== cheese tool $version"
+dotnet new tool-manifest > /dev/null
+dotnet tool install CheeseSolutions.Build --version "$version" > /dev/null
+actual=$(dotnet cheese --version | tr -d '\r')
+[ "$actual" = "$version" ] || { echo "FAIL: cheese --version printed '$actual', expected '$version'" >&2; exit 1; }
+# The smoke app is no full app (no tests/, no community files): doctor warns, exits 0, and 1 with --strict.
+dotnet cheese doctor . > doctor.log || { cat doctor.log >&2; echo "FAIL: doctor failed in warn mode" >&2; exit 1; }
+grep -q "warning tests \[R14\]" doctor.log || { cat doctor.log >&2; echo "FAIL: doctor missed the absent tests/" >&2; exit 1; }
+if dotnet cheese doctor . --strict > /dev/null; then echo "FAIL: doctor --strict passed with warnings" >&2; exit 1; fi
+echo "OK: cheese $version"

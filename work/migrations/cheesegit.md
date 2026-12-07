@@ -43,7 +43,7 @@ Assessment: [../assessments/cheesegit.md](../assessments/cheesegit.md). 🔐 = n
   - PR https://github.com/CheeseSolutions/CheeseGit/pull/23 (merged 2026-12-06): `.editorconfig` + generated formatting (234 fields renamed, `this.` removed, whitespace and braces; one hand edit).
   - PR https://github.com/CheeseSolutions/CheeseGit/pull/24 (merged 2026-12-06): `EnforceCodeStyleInBuild`, CI `dotnet format --verify-no-changes` (Linux, in the `test` job), naming enforced in the build.
 - [ ] `AnalysisLevel latest-recommended` (coding.md MUST): ~100 code-analysis findings to fix; its own PR. CA1707 for `tests/**` is off in the managed `.editorconfig` (hub, 2026-12-07). Once on the SDK, this PR removes the `AnalysisLevel latest` override.
-- [ ] Add `cheese doctor` (warn) to CI
+- [ ] Add `cheese doctor` (warn) to CI. First run (2026-12-07, from the hub): 5 warnings. `sdk-override:AnalysisLevel` (the open item above); `sdk-override:InvariantGlobalization` in `src/CheeseGit.Cli/CheeseGit.Cli.csproj` (new: check why, then remove it or except it); `managed-file:.gitattributes` and `community-file:CONTRIBUTING.md` (the template gained the style note) → roll out; `cheese-tool` → pin once released
 - [x] Icon SVG master (`packaging/icon/icon.svg`, `Assets/icon.png` rendered from it): signed off 2026-12-06, merged as PR https://github.com/CheeseSolutions/CheeseGit/pull/22.
 - [ ] Side spike: TUnit port of Core.Tests, results written to `CheeseHub/work/spikes/tunit.md`
 

@@ -1,6 +1,6 @@
 # Roadmap
 
-Current phase: **P2 (SDK & conventions)**: CheeseGit steps 1–6 done (CheeseGit builds on `CheeseSolutions.Sdk` 0.1.0); next is `cheese doctor` (step 7), then CheeseFM and CheeseCAD. P1 is done for CheeseGit, CheeseFM and CheeseCAD (RiffRind on hold). Per-app checklists are in `work/migrations/`, and open decisions are in `work/decisions.md`.
+Current phase: **P2 (SDK & conventions)**: the hub steps 1–7 are done (`CheeseSolutions.Sdk` 0.1.0 published; `cheese doctor` built, not released). CheeseGit, CheeseFM and CheeseCAD are on .NET 11, the SDK and the suite code style; what is left per app is in the doctor items of `work/migrations/<app>.md`. P1 is done for CheeseGit, CheeseFM and CheeseCAD (RiffRind on hold). Per-app checklists are in `work/migrations/`, and open decisions are in `work/decisions.md`.
 
 | Phase | Goal | Exit criteria |
 |---|---|---|
@@ -30,7 +30,7 @@ CheeseGit pilots; one item = one branch = one PR; each push/PR/merge in an app r
    rendering the master SVG) with hub CI and a smoke test. CheeseGit verified against it locally (throwaway clone).
    **Published 2026-12-07:** `v0.1.0` on nuget.org via trusted publishing (`publish.yml`); verified by building CheeseGit
    from nuget.org alone. CheeseGit on the SDK: PR #25, merged 2026-12-07.
-7. **Next:** `cheese doctor` (warn). Then CheeseFM and CheeseCAD.
+7. ✅ (hub, 2026-12-07; ADR 0013, `docs/guides/cheese-tool.md`) `cheese doctor` (warn) in the `cheese` tool, `CheeseSolutions.Build`. **Not released yet:** it ships with the next hub release (`v0.2.0`, with the SDK).
 
 **RiffRind is on hold** (see `work/decisions.md`). Nothing happens in that repo until the user resumes it.
 
@@ -40,7 +40,8 @@ CheeseGit pilots; one item = one branch = one PR; each push/PR/merge in an app r
 - **CheeseGit is on the SDK** (PR #25, merged by the user 2026-12-07).
 - **CheeseFM P2 done** (2026-12-07; merges with the user's permission per PR): flaky tests #11, #12; xUnit v3 on MTP #13; .NET 11 + `CheeseSolutions.Sdk` #14 (Android on CoreCLR without ReadyToRun: 40.0 of 50 MB, cold start about 0.4 s slower than Mono AOT); suite `.editorconfig` + formatting #15 and its `.git-blame-ignore-revs` #16. Left: `cheese doctor` (hub step 7), threading the xUnit1051 cancellation token, and the managed `.gitattributes` (see `work/migrations/cheesefm.md`).
 - **Managed `.gitattributes`:** `templates/.gitattributes` added 2026-12-07 (LF everywhere); CheeseGit and CheeseFM carry the same rule as their own copy until the next managed-file roll-out.
-- **In progress: CheeseCAD P2** (2026-12-07, the user chose it): .NET 11 + SDK merged (PR #8). The managed `.editorconfig` + `.gitattributes` + formatting PR #9 and its blame-ignore #10 merged. The 21 code-analysis findings are PR #11, green, waiting for the user's review and merge permission. After that CheeseCAD's P2 is done except `cheese doctor` and the `TestResults/` stray. After that: `cheese doctor` (hub step 7) or the CheeseGit follow-ups below.
+- **CheeseCAD P2 done** (2026-12-07): .NET 11 + SDK #8; managed `.editorconfig` + `.gitattributes` + formatting #9 (and a vcpkg cache `restore-keys` fix: LF checkouts changed the cache key); blame-ignore #10; `latest-recommended` #11. All three apps are now on .NET 11, the SDK and the suite code style.
+- **`cheese doctor` built** (hub, 2026-12-07, not released): first runs on the apps are in each `work/migrations/<app>.md`. Next: release `v0.2.0` (SDK + tool; needs the user's go-ahead), then per app: pin the tool, record exceptions in `cheese.json`, roll out the managed files (`.gitattributes`, `CONTRIBUTING.md`), add doctor to CI.
 - **Alternatives the user may pick instead** (CheeseGit follow-ups, each its own PR): `AnalysisLevel latest-recommended` (~100 CA findings, CA1707 off for `tests/**`); thread `TestContext.Current.CancellationToken` through Core.Tests and drop the xUnit1051 suppression; a test release to check updates (from 0.8.2, and a net10 build → net11).
 - **Home PC:** .NET SDK 11.0.100 and 10.0.404 in `~/.dotnet`. All three apps build cleanly with them. The next session is likely on the **work PC**: see the setup notes below.
 - **Done:**
