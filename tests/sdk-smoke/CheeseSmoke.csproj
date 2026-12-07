@@ -5,6 +5,11 @@
     <AssemblyName>cheesesmoke</AssemblyName>
     <CheeseAppIcon>icon.svg</CheeseAppIcon>
   </PropertyGroup>
+  <!-- An app that updates itself, as vpk pack expects on Windows (it checks that VelopackApp runs); the version comes
+       from the suite baseline. -->
+  <ItemGroup>
+    <PackageReference Include="Velopack" />
+  </ItemGroup>
   <!-- The script builds once more with this on, to prove a warning fails the build. -->
   <ItemGroup Condition="'$(SmokeWarning)' != 'true'">
     <Compile Remove="Warning.cs" />

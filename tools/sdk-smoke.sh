@@ -35,6 +35,9 @@ cat > "$work/nuget.config" <<XML
 XML
 # A fresh package cache: a rebuilt package keeps its version, and a cached copy would hide the change.
 export NUGET_PACKAGES="$(native "$work/.packages")"
+# The CLI caches where a local tool version lives (<DOTNET_CLI_HOME>/.dotnet/toolResolverCache); a shared cache would
+# still point at an earlier run's deleted package folder for the same version.
+export DOTNET_CLI_HOME="$(native "$work")"
 # A build server would keep an older copy of the SDK files of the same version.
 export MSBUILDDISABLENODEREUSE=1 DOTNET_CLI_USE_MSBUILD_SERVER=0
 
@@ -85,7 +88,9 @@ for f in "${expected[@]}"; do
 done
 if [ "$os" = linux ]; then
     ls "$releases"/*.rpm > /dev/null || { echo "FAIL: no .rpm" >&2; exit 1; }
-    tar tzf "$releases/cheesesmoke-1.0.0-linux-$arch.tar.gz" | grep -q "^cheesesmoke-1.0.0/share/metainfo/" || { echo "FAIL: the tarball has no metainfo" >&2; exit 1; }
+    # The listing first: grep -q stops early, and tar would then fail on SIGPIPE under pipefail.
+    listing=$(tar tzf "$releases/cheesesmoke-1.0.0-linux-$arch.tar.gz")
+    grep -q "^cheesesmoke-1.0.0/share/metainfo/" <<< "$listing" || { echo "FAIL: the tarball has no metainfo" >&2; exit 1; }
 fi
 dotnet cheese manifests --version 1.0.0 --allow-missing "$releases" > /dev/null
 grep -q "^pkgver=1.0.0$" "$releases/manifests/aur/PKGBUILD" || { echo "FAIL: cheese manifests did not fill PKGBUILD" >&2; exit 1; }

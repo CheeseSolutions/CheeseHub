@@ -1,5 +1,8 @@
 using System.Reflection;
 
+// Velopack's startup hook, as in every app that updates itself: vpk pack checks for it.
+Velopack.VelopackApp.Build().Run();
+
 // Prints the metadata the SDK set: tools/sdk-smoke.sh compares it.
 // UTF-8 on every OS: the copyright has a ©.
 Console.OutputEncoding = System.Text.Encoding.UTF8;
