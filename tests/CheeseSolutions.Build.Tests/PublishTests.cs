@@ -1,6 +1,4 @@
-using CheeseSolutions.Build.Changes;
 using CheeseSolutions.Build.Doctor;
-using CheeseSolutions.Build.Publish;
 
 namespace CheeseSolutions.Build.Tests;
 
@@ -39,6 +37,7 @@ public sealed class CheeseJsonTests : IDisposable
     [InlineData("""{ "sizeBudgetMB": { "linux-x64": 0 } }""", "positive number")]
     [InlineData("""{ "app": "src/App" }""", "\"app\" must be an object")]
     [InlineData("""{ "app": { "project": "" } }""", "app.project")]
+    [InlineData("""{ "app": { "linuxName": "CheeseGit" } }""", "lower-case package name")]
     [InlineData("""{ "distroProperties": { "X": [1] } }""", "not a single value")]
     [InlineData("""{ "exceptions": { "tests": " " } }""", "needs a written reason")]
     public void Unusable_fields_are_reported(string json, string message)
@@ -61,16 +60,20 @@ public sealed class CheeseJsonTests : IDisposable
 public sealed class PublishCommandTests : IDisposable
 {
     private readonly AppRepo _repo = new();
-    private readonly List<IReadOnlyList<string>> _calls = [];
+    private readonly FakeRunner _runner;
     private readonly StringWriter _output = new();
     private readonly StringWriter _error = new();
 
-    public PublishCommandTests() => _repo.Write("cheese.json", """
-        { "app": { "project": "src/CheeseTest" },
-          "rids": ["linux-x64", "win-x64"],
-          "sizeBudgetMB": { "linux-x64": 1 },
-          "distroProperties": { "CheeseTestUpdater": "false" } }
-        """);
+    public PublishCommandTests()
+    {
+        _runner = new(_repo.Root);
+        _repo.Write("cheese.json", """
+            { "app": { "project": "src/CheeseTest" },
+              "rids": ["linux-x64", "win-x64"],
+              "sizeBudgetMB": { "linux-x64": 1 },
+              "distroProperties": { "CheeseTestUpdater": "false" } }
+            """);
+    }
 
     public void Dispose()
     {
@@ -79,16 +82,11 @@ public sealed class PublishCommandTests : IDisposable
         _repo.Dispose();
     }
 
-    // A fake dotnet publish: writes `bytes` into the -o folder.
-    private int Publish(long bytes, params string[] args) =>
-        new PublishCommand(_repo.Root, _output, _error, a =>
-        {
-            _calls.Add(a);
-            var folder = a[a.ToList().IndexOf("-o") + 1];
-            Directory.CreateDirectory(folder);
-            File.WriteAllBytes(Path.Combine(folder, "app"), new byte[bytes]);
-            return 0;
-        }).Run(args);
+    private int Publish(long bytes, params string[] args)
+    {
+        _runner.PublishBytes = bytes;
+        return Cli.Run(["publish", .. args], new(_repo.Root, _output, _error, _runner, TimeProvider.System));
+    }
 
     [Fact]
     public void Publishes_the_app_project_and_checks_the_budget()
@@ -96,7 +94,7 @@ public sealed class PublishCommandTests : IDisposable
         Assert.Equal(0, Publish(900_000, "-r", "linux-x64", "--version", "v1.2.3"));
 
         var folder = Path.Combine(_repo.Root, "artifacts", "publish", "linux-x64");
-        Assert.Equal(["publish", "src/CheeseTest", "-c", "Release", "-r", "linux-x64", "-o", folder, "--nologo", "-p:Version=1.2.3"], _calls.Single());
+        Assert.Equal(["publish", "src/CheeseTest", "-c", "Release", "-r", "linux-x64", "-o", folder, "--nologo", "-p:Version=1.2.3"], _runner.Calls.Single().Args);
         Assert.Contains("linux-x64: 0.9 MB of 1 MB", _output.ToString(), StringComparison.Ordinal);
     }
 
@@ -112,7 +110,7 @@ public sealed class PublishCommandTests : IDisposable
     [Fact]
     public void A_rid_without_a_budget_is_measured_only()
     {
-        Assert.Equal(0, Publish(5_000_000, "-r", "win-x64"));
+        Assert.Equal(0, Publish(5_000_000, "--runtime", "win-x64"));
 
         Assert.Contains("win-x64: 5.0 MB (no budget yet", _output.ToString(), StringComparison.Ordinal);
     }
@@ -122,8 +120,9 @@ public sealed class PublishCommandTests : IDisposable
     {
         Assert.Equal(0, Publish(10, "-r", "linux-x64", "--distro"));
 
-        Assert.Equal("-p:CheeseTestUpdater=false", _calls.Single()[^1]);
-        Assert.EndsWith(Path.Combine("publish", "linux-x64-distro"), _calls.Single()[7], StringComparison.Ordinal);
+        var args = _runner.Calls.Single().Args;
+        Assert.Equal("-p:CheeseTestUpdater=false", args[^1]);
+        Assert.EndsWith(Path.Combine("publish", "linux-x64-distro"), FakeRunner.Value(args, "-o"), StringComparison.Ordinal);
     }
 
     [Fact]
@@ -135,7 +134,7 @@ public sealed class PublishCommandTests : IDisposable
         _repo.Write("out/leftover", "x");
         Assert.Equal(1, Publish(10, "-r", "linux-x64", "-o", "out"));
         Assert.Contains("not empty", _error.ToString(), StringComparison.Ordinal);
-        Assert.Single(_calls);
+        Assert.Single(_runner.Calls);
     }
 
     [Theory]
@@ -146,7 +145,7 @@ public sealed class PublishCommandTests : IDisposable
     public void Bad_arguments_publish_nothing(int exit, params string[] args)
     {
         Assert.Equal(exit, Publish(10, args));
-        Assert.Empty(_calls);
+        Assert.Empty(_runner.Calls);
     }
 
     [Fact]
@@ -161,9 +160,9 @@ public sealed class PublishCommandTests : IDisposable
     [Fact]
     public void A_failed_publish_fails_before_measuring()
     {
-        var exit = new PublishCommand(_repo.Root, _output, _error, _ => 3).Run(["-r", "linux-x64"]);
+        _runner.Fail = ("dotnet", "publish", 3);
 
-        Assert.Equal(1, exit);
+        Assert.Equal(1, Publish(10, "-r", "linux-x64"));
         Assert.Contains("exit code 3", _error.ToString(), StringComparison.Ordinal);
     }
 }

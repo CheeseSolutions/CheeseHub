@@ -1,0 +1,12 @@
+# cheese package runs nfpm in the distro folder with NFPM_ARCH and VERSION set.
+name: cheesesmoke
+arch: ${NFPM_ARCH}
+platform: linux
+version: ${VERSION}
+maintainer: CheeseSolutions <noreply@cheesesolutions.invalid>
+description: The CheeseHub smoke test.
+license: GPL-3.0-or-later
+contents:
+  - src: ./lib
+    dst: /usr/lib/cheesesmoke
+    type: tree

@@ -263,7 +263,7 @@ public sealed class ChangesCommandTests : IDisposable
         Assert.Equal("---\ntype: fixed\nbreaking: true\n---\nFix the crash on start, when offline.\n", _repo.Read("changes/unreleased/fix-the-crash-on-start-when.md"));
 
         Assert.Equal(1, _repo.Cheese("changes", "add", "--type", "fixed", "--summary", "Fix the crash on start, when offline."));
-        Assert.Equal(1, _repo.Cheese("changes", "add", "--type", "bugfix", "--summary", "x"));
+        Assert.Equal(2, _repo.Cheese("changes", "add", "--type", "bugfix", "--summary", "x"));
         Assert.Equal(2, _repo.Cheese("changes", "add", "--summary", "x"));
     }
 

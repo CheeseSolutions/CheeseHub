@@ -15,7 +15,7 @@
 | macOS | Velopack `.pkg`, `.dmg`, portable zip; Homebrew cask (SHOULD) | in-app |
 | Linux | AppImage (in-app updates), `.tar.gz`, `.deb`, `.rpm` (nfpm); Flatpak manifest; AUR `-bin` PKGBUILD | AppImage in-app; others notice only |
 
-All of these are produced by `cheese package` (today: per-repo `package.sh` / `package.ps1` + `packaging/fill.sh`).
+All of these are produced by `cheese package`, and the manifests by `cheese manifests` (`docs/guides/cheese-tool.md`). Apps that have not switched still use their own `tools/package.*` and `packaging/fill.sh`.
 
 ## Channels (SHOULD, see `docs/guides/linux-distribution.md`)
 1. GitHub Releases (always).

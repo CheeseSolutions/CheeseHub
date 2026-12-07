@@ -51,3 +51,14 @@ dotnet cheese publish -r <rid> [--version <x.y.z>] [-o <dir>] [--distro]
 
 Publishes `cheese.json`'s `app.project` for a RID and checks the folder against its size budget (`sizeBudgetMB`, in MB).
 `--distro` adds `distroProperties`, for builds that a package manager updates.
+
+## package and manifests
+
+```sh
+dotnet cheese package -r <rid> --version <x.y.z> [--notes <file>] [--previous <dir>] [-o <dir>]
+dotnet cheese manifests --version <x.y.z> [--allow-missing] <dir>
+```
+
+`package` builds every format of a RID on its own OS: Velopack (AppImage, Setup.exe, .pkg, portable zip, .nupkg), the
+Linux distro tarball with `.deb`/`.rpm`, and the macOS `.dmg`. `manifests` fills `packaging/**/*.in` (Flatpak, AUR,
+winget) with the version and the release files' checksums. `dotnet cheese --help` lists every command.

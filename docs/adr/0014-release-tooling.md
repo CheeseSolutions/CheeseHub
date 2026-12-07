@@ -11,7 +11,9 @@ shared workflows, so the P3 steps build against one design.
 ## Decision
 
 ### Commands
-All run from the repo root and work the same locally and in CI.
+All run from the repo root and work the same locally and in CI. The command line is parsed by System.CommandLine
+(user, 2026-12-07: the tool keeps growing subcommands and options); `cheese --help` and `cheese <command> --help` list
+everything. Exit codes for every command: 0 done, 1 a problem in the repo or a failed step, 2 a usage error.
 
 | Command | Does |
 |---|---|
@@ -21,9 +23,9 @@ All run from the repo root and work the same locally and in CI.
 | `cheese changes release [--version <v>]` | Works out the version, prepends its `CHANGELOG.md` section, deletes the fragments and prints the version |
 | `cheese changes notes [<v>]` | Prints a version's `CHANGELOG.md` section: the GitHub release body and the vpk release notes |
 | `cheese version [--nightly]` | Prints the next version (`X.Y.Z`, or `X.Y.Z-nightly.YYYYMMDD[.N]`) |
-| `cheese publish -r <rid> [--version <v>]` | `dotnet publish` of the app project for a RID, then the size budget check |
+| `cheese publish -r <rid> [--version <v>] [--distro]` | `dotnet publish` of the app project for a RID, then the size budget check |
 | `cheese package -r <rid> --version <v> [--notes <f>] [--previous <dir>]` | Publishes and builds every format the RID's OS has (`packaging-distribution.md`): vpk with a delta against `--previous`, the Linux distro tarball, `.deb`/`.rpm` (nfpm, or its container), the macOS `.dmg`. Runs on the RID's OS |
-| `cheese manifests --version <v> <dir>` | Fills `packaging/**/*.in` (Flatpak, AUR, winget, later Homebrew) with the version and the checksums of the files in `<dir>` |
+| `cheese manifests --version <v> <dir>` | Fills `packaging/**/*.in` (Flatpak, AUR, winget, later Homebrew) with `@VERSION@`, `@DATE@` and `@SHA256_<OS>_<ARCH>@`, the checksums of the files in `<dir>` (distro tarballs, `Setup.exe`, `.dmg`). A token left over is an error |
 | `cheese nightly` | Exits early when `main` has not changed since the last nightly; prunes nightlies to the newest 14 |
 | `cheese sync` / `cheese readme` | Write the managed files that doctor checks; generate or check the README's standard sections (designed in their own P3 step) |
 
@@ -36,7 +38,9 @@ Signing keeps going through vpk's own environment variables (`VPK_SIGN_*`), so n
   Velopack channel `<rid>-nightly`. Stable: tag `vX.Y.Z`, channel `<rid>`.
 
 ### `cheese.json`
-Identity comes from MSBuild (`CheeseAppName`, `CheeseAppIcon`); `cheese` reads it with `dotnet msbuild -getProperty`.
+Identity comes from MSBuild: `CheeseAppName` (title, default package id), `AssemblyName` (the executable), `Authors`
+(Velopack's authors; the SDK's default is `CheeseSolutions contributors`) and the icons the SDK renders from
+`CheeseAppIcon`. `cheese` reads them with `dotnet msbuild -getProperty`.
 Everything else for packaging is in `cheese.json`, next to `exceptions` (ADR 0013):
 
 ```json
@@ -44,7 +48,7 @@ Everything else for packaging is in `cheese.json`, next to `exceptions` (ADR 001
   "app": {
     "project": "src/CheeseGit.App",
     "id": "io.github.CheeseSolutions.CheeseGit",
-    "authors": "Peter Lenkefi",
+    "packId": "CheeseGit",
     "linuxName": "cheesegit",
     "categories": "Development"
   },
@@ -54,11 +58,14 @@ Everything else for packaging is in `cheese.json`, next to `exceptions` (ADR 001
   "exceptions": {}
 }
 ```
-- Defaults follow the standards: all six RIDs; Velopack `packId` = `CheeseAppName`; desktop files in
-  `packaging/linux/<id>.*`; `nfpm.yaml` in `packaging/linux/`.
+- Defaults follow the standards: all six RIDs; Velopack `packId` = `CheeseAppName`; `linuxName` = `CheeseAppName` in
+  lower case. `id` is required for Linux and macOS (desktop file, metainfo, icon names, bundle id).
+- Files by convention: `packaging/linux/<id>.desktop` and `<id>.metainfo.xml` (its `<!-- @RELEASES@ -->` becomes
+  the release entry), `packaging/linux/nfpm.yaml` (optional: `.deb`/`.rpm`), `LICENSE`, optional
+  `THIRD-PARTY-NOTICES.md`, and `packaging/**/*.in` for `manifests`.
 - A RID without a budget is measured and reported, not checked.
 - `distroProperties` are the MSBuild properties for builds that the system's package manager updates (distro tarball, `.deb`, `.rpm`, AUR, Flatpak). Until P4's `CheeseSolutions.Updater`, each app names its own switch.
-- Doctor learns the new fields (a missing `app` section is a finding once the tool supports packaging).
+- Doctor validates the fields (`cheese-json`). A check that an app packages through `cheese` (an `app` section) comes with the app switch-over (P3 step 6), so it does not fail the `--strict` CI of apps that have not switched.
 
 ### Reusable workflows
 - The hub holds `app-ci.yml`, `app-nightly.yml` and `app-release.yml`. Each calls `dotnet cheese …` from the app's pinned

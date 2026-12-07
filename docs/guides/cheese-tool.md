@@ -1,7 +1,9 @@
 # The `cheese` tool
 
 `CheeseSolutions.Build` is the suite's dotnet tool (ADR 0003): `dotnet cheese <command>`. Commands: `doctor`
-(ADR 0013), `changes`, `version` and `publish` (ADR 0014; from 0.3.0). Source: `src/CheeseSolutions.Build`. It is released with `CheeseSolutions.Sdk` at the same version
+(ADR 0013), `changes`, `version`, `publish`, `package` and `manifests` (ADR 0014; from 0.3.0). `dotnet cheese --help` and
+`dotnet cheese <command> --help` list every option. Exit codes: 0 done, 1 a problem in the repo or a failed step, 2 a
+usage error. Source: `src/CheeseSolutions.Build`. It is released with `CheeseSolutions.Sdk` at the same version
 ([sdk.md → Releasing](sdk.md#releasing)).
 
 ## Using it in an app (SHOULD, R11)
@@ -112,13 +114,54 @@ The `cheese.json` fields it reads (ADR 0014; `package` will add more):
   list is an error.
 - Set a budget once a RID has been measured, with about 10% headroom.
 
+## package and manifests (from 0.3.0)
+```sh
+dotnet cheese package -r linux-x64 --version 1.2.3 [--notes notes.md] [--previous prev/] [-o dir]
+dotnet cheese manifests --version 1.2.3 [--allow-missing] artifacts/package/linux-x64/releases
+```
+`package` builds every format of one RID on that RID's OS into `artifacts/package/<rid>/releases/`
+(packaging-distribution.md):
+
+| OS | What it runs | Release files |
+|---|---|---|
+| all | `publish` + size budget, then `dotnet vpk pack` (channel `<rid>`, or `<rid>-nightly` for a nightly version; a delta against `--previous`) | `<packId>-<version>-<channel>-full.nupkg` (+ delta), `releases.<channel>.json` |
+| Linux | a second publish with `distroProperties`; nfpm, or `docker.io/goreleaser/nfpm` through podman/docker | `<packId>-<channel>.AppImage`, `<linuxName>-<version>-linux-<arch>.tar.gz`, `.deb`, `.rpm` |
+| macOS | `ditto`, `hdiutil`; `codesign` and `notarytool` when `VPK_SIGN_APP_IDENTITY` / `VPK_NOTARY_PROFILE` are set | `.pkg`, `<packId>-<channel>-Portable.zip`, `<packId>-<version>-<rid>.dmg` |
+| Windows | — | `<packId>-<channel>-Setup.exe`, `<packId>-<channel>-Portable.zip` |
+
+- Needs: `vpk` in the app's `dotnet-tools.json`; Linux: `mksquashfs` (AppImage) and nfpm or podman/docker for
+  `.deb`/`.rpm` (skipped with a warning locally, an error when `CI=true`); Windows: the MSVC linker for AOT.
+- Signing goes through vpk's own variables (`VPK_SIGN_*`); no secret passes through `cheese`.
+- Velopack's authors come from MSBuild `Authors` (the SDK sets `CheeseSolutions contributors`).
+
+`manifests` fills every `packaging/**/*.in` into `<dir>/manifests/<path without .in>`. Tokens: `@VERSION@`, `@DATE@`
+(UTC), `@SHA256_LINUX_X64@`/`_ARM64@` (distro tarballs), `@SHA256_WIN_X64@`/`_ARM64@` (`Setup.exe`, upper case for
+winget), `@SHA256_OSX_ARM64@`/`_X64@` (`.dmg`). A token left over (a missing file or an unknown token) is an error;
+`--allow-missing` makes it a warning, for a local build of one OS.
+
+### All `cheese.json` fields
+| Field | Used by | Default |
+|---|---|---|
+| `exceptions` | doctor | none |
+| `app.project` | publish, package, manifests | required |
+| `app.id` | package (Linux, macOS) | required there |
+| `app.packId` | package, manifests | `CheeseAppName` |
+| `app.linuxName` | package, manifests | `CheeseAppName` in lower case |
+| `app.categories` | package (AppImage) | none |
+| `rids` | publish, package | the six standard RIDs |
+| `sizeBudgetMB` | publish, package | none (measured only) |
+| `distroProperties` | publish `--distro`, package (Linux) | none |
+
 ## Developing
 ```sh
 dotnet test --project tests/CheeseSolutions.Build.Tests
 dotnet run --project src/CheeseSolutions.Build -- doctor ../CheeseFM
-dotnet pack src/CheeseSolutions.Build -c Release     # artifacts/packages/; tools/sdk-smoke.sh installs and runs it
+dotnet pack src/CheeseSolutions.Build -c Release     # artifacts/packages/; tools/sdk-smoke.sh installs it, runs doctor
+                                                     # and packages the smoke app for this machine's RID
 ```
-To try a locally packed tool, install it with a separate package cache (`NUGET_PACKAGES=<empty folder>`), as
+The command line is in `src/CheeseSolutions.Build/Cli.cs` (System.CommandLine); each command's logic is in its own
+class, and external programs go through `IProcessRunner`, which the tests replace (`FakeRunner`). To try a locally
+packed tool, install it with a separate package cache (`NUGET_PACKAGES=<empty folder>`), as
 `tools/sdk-smoke.sh` does. A local build installed into `~/.nuget/packages` under a version that is later released
 keeps running instead of the published one: delete `~/.nuget/packages/cheesesolutions.build/<version>` if that
 happened (it did with 0.2.0).

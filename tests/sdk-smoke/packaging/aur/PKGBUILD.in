@@ -1,0 +1,2 @@
+pkgver=@VERSION@
+sha256sums_x86_64=('@SHA256_LINUX_X64@')

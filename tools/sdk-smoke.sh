@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 # Builds tests/sdk-smoke against the packed CheeseSolutions.Sdk (artifacts/packages), the way an app consumes it:
 # global.json msbuild-sdks + a package source. Checks the settings, the metadata and IconGen's outputs. Then installs
-# the packed cheese tool (CheeseSolutions.Build) from a tool manifest and runs doctor on the smoke app.
+# the packed cheese tool (CheeseSolutions.Build) from a tool manifest, runs doctor on the smoke app, and packages it for
+# this machine's RID (cheese package: Velopack, plus the distro tarball, .deb and .rpm on Linux, the .dmg on macOS).
 # Usage: tools/sdk-smoke.sh   (after: dotnet pack src/CheeseSolutions.Sdk and src/CheeseSolutions.Build -c Release)
 set -euo pipefail
 root=$(cd "$(dirname "$0")/.." && pwd)
@@ -64,3 +65,28 @@ dotnet cheese doctor . > doctor.log || { cat doctor.log >&2; echo "FAIL: doctor 
 grep -q "warning tests \[R14\]" doctor.log || { cat doctor.log >&2; echo "FAIL: doctor missed the absent tests/" >&2; exit 1; }
 if dotnet cheese doctor . --strict > /dev/null; then echo "FAIL: doctor --strict passed with warnings" >&2; exit 1; fi
 echo "OK: cheese $version"
+
+echo "== cheese package"
+case "$(uname -s)" in Linux) os=linux ;; Darwin) os=osx ;; *) os=win ;; esac
+case "$(uname -m)" in arm64|aarch64) arch=arm64 ;; *) arch=x64 ;; esac
+rid=$os-$arch
+cp "$root/LICENSE" LICENSE
+dotnet tool install vpk --version 1.2.161 > /dev/null
+dotnet cheese package -r "$rid" --version 1.0.0 > package.log 2>&1 || { cat package.log >&2; echo "FAIL: cheese package -r $rid" >&2; exit 1; }
+releases="artifacts/package/$rid/releases"
+expected=("CheeseSmoke-1.0.0-$rid-full.nupkg")
+case "$os" in
+    linux) expected+=("CheeseSmoke-$rid.AppImage" "cheesesmoke-1.0.0-linux-$arch.tar.gz" "cheesesmoke_1.0.0_$( [ "$arch" = x64 ] && echo amd64 || echo arm64 ).deb") ;;
+    osx) expected+=("CheeseSmoke-$rid-Portable.zip" "CheeseSmoke-1.0.0-$rid.dmg") ;;
+    win) expected+=("CheeseSmoke-$rid-Setup.exe" "CheeseSmoke-$rid-Portable.zip") ;;
+esac
+for f in "${expected[@]}"; do
+    [ -s "$releases/$f" ] || { cat package.log >&2; ls -la "$releases" >&2; echo "FAIL: cheese package wrote no $f" >&2; exit 1; }
+done
+if [ "$os" = linux ]; then
+    ls "$releases"/*.rpm > /dev/null || { echo "FAIL: no .rpm" >&2; exit 1; }
+    tar tzf "$releases/cheesesmoke-1.0.0-linux-$arch.tar.gz" | grep -q "^cheesesmoke-1.0.0/share/metainfo/" || { echo "FAIL: the tarball has no metainfo" >&2; exit 1; }
+fi
+dotnet cheese manifests --version 1.0.0 --allow-missing "$releases" > /dev/null
+grep -q "^pkgver=1.0.0$" "$releases/manifests/aur/PKGBUILD" || { echo "FAIL: cheese manifests did not fill PKGBUILD" >&2; exit 1; }
+echo "OK: cheese package $rid (${expected[*]})"

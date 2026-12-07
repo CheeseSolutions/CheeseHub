@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=CheeseSmoke
+Comment=The CheeseHub smoke test
+Exec=cheesesmoke
+Icon=io.github.CheeseSolutions.CheeseSmoke
+Terminal=true
+Categories=Development;

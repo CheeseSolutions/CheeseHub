@@ -1,4 +1,8 @@
 <Project>
   <!-- The suite package baseline, imported by path; apps import it from the SDK package. -->
   <Import Project="src/CheeseSolutions.Sdk/Sdk/CheeseSolutions.Packages.props" />
+  <!-- The hub's own packages, not part of the baseline: the cheese tool's command line. -->
+  <ItemGroup>
+    <PackageVersion Include="System.CommandLine" Version="3.0.0" />
+  </ItemGroup>
 </Project>

@@ -9,6 +9,10 @@ namespace CheeseSolutions.Build;
 /// <list type="bullet">
 /// <item><c>exceptions</c>: doctor check id → the written reason a finding is accepted.</item>
 /// <item><c>app.project</c>: the app project that <c>publish</c> and <c>package</c> build.</item>
+/// <item><c>app.id</c>: the app id (desktop file, metainfo, icon names, macOS bundle id).</item>
+/// <item><c>app.packId</c>: the Velopack package id, every install's update identity (default: CheeseAppName).</item>
+/// <item><c>app.linuxName</c>: the Linux package and command name (default: CheeseAppName in lower case).</item>
+/// <item><c>app.categories</c>: the AppImage's desktop categories, e.g. <c>Development</c>.</item>
 /// <item><c>rids</c>: the RIDs the app ships (default: all six of packaging-distribution.md).</item>
 /// <item><c>sizeBudgetMB</c>: RID → the most the publish folder may weigh, in MB (10^6 bytes).</item>
 /// <item><c>distroProperties</c>: MSBuild properties for builds that a package manager updates.</item>
@@ -24,6 +28,14 @@ internal sealed class CheeseJson
     public IReadOnlyDictionary<string, string> Exceptions { get; private init; } = new Dictionary<string, string>();
 
     public string? AppProject { get; private init; }
+
+    public string? AppId { get; private init; }
+
+    public string? PackId { get; private init; }
+
+    public string? LinuxName { get; private init; }
+
+    public string? Categories { get; private init; }
 
     public IReadOnlyList<string> Rids { get; private init; } = DefaultRids;
 
@@ -70,14 +82,17 @@ internal sealed class CheeseJson
             }
         }
 
-        string? project = null;
-        if (root["app"] is { } app)
+        var app = root["app"] switch
         {
-            if (app is not JsonObject appObject)
-            {
-                throw new FormatException("\"app\" must be an object.");
-            }
-            project = appObject["project"] is { } p ? String(p, "\"app.project\" must be a path") : null;
+            null => [],
+            JsonObject o => o,
+            _ => throw new FormatException("\"app\" must be an object."),
+        };
+        string? AppString(string key) => app[key] is { } n ? String(n, $"\"app.{key}\" must be a non-empty string") : null;
+        var linuxName = AppString("linuxName");
+        if (linuxName is not null && !linuxName.All(c => char.IsAsciiLetterLower(c) || char.IsAsciiDigit(c) || c is '-' or '.' or '+'))
+        {
+            throw new FormatException("\"app.linuxName\" must be a lower-case package name.");
         }
 
         var rids = DefaultRids;
@@ -110,7 +125,11 @@ internal sealed class CheeseJson
         return new CheeseJson
         {
             Exceptions = exceptions,
-            AppProject = project,
+            AppProject = AppString("project"),
+            AppId = AppString("id"),
+            PackId = AppString("packId"),
+            LinuxName = linuxName,
+            Categories = AppString("categories"),
             Rids = rids,
             SizeBudgetMB = budgets,
             DistroProperties = Strings(root["distroProperties"], "\"distroProperties\" must map MSBuild properties to values"),

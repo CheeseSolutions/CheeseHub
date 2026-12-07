@@ -1,5 +1,3 @@
-using CheeseSolutions.Build.Changes;
-
 namespace CheeseSolutions.Build.Tests;
 
 /// <summary>A throwaway git repo with one commit, for the changes and version commands; the clock is 2026-12-07.</summary>
@@ -48,7 +46,7 @@ internal sealed class GitRepo : IDisposable
     {
         using var output = new StringWriter();
         using var error = new StringWriter();
-        var exit = new ChangesCommand(Root, output, error, new FixedClock()).Run(args);
+        var exit = Cli.Run(args, new(Root, output, error, new FakeRunner(Root), new FixedClock()));
         Output = output.ToString().Replace("\r\n", "\n", StringComparison.Ordinal);
         Error = error.ToString();
         return exit;

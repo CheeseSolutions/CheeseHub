@@ -1,6 +1,6 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <!-- The `cheese` dotnet tool (ADR 0003): pinned per app repo in dotnet-tools.json, run as `dotnet cheese <command>`.
-       Released in lockstep with CheeseSolutions.Sdk (CheeseHubVersion). Commands: doctor (ADR 0013), changes, version and publish (ADR 0014). -->
+       Released in lockstep with CheeseSolutions.Sdk (CheeseHubVersion). Commands: doctor (ADR 0013), changes, version, publish, package and manifests (ADR 0014). -->
   <PropertyGroup>
     <OutputType>Exe</OutputType>
     <AssemblyName>cheese</AssemblyName>
@@ -8,13 +8,16 @@
     <PackAsTool>true</PackAsTool>
     <ToolCommandName>cheese</ToolCommandName>
     <PackageId>CheeseSolutions.Build</PackageId>
-    <Description>The CheeseSolutions build tool: `dotnet cheese doctor` checks an app repo against the CheeseHub standards; `changes` and `version` turn changelog fragments into versions and release notes; `publish` builds a RID within its size budget.</Description>
+    <Description>The CheeseSolutions build tool: `dotnet cheese doctor` checks an app repo against the CheeseHub standards; `changes` and `version` turn changelog fragments into versions and release notes; `publish` and `package` build and package a RID; `manifests` fills the distribution manifests.</Description>
     <PackageReadmeFile>README.md</PackageReadmeFile>
     <!-- Any newer runtime will do: an app may pin a newer SDK than the one this was built with. -->
     <RollForward>Major</RollForward>
   </PropertyGroup>
   <ItemGroup>
     <None Include="README.md" Pack="true" PackagePath="/" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="System.CommandLine" />
   </ItemGroup>
   <!-- What doctor compares an app against comes from the hub itself, so it cannot drift: the managed files, the
        community-file templates and the SDK's own settings. -->

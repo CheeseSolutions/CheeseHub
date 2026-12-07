@@ -1,0 +1,188 @@
+using System.CommandLine;
+using System.Globalization;
+using CheeseSolutions.Build.Changes;
+using CheeseSolutions.Build.Doctor;
+using CheeseSolutions.Build.Package;
+using CheeseSolutions.Build.Publish;
+
+namespace CheeseSolutions.Build;
+
+/// <summary>Where a command runs and what it talks to; tests give their own.</summary>
+internal sealed record CliContext(
+    string Root,
+    TextWriter Output,
+    TextWriter Error,
+    IProcessRunner Runner,
+    TimeProvider Clock,
+    string? HostOs = null,
+    Func<string, string?>? Environment = null);
+
+/// <summary>
+/// The <c>cheese</c> command line (System.CommandLine). Exit codes for every command: 0 done, 1 a problem in the repo
+/// or a failed step (on stderr), 2 a usage error. Commands other than doctor run in the repo root.
+/// </summary>
+internal static class Cli
+{
+    public static int Run(string[] args, CliContext context)
+    {
+        var result = Build(context).Parse(args);
+        if (result.Errors.Count > 0)
+        {
+            foreach (var e in result.Errors)
+            {
+                context.Error.WriteLine(e.Message);
+            }
+            context.Error.WriteLine("See cheese --help, or cheese <command> --help.");
+            return 2;
+        }
+        return result.Invoke(new InvocationConfiguration { Output = context.Output, Error = context.Error });
+    }
+
+    private static RootCommand Build(CliContext c)
+    {
+        var root = new RootCommand("The CheeseSolutions build tool (CheeseHub docs/guides/cheese-tool.md).");
+        // --version is handled in Program.cs (the informational version without the commit); the subcommands' own
+        // --version options are release versions.
+        root.Options.Remove(root.Options.OfType<VersionOption>().Single());
+        root.Subcommands.Add(Doctor(c));
+        root.Subcommands.Add(Changes(c));
+        root.Subcommands.Add(NextVersion(c));
+        root.Subcommands.Add(Publish(c));
+        root.Subcommands.Add(Package(c));
+        root.Subcommands.Add(Manifests(c));
+        return root;
+    }
+
+    private static Command Doctor(CliContext c)
+    {
+        var repo = new Argument<string?>("repo") { Description = "The app repo (default: the current folder).", Arity = ArgumentArity.ZeroOrOne };
+        var format = new Option<string>("--format") { Description = "text or md (Markdown, for an assessment or a PR).", DefaultValueFactory = _ => "text" };
+        format.AcceptOnlyFromAmong("text", "md");
+        var strict = new Option<bool>("--strict") { Description = "Exit 1 when a finding is not excepted in cheese.json (app CI)." };
+        var command = new Command("doctor", "Checks an app repo against the CheeseHub standards. Warn mode: exits 0 whatever it finds.") { repo, format, strict };
+        command.SetAction(r =>
+        {
+            var path = Path.GetFullPath(r.GetValue(repo) ?? c.Root, c.Root);
+            if (!File.Exists(Path.Combine(path, "global.json")) && !Directory.Exists(Path.Combine(path, ".git")))
+            {
+                c.Error.WriteLine($"cheese doctor: {path} is not a repo root (no global.json or .git).");
+                return 2;
+            }
+            var report = Report.For(new Repo(path));
+            c.Output.Write(r.GetValue(format) == "md" ? report.ToMarkdown() : report.ToText());
+            return r.GetValue(strict) && report.Warnings.Count > 0 ? 1 : 0;
+        });
+        return command;
+    }
+
+    private static Command Changes(CliContext c)
+    {
+        var changes = new Command("changes", "Changelog fragments in changes/unreleased/ (versioning-changelog.md).");
+        ChangesCommand Make() => new(c.Root, c.Output, c.Clock);
+
+        var type = new Option<string>("--type") { Description = "What kind of change.", Required = true };
+        type.AcceptOnlyFromAmong(Fragment.Types);
+        var summary = new Option<string>("--summary") { Description = "The entry users read: one sentence.", Required = true };
+        var slug = new Option<string?>("--slug") { Description = "The file name (default: from the summary)." };
+        var breaking = new Option<bool>("--breaking") { Description = "A breaking change (major; minor before 1.0)." };
+        var add = new Command("add", "Writes a fragment and prints its path.") { type, summary, slug, breaking };
+        add.SetAction(r => Handle(c, "changes add", () => Make().Add(r.GetValue(type)!, r.GetValue(summary)!, r.GetValue(slug), r.GetValue(breaking))));
+        changes.Subcommands.Add(add);
+
+        var baseRef = new Option<string>("--base") { Description = "The commit the PR starts from, e.g. origin/main.", Required = true, HelpName = "ref" };
+        var skip = new Option<bool>("--skip") { Description = "The PR has the no-changelog label: only check that fragments parse." };
+        var check = new Command("check", "Fails when src/ changed since --base and no fragment was added (CI).") { baseRef, skip };
+        check.SetAction(r => Handle(c, "changes check", () => Make().Check(r.GetValue(baseRef)!, r.GetValue(skip))));
+        changes.Subcommands.Add(check);
+
+        var preview = new Command("preview", "Prints the pending notes.");
+        preview.SetAction(_ => Handle(c, "changes preview", () => Make().Preview()));
+        changes.Subcommands.Add(preview);
+
+        var version = new Option<string?>("--version") { Description = "Overrides the computed version; must be above the latest release.", HelpName = "x.y.z" };
+        var date = new Option<string?>("--date") { Description = "The release date (default: today, UTC).", HelpName = "yyyy-mm-dd" };
+        var release = new Command("release", "Prepends the next version's section to CHANGELOG.md, deletes the fragments and prints the version.") { version, date };
+        release.SetAction(r => Handle(c, "changes release", () =>
+        {
+            DateOnly? day = null;
+            if (r.GetValue(date) is { } d)
+            {
+                day = DateOnly.TryParseExact(d, "yyyy-MM-dd", CultureInfo.InvariantCulture, DateTimeStyles.None, out var parsed)
+                    ? parsed
+                    : throw new CommandException($"--date '{d}' is not yyyy-mm-dd.");
+            }
+            Make().Release(r.GetValue(version), day);
+        }));
+        changes.Subcommands.Add(release);
+
+        var of = new Argument<string?>("version") { Description = "The version (default: the newest).", Arity = ArgumentArity.ZeroOrOne };
+        var notes = new Command("notes", "Prints a version's CHANGELOG.md section: the release notes.") { of };
+        notes.SetAction(r => Handle(c, "changes notes", () => Make().Notes(r.GetValue(of))));
+        changes.Subcommands.Add(notes);
+        return changes;
+    }
+
+    private static Command NextVersion(CliContext c)
+    {
+        var nightly = new Option<bool>("--nightly") { Description = "X.Y.Z-nightly.YYYYMMDD[.N] instead." };
+        var command = new Command("version", "Prints the next stable version: the latest vX.Y.Z tag bumped by the fragments.") { nightly };
+        command.SetAction(r => Handle(c, "version", () => new ChangesCommand(c.Root, c.Output, c.Clock).Version(r.GetValue(nightly))));
+        return command;
+    }
+
+    private static Command Publish(CliContext c)
+    {
+        var rid = Rid();
+        var version = new Option<string?>("--version") { Description = "The app version (-p:Version).", HelpName = "x.y.z" };
+        var output = Output("artifacts/publish/<rid>/");
+        var distro = new Option<bool>("--distro") { Description = "Add cheese.json's distroProperties (builds a package manager updates); default folder <rid>-distro." };
+        var command = new Command("publish", "dotnet publish of cheese.json's app.project for a RID, then its size budget (sizeBudgetMB).") { rid, version, output, distro };
+        command.SetAction(r => Handle(c, "publish", () =>
+            new PublishCommand(c.Root, c.Output, c.Runner).Publish(r.GetValue(rid)!, r.GetValue(version), r.GetValue(output), r.GetValue(distro))));
+        return command;
+    }
+
+    private static Command Package(CliContext c)
+    {
+        var rid = Rid();
+        var version = new Option<string>("--version") { Description = "The release version.", Required = true, HelpName = "x.y.z" };
+        var notes = new Option<string?>("--notes") { Description = "The release notes (Markdown), shown as What's new.", HelpName = "file" };
+        var previous = new Option<string?>("--previous") { Description = "The channel's last release (vpk download github), for a delta.", HelpName = "dir" };
+        var output = Output("artifacts/package/<rid>/");
+        var command = new Command("package", "Builds every format of a RID on its own OS into <output>/releases/ (packaging-distribution.md).") { rid, version, notes, previous, output };
+        command.SetAction(r => Handle(c, "package", () =>
+            new PackageCommand(c.Root, c.Output, c.Runner, c.HostOs, c.Environment)
+                .Package(r.GetValue(rid)!, r.GetValue(version)!, r.GetValue(notes), r.GetValue(previous), r.GetValue(output))));
+        return command;
+    }
+
+    private static Command Manifests(CliContext c)
+    {
+        var dir = new Argument<string>("dir") { Description = "The folder with every RID's release files." };
+        var version = new Option<string>("--version") { Description = "The release version.", Required = true, HelpName = "x.y.z" };
+        var allowMissing = new Option<bool>("--allow-missing") { Description = "Leave a checksum whose file is missing (a local build of one OS)." };
+        var command = new Command("manifests", "Fills packaging/**/*.in with the version and checksums into <dir>/manifests/.") { dir, version, allowMissing };
+        command.SetAction(r => Handle(c, "manifests", () =>
+            new ManifestsCommand(c.Root, c.Output, c.Runner, c.Clock).Fill(r.GetValue(version)!, r.GetValue(dir)!, r.GetValue(allowMissing))));
+        return command;
+    }
+
+    private static Option<string> Rid() => new("--runtime", "-r") { Description = "The RID, one of cheese.json's rids.", Required = true, HelpName = "rid" };
+
+    private static Option<string?> Output(string folder) =>
+        new("--output", "-o") { Description = $"The folder (default: {folder}, emptied first); must be new or empty.", HelpName = "dir" };
+
+    private static int Handle(CliContext c, string name, Action action)
+    {
+        try
+        {
+            action();
+            return 0;
+        }
+        catch (CommandException e)
+        {
+            c.Error.WriteLine($"cheese {name}: {e.Message}");
+            return 1;
+        }
+    }
+}

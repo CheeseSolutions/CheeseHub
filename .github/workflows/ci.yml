@@ -35,9 +35,13 @@ jobs:
           dotnet format CheeseHub.slnx --verify-no-changes --severity warn
       - run: dotnet build CheeseHub.slnx -c Release
       - run: dotnet test --project tests/CheeseSolutions.IconGen.Tests -c Release --no-build --minimum-expected-tests 17
-      - run: dotnet test --project tests/CheeseSolutions.Build.Tests -c Release --no-build --minimum-expected-tests 16
+      - run: dotnet test --project tests/CheeseSolutions.Build.Tests -c Release --no-build --minimum-expected-tests 90
       - run: dotnet pack src/CheeseSolutions.Sdk -c Release
       - run: dotnet pack src/CheeseSolutions.Build -c Release
+      # Velopack's AppImage needs mksquashfs; nfpm runs in its container (docker/podman are on the runner).
+      - name: Linux packaging tools
+        if: runner.os == 'Linux'
+        run: sudo apt-get update && sudo apt-get install -y squashfs-tools
       - name: SDK smoke test
         shell: bash
         run: tools/sdk-smoke.sh
