@@ -33,7 +33,7 @@ CheeseCAD). Add more as they need it (P6: `homebrew-tap`, `packages`). The hub d
 
 Workflows get a token that lasts an hour:
 ```yaml
-- uses: actions/create-github-app-token@v2
+- uses: actions/create-github-app-token@v3
   id: app
   with:
     app-id: ${{ vars.RELEASE_APP_ID }}

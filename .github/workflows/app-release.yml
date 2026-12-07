@@ -60,10 +60,10 @@ jobs:
       version: ${{ steps.plan.outputs.version }}
       prune: ${{ steps.plan.outputs.prune }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           fetch-depth: 0 # tags and history: versions and notes
-      - uses: actions/setup-dotnet@v4
+      - uses: actions/setup-dotnet@v6
         with:
           global-json-file: global.json
       - run: dotnet tool restore
@@ -100,7 +100,7 @@ jobs:
           fi
           echo "mode=$mode" >> "$GITHUB_OUTPUT"
           echo "### $mode ${VERSION:-}" >> "$GITHUB_STEP_SUMMARY"
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: steps.plan.outputs.mode == 'nightly' || steps.plan.outputs.mode == 'release' || steps.plan.outputs.mode == 'dry-run'
         with:
           name: notes
@@ -113,16 +113,16 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
-      - uses: actions/create-github-app-token@v2
+      - uses: actions/create-github-app-token@v3
         id: app
         with:
           app-id: ${{ vars.RELEASE_APP_ID }}
           private-key: ${{ secrets.RELEASE_APP_PRIVATE_KEY }}
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           fetch-depth: 0
           token: ${{ steps.app.outputs.token }}
-      - uses: actions/setup-dotnet@v4
+      - uses: actions/setup-dotnet@v6
         with:
           global-json-file: global.json
       - run: dotnet tool restore
@@ -168,11 +168,11 @@ jobs:
       CHANNEL: ${{ needs.plan.outputs.mode == 'nightly' && format('{0}-nightly', matrix.rid) || matrix.rid }}
       HAS_MACOS_CERT: ${{ secrets.MACOS_CERTIFICATE_P12 != '' }}
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-dotnet@v4
+      - uses: actions/checkout@v7
+      - uses: actions/setup-dotnet@v6
         with:
           global-json-file: global.json
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v8
         with:
           name: notes
           path: ${{ runner.temp }}
@@ -228,7 +228,7 @@ jobs:
             [ -e "$f" ] || continue
             case "$f" in *"-$VERSION-"*) ;; *) rm "$f" ;; esac
           done
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: release-${{ matrix.rid }}
           path: ${{ runner.temp }}/package/releases/
@@ -246,17 +246,17 @@ jobs:
       VERSION: ${{ needs.plan.outputs.version }}
       GH_TOKEN: ${{ github.token }}
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-dotnet@v4
+      - uses: actions/checkout@v7
+      - uses: actions/setup-dotnet@v6
         with:
           global-json-file: global.json
       - run: dotnet tool restore
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v8
         with:
           pattern: release-*
           path: release
           merge-multiple: true
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v8
         with:
           name: notes
           path: ${{ runner.temp }}
@@ -267,7 +267,7 @@ jobs:
           mv release/manifests manifests
       - name: Dry run (nothing is released)
         if: env.MODE == 'dry-run'
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: dry-run-v${{ needs.plan.outputs.version }}
           path: |
@@ -284,7 +284,7 @@ jobs:
           if [ "$MODE" = nightly ]; then flags+=(--prerelease --title "$NAME $VERSION (nightly)"); else flags+=(--title "$NAME $VERSION"); fi
           gh release create "v$VERSION" release/* --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --notes-file "$NOTES" "${flags[@]}"
           echo "Released [v$VERSION](https://github.com/$GITHUB_REPOSITORY/releases/tag/v$VERSION)." >> "$GITHUB_STEP_SUMMARY"
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: env.MODE == 'release'
         with:
           name: manifests-v${{ needs.plan.outputs.version }}
