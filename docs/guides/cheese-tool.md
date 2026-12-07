@@ -73,3 +73,7 @@ dotnet test --project tests/CheeseSolutions.Build.Tests
 dotnet run --project src/CheeseSolutions.Build -- doctor ../CheeseFM
 dotnet pack src/CheeseSolutions.Build -c Release     # artifacts/packages/; tools/sdk-smoke.sh installs and runs it
 ```
+To try a locally packed tool, install it with a separate package cache (`NUGET_PACKAGES=<empty folder>`), as
+`tools/sdk-smoke.sh` does. A local build installed into `~/.nuget/packages` under a version that is later released
+keeps running instead of the published one: delete `~/.nuget/packages/cheesesolutions.build/<version>` if that
+happened (it did with 0.2.0).
