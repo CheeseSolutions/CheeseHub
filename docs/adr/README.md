@@ -18,3 +18,4 @@ App-specific decisions go in the app repo's own `docs/adr/`.
 | 0011 | [DCO sign-off checked by our own workflow](0011-dco-check.md) | Accepted |
 | 0012 | [CheeseSolutions.Sdk: one MSBuild SDK package](0012-sdk-package.md) | Accepted |
 | 0013 | [`cheese doctor` and exceptions in `cheese.json`](0013-cheese-doctor.md) | Accepted |
+| 0014 | [Release tooling: `cheese` commands, `cheese.json` and reusable workflows](0014-release-tooling.md) | Proposed |

@@ -4,6 +4,7 @@ Never act on an open decision; ask the user. Once one is decided, move it to **D
 
 | # | Decision | Options / recommendation | Blocks |
 |---|---|---|---|
+| D23 | How the release commit (`CHANGELOG.md`, deleted fragments) reaches protected `main` | **A (recommended): release PR**: `release.yml` opens "Release vX.Y.Z"; merging it tags, builds and releases. B: direct push through a GitHub App that bypasses protection. Details: ADR 0014 | P3 step 5 (`app-release.yml`) |
 
 ### On hold: RiffRind (formerly FretBuzz)
 **Postponed by the user (2026-12-04)** until they are at their main work PC. Do not touch the RiffRind repo or its items until the user resumes.
@@ -54,3 +55,4 @@ Never act on an open decision; ask the user. Once one is decided, move it to **D
 | 2026-12-07 | `cheese doctor --strict` in app CI as soon as an app is clean, not only after its whole migration (user: "I'd rather do B, bump for all, if clean then merge"). CheeseGit, CheeseFM and CheeseCAD switched | ADR 0013, docs/guides/cheese-tool.md |
 | 2026-12-07 | P3: no legacy release rules for CheeseGit (user: "We are past the Tauri app era"). The only version rule, suite-wide, is that a new release is above the latest existing release. The 0.6.2 floor and the `latest.json` carry-forward go away; the old Tauri app's update check then fails silently | ADR 0014 (to write) |
 | 2026-12-07 | P3: nightly opt-in comes as a small CheeseGit PR in P3 (a nightly install stays on its `<rid>-nightly` channel), not with the P4 `CheeseSolutions.Updater` | ADR 0014 (to write), work/migrations/cheesegit.md |
+| 2026-12-07 | P3: apps reference the hub's reusable workflows by the **hub release tag** (`@vX.Y.Z`), in lockstep with the SDK and the tool, not a moving `@v1` (user: "Go with C I'd say, cleanest") | ADR 0014, docs/standards/ci.md |

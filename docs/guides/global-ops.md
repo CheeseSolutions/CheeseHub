@@ -10,7 +10,7 @@ Everything shared reaches an app as a **pinned version**, and an app changes onl
 | MSBuild SDK `CheeseSolutions.Sdk` (props/targets, package baseline, IconGen; [guide](sdk.md)) | `global.json` → `msbuild-sdks` | Renovate PR |
 | `cheese` build tool | `dotnet-tools.json` | Renovate PR |
 | Runtime libraries (`CheeseSolutions.Theme`, `.Updater`, …) | `Directory.Packages.props` (CPM) | Renovate PR |
-| Reusable workflows | `uses: CheeseSolutions/CheeseHub/.github/workflows/app-ci.yml@v1` | Renovate PR (major tag moves) |
+| Reusable workflows | `uses: CheeseSolutions/CheeseHub/.github/workflows/app-ci.yml@v0.3.0` | Renovate PR, together with the SDK and tool pins (ADR 0014) |
 | Managed files (`.editorconfig`, `.gitattributes`, workflow wrappers, CONTRIBUTING, SECURITY) | file contents with a `managed by CheeseHub vX` marker | `dotnet cheese sync` (in the SDK bump PR) |
 | .NET SDK | `global.json` `sdk.version` | global op |
 

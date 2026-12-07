@@ -1,6 +1,6 @@
 # Roadmap
 
-Current phase: **P2 done, P3 next** (2026-12-07). P2: the hub steps 1–7 are done (hub `v0.2.0` published: `CheeseSolutions.Sdk` and the `cheese` tool with `doctor`). CheeseGit, CheeseFM and CheeseCAD are on .NET 11, the SDK and the suite code style; what is left per app is in the doctor items of `work/migrations/<app>.md`. P1 is done for CheeseGit, CheeseFM and CheeseCAD (RiffRind on hold). Per-app checklists are in `work/migrations/`, and open decisions are in `work/decisions.md`.
+Current phase: **P3 in progress** (2026-12-07). P2: the hub steps 1–7 are done (hub `v0.2.0` published: `CheeseSolutions.Sdk` and the `cheese` tool with `doctor`). CheeseGit, CheeseFM and CheeseCAD are on .NET 11, the SDK and the suite code style; what is left per app is in the doctor items of `work/migrations/<app>.md`. P1 is done for CheeseGit, CheeseFM and CheeseCAD (RiffRind on hold). Per-app checklists are in `work/migrations/`, and open decisions are in `work/decisions.md`.
 
 | Phase | Goal | Exit criteria |
 |---|---|---|
@@ -32,6 +32,19 @@ CheeseGit pilots; one item = one branch = one PR; each push/PR/merge in an app r
    from nuget.org alone. CheeseGit on the SDK: PR #25, merged 2026-12-07.
 7. ✅ (hub, 2026-12-07; ADR 0013, `docs/guides/cheese-tool.md`) `cheese doctor` (warn) in the `cheese` tool, `CheeseSolutions.Build`. **Released 2026-12-07** as hub `v0.2.0` (SDK 0.2.0 + `CheeseSolutions.Build` 0.2.0 on nuget.org, verified by installing both from nuget.org alone).
 
+## Order inside P3 (agreed with the user, 2026-12-07)
+CheeseGit pilots; same working pattern as P2. Design: ADR 0014.
+1. Hub: ADR 0014 (commands, `cheese.json`, workflow refs = hub release tag). Proposed 2026-12-07; D23 open.
+2. Hub: `cheese changes` (new/check/preview/release) + `cheese version`. CheeseGit PR: backlog → fragments, fragment check in CI.
+3. Hub: `cheese publish` + size budget from `cheese.json`. CheeseGit PR: `cheese.json`, the `size` job uses it; delete `check-size.sh`, `size-budget.txt`.
+4. Hub: `cheese package -r <rid>` + `cheese manifests` (replace `package.sh`/`.ps1`, `fill.sh`).
+5. Hub: reusable `app-ci.yml`, `app-nightly.yml`, `app-release.yml` (with `dry_run`), `cheese nightly`; hub release `v0.3.0` (🔐).
+6. CheeseGit PR: thin `ci.yml`/`nightly.yml`/`release.yml` at `@v0.3.0`; delete the scripts; a release dry run. The 0.6.2 floor and the `latest.json` carry-forward go away.
+7. CheeseGit PR: nightly opt-in (a nightly install stays on `<rid>-nightly`). First nightly, a Velopack update check, then the first stable release through `cheese` (🔐).
+8. Hub: `cheese sync` and `cheese readme`.
+
+Optional before step 7 (🔐): a test release to prove an installed 0.8.2 updates to a .NET 11 build (macOS: new bundle id).
+
 **RiffRind is on hold** (see `work/decisions.md`). Nothing happens in that repo until the user resumes it.
 
 ## Where we left off (2026-12-07)
@@ -41,7 +54,7 @@ CheeseGit pilots; one item = one branch = one PR; each push/PR/merge in an app r
   - runs xUnit v3 on MTP, with no xUnit1051 suppression;
   - runs `cheese doctor --strict` in CI (tool `CheeseSolutions.Build` 0.2.0 pinned). Remaining exceptions in `cheese.json`: CheeseFM `InvariantGlobalization` (ICU), CheeseCAD `xunit.v3` 4.x. CheeseGit has none.
 - **Hub:** `v0.2.0` on nuget.org (SDK + `cheese` tool with `doctor` only). Local hub builds default to 0.3.0. The PR history per app is in `work/migrations/<app>.md`.
-- **Next: P3 with CheeseGit as the pilot** (ADR 0003: `cheese` publish/package/changes/release/nightly/sync/readme; thin reusable workflows `@v1`). There is no agreed order inside P3 yet. **First step of the next session:** read ADR 0003/0004/0008, `docs/standards/ci.md`, `packaging-distribution.md`, `versioning-changelog.md`, `docs/guides/release-process.md`, and CheeseGit's `tools/` scripts plus `ci.yml`/`release.yml`. Then propose an ordered P3 plan (like "Order inside P2" above) and get the user's OK before building anything. CheeseGit's P3 items are in `work/migrations/cheesegit.md`.
+- **P3 started** (2026-12-07): the order is above; ADR 0014 is Proposed. **Next:** the user decides D23 (release PR recommended), then ADR 0014 → Accepted and step 2 (`cheese changes`).
 - **Recommended before or early in P3:** a CheeseGit test release on the current scripts, to prove an installed 0.8.2 updates to a .NET 11 build (macOS: new bundle id). Creating a release needs the user's explicit go-ahead.
 - **Open watch items:** CheeseGit's flaky Windows LFS/switch tests (`work/migrations/cheesegit.md`, P2); CheeseFM's `A_broken_connection_reconnects…` (once, macOS).
 - **Home PC:** .NET SDK 11.0.100 and 10.0.404 in `~/.dotnet`. All three apps build cleanly with them. The next session is likely on the **work PC**: see the setup notes below.

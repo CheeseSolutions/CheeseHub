@@ -1,0 +1,88 @@
+# 0014 — Release tooling: `cheese` commands, `cheese.json` and reusable workflows
+**Status:** Proposed (2026-12-07)
+
+## Context
+ADR 0003 moves build, package and release logic into the `cheese` tool, and ADR 0004 sets the cycle: fragments, a
+nightly and a manual stable release. Each app still carries its own scripts (CheeseGit: `tools/package.sh`/`.ps1`,
+`check-size.sh`, `size-budget.txt`, `packaging/fill.sh`), and its release notes are pasted into `release.yml` as base64.
+P3 replaces them, with CheeseGit as the pilot. This ADR fixes the command surface, the configuration and how apps pin the
+shared workflows, so the P3 steps build against one design.
+
+## Decision
+
+### Commands
+All run from the repo root and work the same locally and in CI.
+
+| Command | Does |
+|---|---|
+| `cheese changes new <slug> --type <t>` | Writes a fragment `changes/unreleased/<slug>.md` |
+| `cheese changes check --base <ref> [--skip]` | Fails when `src/` changed since `<ref>` and no fragment was added. CI passes `--skip` for the `no-changelog` label |
+| `cheese changes preview` | Prints the next version and the pending notes (Markdown) |
+| `cheese changes release [--version <v>]` | Works out the version, prepends the `CHANGELOG.md` section, writes the release notes file and deletes the fragments |
+| `cheese version [--nightly]` | Prints the next version (`X.Y.Z`, or `X.Y.Z-nightly.YYYYMMDD[.N]`) |
+| `cheese publish -r <rid> [--version <v>]` | `dotnet publish` of the app project for a RID, then the size budget check |
+| `cheese package -r <rid> --version <v> [--notes <f>] [--previous <dir>]` | Publishes and builds every format the RID's OS has (`packaging-distribution.md`): vpk with a delta against `--previous`, the Linux distro tarball, `.deb`/`.rpm` (nfpm, or its container), the macOS `.dmg`. Runs on the RID's OS |
+| `cheese manifests --version <v> <dir>` | Fills `packaging/**/*.in` (Flatpak, AUR, winget, later Homebrew) with the version and the checksums of the files in `<dir>` |
+| `cheese nightly` | Exits early when `main` has not changed since the last nightly; prunes nightlies to the newest 14 |
+| `cheese sync` / `cheese readme` | Write the managed files that doctor checks; generate or check the README's standard sections (designed in their own P3 step) |
+
+Signing keeps going through vpk's own environment variables (`VPK_SIGN_*`), so no secret passes through `cheese`.
+
+### Versions
+- The **only** version rule, suite-wide: a new stable version is above the latest stable release. The computed version
+  (ADR 0004 bump rules) can be overridden with a higher one. App-specific floors and legacy steps are not supported.
+- Nightly: `X.Y.Z-nightly.YYYYMMDD`, with `.N` for a second run on a day. The tag is `v<version>`, a GitHub prerelease,
+  Velopack channel `<rid>-nightly`. Stable: tag `vX.Y.Z`, channel `<rid>`.
+
+### `cheese.json`
+Identity comes from MSBuild (`CheeseAppName`, `CheeseAppIcon`); `cheese` reads it with `dotnet msbuild -getProperty`.
+Everything else for packaging is in `cheese.json`, next to `exceptions` (ADR 0013):
+
+```json
+{
+  "app": {
+    "project": "src/CheeseGit.App",
+    "id": "io.github.CheeseSolutions.CheeseGit",
+    "authors": "Peter Lenkefi",
+    "linuxName": "cheesegit",
+    "categories": "Development"
+  },
+  "rids": ["linux-x64", "linux-arm64", "win-x64", "win-arm64", "osx-arm64", "osx-x64"],
+  "sizeBudgetMB": { "linux-x64": 60 },
+  "distroProperties": { "CheeseGitUpdater": "false" },
+  "exceptions": {}
+}
+```
+- Defaults follow the standards: all six RIDs; Velopack `packId` = `CheeseAppName`; desktop files in
+  `packaging/linux/<id>.*`; `nfpm.yaml` in `packaging/linux/`.
+- A RID without a budget is measured and reported, not checked.
+- `distroProperties` are the MSBuild properties for builds that the system's package manager updates (distro tarball, `.deb`, `.rpm`, AUR, Flatpak). Until P4's `CheeseSolutions.Updater`, each app names its own switch.
+- Doctor learns the new fields (a missing `app` section is a finding once the tool supports packaging).
+
+### Reusable workflows
+- The hub holds `app-ci.yml`, `app-nightly.yml` and `app-release.yml`. Each calls `dotnet cheese …` from the app's pinned
+  tool, so its YAML stays thin.
+- Apps reference them by the **hub release tag**, in lockstep with the SDK and the tool:
+  `uses: CheeseSolutions/CheeseHub/.github/workflows/app-ci.yml@v0.3.0` (user, 2026-12-07). A hub release thus moves
+  three pins at once (`global.json`, `dotnet-tools.json`, the workflow refs), and one bump PR per app proves them together.
+  This replaces the `@v1` major tag of ADR 0010 and `ci.md`: a `v1` tag would start the hub's `v*` publish, and a moving
+  tag could get ahead of an app's pinned tool.
+- `app-release.yml` has a `dry_run` input: build every RID and upload the artifacts, but tag and release nothing.
+
+### The release commit (open: see `work/decisions.md`)
+`cheese changes release` changes `CHANGELOG.md` and deletes fragments, and `main` requires a PR. To be decided before
+step 5 builds `app-release.yml`:
+- **A, release PR (recommended):** running `release.yml` opens a PR "Release vX.Y.Z" with the changelog and the fragment
+  deletions. CI runs on it, and the maintainer reads the notes before merging. The merge triggers the tag, the build and
+  the GitHub release. No bypass token, and the protection stays as it is.
+- **B, direct commit:** the workflow pushes "Release vX.Y.Z" to `main` itself, through a GitHub App allowed to bypass
+  branch protection. This takes one step, but needs an org App, its key as a secret, and a bypass actor in every repo.
+
+## Consequences
+- Per-app scripts disappear. What differs between apps is data (`cheese.json`, `packaging/`), so a new app needs no copy
+  of release logic.
+- A workflow fix needs a hub release and a bump PR in each app, which Renovate opens (P7).
+- `package` still needs each OS's tools (MSVC linker, `hdiutil`, `mksquashfs`, nfpm or a container engine). `cheese`
+  reports what is missing; it does not install it.
+- Old installs of an app's predecessor that read other release assets (CheeseGit's Tauri `latest.json`) stop finding
+  updates. Accepted (user, 2026-12-07).
