@@ -54,6 +54,7 @@ Source: `src/CheeseSolutions.Sdk/` and `src/CheeseSolutions.IconGen/` in the hub
 | `InvariantGlobalization` | `true` |
 | `DebugType` | `embedded` |
 | `ManagePackageVersionsCentrally` | `true` |
+| `UseLdClassicXCodeLinker` | `false`: Native AOT on macOS uses Apple's current linker; `ld_classic` fails osx-x64 on .NET 11 |
 | `Company`, `Authors`, `PackageLicenseExpression` | `CheeseSolutions`, `CheeseSolutions contributors`, `GPL-3.0-or-later` |
 | `Product`, `Copyright`, `RepositoryUrl` | from `CheeseAppName`, unless the project sets them |
 

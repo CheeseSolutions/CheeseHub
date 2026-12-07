@@ -47,9 +47,9 @@ dotnet build -c Release -nologo -v q --disable-build-servers
 for ext in ico icns png; do
     [ -s "obj/cheesesmoke.$ext" ] || { echo "FAIL: IconGen wrote no obj/cheesesmoke.$ext" >&2; exit 1; }
 done
-expected="CheeseSmoke|CheeseSolutions|Copyright © CheeseSolutions contributors|11"
+expected_meta="CheeseSmoke|CheeseSolutions|Copyright © CheeseSolutions contributors|11"
 actual=$(dotnet bin/Release/net11.0/cheesesmoke.dll | tr -d '\r')
-[ "$actual" = "$expected" ] || { echo "FAIL: metadata '$actual', expected '$expected'" >&2; exit 1; }
+[ "$actual" = "$expected_meta" ] || { echo "FAIL: metadata '$actual', expected '$expected_meta'" >&2; exit 1; }
 
 echo "== a warning must fail the build"
 if dotnet build -c Release -nologo -v q --disable-build-servers -p:SmokeWarning=true > build.log 2>&1; then
@@ -83,6 +83,11 @@ case "$os" in
     osx) expected+=("CheeseSmoke-$rid-Portable.zip" "CheeseSmoke-1.0.0-$rid.dmg") ;;
     win) expected+=("CheeseSmoke-$rid-Setup.exe" "CheeseSmoke-$rid-Portable.zip") ;;
 esac
+# The Native AOT binary must run on this machine (osx-x64 once failed to link: UseLdClassicXCodeLinker in the SDK).
+exe="artifacts/package/$rid/publish/cheesesmoke"; [ "$os" = win ] && exe="$exe.exe"
+[ ! -e "artifacts/package/$rid/publish/cheesesmoke.dll" ] || { echo "FAIL: the publish is not Native AOT" >&2; exit 1; }
+actual=$("$exe" | tr -d '\r')
+[ "$actual" = "$expected_meta" ] || { echo "FAIL: the AOT binary printed '$actual'" >&2; exit 1; }
 for f in "${expected[@]}"; do
     [ -s "$releases/$f" ] || { cat package.log >&2; ls -la "$releases" >&2; echo "FAIL: cheese package wrote no $f" >&2; exit 1; }
 done

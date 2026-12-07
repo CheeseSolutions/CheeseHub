@@ -4,6 +4,8 @@
     <OutputType>Exe</OutputType>
     <AssemblyName>cheesesmoke</AssemblyName>
     <CheeseAppIcon>icon.svg</CheeseAppIcon>
+    <!-- Native AOT, as the apps publish: the smoke test runs the binary cheese package published. -->
+    <PublishAot>true</PublishAot>
   </PropertyGroup>
   <!-- An app that updates itself, as vpk pack expects on Windows (it checks that VelopackApp runs); the version comes
        from the suite baseline. -->
