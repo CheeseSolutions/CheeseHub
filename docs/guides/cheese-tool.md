@@ -10,14 +10,15 @@ dotnet new tool-manifest                                   # once: dotnet-tools.
 dotnet tool install CheeseSolutions.Build --version <hub version>
 dotnet cheese doctor                                       # the current folder is the repo root
 dotnet cheese doctor --format md                           # Markdown, for an assessment or a PR
-dotnet cheese doctor --strict                              # exit 1 on any warning (CI after migration)
+dotnet cheese doctor --strict                              # exit 1 on any warning (app CI, once clean)
 ```
 Before the tool is pinned in an app, run it from the hub against the app's sibling folder:
 `dotnet run --project src/CheeseSolutions.Build -- doctor ../<App>`.
 
 ## doctor
 Doctor checks what the files show. Warn mode is the default: it exits 0 whatever it finds. With `--strict` it exits 1
-when a finding is not excepted. A usage error exits 2.
+when a finding is not excepted. A usage error exits 2. App CI MUST run `--strict` once the app is clean: a new deviation
+then fails the build until it is fixed or excepted with a reason in `cheese.json`.
 
 | Check id | Req. | Finds |
 |---|---|---|

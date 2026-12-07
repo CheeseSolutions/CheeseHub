@@ -23,7 +23,7 @@ Assessment: [../assessments/riffrind.md](../assessments/riffrind.md). 🔐 = nee
 - [ ] xunit v2 → xunit.v3 MTP (`tests/Directory.Build.props`, 18 projects)
 - [ ] Contribute `.editorconfig` as the suite base; reconcile differences
 - [ ] Managed `.gitattributes` (hub `templates/.gitattributes`)
-- [ ] `cheese doctor` (warn); exceptions: AOT (app JIT), UI framework, macOS
+- [ ] `cheese doctor` (warn while migrating, `--strict` once clean); exceptions: AOT (app JIT), UI framework, macOS
 
 ## P3: Build tool and CI
 - [ ] `cheese.json` prebuild: `publish-engine.sh` (AOT engine per RID), gcc test plugins

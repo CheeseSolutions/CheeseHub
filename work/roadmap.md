@@ -1,6 +1,6 @@
 # Roadmap
 
-Current phase: **P2 (SDK & conventions)**: the hub steps 1–7 are done (hub `v0.2.0` published: `CheeseSolutions.Sdk` and the `cheese` tool with `doctor`). CheeseGit, CheeseFM and CheeseCAD are on .NET 11, the SDK and the suite code style; what is left per app is in the doctor items of `work/migrations/<app>.md`. P1 is done for CheeseGit, CheeseFM and CheeseCAD (RiffRind on hold). Per-app checklists are in `work/migrations/`, and open decisions are in `work/decisions.md`.
+Current phase: **P2 done, P3 next** (2026-12-07). P2: the hub steps 1–7 are done (hub `v0.2.0` published: `CheeseSolutions.Sdk` and the `cheese` tool with `doctor`). CheeseGit, CheeseFM and CheeseCAD are on .NET 11, the SDK and the suite code style; what is left per app is in the doctor items of `work/migrations/<app>.md`. P1 is done for CheeseGit, CheeseFM and CheeseCAD (RiffRind on hold). Per-app checklists are in `work/migrations/`, and open decisions are in `work/decisions.md`.
 
 | Phase | Goal | Exit criteria |
 |---|---|---|
@@ -44,6 +44,7 @@ CheeseGit pilots; one item = one branch = one PR; each push/PR/merge in an app r
 - **`cheese doctor` released** (hub `v0.2.0`, 2026-12-07, with the user's go-ahead): first runs on the apps are in each `work/migrations/<app>.md` (CheeseGit 5, CheeseFM 5, CheeseCAD 2 warnings). Local hub builds now default to 0.3.0. Doctor roll-out PRs (2026-12-07, the user asked for all apps at once): CheeseGit #26, CheeseFM #17, CheeseCAD #12, each with doctor at no warnings. Each one bumps the SDK to 0.2.0, pins the tool, records the exceptions in `cheese.json`, rolls out the managed files that differed and adds doctor to CI (warn mode); CheeseFM's also moves its scripts to `tools/`. All three merged 2026-12-07 with the user's permission.
 - **`latest-recommended` PRs** (2026-12-07, the user asked for the fix PRs directly): CheeseGit #27 (43 findings) and CheeseFM #18 (125 findings), each dropping its AnalysisLevel exception; CheeseCAD had none left (#11). Both merged 2026-12-07 with the user's permission: all three apps build with `latest-recommended` and doctor reports no warnings. Then switch doctor to `--strict` per app as each migration finishes.
 - **xUnit1051 done** (2026-12-07): the test token is threaded and the suppression removed in CheeseGit #28 and CheeseFM #19, both merged with the user's permission. P2 code work is complete in all three apps.
+- **`cheese doctor --strict` in CI** (2026-12-07, the user's choice: as soon as an app is clean): CheeseCAD #13, CheeseGit #29, CheeseFM #20, merged with the user's permission. ADR 0013 and the guide are amended. **P2 is done** for the three apps; next is P3 (the `cheese` build commands and reusable workflows).
 - **Left:** a CheeseGit test release to check updates (from 0.8.2, and a net10 build → net11).
 - **Home PC:** .NET SDK 11.0.100 and 10.0.404 in `~/.dotnet`. All three apps build cleanly with them. The next session is likely on the **work PC**: see the setup notes below.
 - **Done:**
