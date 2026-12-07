@@ -1,13 +1,13 @@
 # Roadmap
 
-Current phase: **P3 in progress** (2026-12-07). P2: the hub steps 1–7 are done (hub `v0.2.0` published: `CheeseSolutions.Sdk` and the `cheese` tool with `doctor`). CheeseGit, CheeseFM and CheeseCAD are on .NET 11, the SDK and the suite code style; what is left per app is in the doctor items of `work/migrations/<app>.md`. P1 is done for CheeseGit, CheeseFM and CheeseCAD (RiffRind on hold). Per-app checklists are in `work/migrations/`, and open decisions are in `work/decisions.md`.
+Current phase: **P3 in progress** (2026-12-07): hub `v0.3.0` released (the `cheese` tool's release commands, reusable `app-ci.yml`/`app-release.yml`); CheeseGit runs CI, releases and nightlies on it; hub steps 1–8 are built. Left: CheeseGit's first nightly and first stable release, hub 0.4.0 — see **Where we left off → Start here**. P2 is done (hub `v0.2.0`). CheeseGit, CheeseFM and CheeseCAD are on .NET 11, the SDK and the suite code style; what is left per app is in the doctor items of `work/migrations/<app>.md`. P1 is done for CheeseGit, CheeseFM and CheeseCAD (RiffRind on hold). Per-app checklists are in `work/migrations/`, and open decisions are in `work/decisions.md`.
 
 | Phase | Goal | Exit criteria |
 |---|---|---|
 | **P0 Hub bootstrap** ✅ | Standards, ADRs, assessments, migration checklists, skills, guides | This repo committed; `assess-app` works in a fresh session |
 | **P1 Identity** ✅ | Org repos (transfer CheeseGit; push the others), rename LocalFM → CheeseFM, app ids, GPL relicense, DCO, branch protection, standard READMEs (placeholder icons OK), icon concepts; hub published as a plugin marketplace | Every app lives under CheeseSolutions with its final name, id and license |
 | **P2 SDK & conventions** | `CheeseSolutions.Sdk` (props/targets, package baseline, IconGen), managed `.editorconfig`, net11 / C# 15, xUnit v3 / MTP, `cheese doctor` (warn mode) | CheeseGit pilot green on net11, then the other apps |
-| **P3 Build tool & CI** | `cheese` publish/package/changes/release/nightly/sync/readme; reusable workflows `@v1` | CheeseGit nightly and stable via the tool; the per-repo scripts are deleted |
+| **P3 Build tool & CI** | `cheese` publish/package/changes/release/nightly/sync/readme; reusable workflows at the hub release tag (`@vX.Y.Z`) | CheeseGit nightly and stable via the tool; the per-repo scripts are deleted |
 | **P4 Runtime packages** | Theme tokens + Avalonia theme + icons, Platform (paths, settings, logging), Updater, Avalonia controls | CheeseGit and LocalFM consume them; CheeseCAD's colours are tokenized; RiffRind uses the C# tokens |
 | **P5 Template** | `dotnet new cheese-app` | Hub CI smoke test passes on 3 OSes; doctor is clean |
 | **P6 Distribution & site** | Flathub, AUR, winget, Homebrew tap, signed apt/dnf repo, signing (D5/D6), dashboard site | Install of every app tested on each channel |
@@ -48,15 +48,43 @@ Optional before step 7 (🔐): a test release to prove an installed 0.8.2 update
 **RiffRind is on hold** (see `work/decisions.md`). Nothing happens in that repo until the user resumes it.
 
 ## Where we left off (2026-12-07)
-- **⏰ To check after 02:00 UTC 2026-12-08:** CheeseGit's first scheduled nightly (`nightly.yml`, expected `v0.9.0-nightly.20261208`, a GitHub prerelease with all six RIDs, Velopack channel `<rid>-nightly`). Then, with the user's OK: a second nightly by hand (`…20261208.2`), install nightly 1's AppImage on Linux and check it finds and applies nightly 2. If the run failed, fix before the next 02:00.
+- **▶ Start here (next session, 2026-12-08 or later).** The user ended 2026-12-07 waiting for CheeseGit's first scheduled nightly.
+  1. **Check the nightly** (ran 02:00 UTC 2026-12-08): `gh run list -R CheeseSolutions/CheeseGit --workflow nightly.yml --limit 3`
+     and `gh release list -R CheeseSolutions/CheeseGit --limit 3`. Expected: prerelease `v0.9.0-nightly.20261208` with all
+     six RIDs (Velopack channel `<rid>-nightly`, assets `releases.<rid>-nightly.json`). If the run failed: read the log,
+     fix (hub or CheeseGit), report. `macos-latest` jobs may be cancelled for lack of a runner: re-run the failed jobs.
+  2. **Update test** (needs the user's OK: a second public prerelease): run `nightly.yml` by hand (`…20261208.2`, it
+     needs a new commit on `main` since nightly 1, else `due=false`), install nightly 1's AppImage on Linux and check it
+     finds and applies nightly 2 (`ReleaseSource.IsNightlyChannel`, `GithubSource` with prereleases).
+  3. **Hub 0.4.0** (needs the user's OK to publish): `main` already holds `cheese sync` + `cheese readme` (step 8) and the
+     Node 24 action majors. Add any fixes from 1–2, tag `v0.4.0` (consider a `-preview.1` first: `app-release.yml`'s
+     download-artifact v8 and create-github-app-token v3 have not run yet). Then a CheeseGit PR: pins → 0.4.0, run
+     `dotnet cheese sync` and `dotnet cheese readme` (adds the Nightly badge and line), update the README's
+     "Updating" text (it says "Nightly builds: not yet"), then a release dry run.
+  4. **First stable release, CheeseGit 0.9.0** (🔐): needs the release GitHub App (D24, `docs/guides/release-app.md`);
+     the user creates it when asked. Then Actions → release → Run workflow → review and merge the "Release v0.9.0" PR.
+     Also prove an installed 0.8.2 updates to it (Windows, Linux; macOS has a new bundle id) — this replaces the old
+     "test release on the scripts" item (the scripts are gone).
+  5. Then P3 is done for CheeseGit; roll the tool and workflows out to CheeseFM and CheeseCAD (CheeseCAD needs
+     `"rids": ["linux-x64", "win-x64"]` or similar in `cheese.json`, and its AppImage-script sentence moved out of the
+     `cheese:install` block before `cheese readme`).
+- **Gotchas seen on 2026-12-07** (so they cost no time again):
+  - Adding a label when opening a PR starts a second CI run that cancels the first: the cancelled checks show red until
+    the second run finishes. Read the newest run.
+  - nuget.org: the flat container lists a new version minutes before the registration index that `dotnet tool restore`
+    and the MSBuild SDK resolver read (seen: ~5–20 min). Wait for `registration5-gz-semver2/<id>/index.json`.
+  - A stale `~/.dotnet/toolResolverCache/1/cheesesolutions.build` entry (from an old smoke run, pointing into `/tmp`)
+    makes `dotnet cheese` say "Run dotnet tool restore" after a successful restore: delete that entry.
+  - A tag push can hit a GitHub Actions incident (`startup_failure`, "an unexpected error"): check githubstatus.com,
+    wait, then delete and re-push the tag (only while nothing was published).
+  - Pushing a non-`main` hub branch needs the user's OK each time (the standing permission is for `main`).
 - **P2 is done** for CheeseGit, CheeseFM and CheeseCAD (RiffRind on hold). Each app:
   - is on .NET 11 / C# 15 and `CheeseSolutions.Sdk` 0.2.0, with the package baseline and the managed `.editorconfig`, `.gitattributes`, `dco.yml` and community files;
   - builds with `AnalysisLevel latest-recommended` and warnings as errors at 0 warnings;
   - runs xUnit v3 on MTP, with no xUnit1051 suppression;
   - runs `cheese doctor --strict` in CI (tool `CheeseSolutions.Build` 0.2.0 pinned). Remaining exceptions in `cheese.json`: CheeseFM `InvariantGlobalization` (ICU), CheeseCAD `xunit.v3` 4.x. CheeseGit has none.
 - **Hub:** `v0.3.0` on nuget.org (SDK + `cheese` tool: doctor, changes, version, nightly, publish, package, manifests; reusable workflows at `@v0.3.0`). Local hub builds default to 0.4.0. The PR history per app is in `work/migrations/<app>.md`.
-- **P3 in progress** (2026-12-07): order above. Steps 1–4 (hub side) are done: ADR 0014 accepted; `cheese changes`, `version`, `publish`, `package` and `manifests` in `src/CheeseSolutions.Build` (System.CommandLine) (tested, dogfooded on a CheeseGit clone: 6 fragments → 0.9.0; publish 56.8 MB of 60). Step 5 (reusable `app-ci.yml`/`app-release.yml`, `cheese nightly`) is built; hub **`v0.3.0-preview.1`** is on nuget.org. **Step 6:** CheeseGit PR #30 merged (`cca5970`): CI and releases on the hub tool and workflows at `@v0.3.0-preview.1`, scripts removed, required checks now `ci / …`. The first release dry run built linux-x64/arm64 and win-x64/arm64 but failed to link osx-x64 (.NET 11 + `ld_classic`); fixed in the SDK, **`v0.3.0-preview.2`** published. CheeseGit PR #31 (`c8d01f9`) moved to `preview.2`; the **release dry run is green on all six RIDs** (run 47893489211: plan 0.9.0, every package, manifests filled with no missing checksum; nothing released). **Hub `v0.3.0` released** (2026-12-07). CheeseGit PR #32 (`4e29374`) pinned `0.3.0`. **Step 7:** CheeseGit PR #33 (`3cc38ef`, 2026-12-07) adds `nightly.yml` (02:00 UTC) and makes a nightly install update from prereleases; the "Nightly builds" setting is P4. **Next:** the first nightly (by hand or the 02:00 UTC schedule), an install-and-update test on Linux, then the first stable release 0.9.0 through a release PR (needs the release GitHub App, D24); the release GitHub App (D24) is needed at the first real release PR.
-- **Recommended before or early in P3:** a CheeseGit test release on the current scripts, to prove an installed 0.8.2 updates to a .NET 11 build (macOS: new bundle id). Creating a release needs the user's explicit go-ahead.
+- **P3 in progress** (2026-12-07): order above. Steps 1–4 (hub side) are done: ADR 0014 accepted; `cheese changes`, `version`, `publish`, `package` and `manifests` in `src/CheeseSolutions.Build` (System.CommandLine) (tested, dogfooded on a CheeseGit clone: 6 fragments → 0.9.0; publish 56.8 MB of 60). Step 5 (reusable `app-ci.yml`/`app-release.yml`, `cheese nightly`) is built; hub **`v0.3.0-preview.1`** is on nuget.org. **Step 6:** CheeseGit PR #30 merged (`cca5970`): CI and releases on the hub tool and workflows at `@v0.3.0-preview.1`, scripts removed, required checks now `ci / …`. The first release dry run built linux-x64/arm64 and win-x64/arm64 but failed to link osx-x64 (.NET 11 + `ld_classic`); fixed in the SDK, **`v0.3.0-preview.2`** published. CheeseGit PR #31 (`c8d01f9`) moved to `preview.2`; the **release dry run is green on all six RIDs** (run 47893489211: plan 0.9.0, every package, manifests filled with no missing checksum; nothing released). **Hub `v0.3.0` released** (2026-12-07). CheeseGit PR #32 (`4e29374`) pinned `0.3.0`. **Step 7:** CheeseGit PR #33 (`3cc38ef`, 2026-12-07) adds `nightly.yml` (02:00 UTC) and makes a nightly install update from prereleases; the "Nightly builds" setting is P4. **Next:** the first nightly (by hand or the 02:00 UTC schedule), an install-and-update test on Linux, then the first stable release 0.9.0 through a release PR (needs the release GitHub App, D24). **Step 8 done** on hub `main` (`a47ece8`): `cheese sync`, `cheese readme`. **Unreleased on hub `main`** (→ 0.4.0): step 8, the Node 24 action majors (`e3d9d86`).
 - **Open watch items:** `macos-latest` jobs sometimes get no runner and are cancelled after 15 min (org on the Free plan; seen 5× on 2026-12-07, always fine on a re-run). Node 20: actions bumped to their Node 24 majors on hub `main` (2026-12-07), ships in 0.4.0; `app-release.yml`'s download-artifact v8 and create-github-app-token v3 first run in CheeseGit's next dry run / release PR. CheeseGit's flaky Windows LFS/switch tests (`work/migrations/cheesegit.md`, P2); CheeseFM's `A_broken_connection_reconnects…` (once, macOS).
 - **Home PC:** .NET SDK 11.0.100 and 10.0.404 in `~/.dotnet`. All three apps build cleanly with them. The next session is likely on the **work PC**: see the setup notes below.
 - **Done:**
@@ -66,7 +94,8 @@ Optional before step 7 (🔐): a test release to prove an installed 0.8.2 update
   - Org: web-based commits require a sign-off.
 - **CheeseGit** (`CheeseSolutions/CheeseGit`, local `../CheeseGit`, default branch `main`): **P1 is done** (PRs #4–#16).
   - Org transfer, GPL (D16), community files, app id (D19), `main`, README, DCO check.
-  - Branch protection on `main` with 7 required checks (3 `test`, 3 `size`, `dco`); settings in `docs/guides/repo-settings.md`.
+  - Branch protection on `main` with 8 required checks since PR #30: `ci / checks`, 3 `ci / test (…)`, 3 `ci / size (…)`, `dco`; settings in `docs/guides/repo-settings.md`.
+  - **P3** (PRs #30–#33): CI, releases and nightlies on the hub tool and workflows (`@v0.3.0`); scripts removed; `cheese.json`; nightly from 2026-12-08.
   - **P2 is done** (PRs #17–#29, 2026-12-06/07; #25 = `CheeseSolutions.Sdk`): root layout (`src/`, `tests/`, `tools/`, `packaging/`), CPM, both test suites on xunit.v3 + MTP (CI runs each with `--minimum-expected-tests`), .NET 11 (`global.json` 11.0.100), askpass race fix, icon SVG master (`packaging/icon/icon.svg`), suite `.editorconfig` + formatting, style enforced in build and CI. Details and follow-ups: `work/migrations/cheesegit.md`.
   - Open, in `work/migrations/cheesegit.md`:
     - Before the next release: test a macOS update from an installed 0.8.2 (new bundle id), and an update check from 0.8.2.
@@ -84,7 +113,6 @@ Optional before step 7 (🔐): a test release to prove an installed 0.8.2 update
   - **Public since 2026-12-06**, with private vulnerability reporting and branch protection (`linux`, `windows`, `dco`).
   - Codeberg repo archived (2026-12-06). Later: fix the dependency diagram in `docs/ARCHITECTURE.md`; an icon embedded in the Windows `.exe` (IconGen is in the SDK now); P3 includes dynamic OCCT on Windows.
 - **Undecided:** "enforce for admins" in branch protection (refuses red merges even from admins, but removes the emergency bypass).
-- **Later:** confirm a CheeseGit update check from an installed v0.8.2 build (redirect works by curl).
 - **Setup notes for a new machine:**
   - Clone the app repos as siblings of the hub. Folder names are in `fleet.json` → `localPath`, so adjust them if your folders differ.
   - The `gh` CLI must be logged in as **LPeter1997**, an admin of CheeseSolutions.
@@ -94,7 +122,7 @@ Optional before step 7 (🔐): a test release to prove an installed 0.8.2 update
     `~/.bashrc`: `export DOTNET_ROOT="$HOME/.dotnet"` and `export PATH="$HOME/.dotnet:$PATH"`. CheeseGit pins `11.0.100`
     (`latestFeature`); apps still pinned to `10.0.100` use 10.0.404. On Windows, the installers for both SDKs work the same.
   - Check with `dotnet --list-sdks` in Claude's shell before building: a distro SDK may come first (see above).
-  - Optional tools: `nfpm` or podman/docker (`tools/package.sh` builds `.deb`/`.rpm`), `squashfs-tools` (AppImage). Icon tracing (`branding/trace-icon.py`) needs a Python venv with `vtracer resvg-py pillow numpy`. `tools/rename-private-fields` (hub) needs only the .NET SDK.
+  - Optional tools: `nfpm` or podman/docker (`dotnet cheese package` builds `.deb`/`.rpm` with them), `squashfs-tools` (AppImage). Icon tracing (`branding/trace-icon.py`) needs a Python venv with `vtracer resvg-py pillow numpy`. `tools/rename-private-fields` (hub) needs only the .NET SDK.
   - In Claude's Bash tool on the home PC, `grep` is a ugrep wrapper whose `-q`/`-v` behave differently: use `command grep` in scripts and checks.
   - Commit as `Peter Lenkefi <lenkefi.peti@gmail.com>` in every suite repo. On a machine whose global `user.email` is another address (e.g. a work PC), set it for the suite folder: `git config --global includeIf.gitdir:~/Development/.path ~/.gitconfig-cheese` with `user.email` in that file. Commits of 2026-12-04 carry a work address; they stay (user, 2026-12-06).
   - Pushes go over SSH, so pushing `.github/workflows` files needs no extra token scope. If HTTPS is used, run `gh auth refresh -h github.com -s workflow`.
