@@ -54,7 +54,7 @@ Assessment: [../assessments/cheesegit.md](../assessments/cheesegit.md). 🔐 = n
 - [x] Replace `ci.yml`/`release.yml` with hub reusable workflows (PR #30, 2026-12-07)
 - [x] Remove `package.sh/.ps1`, `fill.sh`, `check-size.sh`, `size-budget.txt` (PR #30, 2026-12-07). Release dry run green on all six RIDs with hub `v0.3.0-preview.2` (PR #31, run 47893489211)
 - [ ] Add a `changes/` folder; turn the backlog of unreleased work into fragments (`changes/unreleased/` started in PRs #5–#6; the backlog is not yet turned into fragments)
-- [ ] Enable nightly; run one test nightly and verify a Velopack update from a stable build
+- [~] Enable nightly (PR #33, 2026-12-07: `nightly.yml`, a nightly install follows prereleases); run one test nightly and verify a Velopack update between two nightlies
 - [ ] First stable release through `cheese` (🔐)
 
 ## P4: Runtime packages
