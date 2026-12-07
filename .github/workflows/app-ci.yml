@@ -1,0 +1,108 @@
+# Reusable CI for CheeseHub apps (ADR 0014, docs/standards/ci.md). An app's ci.yml calls it by the hub release tag:
+#
+#   on:
+#     push: { branches: [main] }
+#     pull_request: { types: [opened, synchronize, reopened, labeled, unlabeled] }   # labels: no-changelog
+#     workflow_dispatch:
+#   jobs:
+#     ci:
+#       uses: CheeseSolutions/CheeseHub/.github/workflows/app-ci.yml@v0.3.0
+#       with:
+#         test-command: dotnet test --project tests/<App>.Tests --minimum-expected-tests 100
+#
+# Jobs (branch protection names them "ci / <job>"): checks (style, doctor --strict, changelog fragment on PRs; Linux),
+# test (every OS), size (an AOT publish per RID against cheese.json's size budget). Everything runs through the app's
+# pinned cheese tool; nothing here is app-specific.
+name: app-ci
+
+on:
+  workflow_call:
+    inputs:
+      test-command:
+        description: "Bash, run on every OS in the repo root: the app's test suites"
+        type: string
+        default: dotnet test
+      setup-command:
+        description: "Bash, run on every test runner before the tests (e.g. a git identity)"
+        type: string
+        default: ""
+      test-os:
+        description: "JSON list of runners for the tests"
+        type: string
+        default: '["ubuntu-22.04", "windows-latest", "macos-latest"]'
+      size-matrix:
+        description: "JSON list of { os, rid } for the size check (Native AOT publishes on the RID's OS)"
+        type: string
+        default: '[{ "os": "ubuntu-22.04", "rid": "linux-x64" }, { "os": "windows-latest", "rid": "win-x64" }, { "os": "macos-latest", "rid": "osx-arm64" }]'
+      timeout-minutes:
+        description: "Per test job"
+        type: number
+        default: 45
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # changes check compares with the PR's base
+      - uses: actions/setup-dotnet@v4
+        with:
+          global-json-file: global.json
+      - run: dotnet tool restore
+      # Some rules (e.g. `this.` qualification) are only checked by dotnet format, not by the build.
+      - name: Code style
+        run: dotnet format --verify-no-changes --severity warn
+      - name: cheese doctor
+        if: success() || failure()
+        run: dotnet cheese doctor --strict
+      - name: Changelog fragment
+        if: github.event_name == 'pull_request' && (success() || failure())
+        env:
+          BASE: origin/${{ github.base_ref }}
+          NO_CHANGELOG: ${{ contains(github.event.pull_request.labels.*.name, 'no-changelog') && 'true' || '' }}
+        run: dotnet cheese changes check --base "$BASE" ${NO_CHANGELOG:+--skip}
+
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: ${{ fromJSON(inputs.test-os) }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: ${{ inputs.timeout-minutes }}
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          global-json-file: global.json
+      - name: Setup
+        if: inputs.setup-command != ''
+        run: ${{ inputs.setup-command }}
+      - name: Tests
+        run: ${{ inputs.test-command }}
+
+  size:
+    strategy:
+      fail-fast: false
+      matrix:
+        include: ${{ fromJSON(inputs.size-matrix) }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          global-json-file: global.json
+      - run: dotnet tool restore
+      # A real publish: AOT and trim warnings only show there, and warnings are errors.
+      - run: dotnet cheese publish -r ${{ matrix.rid }} -o "$RUNNER_TEMP/publish"

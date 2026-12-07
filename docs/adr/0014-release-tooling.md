@@ -74,8 +74,9 @@ releases, uploads, pruning (`gh`), downloading the previous release (`vpk downlo
 means rewriting the YAML and the in-app updater's update source (P4), not the tool.
 
 ### Reusable workflows
-- The hub holds `app-ci.yml`, `app-nightly.yml` and `app-release.yml`. Each calls `dotnet cheese …` from the app's pinned
-  tool, so its YAML stays thin.
+- The hub holds `app-ci.yml` and `app-release.yml`. `app-release.yml` serves the nightly (`nightly: true`), the release
+  PR, the release of a merged release PR and the dry run, so the build matrix is defined once (no `app-nightly.yml`).
+  Each calls `dotnet cheese …` from the app's pinned tool, so its YAML stays thin.
 - Apps reference them by the **hub release tag**, in lockstep with the SDK and the tool:
   `uses: CheeseSolutions/CheeseHub/.github/workflows/app-ci.yml@v0.3.0` (user, 2026-12-07). A hub release thus moves
   three pins at once (`global.json`, `dotnet-tools.json`, the workflow refs), and one bump PR per app proves them together.

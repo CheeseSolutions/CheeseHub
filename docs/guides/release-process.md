@@ -12,11 +12,11 @@ The model:
 
 ## Nightly (prerelease feed)
 - `nightly.yml` runs on cron at 02:00 UTC and can also be started by hand.
-- `dotnet cheese nightly` exits early if `main`'s HEAD matches the commit of the latest nightly tag (`vX.Y.Z-nightly.*`).
+- `dotnet cheese nightly` reports `due=false` when `main`'s HEAD already carries a release tag (the last nightly, or a stable release); the workflow then stops.
 - **Version:** `X.Y.Z-nightly.YYYYMMDD`, where X.Y.Z is the *next* stable version computed from the pending fragments. A second run on the same day appends `.N`.
 - It builds every RID and publishes a **GitHub prerelease**. The notes are a preview of the pending fragments plus the commit list since the last nightly.
 - The Velopack channel is `<rid>-nightly`, so stable installs never see nightlies. Users opt in with a "Nightly builds" toggle in settings, or by installing a nightly build.
-- **Retention:** keep the newest **14** nightly releases and tags, and delete older ones in the same job.
+- **Retention:** keep the newest **14** nightly releases and tags; `cheese nightly` lists the older ones and the workflow deletes them in the same run.
 - Nightlies are not pushed to winget, Flathub, AUR, Homebrew or the apt/dnf repos.
 
 ## Stable release

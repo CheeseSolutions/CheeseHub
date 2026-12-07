@@ -1,7 +1,7 @@
 # The `cheese` tool
 
 `CheeseSolutions.Build` is the suite's dotnet tool (ADR 0003): `dotnet cheese <command>`. Commands: `doctor`
-(ADR 0013), `changes`, `version`, `publish`, `package` and `manifests` (ADR 0014; from 0.3.0). `dotnet cheese --help` and
+(ADR 0013), `changes`, `version`, `nightly`, `publish`, `package` and `manifests` (ADR 0014; from 0.3.0). `dotnet cheese --help` and
 `dotnet cheese <command> --help` list every option. Exit codes: 0 done, 1 a problem in the repo or a failed step, 2 a
 usage error. Source: `src/CheeseSolutions.Build`. It is released with `CheeseSolutions.Sdk` at the same version
 ([sdk.md → Releasing](sdk.md#releasing)).
@@ -79,6 +79,8 @@ dotnet cheese changes check --base origin/main     # CI on a PR; --skip when it 
 dotnet cheese changes preview                      # the pending notes
 dotnet cheese version                              # next stable: latest vX.Y.Z tag bumped by the fragments
 dotnet cheese version --nightly                    # X.Y.Z-nightly.YYYYMMDD[.N]
+dotnet cheese version --changelog                  # CHANGELOG.md's newest version if untagged (a merged release PR)
+dotnet cheese nightly [--keep 14] [--notes f.md]   # due=, version=, prune=, reason= (key=value lines)
 dotnet cheese changes release [--version 1.0.0]    # CHANGELOG.md section, fragments deleted, prints the version
 dotnet cheese changes notes [1.0.0]                # a section of CHANGELOG.md (default: newest): the release notes
 ```
@@ -88,6 +90,9 @@ dotnet cheese changes notes [1.0.0]                # a section of CHANGELOG.md (
 - `changes check` compares `<base>...HEAD`, so CI needs the base commit (`fetch-depth: 0`). Every fragment must parse,
   even with `--skip`.
 - `release` refuses without fragments unless `--version` is given; it then writes "No user-visible changes.".
+- `nightly` only decides: `due=false` when HEAD already has a release tag; `prune` lists the nightly tags beyond the
+  newest `--keep` (counting the new one). The workflow publishes and deletes (ADR 0014, platform boundary). `--notes`
+  writes the pending fragments and the commits since the last release tag.
 - Exit codes: 0 done, 1 a problem in the repo (on stderr), 2 a usage error.
 
 ## publish (from 0.3.0)

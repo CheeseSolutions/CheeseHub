@@ -5,7 +5,7 @@ name: ci
 on:
   push:
     branches: [main]
-    paths: ["src/**", "tests/**", "tools/sdk-smoke.sh", "templates/**", ".editorconfig", ".gitattributes", "*.slnx", "Directory.*", "global.json", ".github/workflows/ci.yml"]
+    paths: ["src/**", "tests/**", "tools/sdk-smoke.sh", "templates/**", ".editorconfig", ".gitattributes", "*.slnx", "Directory.*", "global.json", ".github/workflows/**"]
   pull_request:
   workflow_dispatch:
 
@@ -14,6 +14,16 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  # The reusable app workflows (app-ci.yml, app-release.yml) have no app here to run on: they are linted, and run for
+  # real in the apps (CheeseGit first).
+  workflows:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: actionlint
+        run: docker run --rm -v "$PWD:/repo" -w /repo rhysd/actionlint:latest -color
+
   build:
     strategy:
       fail-fast: false

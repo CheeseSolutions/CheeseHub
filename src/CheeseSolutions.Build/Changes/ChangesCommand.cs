@@ -12,10 +12,27 @@ internal sealed class ChangesCommand(string root, TextWriter output, TimeProvide
 
     private DateOnly Today => DateOnly.FromDateTime(clock.GetUtcNow().UtcDateTime);
 
-    public void Version(bool nightly)
+    public void Version(bool nightly, bool changelog)
     {
+        if (changelog)
+        {
+            ChangelogVersion();
+            return;
+        }
         var versions = new Versions(_git, root);
         output.WriteLine(nightly ? versions.Nightly(Today) : versions.NextStable());
+    }
+
+    // The newest CHANGELOG.md section's version, or nothing when it is already tagged: what a merged release PR asks for.
+    private void ChangelogVersion()
+    {
+        var path = Path.Combine(root, Changelog.FileName);
+        var versions = File.Exists(path) ? Changelog.Versions(File.ReadAllText(path)) : [];
+        var newest = versions.Count > 0 ? versions[0] : null;
+        if (newest is not null && !_git.ReleaseTags().Contains(newest))
+        {
+            output.WriteLine(newest);
+        }
     }
 
     public void Add(string type, string summary, string? slug, bool breaking)

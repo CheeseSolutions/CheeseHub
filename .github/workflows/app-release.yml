@@ -1,0 +1,308 @@
+# Reusable release workflow for CheeseHub apps (ADR 0004, ADR 0014, docs/guides/release-process.md). One workflow for
+# both channels, so the build is defined once. What it does depends on how the app's workflow calls it:
+#
+#   nightly.yml   on: schedule (cron "0 2 * * *"), workflow_dispatch      with: nightly: true
+#       → cheese nightly decides; if due: build every RID, publish a GitHub prerelease, prune to the newest 14.
+#   release.yml   on: workflow_dispatch (inputs version, dry_run)          with: version, dry-run
+#       → prepare: cheese changes release on a branch, and a "Release vX.Y.Z" PR (opened with the release App's token,
+#         so its checks run; docs/guides/release-app.md).
+#       → dry-run: build every RID and upload the files and manifests as an artifact; nothing is tagged or released.
+#   release.yml   on: push to main, paths CHANGELOG.md                     (no inputs)
+#       → release: if CHANGELOG.md's newest version has no tag yet (a merged release PR), build every RID, tag the
+#         commit, create the GitHub release with that section as its notes, attach the manifests, winget.
+#
+# The hosting operations (PR, tags, releases, uploads, pruning) are here, in gh; the cheese tool only computes and
+# builds (ADR 0014, platform boundary). Secrets come with `secrets: inherit`: RELEASE_APP_PRIVATE_KEY (and the
+# RELEASE_APP_ID variable) for the PR; optional signing (MACOS_*, APPLE_*, WINDOWS_SIGN_TEMPLATE, docs/guides/signing.md)
+# and WINGET_TOKEN.
+name: app-release
+
+on:
+  workflow_call:
+    inputs:
+      nightly:
+        description: "A nightly build (from nightly.yml)"
+        type: boolean
+        default: false
+      version:
+        description: "Stable: overrides the version computed from the fragments (above the latest release)"
+        type: string
+        default: ""
+      dry-run:
+        description: "Build every RID and upload the files as an artifact; release nothing"
+        type: boolean
+        default: false
+      build-matrix:
+        description: "JSON list of { os, rid }: every RID the app ships, each on a runner of its OS"
+        type: string
+        default: >-
+          [{ "os": "ubuntu-22.04", "rid": "linux-x64" }, { "os": "ubuntu-22.04-arm", "rid": "linux-arm64" },
+           { "os": "windows-latest", "rid": "win-x64" }, { "os": "windows-11-arm", "rid": "win-arm64" },
+           { "os": "macos-latest", "rid": "osx-arm64" }, { "os": "macos-15-intel", "rid": "osx-x64" }]
+      winget-id:
+        description: "The winget package id (e.g. CheeseSolutions.CheeseGit); empty: no winget update"
+        type: string
+        default: ""
+
+permissions:
+  contents: write
+
+concurrency:
+  group: app-release-${{ github.repository }}
+  cancel-in-progress: false
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    outputs:
+      mode: ${{ steps.plan.outputs.mode }}
+      version: ${{ steps.plan.outputs.version }}
+      prune: ${{ steps.plan.outputs.prune }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # tags and history: versions and notes
+      - uses: actions/setup-dotnet@v4
+        with:
+          global-json-file: global.json
+      - run: dotnet tool restore
+      - id: plan
+        env:
+          NIGHTLY: ${{ inputs.nightly }}
+          DRY_RUN: ${{ inputs.dry-run }}
+          VERSION: ${{ inputs.version }}
+          EVENT: ${{ github.event_name }}
+          NOTES: ${{ runner.temp }}/notes.md
+        run: |
+          set -euo pipefail
+          if [ "$NIGHTLY" = true ]; then
+            dotnet cheese nightly --notes "$NOTES" | tee plan.txt
+            cat plan.txt >> "$GITHUB_OUTPUT"
+            if grep -qx 'due=true' plan.txt; then mode=nightly; else mode=skip; fi
+          elif [ "$DRY_RUN" = true ]; then
+            mode=dry-run
+            echo "version=${VERSION:-$(dotnet cheese version)}" >> "$GITHUB_OUTPUT"
+            dotnet cheese changes preview > "$NOTES"
+          elif [ "$EVENT" = workflow_dispatch ]; then
+            mode=prepare
+            echo "version=$VERSION" >> "$GITHUB_OUTPUT"
+          else
+            version=$(dotnet cheese version --changelog)
+            if [ -n "$version" ]; then
+              mode=release
+              echo "version=$version" >> "$GITHUB_OUTPUT"
+              dotnet cheese changes notes "$version" > "$NOTES"
+            else
+              mode=skip
+              echo "CHANGELOG.md's newest version is already released."
+            fi
+          fi
+          echo "mode=$mode" >> "$GITHUB_OUTPUT"
+          echo "### $mode ${VERSION:-}" >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        if: steps.plan.outputs.mode == 'nightly' || steps.plan.outputs.mode == 'release' || steps.plan.outputs.mode == 'dry-run'
+        with:
+          name: notes
+          path: ${{ runner.temp }}/notes.md
+
+  # A stable release starts as a PR: CHANGELOG.md and the deleted fragments are reviewed and merged like any change.
+  prepare:
+    needs: plan
+    if: needs.plan.outputs.mode == 'prepare'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/create-github-app-token@v2
+        id: app
+        with:
+          app-id: ${{ vars.RELEASE_APP_ID }}
+          private-key: ${{ secrets.RELEASE_APP_PRIVATE_KEY }}
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          token: ${{ steps.app.outputs.token }}
+      - uses: actions/setup-dotnet@v4
+        with:
+          global-json-file: global.json
+      - run: dotnet tool restore
+      - name: Release PR
+        env:
+          GH_TOKEN: ${{ steps.app.outputs.token }}
+          SLUG: ${{ steps.app.outputs.app-slug }}
+          VERSION: ${{ needs.plan.outputs.version }}
+        run: |
+          set -euo pipefail
+          id=$(gh api "/users/${SLUG}[bot]" --jq .id)
+          git config user.name "${SLUG}[bot]"
+          git config user.email "${id}+${SLUG}[bot]@users.noreply.github.com"
+          version=$(dotnet cheese changes release ${VERSION:+--version "$VERSION"})
+          branch="release/v$version"
+          git switch -c "$branch"
+          git add -A CHANGELOG.md changes/
+          git commit -s -m "Release v$version"
+          git push origin "$branch"
+          {
+            echo "Merging this PR releases **v$version**: the release workflow tags the merge commit, builds every RID and publishes the GitHub release with these notes. Edit CHANGELOG.md here to change them."
+            echo
+            dotnet cheese changes notes "$version"
+          } > body.md
+          gh pr create --base "${{ github.event.repository.default_branch }}" --head "$branch" --title "Release v$version" --body-file body.md
+          echo "Opened the release PR for v$version." >> "$GITHUB_STEP_SUMMARY"
+
+  build:
+    needs: plan
+    if: needs.plan.outputs.mode == 'nightly' || needs.plan.outputs.mode == 'release' || needs.plan.outputs.mode == 'dry-run'
+    strategy:
+      fail-fast: true
+      matrix:
+        include: ${{ fromJSON(inputs.build-matrix) }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 60
+    defaults:
+      run:
+        shell: bash
+    env:
+      RID: ${{ matrix.rid }}
+      VERSION: ${{ needs.plan.outputs.version }}
+      CHANNEL: ${{ needs.plan.outputs.mode == 'nightly' && format('{0}-nightly', matrix.rid) || matrix.rid }}
+      HAS_MACOS_CERT: ${{ secrets.MACOS_CERTIFICATE_P12 != '' }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          global-json-file: global.json
+      - uses: actions/download-artifact@v4
+        with:
+          name: notes
+          path: ${{ runner.temp }}
+      - name: Linux tools (the AppImage needs mksquashfs; nfpm runs in its container)
+        if: runner.os == 'Linux'
+        run: sudo apt-get update && sudo apt-get install -y squashfs-tools
+      - run: dotnet tool restore
+      # vpk builds a delta against the channel's last release; the first release of a channel has none.
+      - name: Previous release
+        env:
+          TOKEN: ${{ github.token }}
+          PRE: ${{ needs.plan.outputs.mode == 'nightly' && 'true' || '' }}
+        run: |
+          mkdir -p "$RUNNER_TEMP/previous"
+          dotnet vpk download github --repoUrl "https://github.com/$GITHUB_REPOSITORY" --token "$TOKEN" \
+            --channel "$CHANNEL" ${PRE:+--pre} -o "$RUNNER_TEMP/previous" || echo "no previous release on $CHANNEL"
+      - name: macOS signing identity
+        if: runner.os == 'macOS' && env.HAS_MACOS_CERT == 'true'
+        env:
+          P12: ${{ secrets.MACOS_CERTIFICATE_P12 }}
+          P12_PASSWORD: ${{ secrets.MACOS_CERTIFICATE_PASSWORD }}
+          APPLE_ID: ${{ secrets.APPLE_ID }}
+          APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+          APPLE_APP_PASSWORD: ${{ secrets.APPLE_APP_PASSWORD }}
+        run: |
+          keychain="$RUNNER_TEMP/signing.keychain-db"
+          password=$(uuidgen)
+          security create-keychain -p "$password" "$keychain"
+          security set-keychain-settings -lut 21600 "$keychain"
+          security unlock-keychain -p "$password" "$keychain"
+          printf '%s' "$P12" | base64 --decode > "$RUNNER_TEMP/cert.p12"
+          security import "$RUNNER_TEMP/cert.p12" -P "$P12_PASSWORD" -A -t cert -f pkcs12 -k "$keychain"
+          security list-keychain -d user -s "$keychain"
+          security set-key-partition-list -S apple-tool:,apple:,codesign: -s -k "$password" "$keychain" > /dev/null
+          rm "$RUNNER_TEMP/cert.p12"
+          if [ -n "$APPLE_ID" ]; then
+            xcrun notarytool store-credentials cheese-notary --apple-id "$APPLE_ID" --team-id "$APPLE_TEAM_ID" \
+              --password "$APPLE_APP_PASSWORD" --keychain "$keychain"
+            echo "VPK_NOTARY_PROFILE=cheese-notary" >> "$GITHUB_ENV"
+            echo "VPK_KEYCHAIN=$keychain" >> "$GITHUB_ENV"
+          fi
+      - name: Package
+        env:
+          VPK_SIGN_APP_IDENTITY: ${{ secrets.MACOS_SIGN_APP_IDENTITY }}
+          VPK_SIGN_INSTALL_IDENTITY: ${{ secrets.MACOS_SIGN_INSTALL_IDENTITY }}
+          VPK_SIGN_TEMPLATE: ${{ secrets.WINDOWS_SIGN_TEMPLATE }}
+        run: |
+          dotnet cheese package -r "$RID" --version "$VERSION" --notes "$RUNNER_TEMP/notes.md" \
+            --previous "$RUNNER_TEMP/previous" -o "$RUNNER_TEMP/package"
+          # Packages of earlier versions came along for the delta; they stay in their own releases.
+          cd "$RUNNER_TEMP/package/releases"
+          for f in *-full.nupkg *-delta.nupkg; do
+            [ -e "$f" ] || continue
+            case "$f" in *"-$VERSION-"*) ;; *) rm "$f" ;; esac
+          done
+      - uses: actions/upload-artifact@v4
+        with:
+          name: release-${{ matrix.rid }}
+          path: ${{ runner.temp }}/package/releases/
+          if-no-files-found: error
+
+  publish:
+    needs: [plan, build]
+    if: needs.plan.outputs.mode == 'nightly' || needs.plan.outputs.mode == 'release' || needs.plan.outputs.mode == 'dry-run'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      # A step's own env is not visible to its `if`, so the secret's presence is decided here.
+      HAS_WINGET_TOKEN: ${{ secrets.WINGET_TOKEN != '' }}
+      MODE: ${{ needs.plan.outputs.mode }}
+      VERSION: ${{ needs.plan.outputs.version }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          global-json-file: global.json
+      - run: dotnet tool restore
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: release-*
+          path: release
+          merge-multiple: true
+      - uses: actions/download-artifact@v4
+        with:
+          name: notes
+          path: ${{ runner.temp }}
+      - name: Manifests (Flatpak, AUR, winget)
+        if: env.MODE != 'nightly'
+        run: |
+          dotnet cheese manifests --version "$VERSION" release
+          mv release/manifests manifests
+      - name: Dry run (nothing is released)
+        if: env.MODE == 'dry-run'
+        uses: actions/upload-artifact@v4
+        with:
+          name: dry-run-v${{ needs.plan.outputs.version }}
+          path: |
+            release/
+            manifests/
+      - name: GitHub release
+        if: env.MODE != 'dry-run'
+        env:
+          NOTES: ${{ runner.temp }}/notes.md
+          NAME: ${{ github.event.repository.name }}
+        run: |
+          set -euo pipefail
+          flags=()
+          if [ "$MODE" = nightly ]; then flags+=(--prerelease --title "$NAME $VERSION (nightly)"); else flags+=(--title "$NAME $VERSION"); fi
+          gh release create "v$VERSION" release/* --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --notes-file "$NOTES" "${flags[@]}"
+          echo "Released [v$VERSION](https://github.com/$GITHUB_REPOSITORY/releases/tag/v$VERSION)." >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        if: env.MODE == 'release'
+        with:
+          name: manifests-v${{ needs.plan.outputs.version }}
+          path: manifests/
+      - name: Prune old nightlies
+        if: env.MODE == 'nightly' && needs.plan.outputs.prune != ''
+        env:
+          PRUNE: ${{ needs.plan.outputs.prune }}
+        run: |
+          for tag in $PRUNE; do
+            gh release delete "$tag" --repo "$GITHUB_REPOSITORY" --cleanup-tag --yes || echo "::warning::could not delete $tag"
+          done
+      - name: winget
+        if: env.MODE == 'release' && inputs.winget-id != '' && env.HAS_WINGET_TOKEN == 'true'
+        uses: vedantmgoyal9/winget-releaser@v2
+        with:
+          identifier: ${{ inputs.winget-id }}
+          version: ${{ needs.plan.outputs.version }}
+          release-tag: v${{ needs.plan.outputs.version }}
+          installers-regex: '-Setup\.exe$'
+          token: ${{ secrets.WINGET_TOKEN }}

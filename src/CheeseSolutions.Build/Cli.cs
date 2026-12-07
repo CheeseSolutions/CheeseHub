@@ -47,6 +47,7 @@ internal static class Cli
         root.Subcommands.Add(Doctor(c));
         root.Subcommands.Add(Changes(c));
         root.Subcommands.Add(NextVersion(c));
+        root.Subcommands.Add(Nightly(c));
         root.Subcommands.Add(Publish(c));
         root.Subcommands.Add(Package(c));
         root.Subcommands.Add(Manifests(c));
@@ -125,8 +126,25 @@ internal static class Cli
     private static Command NextVersion(CliContext c)
     {
         var nightly = new Option<bool>("--nightly") { Description = "X.Y.Z-nightly.YYYYMMDD[.N] instead." };
-        var command = new Command("version", "Prints the next stable version: the latest vX.Y.Z tag bumped by the fragments.") { nightly };
-        command.SetAction(r => Handle(c, "version", () => new ChangesCommand(c.Root, c.Output, c.Clock).Version(r.GetValue(nightly))));
+        var changelog = new Option<bool>("--changelog") { Description = "The newest CHANGELOG.md section's version if it has no tag yet, else nothing (a merged release PR)." };
+        var command = new Command("version", "Prints the next stable version: the latest vX.Y.Z tag bumped by the fragments.") { nightly, changelog };
+        command.Validators.Add(r =>
+        {
+            if (r.GetValue(nightly) && r.GetValue(changelog))
+            {
+                r.AddError("--nightly and --changelog exclude each other.");
+            }
+        });
+        command.SetAction(r => Handle(c, "version", () => new ChangesCommand(c.Root, c.Output, c.Clock).Version(r.GetValue(nightly), r.GetValue(changelog))));
+        return command;
+    }
+
+    private static Command Nightly(CliContext c)
+    {
+        var keep = new Option<int>("--keep") { Description = "How many nightlies to keep, counting a new one.", DefaultValueFactory = _ => 14, HelpName = "n" };
+        var notes = new Option<string?>("--notes") { Description = "Write the nightly's release notes to this file.", HelpName = "file" };
+        var command = new Command("nightly", "Prints due=, version=, prune= and reason= for a nightly build (the workflow publishes and prunes).") { keep, notes };
+        command.SetAction(r => Handle(c, "nightly", () => new NightlyCommand(c.Root, c.Output, c.Clock).Run(r.GetValue(keep), r.GetValue(notes))));
         return command;
     }
 
