@@ -22,6 +22,7 @@ Assessment: [../assessments/riffrind.md](../assessments/riffrind.md). 🔐 = nee
 - [ ] global.json 11.0.100, `CheeseSolutions.Sdk`, net11.0; keep the engine-specific targets local
 - [ ] xunit v2 → xunit.v3 MTP (`tests/Directory.Build.props`, 18 projects)
 - [ ] Contribute `.editorconfig` as the suite base; reconcile differences
+- [ ] Managed `.gitattributes` (hub `templates/.gitattributes`)
 - [ ] `cheese doctor` (warn); exceptions: AOT (app JIT), UI framework, macOS
 
 ## P3: Build tool and CI

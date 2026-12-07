@@ -21,7 +21,7 @@ Assessment: [../assessments/cheesecad.md](../assessments/cheesecad.md). 🔐 = n
 ## P2: SDK and conventions
 - [ ] global.json 11.0.100, `CheeseSolutions.Sdk`, net11.0, drop `LangVersion`
 - [ ] CPM imports the package baseline (Avalonia → suite version)
-- [ ] Suite `.editorconfig`; formatting-only PR
+- [ ] Suite `.editorconfig` and `.gitattributes` (LF; without it the Windows CI format check can fail on CRLF); formatting-only PR
 - [ ] Remove the `TestResults/` stray; `cheese doctor` (warn) with exceptions in `cheese.json` (aot)
 
 ## P3: Build tool and CI

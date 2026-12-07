@@ -4,7 +4,7 @@ name: ci
 on:
   push:
     branches: [main]
-    paths: ["src/**", "tests/**", "tools/sdk-smoke.sh", "templates/.editorconfig", ".editorconfig", "*.slnx", "Directory.*", "global.json", ".github/workflows/ci.yml"]
+    paths: ["src/**", "tests/**", "tools/sdk-smoke.sh", "templates/.editorconfig", ".editorconfig", "templates/.gitattributes", ".gitattributes", "*.slnx", "Directory.*", "global.json", ".github/workflows/ci.yml"]
   pull_request:
   workflow_dispatch:
 
@@ -25,11 +25,12 @@ jobs:
       - uses: actions/setup-dotnet@v4
         with:
           global-json-file: global.json
-      # The managed .editorconfig must stay the one in templates/ (the hub builds with it).
+      # The managed .editorconfig and .gitattributes must stay the ones in templates/ (the hub uses them itself).
       - name: Code style
         if: runner.os == 'Linux'
         run: |
           diff templates/.editorconfig .editorconfig
+          diff templates/.gitattributes .gitattributes
           dotnet format CheeseHub.slnx --verify-no-changes --severity warn
       - run: dotnet build CheeseHub.slnx -c Release
       - run: dotnet test --project tests/CheeseSolutions.IconGen.Tests -c Release --no-build --minimum-expected-tests 17
