@@ -35,17 +35,15 @@ CheeseGit pilots; one item = one branch = one PR; each push/PR/merge in an app r
 **RiffRind is on hold** (see `work/decisions.md`). Nothing happens in that repo until the user resumes it.
 
 ## Where we left off (2026-12-07)
-- **Done today:** `CheeseSolutions.Sdk` 0.1.0 in the hub (`src/`, ADR 0012, `docs/guides/sdk.md`, hub CI `.github/workflows/ci.yml`). CheeseGit builds and passes its tests on it in a throwaway clone (details in `work/migrations/cheesegit.md`). The baseline pins xunit.v3 3.2.2 because Avalonia.Headless.XUnit 12.2 fails on 4.x.
-- **Published:** `CheeseSolutions.Sdk` 0.1.0 on nuget.org (tag `v0.1.0`, trusted publishing works; the policy is now permanent). The prefix reservation waits (user, 2026-12-07). Local hub builds now default to 0.2.0.
-- **CheeseGit is on the SDK** (PR #25, merged by the user 2026-12-07).
-- **CheeseFM P2 done** (2026-12-07; merges with the user's permission per PR): flaky tests #11, #12; xUnit v3 on MTP #13; .NET 11 + `CheeseSolutions.Sdk` #14 (Android on CoreCLR without ReadyToRun: 40.0 of 50 MB, cold start about 0.4 s slower than Mono AOT); suite `.editorconfig` + formatting #15 and its `.git-blame-ignore-revs` #16. Left: `cheese doctor` (hub step 7), threading the xUnit1051 cancellation token, and the managed `.gitattributes` (see `work/migrations/cheesefm.md`).
-- **Managed `.gitattributes`:** `templates/.gitattributes` added 2026-12-07 (LF everywhere); all three apps carry the managed copy since the doctor roll-out.
-- **CheeseCAD P2 done** (2026-12-07): .NET 11 + SDK #8; managed `.editorconfig` + `.gitattributes` + formatting #9 (and a vcpkg cache `restore-keys` fix: LF checkouts changed the cache key); blame-ignore #10; `latest-recommended` #11. All three apps are now on .NET 11, the SDK and the suite code style.
-- **`cheese doctor` released** (hub `v0.2.0`, 2026-12-07, with the user's go-ahead): first runs on the apps are in each `work/migrations/<app>.md` (CheeseGit 5, CheeseFM 5, CheeseCAD 2 warnings). Local hub builds now default to 0.3.0. Doctor roll-out PRs (2026-12-07, the user asked for all apps at once): CheeseGit #26, CheeseFM #17, CheeseCAD #12, each with doctor at no warnings. Each one bumps the SDK to 0.2.0, pins the tool, records the exceptions in `cheese.json`, rolls out the managed files that differed and adds doctor to CI (warn mode); CheeseFM's also moves its scripts to `tools/`. All three merged 2026-12-07 with the user's permission.
-- **`latest-recommended` PRs** (2026-12-07, the user asked for the fix PRs directly): CheeseGit #27 (43 findings) and CheeseFM #18 (125 findings), each dropping its AnalysisLevel exception; CheeseCAD had none left (#11). Both merged 2026-12-07 with the user's permission: all three apps build with `latest-recommended` and doctor reports no warnings. Then switch doctor to `--strict` per app as each migration finishes.
-- **xUnit1051 done** (2026-12-07): the test token is threaded and the suppression removed in CheeseGit #28 and CheeseFM #19, both merged with the user's permission. P2 code work is complete in all three apps.
-- **`cheese doctor --strict` in CI** (2026-12-07, the user's choice: as soon as an app is clean): CheeseCAD #13, CheeseGit #29, CheeseFM #20, merged with the user's permission. ADR 0013 and the guide are amended. **P2 is done** for the three apps; next is P3 (the `cheese` build commands and reusable workflows).
-- **Left:** a CheeseGit test release to check updates (from 0.8.2, and a net10 build → net11).
+- **P2 is done** for CheeseGit, CheeseFM and CheeseCAD (RiffRind on hold). Each app:
+  - is on .NET 11 / C# 15 and `CheeseSolutions.Sdk` 0.2.0, with the package baseline and the managed `.editorconfig`, `.gitattributes`, `dco.yml` and community files;
+  - builds with `AnalysisLevel latest-recommended` and warnings as errors at 0 warnings;
+  - runs xUnit v3 on MTP, with no xUnit1051 suppression;
+  - runs `cheese doctor --strict` in CI (tool `CheeseSolutions.Build` 0.2.0 pinned). Remaining exceptions in `cheese.json`: CheeseFM `InvariantGlobalization` (ICU), CheeseCAD `xunit.v3` 4.x. CheeseGit has none.
+- **Hub:** `v0.2.0` on nuget.org (SDK + `cheese` tool with `doctor` only). Local hub builds default to 0.3.0. The PR history per app is in `work/migrations/<app>.md`.
+- **Next: P3 with CheeseGit as the pilot** (ADR 0003: `cheese` publish/package/changes/release/nightly/sync/readme; thin reusable workflows `@v1`). There is no agreed order inside P3 yet. **First step of the next session:** read ADR 0003/0004/0008, `docs/standards/ci.md`, `packaging-distribution.md`, `versioning-changelog.md`, `docs/guides/release-process.md`, and CheeseGit's `tools/` scripts plus `ci.yml`/`release.yml`. Then propose an ordered P3 plan (like "Order inside P2" above) and get the user's OK before building anything. CheeseGit's P3 items are in `work/migrations/cheesegit.md`.
+- **Recommended before or early in P3:** a CheeseGit test release on the current scripts, to prove an installed 0.8.2 updates to a .NET 11 build (macOS: new bundle id). Creating a release needs the user's explicit go-ahead.
+- **Open watch items:** CheeseGit's flaky Windows LFS/switch tests (`work/migrations/cheesegit.md`, P2); CheeseFM's `A_broken_connection_reconnects…` (once, macOS).
 - **Home PC:** .NET SDK 11.0.100 and 10.0.404 in `~/.dotnet`. All three apps build cleanly with them. The next session is likely on the **work PC**: see the setup notes below.
 - **Done:**
   - P0 hub bootstrap. Decisions D1–D6, D8 and D10–D22 (see `work/decisions.md`; D7 and D9 wait with RiffRind). ADR 0011 (DCO check).
@@ -55,7 +53,7 @@ CheeseGit pilots; one item = one branch = one PR; each push/PR/merge in an app r
 - **CheeseGit** (`CheeseSolutions/CheeseGit`, local `../CheeseGit`, default branch `main`): **P1 is done** (PRs #4–#16).
   - Org transfer, GPL (D16), community files, app id (D19), `main`, README, DCO check.
   - Branch protection on `main` with 7 required checks (3 `test`, 3 `size`, `dco`); settings in `docs/guides/repo-settings.md`.
-  - **P2 steps 1–6 are done** (PRs #17–#25, 2026-12-06/07; #25 = `CheeseSolutions.Sdk`): root layout (`src/`, `tests/`, `tools/`, `packaging/`), CPM, both test suites on xunit.v3 + MTP (CI runs each with `--minimum-expected-tests`), .NET 11 (`global.json` 11.0.100), askpass race fix, icon SVG master (`packaging/icon/icon.svg`), suite `.editorconfig` + formatting, style enforced in build and CI. Details and follow-ups: `work/migrations/cheesegit.md`.
+  - **P2 is done** (PRs #17–#29, 2026-12-06/07; #25 = `CheeseSolutions.Sdk`): root layout (`src/`, `tests/`, `tools/`, `packaging/`), CPM, both test suites on xunit.v3 + MTP (CI runs each with `--minimum-expected-tests`), .NET 11 (`global.json` 11.0.100), askpass race fix, icon SVG master (`packaging/icon/icon.svg`), suite `.editorconfig` + formatting, style enforced in build and CI. Details and follow-ups: `work/migrations/cheesegit.md`.
   - Open, in `work/migrations/cheesegit.md`:
     - Before the next release: test a macOS update from an installed 0.8.2 (new bundle id), and an update check from 0.8.2.
     - Reproducible dark/light screenshots (a script for the demo repository).
@@ -66,11 +64,11 @@ CheeseGit pilots; one item = one branch = one PR; each push/PR/merge in an app r
   - Watch item: `A_broken_connection_reconnects…` failed once on macOS (2026-12-05) and did not reproduce locally.
   - Open: a Velopack update test from v0.2.0 before the first release.
   - The pre-rename kinetic-lyrics work is on the `tv-kinetic` branch.
-- **CheeseCAD** (`CheeseSolutions/CheeseCAD`, public, local `../CheeseCAD`, default branch `main`): P1 in progress (`work/migrations/cheesecad.md`).
+- **CheeseCAD** (`CheeseSolutions/CheeseCAD`, public, local `../CheeseCAD`, default branch `main`): P1 and P2 done (`work/migrations/cheesecad.md`).
   - Merged: #1 community files + `dco.yml`, #2 GPL relicense + THIRD-PARTY-NOTICES (D21), #3 app id + `.cheesecad` (D2), #4 one `cheesecad` command (D11), #5 README to the standard (manual in `docs/usage.md`), #6 CLAUDE.md + cheesehub plugin, #7 app icon (D10). **P1 is done.**
   - Windows CI relies on the vcpkg cache (cold: about 4 h; warm: about 8 min). It is saved only when the whole job succeeds.
   - **Public since 2026-12-06**, with private vulnerability reporting and branch protection (`linux`, `windows`, `dco`).
-  - Codeberg repo archived (2026-12-06). Later: fix the dependency diagram in `docs/ARCHITECTURE.md`; an icon embedded in the Windows `.exe` (needs IconGen, P2); P3 includes dynamic OCCT on Windows.
+  - Codeberg repo archived (2026-12-06). Later: fix the dependency diagram in `docs/ARCHITECTURE.md`; an icon embedded in the Windows `.exe` (IconGen is in the SDK now); P3 includes dynamic OCCT on Windows.
 - **Undecided:** "enforce for admins" in branch protection (refuses red merges even from admins, but removes the emergency bypass).
 - **Later:** confirm a CheeseGit update check from an installed v0.8.2 build (redirect works by curl).
 - **Setup notes for a new machine:**
