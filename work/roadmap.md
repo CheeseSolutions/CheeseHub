@@ -1,6 +1,6 @@
 # Roadmap
 
-Current phase: **P2 (SDK & conventions)**: CheeseGit steps 1–5 done; the SDK (step 6) is built in the hub and waits for nuget.org publishing. P1 is done for CheeseGit, CheeseFM and CheeseCAD (RiffRind on hold). Per-app checklists are in `work/migrations/`, and open decisions are in `work/decisions.md`.
+Current phase: **P2 (SDK & conventions)**: CheeseGit steps 1–6 done (CheeseGit builds on `CheeseSolutions.Sdk` 0.1.0); next is `cheese doctor` (step 7), then CheeseFM and CheeseCAD. P1 is done for CheeseGit, CheeseFM and CheeseCAD (RiffRind on hold). Per-app checklists are in `work/migrations/`, and open decisions are in `work/decisions.md`.
 
 | Phase | Goal | Exit criteria |
 |---|---|---|
@@ -29,15 +29,16 @@ CheeseGit pilots; one item = one branch = one PR; each push/PR/merge in an app r
 6. ✅ (hub, 2026-12-07; ADR 0012, `docs/guides/sdk.md`) Hub: `CheeseSolutions.Sdk` 0.1.0 (props/targets, package baseline, IconGen
    rendering the master SVG) with hub CI and a smoke test. CheeseGit verified against it locally (throwaway clone).
    **Published 2026-12-07:** `v0.1.0` on nuget.org via trusted publishing (`publish.yml`); verified by building CheeseGit
-   from nuget.org alone. **Remaining:** the CheeseGit adoption PR.
-7. `cheese doctor` (warn). Then CheeseFM and CheeseCAD.
+   from nuget.org alone. CheeseGit on the SDK: PR #25, merged 2026-12-07.
+7. **Next:** `cheese doctor` (warn). Then CheeseFM and CheeseCAD.
 
 **RiffRind is on hold** (see `work/decisions.md`). Nothing happens in that repo until the user resumes it.
 
 ## Where we left off (2026-12-07)
 - **Done today:** `CheeseSolutions.Sdk` 0.1.0 in the hub (`src/`, ADR 0012, `docs/guides/sdk.md`, hub CI `.github/workflows/ci.yml`). CheeseGit builds and passes its tests on it in a throwaway clone (details in `work/migrations/cheesegit.md`). The baseline pins xunit.v3 3.2.2 because Avalonia.Headless.XUnit 12.2 fails on 4.x.
 - **Published:** `CheeseSolutions.Sdk` 0.1.0 on nuget.org (tag `v0.1.0`, trusted publishing works; the policy is now permanent). The prefix reservation waits (user, 2026-12-07). Local hub builds now default to 0.2.0.
-- **Next:** merge CheeseGit PR #25 (SDK adoption, all checks green; the user merges, or gives Claude permission). Then step 7 (`cheese doctor`, warn) or the CheeseFM/CheeseCAD P2 work. Meanwhile, work that doesn't need the published SDK can go ahead: CheeseFM's flaky Vibe tests and its xUnit v3 move, or the CheeseGit follow-ups below.
+- **CheeseGit is on the SDK** (PR #25, merged by the user 2026-12-07).
+- **Next:** the user picks: step 7 (`cheese doctor`, warn: starts the `cheese` tool in the hub) or the CheeseFM P2 work (flaky Vibe tests, xUnit v3, then the SDK). Meanwhile, work that doesn't need the published SDK can go ahead: CheeseFM's flaky Vibe tests and its xUnit v3 move, or the CheeseGit follow-ups below.
 - **Alternatives the user may pick instead** (CheeseGit follow-ups, each its own PR): `AnalysisLevel latest-recommended` (~100 CA findings, CA1707 off for `tests/**`); thread `TestContext.Current.CancellationToken` through Core.Tests and drop the xUnit1051 suppression; a test release to check updates (from 0.8.2, and a net10 build → net11).
 - **Home PC:** .NET SDK 11.0.100 and 10.0.404 in `~/.dotnet`. All three apps build cleanly with them. The next session is likely on the **work PC**: see the setup notes below.
 - **Done:**
@@ -48,7 +49,7 @@ CheeseGit pilots; one item = one branch = one PR; each push/PR/merge in an app r
 - **CheeseGit** (`CheeseSolutions/CheeseGit`, local `../CheeseGit`, default branch `main`): **P1 is done** (PRs #4–#16).
   - Org transfer, GPL (D16), community files, app id (D19), `main`, README, DCO check.
   - Branch protection on `main` with 7 required checks (3 `test`, 3 `size`, `dco`); settings in `docs/guides/repo-settings.md`.
-  - **P2 steps 1–5 are done** (PRs #17–#24, 2026-12-06): root layout (`src/`, `tests/`, `tools/`, `packaging/`), CPM, both test suites on xunit.v3 + MTP (CI runs each with `--minimum-expected-tests`), .NET 11 (`global.json` 11.0.100), askpass race fix, icon SVG master (`packaging/icon/icon.svg`), suite `.editorconfig` + formatting, style enforced in build and CI. Details and follow-ups: `work/migrations/cheesegit.md`.
+  - **P2 steps 1–6 are done** (PRs #17–#25, 2026-12-06/07; #25 = `CheeseSolutions.Sdk`): root layout (`src/`, `tests/`, `tools/`, `packaging/`), CPM, both test suites on xunit.v3 + MTP (CI runs each with `--minimum-expected-tests`), .NET 11 (`global.json` 11.0.100), askpass race fix, icon SVG master (`packaging/icon/icon.svg`), suite `.editorconfig` + formatting, style enforced in build and CI. Details and follow-ups: `work/migrations/cheesegit.md`.
   - Open, in `work/migrations/cheesegit.md`:
     - Before the next release: test a macOS update from an installed 0.8.2 (new bundle id), and an update check from 0.8.2.
     - Reproducible dark/light screenshots (a script for the demo repository).
