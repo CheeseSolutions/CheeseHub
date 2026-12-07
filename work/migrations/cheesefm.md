@@ -36,7 +36,7 @@ Assessment: [../assessments/cheesefm.md](../assessments/cheesefm.md). 🔐 = nee
 - [x] `cheese doctor` (warn); exceptions: accent tint, ICU. First run (2026-12-07, from the hub): 5 warnings. `sdk-override:InvariantGlobalization` → exception (ICU, culture data); `sdk-override:AnalysisLevel` → fix the code-analysis findings (own PR) or except; `managed-file:.gitattributes` → managed copy; `layout-root-scripts` (`package.sh`, `package.ps1`, `check-size.sh`) → move to `tools/` (layout decision 2026-12-06); `cheese-tool` → pin once released. Then add `dotnet cheese doctor` to CI.
   - PR https://github.com/CheeseSolutions/CheeseFM/pull/17 (2026-12-07): SDK 0.2.0, tool pinned, `cheese.json` (InvariantGlobalization, AnalysisLevel), managed `.gitattributes`, `package.*`/`check-size.sh`/`size-budget.txt` → `tools/` (Linux packages built locally from the new path), doctor in CI (warn). Doctor: no warnings, 2 excepted. All checks green; merged 2026-12-07 with the user's permission
 - [x] Code-analysis findings (`AnalysisLevel latest-recommended`), then drop that exception
-  - PR https://github.com/CheeseSolutions/CheeseFM/pull/18 (2026-12-07): 125 findings fixed or suppressed with a justification (culture: invariant for stored/sent values, current for UI labels). 0 warnings incl. Android, 272 tests. Waiting for the user's merge permission.
+  - PR https://github.com/CheeseSolutions/CheeseFM/pull/18 (2026-12-07): 125 findings fixed or suppressed with a justification (culture: invariant for stored/sent values, current for UI labels). 0 warnings incl. Android, 272 tests. Merged 2026-12-07 with the user's permission.
 
 ## P3: Build tool and CI
 - [ ] `cheese.json` with an FFmpeg + native prebuild hook; keep the FFmpeg cache (key = hash of `native/ffmpeg/build.sh`)
