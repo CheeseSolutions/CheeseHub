@@ -52,9 +52,12 @@ Optional before step 7 (🔐): a test release to prove an installed 0.8.2 update
   ~50 min to index the SDK). CheeseGit PR #39 (`16efad9`) and CheeseCAD PR #14 (`1925618`, from 0.2.0: `rids`
   linux-x64/win-x64, `.gitkeep`, README) pin 0.4.1. **P3 step 9** (ADR 0015, accepted): the reusable workflows run an
   app's `.github/actions/cheese-native` (input `rid`) before building; on hub `main` (`9cf507b`), ships in 0.5.0.
-  **Next:** hub `v0.5.0-preview.1` (user pushes the tag), then CheeseFM's rollout PR: `cheese-native` (FFmpeg cache-or-
-  build folded in from `ffmpeg.yml`), `cheese.json` (packId `LocalFM`, budgets), thin ci/release/nightly, Android and
-  the screenshot smoke test in an app-side workflow, manifest tokens renamed, `webos/*.in` excluded, scripts deleted.
+  Hub **`v0.5.0-preview.1`** and **`-preview.2`** (`app-release.yml` outputs `mode`/`version`; `cheese package` copies
+  licences from the publish, e.g. FFmpeg's COPYING, into the distro tarball). **CheeseFM PR #21** merged (`9fc1075`):
+  CI and releases on the hub at `@v0.5.0-preview.2`, `cheese-native` (FFmpeg cache hit verified), `extra.yml`
+  (screenshots, APK), `android.yml` (APK attached after a release), scripts deleted; required checks switched by the
+  user. **Next:** CheeseFM release dry run, then its nightly PR (updater must follow prereleases on a nightly install:
+  `DesktopUpdates.cs` hard-codes `prerelease=false`), then hub `v0.5.0` and pin bumps (CheeseGit, CheeseFM).
   CheeseCAD's release pipeline is a later project (decisions 2026-12-08).
   1. ✅ **First nightly** (2026-12-08): the 02:00 UTC schedule **never fired** (no run at all, workflow active; GitHub
      drops top-of-the-hour schedules under load, and this one was added ~5 h earlier). Started by hand (run

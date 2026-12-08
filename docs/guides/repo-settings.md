@@ -74,6 +74,7 @@ gh api repos/$R/branches/main/protection/required_status_checks --jq '[.checks[]
 
 Current sets:
 - CheeseHub: no required checks or PRs (hub commits go straight to `main`); only linear history, no force-push, no deletion.
-- CheeseGit: the 3 `test (…)` jobs, the 3 `size (…)` jobs and `dco`.
+- CheeseGit: `ci / checks`, the 3 `ci / test (…)` jobs, the 3 `ci / size (…)` jobs and `dco` (since PR #30, 2026-12-07).
 - CheeseCAD: `linux`, `windows`, `dco`.
-- CheeseFM: the 3 `test (…)` jobs, `android`, the 5 `ffmpeg / build (…)` jobs and `dco`.
+- CheeseFM: `ci / checks`, the 3 `ci / test (…)` jobs, the 3 `ci / size (…)` jobs, `android / apk` and `dco` (since PR #21,
+  2026-12-08; the `screenshot (…)` jobs in `extra.yml` are not required).
