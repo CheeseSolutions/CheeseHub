@@ -132,7 +132,7 @@ dotnet cheese manifests --version 1.2.3 [--allow-missing] artifacts/package/linu
 | OS | What it runs | Release files |
 |---|---|---|
 | all | `publish` + size budget, then `dotnet vpk pack` (channel `<rid>`, or `<rid>-nightly` for a nightly version; a delta against `--previous`) | `<packId>-<version>-<channel>-full.nupkg` (+ delta), `releases.<channel>.json` |
-| Linux | a second publish with `distroProperties`; nfpm, or `docker.io/goreleaser/nfpm` through podman/docker | `<packId>-<channel>.AppImage`, `<linuxName>-<version>-linux-<arch>.tar.gz` (licences: the repo's `LICENSE`, `THIRD-PARTY-NOTICES.md` and any `*COPYING*`/`LICENSE*` file the publish brings), `.deb`, `.rpm` |
+| Linux | a second publish with `distroProperties`; nfpm, or `docker.io/goreleaser/nfpm` through podman/docker | `<packId>-<channel>.AppImage`, `<linuxName>-<version>-linux-<arch>.tar.gz` (licences: the repo's `LICENSE`, `THIRD-PARTY-NOTICES.md` and any `*COPYING*`/`LICENSE*` file the publish brings; from 0.6.0 the app's file types, `packaging/linux/<id>.mime.xml`, in `share/mime/packages/<id>.xml`), `.deb`, `.rpm` |
 | macOS | `ditto`, `hdiutil`; `codesign` and `notarytool` when `VPK_SIGN_APP_IDENTITY` / `VPK_NOTARY_PROFILE` are set | `.pkg`, `<packId>-<channel>-Portable.zip`, `<packId>-<version>-<rid>.dmg` |
 | Windows | — | `<packId>-<channel>-Setup.exe`, `<packId>-<channel>-Portable.zip` |
 

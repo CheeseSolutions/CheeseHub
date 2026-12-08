@@ -13,7 +13,7 @@ namespace CheeseSolutions.Build.Package;
 /// <item>All: a publish within the size budget, packed by Velopack (vpk) for in-app updates, with a delta against
 /// <c>--previous</c>. The channel is the RID, <c>&lt;rid&gt;-nightly</c> for a nightly version.</item>
 /// <item>Linux: the AppImage; the distro tarball (built with <c>distroProperties</c>) with the desktop file, metainfo,
-/// icon and licences; <c>.deb</c>/<c>.rpm</c> from it when <c>packaging/linux/nfpm.yaml</c> exists (nfpm, or its
+/// icon, licences and the app's MIME types (<c>packaging/linux/&lt;id&gt;.mime.xml</c>, if any); <c>.deb</c>/<c>.rpm</c> from it when <c>packaging/linux/nfpm.yaml</c> exists (nfpm, or its
 /// container through podman/docker).</item>
 /// <item>macOS: the Velopack <c>.pkg</c> and portable zip, and a <c>.dmg</c> of the same bundle.</item>
 /// <item>Windows: <c>Setup.exe</c> and the portable zip.</item>
@@ -138,6 +138,12 @@ internal sealed class PackageCommand(string root, TextWriter output, IProcessRun
         Write(Path.Combine(top, "share", "metainfo", id + ".metainfo.xml"),
             File.ReadAllText(metainfo).Replace("<!-- @RELEASES@ -->", $"<release version=\"{version}\" date=\"{date}\" />", StringComparison.Ordinal));
         Copy(Icon(app.Png, "png"), Path.Combine(top, "share", "icons", "hicolor", "512x512", "apps", id + ".png"));
+        // The app's own file types (shared-mime-info), when it has any.
+        var mime = Path.Combine(root, "packaging", "linux", id + ".mime.xml");
+        if (File.Exists(mime))
+        {
+            Copy(mime, Path.Combine(top, "share", "mime", "packages", id + ".xml"));
+        }
         Copy(license, Path.Combine(top, "share", "licenses", name, "LICENSE"));
         var notices = Path.Combine(root, "THIRD-PARTY-NOTICES.md");
         if (File.Exists(notices))

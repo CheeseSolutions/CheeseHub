@@ -150,6 +150,18 @@ public sealed class PackageCommandTests : IDisposable
     }
 
     [Fact]
+    public void The_apps_mime_types_go_to_share_mime_packages()
+    {
+        Assert.Equal(0, Package("linux", "-r", "linux-x64", "--version", "1.2.3"));
+        Assert.DoesNotContain(Entries(Path.Combine(Releases("linux-x64"), "cheesetest-1.2.3-linux-x64.tar.gz")), e => e.Contains("/share/mime/", StringComparison.Ordinal));
+
+        _repo.Write("packaging/linux/io.github.CheeseSolutions.CheeseTest.mime.xml", "<mime-info />\n");
+        Assert.Equal(0, Package("linux", "-r", "linux-x64", "--version", "1.2.4"));
+        Assert.Contains("cheesetest-1.2.4/share/mime/packages/io.github.CheeseSolutions.CheeseTest.xml",
+            Entries(Path.Combine(Releases("linux-x64"), "cheesetest-1.2.4-linux-x64.tar.gz")));
+    }
+
+    [Fact]
     public void The_dmg_is_named_by_the_pack_id_like_the_other_installers()
     {
         _repo.Write("cheese.json", """{ "app": { "project": "src/CheeseTest", "id": "io.github.CheeseSolutions.CheeseTest", "packId": "OldName" } }""");
