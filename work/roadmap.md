@@ -40,7 +40,7 @@ CheeseGit pilots; same working pattern as P2. Design: ADR 0014.
 4. Hub ✅ (2026-12-07, ships in 0.3.0): `cheese package -r <rid>` + `cheese manifests` (replace `package.sh`/`.ps1`, `fill.sh`); the tool's CLI moved to System.CommandLine. Verified: CheeseGit linux-x64 end to end on a clone (AppImage, nupkg, tarball, deb, rpm; metainfo validates); hub CI packages the smoke app on all three OSes. CheeseGit's switch (step 6) renames its manifest tokens (`@SHA256_X64@` → `@SHA256_LINUX_X64@`, `@SHA256_ARM64@` → `@SHA256_LINUX_ARM64@`).
 5. ✅ Hub: reusable `app-ci.yml`, `app-release.yml` (nightly, release PR, release, dry run; no separate `app-nightly.yml`), `cheese nightly`; hub release `v0.3.0` (🔐). Built and linted 2026-12-07. **`v0.3.0-preview.1` published** (2026-12-07) for the CheeseGit trial; `v0.3.0` follows once CheeseGit's CI, nightly dry run and release dry run are green (step 6). Needs the release GitHub App (D24): the user creates it from `docs/guides/release-app.md` (🔐).
 6. ✅ (PRs #30–#32) CheeseGit PR: thin `ci.yml`/`nightly.yml`/`release.yml` at `@v0.3.0`; delete the scripts; a release dry run. The 0.6.2 floor and the `latest.json` carry-forward go away.
-7. 🟡 (PR #33 merged; nightly 1 published 2026-12-08, by hand) CheeseGit PR: nightly opt-in (a nightly install stays on `<rid>-nightly`). First nightly, a Velopack update check, then the first stable release through `cheese` (🔐).
+7. 🟡 (PRs #33, #34; nightlies 1–2 published 2026-12-08, nightly → nightly update verified on Linux) CheeseGit PR: nightly opt-in (a nightly install stays on `<rid>-nightly`). First nightly, a Velopack update check, then the first stable release through `cheese` (🔐).
 8. ✅ Hub (2026-12-07, ships in 0.4.0): `cheese sync` and `cheese readme` (design in ADR 0014). `--check` on the apps: sync finds all six files identical in CheeseGit, CheeseFM, CheeseCAD; readme would add CheeseGit's Nightly badge and line, nothing for CheeseFM; CheeseCAD needs `"rids"` (Linux, Windows) in `cheese.json` and its AppImage-script sentence moved out of the install block. Rolled out with each app's 0.4.0 bump PR.
 
 Optional before step 7 (🔐): a test release to prove an installed 0.8.2 updates to a .NET 11 build (macOS: new bundle id).
@@ -48,21 +48,19 @@ Optional before step 7 (🔐): a test release to prove an installed 0.8.2 update
 **RiffRind is on hold** (see `work/decisions.md`). Nothing happens in that repo until the user resumes it.
 
 ## Where we left off (2026-12-08)
-- **▶ Start here.** Nightly 1 is out; next is the update test.
+- **▶ Start here.** Nightlies and the nightly update work; next is hub `v0.4.0` (stable), then CheeseGit 0.9.0.
   1. ✅ **First nightly** (2026-12-08): the 02:00 UTC schedule **never fired** (no run at all, workflow active; GitHub
      drops top-of-the-hour schedules under load, and this one was added ~5 h earlier). Started by hand (run
-     48014691221, all six RIDs green in ~8 min) → prerelease `v0.9.0-nightly.20261208` from `3cc38ef`, every RID's
-     `releases.<rid>-nightly.json`, installers, AppImages, deb/rpm; `latest` is still `v0.8.2`. To do: move the cron
-     off the hour (`17 2 * * *`) in CheeseGit's 0.4.0 bump PR and in `docs/standards/ci.md`,
-     `docs/guides/release-process.md`; check tomorrow that the schedule fires.
-  2. **Update test** (needs the user's OK: a second public prerelease): run `nightly.yml` by hand (`…20261208.2`, it
-     needs a new commit on `main` since nightly 1, else `due=false`), install nightly 1's AppImage on Linux and check it
-     finds and applies nightly 2 (`ReleaseSource.IsNightlyChannel`, `GithubSource` with prereleases).
-  3. **Hub 0.4.0** (needs the user's OK to publish): `main` already holds `cheese sync` + `cheese readme` (step 8) and the
-     Node 24 action majors. Add any fixes from 1–2, tag `v0.4.0` (consider a `-preview.1` first: `app-release.yml`'s
-     download-artifact v8 and create-github-app-token v3 have not run yet). Then a CheeseGit PR: pins → 0.4.0, run
-     `dotnet cheese sync` and `dotnet cheese readme` (adds the Nightly badge and line), update the README's
-     "Updating" text (it says "Nightly builds: not yet"), then a release dry run.
+     48014691221, all six RIDs green in ~8 min) → prerelease `v0.9.0-nightly.20261208` from `3cc38ef`. The schedule is
+     now `17 2 * * *` (hub docs `aed5647`, CheeseGit #34). **Check on 2026-12-09** that a scheduled run appears (it
+     will say not due unless `main` changed after `d711243`).
+  2. ✅ **Update test** (2026-12-08): hub **`v0.4.0-preview.1`** published (nuget.org index after ~12 min). CheeseGit
+     PR #34 (`d711243`): pins → `0.4.0-preview.1`, `cheese readme` (Nightly badge + install line), README "Updating",
+     cron 02:17; CI green on all OSes with no Node 20 warnings. Nightly 2 by hand (run 48030113761, green) →
+     `v0.9.0-nightly.20261208.2`. The user ran nightly 1's linux-x64 AppImage: it offered nightly 2, applied it and
+     restarted on it. download-artifact v8 proven; create-github-app-token v3 runs first in the release PR (step 4).
+  3. **Hub 0.4.0** (needs the user's OK to publish): tag `v0.4.0` on `main` (no code change since preview.1, only docs).
+     Then a CheeseGit PR: pins `0.4.0-preview.1` → `0.4.0` (`global.json`, `dotnet-tools.json`, three workflow refs).
   4. **First stable release, CheeseGit 0.9.0** (🔐): needs the release GitHub App (D24, `docs/guides/release-app.md`);
      the user creates it when asked. Then Actions → release → Run workflow → review and merge the "Release v0.9.0" PR.
      Also prove an installed 0.8.2 updates to it (Windows, Linux; macOS has a new bundle id) — this replaces the old
