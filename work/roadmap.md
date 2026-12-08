@@ -60,7 +60,8 @@ Optional before step 7 (🔐): a test release to prove an installed 0.8.2 update
   Velopack apply-on-startup off (the cross-channel bug). CheeseFM nightly 1 `v0.3.0-nightly.20261208` by hand (green, 6 RIDs).
   Hub **`v0.5.0`** released (2026-12-08); CheeseFM PR #23 (`b961422`) pins it. **Open:** CheeseGit PR #40
   (apply-on-startup off, fragment) and PR #41 (pins 0.5.0) wait only on `ci / size (macos-latest, osx-arm64)`, which no
-  runner picked up since ~14:00 UTC (re-runs scheduled; no admin bypass). **Next:** merge #40/#41 when green; CheeseFM
+  runner picked up since ~14:00 UTC. macOS checks made **not required until the migrations are done** (decision
+  2026-12-08); **restore them at the end of P7** (docs/guides/repo-settings.md). **Next:** merge #40/#41 when green; CheeseFM
   0.3.0 through its release PR (🔐); check on 2026-12-09 that both apps' 02:17 nightlies fire.
   CheeseCAD's release pipeline is a later project (decisions 2026-12-08).
   1. ✅ **First nightly** (2026-12-08): the 02:00 UTC schedule **never fired** (no run at all, workflow active; GitHub

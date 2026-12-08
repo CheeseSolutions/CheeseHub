@@ -78,3 +78,7 @@ Current sets:
 - CheeseCAD: `linux`, `windows`, `dco`.
 - CheeseFM: `ci / checks`, the 3 `ci / test (…)` jobs, the 3 `ci / size (…)` jobs, `android / apk` and `dco` (since PR #21,
   2026-12-08; the `screenshot (…)` jobs in `extra.yml` are not required).
+- **Temporary (2026-12-08, until the migrations are done):** `ci / test (macos-latest)` and
+  `ci / size (macos-latest, osx-arm64)` are not required on CheeseGit and CheeseFM. Hosted macOS runners were often not
+  acquired (Free plan); the jobs still run and a red one is still looked at before merging. Restore them with the
+  lists above when the migrations are complete (roadmap).
