@@ -19,3 +19,4 @@ App-specific decisions go in the app repo's own `docs/adr/`.
 | 0012 | [CheeseSolutions.Sdk: one MSBuild SDK package](0012-sdk-package.md) | Accepted |
 | 0013 | [`cheese doctor` and exceptions in `cheese.json`](0013-cheese-doctor.md) | Accepted |
 | 0014 | [Release tooling: `cheese` commands, `cheese.json` and reusable workflows](0014-release-tooling.md) | Accepted |
+| 0015 | [Native prerequisites: a local `cheese-native` action](0015-native-prerequisites.md) | Proposed |
