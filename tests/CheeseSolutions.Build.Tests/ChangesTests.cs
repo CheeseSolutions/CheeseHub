@@ -190,6 +190,18 @@ public sealed class ChangesCommandTests : IDisposable
     }
 
     [Fact]
+    public void Release_keeps_the_fragment_folder_when_it_consumes_every_fragment()
+    {
+        _repo.Tag("v0.8.2");
+        _repo.Fragment("fix", "fixed", "A crash is fixed."); // and no .gitkeep, as in an app that predates it
+
+        Assert.Equal(0, _repo.Cheese("changes", "release"));
+
+        Assert.False(_repo.Exists("changes/unreleased/fix.md"));
+        Assert.True(_repo.Exists("changes/unreleased/.gitkeep"));
+    }
+
+    [Fact]
     public void Release_override_must_be_above_the_latest_release()
     {
         _repo.Tag("v0.8.2");

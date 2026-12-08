@@ -106,7 +106,8 @@ Both write files in the app repo and never commit; the caller (a person, the `gl
 reviews the diff and opens the PR. `doctor` stays the check; these commands are the fix.
 
 **`cheese sync [repo] [--check]`** writes the files `doctor` compares with the hub (one list, shared with doctor):
-- Managed, copied exactly: `.editorconfig`, `.gitattributes`, `.github/workflows/dco.yml`.
+- Managed, copied exactly: `.editorconfig`, `.gitattributes`, `.github/workflows/dco.yml`, `changes/unreleased/.gitkeep`
+  (added in 0.4.1: keeps the fragment folder through a release).
 - Community, with `{{App}}` replaced: `CONTRIBUTING.md`, `SECURITY.md`, `CODE_OF_CONDUCT.md`.
 - A file whose doctor id is in `cheese.json` → `exceptions` (`managed-file:<path>`, `community-file:<path>`) is left
   alone and reported as skipped. Any other difference is overwritten: a local change to a managed file either goes

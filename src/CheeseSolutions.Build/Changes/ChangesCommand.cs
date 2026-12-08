@@ -114,6 +114,13 @@ internal sealed class ChangesCommand(string root, TextWriter output, TimeProvide
         {
             File.Delete(Path.Combine(root, Fragment.Folder, f.Slug + ".md"));
         }
+        // Without it, the release commit would drop the emptied folder and doctor would fail R26.
+        var keep = Path.Combine(root, Fragment.Keep);
+        if (!File.Exists(keep))
+        {
+            Directory.CreateDirectory(Path.GetDirectoryName(keep)!);
+            File.WriteAllText(keep, "");
+        }
         output.WriteLine(version);
     }
 

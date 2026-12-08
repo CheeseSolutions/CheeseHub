@@ -35,7 +35,7 @@ then fails the build until it is fixed or excepted with a reason in `cheese.json
 | `tests` | R14 | no test projects under `tests/` |
 | `test-runner` | R15 | `global.json` doesn't select `Microsoft.Testing.Platform` |
 | `test-framework` | R15 | a test project references xUnit v2, `Microsoft.NET.Test.Sdk`, the VSTest runner or coverlet |
-| `managed-file:<path>` | R24 | `.editorconfig`, `.gitattributes` or `.github/workflows/dco.yml` is missing or differs from the hub's `templates/` (line endings ignored); `cheese sync` fixes it |
+| `managed-file:<path>` | R24 | `.editorconfig`, `.gitattributes`, `.github/workflows/dco.yml` or `changes/unreleased/.gitkeep` is missing or differs from the hub's `templates/` (line endings ignored); `cheese sync` fixes it |
 | `community-file:<file>` | R29 | `CONTRIBUTING.md`, `SECURITY.md` or `CODE_OF_CONDUCT.md` is missing or differs from the template with `{{App}}` = `CheeseAppName`; `cheese sync` fixes it |
 | `license` | R3 | `LICENSE` is missing or not the GPL v3 text |
 | `app-icon` | R17 | no project sets `CheeseAppIcon` |
@@ -83,7 +83,7 @@ dotnet cheese version                              # next stable: latest vX.Y.Z 
 dotnet cheese version --nightly                    # X.Y.Z-nightly.YYYYMMDD[.N]
 dotnet cheese version --changelog                  # CHANGELOG.md's newest version if untagged (a merged release PR)
 dotnet cheese nightly [--keep 14] [--notes f.md]   # due=, version=, prune=, reason= (key=value lines)
-dotnet cheese changes release [--version 1.0.0]    # CHANGELOG.md section, fragments deleted, prints the version
+dotnet cheese changes release [--version 1.0.0]    # CHANGELOG.md section, fragments deleted (.gitkeep kept), prints the version
 dotnet cheese changes notes [1.0.0]                # a section of CHANGELOG.md (default: newest): the release notes
 ```
 - A fragment's first paragraph is its entry (it may be wrapped); further paragraphs are detail, indented under the
@@ -154,7 +154,8 @@ dotnet cheese readme [repo] [--check]    # README.md's cheese:* blocks
 Both write files and never commit: review the diff and commit it in a PR. `--check` writes nothing and exits 1 when
 something would change. They fix what doctor reports as `managed-file`, `community-file` and `readme-block`.
 
-- `sync` writes `.editorconfig`, `.gitattributes` and `.github/workflows/dco.yml` exactly as in the hub's `templates/`,
+- `sync` writes `.editorconfig`, `.gitattributes`, `.github/workflows/dco.yml` and `changes/unreleased/.gitkeep` exactly
+  as in the hub's `templates/`,
   and `CONTRIBUTING.md`, `SECURITY.md` and `CODE_OF_CONDUCT.md` with `{{App}}` = `CheeseAppName`. A file excepted in
   `cheese.json` (`managed-file:<path>`, `community-file:<file>`) is skipped; any other local change is overwritten. A
   deliberate change goes into the hub's copy, or becomes an exception with its reason. Version pins and the thin

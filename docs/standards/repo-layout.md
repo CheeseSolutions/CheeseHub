@@ -18,7 +18,7 @@
   tools/      dev-only tools (probes, benches)
   native/     native sources and build scripts (if any)
   packaging/  icon/icon.svg, linux/, flatpak/, aur/, winget/, homebrew/, macos/, windows/
-  changes/unreleased/         # changelog fragments
+  changes/unreleased/         # changelog fragments; .gitkeep (hub-managed) keeps the folder
   docs/       permanent docs (architecture.md, adr/, guides, screenshots/)
   work/       transient docs (plans, status, hand-overs)
   .github/    managed workflow wrappers, PR/issue templates

@@ -25,7 +25,7 @@ public sealed class SyncReadmeTests : IDisposable
     {
         Assert.Equal(0, Cheese("sync", "--check"));
         Assert.Equal(0, Cheese("sync"));
-        Assert.Equal(6, _output.ToString().Split('\n').Count(l => l.StartsWith("unchanged", StringComparison.Ordinal)) / 2);
+        Assert.Equal(7, _output.ToString().Split('\n').Count(l => l.StartsWith("unchanged", StringComparison.Ordinal)) / 2);
     }
 
     [Fact]
@@ -43,6 +43,17 @@ public sealed class SyncReadmeTests : IDisposable
         Assert.Equal(0, Cheese("sync"));
         Assert.Contains("written    .editorconfig", _output.ToString(), StringComparison.Ordinal);
         Assert.Contains("CheeseTest", _repo.Read("SECURITY.md"), StringComparison.Ordinal);
+        Assert.Empty(_repo.WarningIds());
+    }
+
+    [Fact]
+    public void A_missing_fragment_folder_keeper_is_reported_and_synced()
+    {
+        _repo.Delete("changes/unreleased/.gitkeep");
+        Assert.Equal(["managed-file:changes/unreleased/.gitkeep"], _repo.WarningIds());
+
+        Assert.Equal(0, Cheese("sync"));
+        Assert.Equal("", _repo.Read("changes/unreleased/.gitkeep"));
         Assert.Empty(_repo.WarningIds());
     }
 

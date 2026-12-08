@@ -5,7 +5,7 @@ description: Write a changelog fragment (changes/unreleased/<slug>.md) for a use
 
 # Write a changelog fragment
 
-Every PR with a user-visible change adds **one file per change** to `changes/unreleased/`. At release, `dotnet cheese changes release` collates the fragments into `CHANGELOG.md` (Keep a Changelog), the GitHub release body and the in-app "What's new". It then deletes them.
+Every PR with a user-visible change adds **one file per change** to `changes/unreleased/`. At release, `dotnet cheese changes release` collates the fragments into `CHANGELOG.md` (Keep a Changelog), the GitHub release body and the in-app "What's new". It then deletes them; `changes/unreleased/.gitkeep` stays (never delete it).
 
 Purely internal changes (refactors, CI, tests, docs for developers) need no fragment.
 

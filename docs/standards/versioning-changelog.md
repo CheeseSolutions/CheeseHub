@@ -6,6 +6,10 @@
 - Nightly builds are `X.Y.Z-nightly.YYYYMMDD`, where `X.Y.Z` is the next version computed from pending fragments.
 
 ## Changelog fragments (MUST)
+- **MUST**: `changes/unreleased/.gitkeep` exists (empty). git stores no empty folders, so without it the release commit,
+  which consumes every fragment, removes `changes/` and `cheese doctor` fails R26 (seen in CheeseGit's first release,
+  2026-12-08). It is a hub-managed file: `cheese sync` writes it, `cheese doctor` reports it missing, and
+  `cheese changes release` puts it back if it is gone.
 - Every user-visible change adds a file `changes/unreleased/<short-slug>.md`:
   ```markdown
   ---
@@ -20,7 +24,7 @@
 - At release, `cheese changes release` does the following ([ADR 0014](../adr/0014-release-tooling.md)):
   1. Works out the bump from the latest stable tag `vX.Y.Z`: `breaking` → MAJOR (MINOR before 1.0); `added`, `changed`, `removed`, `deprecated` → MINOR; otherwise (`fixed`, `security`) PATCH. A version given by hand must be above the latest release.
   2. Prepends a section to `CHANGELOG.md` in Keep a Changelog format.
-  3. Deletes the consumed fragments.
+  3. Deletes the consumed fragments (and keeps `changes/unreleased/.gitkeep`).
 
   `cheese changes notes` then prints that section: the GitHub release body and the Velopack release notes, which become the in-app "What's new". The commit reaches `main` as a release PR (see `docs/guides/release-process.md`).
 - **MUST**: CI runs `cheese changes check`, which fails a PR that changes `src/` without adding a fragment, unless it has the `no-changelog` label.

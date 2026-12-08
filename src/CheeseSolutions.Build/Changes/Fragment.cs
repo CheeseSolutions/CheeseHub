@@ -11,6 +11,9 @@ internal sealed record Fragment(string Slug, string Type, bool Breaking, string 
 {
     public const string Folder = "changes/unreleased";
 
+    /// <summary>Keeps <see cref="Folder"/> in git when a release consumes every fragment (git stores no empty folders).</summary>
+    public const string Keep = Folder + "/.gitkeep";
+
     /// <summary>The types in Keep a Changelog's section order.</summary>
     public static readonly string[] Types = ["added", "changed", "deprecated", "removed", "fixed", "security"];
 

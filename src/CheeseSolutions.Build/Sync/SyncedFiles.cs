@@ -13,7 +13,8 @@ internal sealed record SyncedFile(string Id, string Requirement, string Path, st
 internal static class SyncedFiles
 {
     /// <summary>Copied unchanged from the hub's templates/.</summary>
-    public static readonly string[] Managed = [".editorconfig", ".gitattributes", ".github/workflows/dco.yml"];
+    /// <remarks><c>changes/unreleased/.gitkeep</c> keeps the fragment folder in git when a release consumes every fragment.</remarks>
+    public static readonly string[] Managed = [".editorconfig", ".gitattributes", ".github/workflows/dco.yml", Changes.Fragment.Keep];
 
     /// <summary>Copied from the hub's templates/ with {{App}} replaced by the app's name.</summary>
     public static readonly string[] Community = ["CONTRIBUTING.md", "SECURITY.md", "CODE_OF_CONDUCT.md"];
