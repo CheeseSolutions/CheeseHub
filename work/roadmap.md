@@ -56,7 +56,7 @@ Optional before step 7 (🔐): a test release to prove an installed 0.8.2 update
   licences from the publish, e.g. FFmpeg's COPYING, into the distro tarball). **CheeseFM PR #21** merged (`9fc1075`):
   CI and releases on the hub at `@v0.5.0-preview.2`, `cheese-native` (FFmpeg cache hit verified), `extra.yml`
   (screenshots, APK), `android.yml` (APK attached after a release), scripts deleted; required checks switched by the
-  user. **Next:** CheeseFM release dry run, then its nightly PR (updater must follow prereleases on a nightly install:
+  user. CheeseFM **release dry run green** (run 48075709662, 2026-12-08, ~14 min): six RIDs, plan 0.3.0, manifests filled (no token left), FFmpeg's licence in the distro tarball; cold FFmpeg builds for win-arm64/osx-x64 fit in ~11 min. Watch item: `ilammy/msvc-dev-cmd@v1` is still Node 20 (no newer release; Actions forces Node 24). **Next:** CheeseFM's nightly PR (updater must follow prereleases on a nightly install:
   `DesktopUpdates.cs` hard-codes `prerelease=false`), then hub `v0.5.0` and pin bumps (CheeseGit, CheeseFM).
   CheeseCAD's release pipeline is a later project (decisions 2026-12-08).
   1. ✅ **First nightly** (2026-12-08): the 02:00 UTC schedule **never fired** (no run at all, workflow active; GitHub
