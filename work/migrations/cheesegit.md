@@ -9,7 +9,7 @@ Assessment: [../assessments/cheesegit.md](../assessments/cheesegit.md). 🔐 = n
 - [x] Branch protection on `master`, now `main` (2026-12-05, D17): PR required, the 3 `test (…)` and 3 `size (…)` checks required, linear history. CI runs on every PR: https://github.com/CheeseSolutions/CheeseGit/pull/7. Moved to `main` with the rename
 - [x] CONTRIBUTING (DCO), SECURITY.md, CODE_OF_CONDUCT from `templates/`: PR https://github.com/CheeseSolutions/CheeseGit/pull/10; private vulnerability reporting is on (2026-12-05)
 - [x] DCO check: `dco.yml` (D18, ADR 0011), PR https://github.com/CheeseSolutions/CheeseGit/pull/15; `dco` is a required check on `main`
-- [x] App id `io.github.CheeseSolutions.CheeseGit` (desktop file, metainfo, Flatpak, WM_CLASS/Wayland id, macOS bundle id); winget id `CheeseSolutions.CheeseGit`; packId `CheeseGit` kept. Approved 2026-12-05 (D19). PR https://github.com/CheeseSolutions/CheeseGit/pull/11, script `cheesegit-app-id.sh`. AppImage menu entries from 0.8.x are rewritten at start. Still to do: test a macOS update from an installed 0.8.2 (new bundle id) before the next release
+- [x] App id `io.github.CheeseSolutions.CheeseGit` (desktop file, metainfo, Flatpak, WM_CLASS/Wayland id, macOS bundle id); winget id `CheeseSolutions.CheeseGit`; packId `CheeseGit` kept. Approved 2026-12-05 (D19). PR https://github.com/CheeseSolutions/CheeseGit/pull/11, script `cheesegit-app-id.sh`. AppImage menu entries from 0.8.x are rewritten at start. macOS update from an installed 0.8.2 (new bundle id): not tested before 0.9.0 (user, 2026-12-08)
 - [x] Default branch renamed `master` → `main` (2026-12-05). `rewrite` was already merged (Codeberg `master` is in `main`). Branch protection moved with the rename; the check pinning was lost and re-applied (D17). References updated in PR https://github.com/CheeseSolutions/CheeseGit/pull/12 (merged)
 - [x] Unmerged work found on archived Codeberg: `diff-expand-context` (3 commits, 2026-12-04, expand hidden diff lines). Rebased, signed off and merged as PR https://github.com/CheeseSolutions/CheeseGit/pull/13 at the user's request. Its commits were authored under a work email; the user confirmed the copyright on 2026-12-05 (D20)
 - [x] README to the standard: PR https://github.com/CheeseSolutions/CheeseGit/pull/14 (merged). Two light screenshots are "Not yet"
@@ -53,9 +53,10 @@ Assessment: [../assessments/cheesegit.md](../assessments/cheesegit.md). 🔐 = n
 - [x] Add `cheese.json` (rids, formats, size budget 60 MB linux-x64, updater flags) (PR #30, 2026-12-07)
 - [x] Replace `ci.yml`/`release.yml` with hub reusable workflows (PR #30, 2026-12-07)
 - [x] Remove `package.sh/.ps1`, `fill.sh`, `check-size.sh`, `size-budget.txt` (PR #30, 2026-12-07). Release dry run green on all six RIDs with hub `v0.3.0-preview.2` (PR #31, run 47893489211)
-- [ ] Add a `changes/` folder; turn the backlog of unreleased work into fragments (`changes/unreleased/` started in PRs #5–#6; the backlog is not yet turned into fragments)
-- [~] Enable nightly (PR #33, 2026-12-07: `nightly.yml`, a nightly install follows prereleases); run one test nightly and verify a Velopack update between two nightlies
-- [ ] First stable release through `cheese` (🔐)
+- [x] `changes/unreleased/` with fragments (PRs #5–#6 onward; 7 fragments went into 0.9.0). `.gitkeep` added in the release PR #38 (2026-12-08)
+- [x] Enable nightly (PR #33, 2026-12-07; cron 02:17 since PR #34). Nightlies 1–2 by hand on 2026-12-08; nightly 1 → nightly 2 update verified on Linux
+- [x] First stable release through `cheese`: **0.9.0** (release PR #38, 2026-12-08, hub 0.4.0). Installed 0.8.2 → 0.9.0 verified on Linux (AppImage, full package). Not tested: Windows, macOS (new bundle id; the user accepted releasing without it)
+- [ ] **Bug (found 2026-12-08):** Velopack's apply-on-startup takes any downloaded package from the shared cache `/var/tmp/velopack/CheeseGit/packages/` (one packId for both channels) and ignores the channel: a 0.8.2 AppImage started on a machine that had downloaded nightly 2 turned into nightly 2 (log: `/tmp/velopack_CheeseGit.log`). The reverse can happen too (a nightly picks up a downloaded stable). Fix: `VelopackApp.Build().SetAutoApplyOnStartup(false)` (the app applies updates itself, on restart or on exit), or check the package's channel; fold into the P4 `CheeseSolutions.Updater` work. 0.8.2 cannot be fixed
 
 ## P4: Runtime packages
 - [ ] Donate ThemeManager palettes → `theme/tokens.json`; consume `CheeseSolutions.Theme.Avalonia`

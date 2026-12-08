@@ -48,7 +48,7 @@ Optional before step 7 (🔐): a test release to prove an installed 0.8.2 update
 **RiffRind is on hold** (see `work/decisions.md`). Nothing happens in that repo until the user resumes it.
 
 ## Where we left off (2026-12-08)
-- **▶ Start here.** CheeseGit 0.9.0 is out on hub 0.4.0. Next: the 0.8.2 → 0.9.0 update test, hub 0.4.1 (`.gitkeep`), then the rollout to CheeseFM and CheeseCAD.
+- **▶ Start here.** CheeseGit 0.9.0 is out on hub 0.4.0. Next: hub 0.4.1 (`.gitkeep`) and CheeseGit pins, then the rollout to CheeseFM and CheeseCAD. CheeseGit P3 is done.
   1. ✅ **First nightly** (2026-12-08): the 02:00 UTC schedule **never fired** (no run at all, workflow active; GitHub
      drops top-of-the-hour schedules under load, and this one was added ~5 h earlier). Started by hand (run
      48014691221, all six RIDs green in ~8 min) → prerelease `v0.9.0-nightly.20261208` from `3cc38ef`. The schedule is
@@ -70,8 +70,9 @@ Optional before step 7 (🔐): a test release to prove an installed 0.8.2 update
      `ci / checks` failed R26 because the release commit deleted every fragment and git dropped the empty `changes/`
      → `changes/unreleased/.gitkeep` pushed to the PR (`9be430e`), merged (`c73b449`); release run 48052989855 green
      on all six RIDs → `v0.9.0` is Latest, 48 assets. Hub fix on `main` (`c15e28f`, ships in **0.4.1**): `.gitkeep` is
-     a managed file (sync writes it, doctor flags it, `changes release` restores it). **Left:** prove an installed
-     0.8.2 updates to 0.9.0 (Linux, Windows; macOS has a new bundle id: untested, the user accepted that).
+     a managed file (sync writes it, doctor flags it, `changes release` restores it). 0.8.2 → 0.9.0 update **verified on
+     Linux** (Windows, macOS untested). Found: Velopack applies a cached package of the *other* channel at startup
+     (`work/migrations/cheesegit.md` → P3 bug; fix with the P4 updater or a small PR).
   5. Then P3 is done for CheeseGit; roll the tool and workflows out to CheeseFM and CheeseCAD (CheeseCAD needs
      `"rids": ["linux-x64", "win-x64"]` or similar in `cheese.json`, and its AppImage-script sentence moved out of the
      `cheese:install` block before `cheese readme`).
