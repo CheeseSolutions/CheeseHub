@@ -32,9 +32,9 @@ Assessment: [../assessments/cheesecad.md](../assessments/cheesecad.md). 🔐 = n
 
 ## P3: Build tool and CI
 - [x] `cheese.json` (app `src/CheeseCAD.App`, six RIDs); native prebuild through `.github/actions/cheese-native` (ADR 0015): vcpkg on every OS (overlay triplets `native/triplets/<arch>-<os>-cheese`: OCCT shared, the rest static, release only), cache key per RID = hash of `vcpkg.json` + triplets; `native.yml` fills the cache (cold OCCT > 60 min) (PR #15)
-- [ ] Reusable CI on all three OSes (PR #15; macOS natively through vcpkg)
-- [ ] macOS native build of `cheese_occt`/`cheese_gcs` (vcpkg, PR #15: CI decides)
-- [ ] Self-contained publish, the CLI published next to the app (`CheesePublishCli`). **No ReadyToRun:** it added 80 MB (linux-x64 without OCCT: 143 MB vs 223 MB). Size budget once CI measures with OCCT
+- [x] Reusable CI on all three OSes (PR #15 `196d5b7`, 2026-12-08; required: Linux/Windows + `dco`, macOS not required for now)
+- [x] macOS native build of `cheese_occt`/`cheese_gcs` (vcpkg; `cc::g_lastError` defined once for AppleClang). Not tried on a Mac yet
+- [ ] Self-contained publish, the CLI published next to the app (`CheesePublishCli`). **No ReadyToRun:** it added 80 MB (linux-x64 without OCCT: 143 MB vs 223 MB). Budgets linux-x64 230 / win-x64 325 MB (measured 208 / 295; why Windows is 87 MB bigger: check in the dry run)
 - [x] (PR #15) Windows: link OCCT dynamically (vcpkg `x64-windows` instead of `x64-windows-static-md` in `native/CMakeLists.txt`, ship the `TK*.dll`s) before the first Windows package; the licensing standard requires LGPL components to stay dynamically linked. Then update THIRD-PARTY-NOTICES and ADR-0006, which describe the current static link
 - [ ] Packaging through `cheese package` (PR #15): OCCT bundling stays in CheeseCAD's native build (`native/cmake/bundle-deps.cmake`, not in `cheese`); metainfo + `nfpm.yaml`; the app (main exe) hands CLI verbs to `cheesecad`; Velopack hooks in the app (no in-app update UI until P4). `.cheesecad` MIME in the distro tarball needs hub 0.6.0 (`5939d2d`). File association on Windows/macOS: later (Velopack does not register file types)
 - [ ] Versioning + `changes/`; nightly (PR #15: `release.yml`, `nightly.yml`, fragment `release-packages.md`)
