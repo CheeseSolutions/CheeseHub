@@ -62,10 +62,11 @@ Optional before step 7 (🔐): a test release to prove an installed 0.8.2 update
   **CheeseFM 0.3.0 released** (PR #24 `c318f71`, run 48109001705, 2026-12-08): six RIDs, Latest, 48 files; no APK (no
   `ANDROID_KEYSTORE_*` secrets, as for 0.2.0). Update test **LocalFM 0.2.0 → CheeseFM 0.3.0 passed** on the Linux AppImage
   (2026-12-08, isolated `XDG_DATA_HOME` with a copy of a real 57 MB library): the library moved to `CheeseHub/CheeseFM`
-  with nothing missing, the old folder is gone, MPRIS is `cheesefm`. **CheeseCAD P3** (2026-12-08, bigger steps): PRs #15 (vcpkg on every OS, OCCT shared and bundled, hub
-  workflows, packages), #16 (size budgets), #17 (hub 0.6.0-preview.2) merged; release dry run fully green (six RIDs,
-  planned 0.1.0), the AppImage GUI checked by the user. Hub `main`: 0.6.0-preview.2 (MIME types in the tarball,
-  app-release without manifest templates). **Next:** CheeseCAD 0.1.0 (🔐), hub 0.6.0, then P4 for all apps. **Also:** check on 2026-12-09 that both apps' 02:17 nightlies fire; Android signing secrets (user); then P4.
+  with nothing missing, the old folder is gone, MPRIS is `cheesefm`. **CheeseCAD P3 done** (2026-12-08): PRs #15–#19 (vcpkg on every OS with OCCT shared and bundled, hub
+  workflows and packages, size budgets, hub 0.6.0-preview.2, a simple in-app updater) and **CheeseCAD 0.1.0 released**
+  (six RIDs). **P3 is complete for CheeseGit, CheeseFM and CheeseCAD.** **Next:** hub `v0.6.0` (MIME types in the
+  tarball, app-release without manifest templates) and pin bumps for all three apps, then **P4 for all apps**
+  (design ADR first). Check on 2026-12-09 that the 02:17 nightlies of all three apps fire (none ran by schedule yet). **Also:** check on 2026-12-09 that both apps' 02:17 nightlies fire; Android signing secrets (user); then P4.
   CheeseCAD's release pipeline is a later project (decisions 2026-12-08).
   1. ✅ **First nightly** (2026-12-08): the 02:00 UTC schedule **never fired** (no run at all, workflow active; GitHub
      drops top-of-the-hour schedules under load, and this one was added ~5 h earlier). Started by hand (run
