@@ -46,6 +46,9 @@ Assessment: [../assessments/cheesefm.md](../assessments/cheesefm.md). 🔐 = nee
 - [x] 🔐 First release: **0.3.0** (PR #24, 2026-12-08); update LocalFM 0.2.0 → 0.3.0 verified on the Linux AppImage. No APK until the `ANDROID_KEYSTORE_*` secrets exist
 
 ## P4: Runtime packages
+- [ ] **Branding (user, 2026-12-08):** the in-app brand mark next to "CheeseFM" (top left of the main window) is still
+  LocalFM's blue square with a music note; replace it with the new icon (D10). Check the other apps' in-app marks too
+  (part of the P4 icons/theme work, `docs/standards/icons-branding.md`)
 - [ ] Theme: `App.axaml` palette → tokens; `AccentTheme.cs` re-tint kept (default amber)
 - [ ] Replace `Updates/*` with `CheeseSolutions.Updater`
 - [ ] `AppPaths` → `CheeseSolutions.Platform` (data root `CheeseHub/CheeseFM`); SQLite settings unchanged
