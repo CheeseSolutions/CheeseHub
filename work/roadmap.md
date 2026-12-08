@@ -48,7 +48,14 @@ Optional before step 7 (🔐): a test release to prove an installed 0.8.2 update
 **RiffRind is on hold** (see `work/decisions.md`). Nothing happens in that repo until the user resumes it.
 
 ## Where we left off (2026-12-08)
-- **▶ Start here.** CheeseGit 0.9.0 is out on hub 0.4.0. Next: hub 0.4.1 (`.gitkeep`) and CheeseGit pins, then the rollout to CheeseFM and CheeseCAD. CheeseGit P3 is done.
+- **▶ Start here.** CheeseGit 0.9.0 is out; CheeseGit P3 is done. Hub **`v0.4.1`** released (2026-12-08; nuget.org took
+  ~50 min to index the SDK). CheeseGit PR #39 (`16efad9`) and CheeseCAD PR #14 (`1925618`, from 0.2.0: `rids`
+  linux-x64/win-x64, `.gitkeep`, README) pin 0.4.1. **P3 step 9** (ADR 0015, accepted): the reusable workflows run an
+  app's `.github/actions/cheese-native` (input `rid`) before building; on hub `main` (`9cf507b`), ships in 0.5.0.
+  **Next:** hub `v0.5.0-preview.1` (user pushes the tag), then CheeseFM's rollout PR: `cheese-native` (FFmpeg cache-or-
+  build folded in from `ffmpeg.yml`), `cheese.json` (packId `LocalFM`, budgets), thin ci/release/nightly, Android and
+  the screenshot smoke test in an app-side workflow, manifest tokens renamed, `webos/*.in` excluded, scripts deleted.
+  CheeseCAD's release pipeline is a later project (decisions 2026-12-08).
   1. ✅ **First nightly** (2026-12-08): the 02:00 UTC schedule **never fired** (no run at all, workflow active; GitHub
      drops top-of-the-hour schedules under load, and this one was added ~5 h earlier). Started by hand (run
      48014691221, all six RIDs green in ~8 min) → prerelease `v0.9.0-nightly.20261208` from `3cc38ef`. The schedule is
