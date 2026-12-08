@@ -60,8 +60,9 @@ Optional before step 7 (🔐): a test release to prove an installed 0.8.2 update
   Velopack apply-on-startup off (the cross-channel bug). CheeseFM nightly 1 `v0.3.0-nightly.20261208` by hand (green, 6 RIDs).
   Hub **`v0.5.0`** released (2026-12-08); CheeseFM PR #23 (`b961422`) pins it. CheeseGit #40 (`f2f3f1e`, apply-on-startup off) and #41 (`b227561`, hub 0.5.0) merged.
   **CheeseFM 0.3.0 released** (PR #24 `c318f71`, run 48109001705, 2026-12-08): six RIDs, Latest, 48 files; no APK (no
-  `ANDROID_KEYSTORE_*` secrets, as for 0.2.0). **Next:** update test LocalFM 0.2.0 → CheeseFM 0.3.0 (data-folder
-  move); check on 2026-12-09 that both apps' 02:17 nightlies fire; Android signing secrets (user); then P4.
+  `ANDROID_KEYSTORE_*` secrets, as for 0.2.0). Update test **LocalFM 0.2.0 → CheeseFM 0.3.0 passed** on the Linux AppImage
+  (2026-12-08, isolated `XDG_DATA_HOME` with a copy of a real 57 MB library): the library moved to `CheeseHub/CheeseFM`
+  with nothing missing, the old folder is gone, MPRIS is `cheesefm`. **Next:** check on 2026-12-09 that both apps' 02:17 nightlies fire; Android signing secrets (user); then P4.
   CheeseCAD's release pipeline is a later project (decisions 2026-12-08).
   1. ✅ **First nightly** (2026-12-08): the 02:00 UTC schedule **never fired** (no run at all, workflow active; GitHub
      drops top-of-the-hour schedules under load, and this one was added ~5 h earlier). Started by hand (run
