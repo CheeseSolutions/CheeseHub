@@ -1,5 +1,5 @@
 # 0015 — Native prerequisites in the reusable workflows: a local `cheese-native` action
-**Status:** Proposed (2026-12-08)
+**Status:** Accepted (2026-12-08)
 
 ## Context
 `app-ci.yml` and `app-release.yml` (ADR 0014) build an app with `dotnet` alone. CheeseGit needs nothing more, but

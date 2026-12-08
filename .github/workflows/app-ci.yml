@@ -12,7 +12,8 @@
 #
 # Jobs (branch protection names them "ci / <job>"): checks (style, doctor --strict, changelog fragment on PRs; Linux),
 # test (every OS), size (an AOT publish per RID against cheese.json's size budget). Everything runs through the app's
-# pinned cheese tool; nothing here is app-specific.
+# pinned cheese tool; nothing here is app-specific. An app with native code adds .github/actions/cheese-native (input
+# rid): test and size run it before dotnet (ADR 0015).
 name: app-ci
 
 on:
@@ -82,6 +83,18 @@ jobs:
       - uses: actions/setup-dotnet@v6
         with:
           global-json-file: global.json
+      - name: Runner RID
+        id: rid
+        run: |
+          case "$RUNNER_OS" in Linux) os=linux ;; Windows) os=win ;; macOS) os=osx ;; *) echo "::error::unknown OS $RUNNER_OS"; exit 1 ;; esac
+          case "$RUNNER_ARCH" in X64) arch=x64 ;; ARM64) arch=arm64 ;; *) echo "::error::unknown arch $RUNNER_ARCH"; exit 1 ;; esac
+          echo "rid=$os-$arch" >> "$GITHUB_OUTPUT"
+      # ADR 0015: an app with native code builds it for the RID in its own composite action.
+      - name: Native prerequisites
+        if: hashFiles('.github/actions/cheese-native/action.yml') != ''
+        uses: ./.github/actions/cheese-native
+        with:
+          rid: ${{ steps.rid.outputs.rid }}
       - name: Setup
         if: inputs.setup-command != ''
         run: ${{ inputs.setup-command }}
@@ -103,6 +116,11 @@ jobs:
       - uses: actions/setup-dotnet@v6
         with:
           global-json-file: global.json
+      - name: Native prerequisites
+        if: hashFiles('.github/actions/cheese-native/action.yml') != ''
+        uses: ./.github/actions/cheese-native
+        with:
+          rid: ${{ matrix.rid }}
       - run: dotnet tool restore
       # A real publish: AOT and trim warnings only show there, and warnings are errors.
       - run: dotnet cheese publish -r ${{ matrix.rid }} -o "$RUNNER_TEMP/publish"

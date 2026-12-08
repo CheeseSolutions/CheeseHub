@@ -15,6 +15,7 @@
 # builds (ADR 0014, platform boundary). Secrets come with `secrets: inherit`: RELEASE_APP_PRIVATE_KEY (and the
 # RELEASE_APP_CLIENT_ID variable) for the PR; optional signing (MACOS_*, APPLE_*, WINDOWS_SIGN_TEMPLATE, docs/guides/signing.md)
 # and WINGET_TOKEN.
+# An app with native code adds .github/actions/cheese-native (input rid); build runs it before dotnet (ADR 0015).
 name: app-release
 
 on:
@@ -176,6 +177,12 @@ jobs:
         with:
           name: notes
           path: ${{ runner.temp }}
+      # ADR 0015: an app with native code builds it for the RID in its own composite action.
+      - name: Native prerequisites
+        if: hashFiles('.github/actions/cheese-native/action.yml') != ''
+        uses: ./.github/actions/cheese-native
+        with:
+          rid: ${{ matrix.rid }}
       - name: Linux tools (the AppImage needs mksquashfs; nfpm runs in its container)
         if: runner.os == 'Linux'
         run: sudo apt-get update && sudo apt-get install -y squashfs-tools
