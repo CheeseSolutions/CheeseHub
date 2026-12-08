@@ -75,10 +75,11 @@ gh api repos/$R/branches/main/protection/required_status_checks --jq '[.checks[]
 Current sets:
 - CheeseHub: no required checks or PRs (hub commits go straight to `main`); only linear history, no force-push, no deletion.
 - CheeseGit: `ci / checks`, the 3 `ci / test (…)` jobs, the 3 `ci / size (…)` jobs and `dco` (since PR #30, 2026-12-07).
-- CheeseCAD: `linux`, `windows`, `dco`.
+- CheeseCAD: `ci / checks`, `ci / test (ubuntu-22.04)`, `ci / test (windows-latest)`, `ci / size (ubuntu-22.04, linux-x64)`,
+  `ci / size (windows-latest, win-x64)` and `dco` (since PR #15, 2026-12-08); `native (…)` jobs are not required.
 - CheeseFM: `ci / checks`, the 3 `ci / test (…)` jobs, the 3 `ci / size (…)` jobs, `android / apk` and `dco` (since PR #21,
   2026-12-08; the `screenshot (…)` jobs in `extra.yml` are not required).
 - **Temporary (2026-12-08, until the migrations are done):** `ci / test (macos-latest)` and
-  `ci / size (macos-latest, osx-arm64)` are not required on CheeseGit and CheeseFM. Hosted macOS runners were often not
+  `ci / size (macos-latest, osx-arm64)` are not required on CheeseGit, CheeseFM and CheeseCAD (CheeseCAD never had them). Hosted macOS runners were often not
   acquired (Free plan); the jobs still run and a red one is still looked at before merging. Restore them with the
   lists above when the migrations are complete (roadmap).

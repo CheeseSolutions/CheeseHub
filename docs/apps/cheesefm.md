@@ -5,15 +5,16 @@ A local-first music player and music knowledge base. Features: gapless playback,
 | | |
 |---|---|
 | Name | **CheeseFM** (formerly LocalFM; decided 2026-12-04) |
-| Repo | `github.com/CheeseSolutions/CheeseFM` (move from Codeberg pending) |
+| Repo | `github.com/CheeseSolutions/CheeseFM` (moved from Codeberg; local folder `../localfm`) |
 | App id | `io.github.CheeseSolutions.CheeseFM` (was `io.github.LPeter1997.LocalFM`) |
-| Stack | .NET (net10 → net11), Avalonia 12, SQLite, FFmpeg (LGPL audio-only build) + miniaudio C shim, Velopack, Native AOT |
+| Stack | .NET 11, Avalonia 12, SQLite, FFmpeg (LGPL audio-only build) + miniaudio C shim, Velopack (packId stays `LocalFM`), Native AOT |
 | Projects | Core → Native → Playback/Library → Metadata/Ingest → App → Desktop (MPRIS)/Vibe → UI; EngineCli/KineticCli/VibeCli |
 | Platforms | linux-x64/arm64, win-x64/arm64, osx-arm64/x64 |
 | Icon | permanent: a cheese wedge with a play button (`src/CheeseFM.UI/Assets/icon.svg`) |
-| License | MIT → GPL-3.0-or-later (pending); bundles LGPL FFmpeg |
+| License | GPL-3.0-or-later (was MIT up to 0.2.0); bundles LGPL FFmpeg |
+| Releases | Hub `cheese` tool and workflows (CI, release PR, nightly 02:17 UTC; `cheese-native` builds FFmpeg); latest 0.3.0 (2026-12-08); Android APK only once the signing secrets exist |
 
-## Exceptions to standards (proposed)
+## Exceptions to standards
 - **Accent:** re-tints dynamically from the album art, with amber as the default.
 - **Globalization:** ICU kept (invariant mode off).
 - **Native toolchain:** FFmpeg build and CMake; Windows needs MSVC and MSYS2.

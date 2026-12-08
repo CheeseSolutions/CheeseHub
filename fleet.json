@@ -10,7 +10,7 @@
       "currentRemote": "https://github.com/CheeseSolutions/CheeseGit",
       "localPath": "../CheeseGit",
       "appId": "io.github.CheeseSolutions.CheeseGit",
-      "currentAppId": "io.github.LPeter1997.CheeseGit",
+      "currentAppId": "io.github.CheeseSolutions.CheeseGit",
       "ui": "avalonia",
       "platforms": [
         "linux",
@@ -19,7 +19,8 @@
       ],
       "status": "reference-migrating",
       "icon": "permanent",
-      "accent": "amber"
+      "accent": "amber",
+      "phase": "P4 next (P1-P3 done)"
     },
     {
       "name": "CheeseCAD",
@@ -38,7 +39,8 @@
       ],
       "status": "migrating",
       "icon": "permanent",
-      "accent": "blue"
+      "accent": "blue",
+      "phase": "P4 next (P1-P3 done)"
     },
     {
       "name": "CheeseFM",
@@ -50,16 +52,18 @@
       "currentRemote": "https://github.com/CheeseSolutions/CheeseFM",
       "localPath": "../localfm",
       "appId": "io.github.CheeseSolutions.CheeseFM",
-      "currentAppId": "io.github.LPeter1997.LocalFM",
+      "currentAppId": "io.github.CheeseSolutions.CheeseFM",
       "ui": "avalonia",
       "platforms": [
         "linux",
         "windows",
         "macos"
       ],
-      "status": "migrating-rename-approved",
+      "status": "migrating",
       "icon": "permanent",
-      "accent": "rose"
+      "accent": "rose",
+      "phase": "P4 next (P1-P3 done)",
+      "velopackPackId": "LocalFM"
     },
     {
       "name": "RiffRind",
