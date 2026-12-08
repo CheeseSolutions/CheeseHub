@@ -14,6 +14,9 @@ internal sealed class FakeRunner(string root) : IProcessRunner
     /// <summary>The size of a publish folder.</summary>
     public long PublishBytes { get; set; } = 1_000;
 
+    /// <summary>More files a publish leaves in its folder (e.g. a bundled library's licence).</summary>
+    public List<string> PublishExtras { get; } = [];
+
     /// <summary>A call that fails: (program, first argument) → exit code.</summary>
     public (string Program, string Arg, int Exit)? Fail { get; set; }
 
@@ -33,6 +36,10 @@ internal sealed class FakeRunner(string root) : IProcessRunner
                 var folder = Value(args, "-o");
                 Directory.CreateDirectory(folder);
                 File.WriteAllBytes(Path.Combine(folder, "app"), new byte[PublishBytes]);
+                foreach (var extra in PublishExtras)
+                {
+                    File.WriteAllText(Path.Combine(folder, extra), extra);
+                }
                 break;
             case ("dotnet", "vpk"):
                 var output = Value(args, "--outputDir");

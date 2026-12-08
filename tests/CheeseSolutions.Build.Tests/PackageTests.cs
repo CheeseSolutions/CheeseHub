@@ -136,6 +136,31 @@ public sealed class PackageCommandTests : IDisposable
     }
 
     [Fact]
+    public void Licences_from_the_publish_go_to_share_licenses()
+    {
+        _runner.PublishExtras.AddRange(["FFmpeg-COPYING.LGPLv2.1.txt", "LICENSE", "libfoo.so"]);
+
+        Assert.Equal(0, Package("linux", "-r", "linux-x64", "--version", "1.2.3"));
+
+        var entries = Entries(Path.Combine(Releases("linux-x64"), "cheesetest-1.2.3-linux-x64.tar.gz"));
+        Assert.Contains("cheesetest-1.2.3/share/licenses/cheesetest/FFmpeg-COPYING.LGPLv2.1.txt", entries);
+        Assert.DoesNotContain("cheesetest-1.2.3/share/licenses/cheesetest/libfoo.so", entries);
+        // The repo's LICENSE wins over a copy in the publish.
+        Assert.NotEqual("LICENSE", File.ReadAllText(Path.Combine(_repo.Root, "artifacts/package/linux-x64/distro/cheesetest-1.2.3/share/licenses/cheesetest/LICENSE")));
+    }
+
+    [Fact]
+    public void The_dmg_is_named_by_the_pack_id_like_the_other_installers()
+    {
+        _repo.Write("cheese.json", """{ "app": { "project": "src/CheeseTest", "id": "io.github.CheeseSolutions.CheeseTest", "packId": "OldName" } }""");
+
+        Assert.Equal(0, Package("osx", "-r", "osx-arm64", "--version", "1.2.3"));
+
+        Assert.Equal("OldName", FakeRunner.Value(Vpk(), "--packId"));
+        Assert.True(File.Exists(Path.Combine(Releases("osx-arm64"), "OldName-1.2.3-osx-arm64.dmg")));
+    }
+
+    [Fact]
     public void A_nightly_goes_to_the_nightly_channel()
     {
         Assert.Equal(0, Package("win", "-r", "win-x64", "--version", "1.3.0-nightly.20261207"));

@@ -144,6 +144,15 @@ internal sealed class PackageCommand(string root, TextWriter output, IProcessRun
         {
             Copy(notices, Path.Combine(top, "share", "licenses", name, "THIRD-PARTY-NOTICES.md"));
         }
+        // Licences that the publish brings along (e.g. a bundled library's COPYING file) belong there too.
+        foreach (var file in Directory.EnumerateFiles(Path.Combine(top, "lib")).Where(IsLicense))
+        {
+            var target = Path.Combine(top, "share", "licenses", name, Path.GetFileName(file));
+            if (!File.Exists(target))
+            {
+                Copy(file, target);
+            }
+        }
 
         var tarball = Path.Combine(releases, $"{name}-{version}-linux-{arch}.tar.gz");
         using (var file = File.Create(tarball))
@@ -205,6 +214,7 @@ internal sealed class PackageCommand(string root, TextWriter output, IProcessRun
         Directory.CreateDirectory(staging);
         Run("ditto", ["-x", "-k", zip, staging]);
         Run("ln", ["-s", "/Applications", Path.Combine(staging, "Applications")]);
+        // Named by packId like vpk's installers, so every download of a release shares one name (CheeseFM: LocalFM).
         var dmg = Path.Combine(releases, $"{packId}-{version}-{rid}.dmg");
         Run("hdiutil", ["create", "-volname", app.Name, "-srcfolder", staging, "-ov", "-format", "UDZO", dmg]);
         if (_env("VPK_SIGN_APP_IDENTITY") is { Length: > 0 } identity)
@@ -262,6 +272,14 @@ internal sealed class PackageCommand(string root, TextWriter output, IProcessRun
     {
         var full = Path.GetFullPath(path, root);
         return Directory.Exists(full) ? full : throw new CommandException($"--previous {path} is not a folder.");
+    }
+
+    private static bool IsLicense(string path)
+    {
+        var file = Path.GetFileName(path);
+        return file.Contains("COPYING", StringComparison.OrdinalIgnoreCase)
+            || file.StartsWith("LICENSE", StringComparison.OrdinalIgnoreCase)
+            || file.StartsWith("LICENCE", StringComparison.OrdinalIgnoreCase);
     }
 
     private static void Copy(string from, string to)
