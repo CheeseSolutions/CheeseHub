@@ -16,7 +16,7 @@ All build, package and release logic lives in C#: the `cheese` dotnet tool, publ
 - Reusable workflows are referenced by the **hub release tag** (`@v0.3.0`), in lockstep with the SDK in `global.json` and the tool in `dotnet-tools.json`; one bump PR moves all three. Renovate opens it ([ADR 0014](../adr/0014-release-tooling.md)).
 - Secrets are org-level (signing, `WINGET_TOKEN`, repo GPG key) and passed with `secrets: inherit`.
 - Every job sets a timeout. Concurrency cancels superseded PR runs.
-- Native prerequisites run as `cheese.json` `prebuild` hooks, cached by input hash.
+- Native prerequisites (MUST, when an app has native code): a local composite action `.github/actions/cheese-native/action.yml` with an input `rid`. Every hub job that builds (test, size, release build) runs it before `dotnet`; the action caches its own outputs (e.g. `actions/cache` keyed on its build scripts). Design: ADR 0015 (hub 0.5.0).
 
 ## Until the shared tooling exists
 - Apps keep their current workflows.
