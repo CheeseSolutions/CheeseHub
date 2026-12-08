@@ -279,7 +279,8 @@ jobs:
         if: env.MODE != 'nightly'
         run: |
           dotnet cheese manifests --version "$VERSION" release
-          mv release/manifests manifests
+          # An app without packaging/**/*.in templates (CheeseCAD before P6) gets no manifests folder.
+          if [ -d release/manifests ]; then mv release/manifests manifests; else mkdir manifests; fi
       - name: Dry run (nothing is released)
         if: env.MODE == 'dry-run'
         uses: actions/upload-artifact@v7
