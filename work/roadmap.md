@@ -58,11 +58,10 @@ Optional before step 7 (🔐): a test release to prove an installed 0.8.2 update
   (screenshots, APK), `android.yml` (APK attached after a release), scripts deleted; required checks switched by the
   user. CheeseFM **release dry run green** (run 48075709662, 2026-12-08, ~14 min): six RIDs, plan 0.3.0, manifests filled (no token left), FFmpeg's licence in the distro tarball; cold FFmpeg builds for win-arm64/osx-x64 fit in ~11 min. Watch item: `ilammy/msvc-dev-cmd@v1` is still Node 20 (no newer release; Actions forces Node 24). CheeseFM **PR #22** merged: `nightly.yml` (02:17 UTC, desktop RIDs), a nightly install follows prereleases,
   Velopack apply-on-startup off (the cross-channel bug). CheeseFM nightly 1 `v0.3.0-nightly.20261208` by hand (green, 6 RIDs).
-  Hub **`v0.5.0`** released (2026-12-08); CheeseFM PR #23 (`b961422`) pins it. **Open:** CheeseGit PR #40
-  (apply-on-startup off, fragment) and PR #41 (pins 0.5.0) wait only on `ci / size (macos-latest, osx-arm64)`, which no
-  runner picked up since ~14:00 UTC. macOS checks made **not required until the migrations are done** (decision
-  2026-12-08); **restore them at the end of P7** (docs/guides/repo-settings.md). **Next:** merge #40/#41 when green; CheeseFM
-  0.3.0 through its release PR (🔐); check on 2026-12-09 that both apps' 02:17 nightlies fire.
+  Hub **`v0.5.0`** released (2026-12-08); CheeseFM PR #23 (`b961422`) pins it. CheeseGit #40 (`f2f3f1e`, apply-on-startup off) and #41 (`b227561`, hub 0.5.0) merged.
+  **CheeseFM 0.3.0 released** (PR #24 `c318f71`, run 48109001705, 2026-12-08): six RIDs, Latest, 48 files; no APK (no
+  `ANDROID_KEYSTORE_*` secrets, as for 0.2.0). **Next:** update test LocalFM 0.2.0 → CheeseFM 0.3.0 (data-folder
+  move); check on 2026-12-09 that both apps' 02:17 nightlies fire; Android signing secrets (user); then P4.
   CheeseCAD's release pipeline is a later project (decisions 2026-12-08).
   1. ✅ **First nightly** (2026-12-08): the 02:00 UTC schedule **never fired** (no run at all, workflow active; GitHub
      drops top-of-the-hour schedules under load, and this one was added ~5 h earlier). Started by hand (run
