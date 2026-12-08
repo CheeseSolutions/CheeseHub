@@ -13,7 +13,7 @@
 #
 # The hosting operations (PR, tags, releases, uploads, pruning) are here, in gh; the cheese tool only computes and
 # builds (ADR 0014, platform boundary). Secrets come with `secrets: inherit`: RELEASE_APP_PRIVATE_KEY (and the
-# RELEASE_APP_ID variable) for the PR; optional signing (MACOS_*, APPLE_*, WINDOWS_SIGN_TEMPLATE, docs/guides/signing.md)
+# RELEASE_APP_CLIENT_ID variable) for the PR; optional signing (MACOS_*, APPLE_*, WINDOWS_SIGN_TEMPLATE, docs/guides/signing.md)
 # and WINGET_TOKEN.
 name: app-release
 
@@ -116,7 +116,7 @@ jobs:
       - uses: actions/create-github-app-token@v3
         id: app
         with:
-          app-id: ${{ vars.RELEASE_APP_ID }}
+          client-id: ${{ vars.RELEASE_APP_CLIENT_ID }}
           private-key: ${{ secrets.RELEASE_APP_PRIVATE_KEY }}
       - uses: actions/checkout@v7
         with:

@@ -24,9 +24,10 @@ Nothing else is needed: no callback URL, no user authorization, no events.
 CheeseCAD). Add more as they need it (P6: `homebrew-tap`, `packages`). The hub does not need it.
 
 ## Secrets
-1. On the App's page: note the **App ID**; **Generate a private key** (a `.pem` file downloads).
+1. On the App's page (**General**): note the **Client ID** (starts with `Iv`; not the numeric App ID: `create-github-app-token`
+   v3 deprecated `app-id`); **Generate a private key** (a `.pem` file downloads).
 2. Org **Settings → Secrets and variables → Actions**:
-   - Variable `RELEASE_APP_ID` = the App ID.
+   - Variable `RELEASE_APP_CLIENT_ID` = the Client ID.
    - Secret `RELEASE_APP_PRIVATE_KEY` = the whole `.pem` file.
    - Repository access for both: the same repos as the installation.
 3. Delete the downloaded `.pem`. GitHub keeps only its public half; a lost key is replaced, not recovered.
@@ -36,7 +37,7 @@ Workflows get a token that lasts an hour:
 - uses: actions/create-github-app-token@v3
   id: app
   with:
-    app-id: ${{ vars.RELEASE_APP_ID }}
+    client-id: ${{ vars.RELEASE_APP_CLIENT_ID }}
     private-key: ${{ secrets.RELEASE_APP_PRIVATE_KEY }}
 # then: GH_TOKEN: ${{ steps.app.outputs.token }}, or actions/checkout with token: ...
 ```
