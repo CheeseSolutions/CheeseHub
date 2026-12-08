@@ -17,6 +17,11 @@ All build, package and release logic lives in C#: the `cheese` dotnet tool, publ
 - Secrets are org-level (signing, `WINGET_TOKEN`, repo GPG key) and passed with `secrets: inherit`.
 - Every job sets a timeout. Concurrency cancels superseded PR runs.
 - Native prerequisites (MUST, when an app has native code): a local composite action `.github/actions/cheese-native/action.yml` with an input `rid`. Every hub job that builds (test, size, release build) runs it before `dotnet`; the action caches its own outputs (e.g. `actions/cache` keyed on its build scripts). Design: ADR 0015 (hub 0.5.0).
+  - A native build that takes longer than the hub's 60-minute jobs (SHOULD): a workflow of the app's own (CheeseCAD's
+    `native.yml`) runs the action for every RID with a long `timeout-minutes` whenever the native inputs change, on
+    PRs and on `main`, to fill the cache. Its `concurrency` MUST NOT cancel a run in progress (on a PR every push matches
+    a `paths` filter, which looks at the whole PR). A cache saved on a PR branch is not visible to `main` or other
+    branches: after the merge, `main` builds once more before a release or nightly can restore it.
 
 ## Until the shared tooling exists
 - Apps keep their current workflows.

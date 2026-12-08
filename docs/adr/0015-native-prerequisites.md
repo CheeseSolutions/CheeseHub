@@ -43,5 +43,6 @@ The user chose a fixed convention (option B, 2026-12-08) over `prebuild` command
 - The `uses:` path is static, so the name is fixed suite-wide; doctor can check it later (an app with `native/` but no
   `cheese-native` action).
 - CheeseCAD can adopt the hook when its release pipeline is designed; its cold Windows OCCT build (~4 h) needs a warm
-  cache or a longer timeout first.
+  cache or a longer timeout first. (Done 2026-12-08: vcpkg on every OS with release-only triplets, cold OCCT 24 min to
+  1 h 15 min per RID; `native.yml` fills the cache; `docs/standards/ci.md`.)
 - Ships in hub 0.5.0.
