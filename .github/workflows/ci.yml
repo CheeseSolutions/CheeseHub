@@ -5,7 +5,7 @@ name: ci
 on:
   push:
     branches: [main]
-    paths: ["src/**", "tests/**", "tools/sdk-smoke.sh", "templates/**", ".editorconfig", ".gitattributes", "*.slnx", "Directory.*", "global.json", ".github/workflows/**"]
+    paths: ["src/**", "tests/**", "tools/sdk-smoke.sh", "templates/**", ".editorconfig", ".gitattributes", "*.slnx", "Directory.*", "global.json", ".github/workflows/**", ".github/actionlint.yaml"]
   pull_request:
   workflow_dispatch:
 
