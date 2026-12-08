@@ -93,6 +93,7 @@ Optional before step 7 (🔐): a test release to prove an installed 0.8.2 update
   - A tag push can hit a GitHub Actions incident (`startup_failure`, "an unexpected error"): check githubstatus.com,
     wait, then delete and re-push the tag (only while nothing was published).
   - Pushing a non-`main` hub branch needs the user's OK each time (the standing permission is for `main`).
+  - **Hub release tags: the user pushes them** (user, 2026-12-08). Claude gives the exact `git tag -a … && git push origin <tag>` command for the user to run with `!`; Claude does not push tags itself, even with permission (the tag push publishes to nuget.org).
 - **P2 is done** for CheeseGit, CheeseFM and CheeseCAD (RiffRind on hold). Each app:
   - is on .NET 11 / C# 15 and `CheeseSolutions.Sdk` 0.2.0, with the package baseline and the managed `.editorconfig`, `.gitattributes`, `dco.yml` and community files;
   - builds with `AnalysisLevel latest-recommended` and warnings as errors at 0 warnings;
