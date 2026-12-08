@@ -11,7 +11,7 @@ The model:
 - If the change is visible to users, add `changes/unreleased/<slug>.md` (`write-changelog-fragment` skill). CI fails when a PR touches `src/` and adds no fragment (`cheese changes check`); the `no-changelog` label skips the check.
 
 ## Nightly (prerelease feed)
-- `nightly.yml` runs on cron at 02:00 UTC and can also be started by hand.
+- `nightly.yml` runs on cron at 02:17 UTC (`17 2 * * *`; off the hour, because GitHub delays or drops top-of-the-hour schedules under load) and can also be started by hand.
 - `dotnet cheese nightly` reports `due=false` when `main`'s HEAD already carries a release tag (the last nightly, or a stable release); the workflow then stops.
 - **Version:** `X.Y.Z-nightly.YYYYMMDD`, where X.Y.Z is the *next* stable version computed from the pending fragments. A second run on the same day appends `.N`.
 - It builds every RID and publishes a **GitHub prerelease**. The notes are a preview of the pending fragments plus the commit list since the last nightly.

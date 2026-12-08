@@ -7,7 +7,7 @@ All build, package and release logic lives in C#: the `cheese` dotnet tool, publ
 | File | Trigger | Does |
 |---|---|---|
 | `ci.yml` | PR (incl. `labeled`/`unlabeled`), push to `main`, manual | `uses: CheeseSolutions/CheeseHub/.github/workflows/app-ci.yml@v<hub version>` → jobs `checks` (format, `cheese doctor --strict`, fragment check on PRs), `test` (Linux/Windows/macOS, the app's `test-command`), `size` (`cheese publish` per RID) |
-| `nightly.yml` | cron 02:00 UTC, manual | `app-release.yml@v<hub version>` with `nightly: true` → `cheese nightly`; if due: build all RIDs → prerelease, prune to 14 |
+| `nightly.yml` | cron 02:17 UTC (off the hour: GitHub drops top-of-the-hour schedules under load), manual | `app-release.yml@v<hub version>` with `nightly: true` → `cheese nightly`; if due: build all RIDs → prerelease, prune to 14 |
 | `release.yml` | manual (`version`, `dry_run`) and push to `main` on `CHANGELOG.md` | `app-release.yml@v<hub version>` → manual: the release PR (or a dry run); the merged PR: build all RIDs, tag, GitHub release, manifests, winget |
 | `dco.yml` | PR | Every commit has a DCO sign-off by its author or committer ([ADR 0011](../adr/0011-dco-check.md)); copied from `templates/`, required in branch protection |
 
