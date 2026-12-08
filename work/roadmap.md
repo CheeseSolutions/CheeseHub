@@ -59,10 +59,14 @@ Optional before step 7 (🔐): a test release to prove an installed 0.8.2 update
      cron 02:17; CI green on all OSes with no Node 20 warnings. Nightly 2 by hand (run 48030113761, green) →
      `v0.9.0-nightly.20261208.2`. The user ran nightly 1's linux-x64 AppImage: it offered nightly 2, applied it and
      restarted on it. download-artifact v8 proven; create-github-app-token v3 runs first in the release PR (step 4).
-  3. **Hub 0.4.0** (needs the user's OK to publish): tag `v0.4.0` on `main` (no code change since preview.1, only docs).
-     Then a CheeseGit PR: pins `0.4.0-preview.1` → `0.4.0` (`global.json`, `dotnet-tools.json`, three workflow refs).
-  4. **First stable release, CheeseGit 0.9.0** (🔐): needs the release GitHub App (D24, `docs/guides/release-app.md`);
-     the user creates it when asked. Then Actions → release → Run workflow → review and merge the "Release v0.9.0" PR.
+  3. 🟡 **Hub 0.4.0**: `create-github-app-token` v3 deprecated `app-id` → `client-id` (`b3df674`; actionlint's metadata
+     is stale, so `.github/actionlint.yaml` ignores its two messages, `ac7ac40`). The user created the release App
+     (D24, 2026-12-08): `cheesesolutions-release`, installed on CheeseGit/CheeseFM/CheeseCAD, org variable
+     `RELEASE_APP_CLIENT_ID` + secret `RELEASE_APP_PRIVATE_KEY` (selected repos). Hub **`v0.4.0-preview.2`** published;
+     CheeseGit PR #35 (`0c05ced`) pins it. Trial: `release` run 48043116704 → the App opened "Release v0.9.0" (#36),
+     its CI and DCO started; closed unmerged. Every path of 0.4.0 has now run. **Next:** tag `v0.4.0` (user pushes
+     the tag), then a CheeseGit PR: pins `0.4.0-preview.2` → `0.4.0`.
+  4. **First stable release, CheeseGit 0.9.0** (🔐): the release App exists. Actions → release → Run workflow → review and merge the "Release v0.9.0" PR.
      Also prove an installed 0.8.2 updates to it (Windows, Linux; macOS has a new bundle id) — this replaces the old
      "test release on the scripts" item (the scripts are gone).
   5. Then P3 is done for CheeseGit; roll the tool and workflows out to CheeseFM and CheeseCAD (CheeseCAD needs
