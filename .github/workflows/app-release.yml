@@ -44,6 +44,14 @@ on:
         description: "The winget package id (e.g. CheeseSolutions.CheeseGit); empty: no winget update"
         type: string
         default: ""
+    # For an app's own follow-up jobs (e.g. CheeseFM's Android APK, uploaded to the release this workflow created).
+    outputs:
+      mode:
+        description: "nightly, release, dry-run, prepare or skip"
+        value: ${{ jobs.plan.outputs.mode }}
+      version:
+        description: "The version planned (nightly, release, dry-run)"
+        value: ${{ jobs.plan.outputs.version }}
 
 permissions:
   contents: write
