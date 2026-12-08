@@ -57,8 +57,11 @@ Optional before step 7 (🔐): a test release to prove an installed 0.8.2 update
   CI and releases on the hub at `@v0.5.0-preview.2`, `cheese-native` (FFmpeg cache hit verified), `extra.yml`
   (screenshots, APK), `android.yml` (APK attached after a release), scripts deleted; required checks switched by the
   user. CheeseFM **release dry run green** (run 48075709662, 2026-12-08, ~14 min): six RIDs, plan 0.3.0, manifests filled (no token left), FFmpeg's licence in the distro tarball; cold FFmpeg builds for win-arm64/osx-x64 fit in ~11 min. Watch item: `ilammy/msvc-dev-cmd@v1` is still Node 20 (no newer release; Actions forces Node 24). CheeseFM **PR #22** merged: `nightly.yml` (02:17 UTC, desktop RIDs), a nightly install follows prereleases,
-  Velopack apply-on-startup off (the cross-channel bug). **Next:** CheeseFM's first nightly (by hand or the schedule),
-  the same apply-on-startup fix for CheeseGit, then hub `v0.5.0` and pin bumps (CheeseGit, CheeseFM), then CheeseFM 0.3.0.
+  Velopack apply-on-startup off (the cross-channel bug). CheeseFM nightly 1 `v0.3.0-nightly.20261208` by hand (green, 6 RIDs).
+  Hub **`v0.5.0`** released (2026-12-08); CheeseFM PR #23 (`b961422`) pins it. **Open:** CheeseGit PR #40
+  (apply-on-startup off, fragment) and PR #41 (pins 0.5.0) wait only on `ci / size (macos-latest, osx-arm64)`, which no
+  runner picked up since ~14:00 UTC (re-runs scheduled; no admin bypass). **Next:** merge #40/#41 when green; CheeseFM
+  0.3.0 through its release PR (🔐); check on 2026-12-09 that both apps' 02:17 nightlies fire.
   CheeseCAD's release pipeline is a later project (decisions 2026-12-08).
   1. ✅ **First nightly** (2026-12-08): the 02:00 UTC schedule **never fired** (no run at all, workflow active; GitHub
      drops top-of-the-hour schedules under load, and this one was added ~5 h earlier). Started by hand (run
