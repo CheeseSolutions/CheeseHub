@@ -39,11 +39,11 @@ Assessment: [../assessments/cheesefm.md](../assessments/cheesefm.md). 🔐 = nee
   - PR https://github.com/CheeseSolutions/CheeseFM/pull/18 (2026-12-07): 125 findings fixed or suppressed with a justification (culture: invariant for stored/sent values, current for UI labels). 0 warnings incl. Android, 272 tests. Merged 2026-12-07 with the user's permission.
 
 ## P3: Build tool and CI
-- [ ] `cheese.json` with an FFmpeg + native prebuild hook; keep the FFmpeg cache (key = hash of `native/ffmpeg/build.sh`)
-- [ ] Reusable CI; keep the snapshot artifact step
-- [ ] Remove `package.*`, `check-size.sh`, `size-budget.txt` (budgets → `cheese.json`)
-- [ ] `changes/` + nightly
-- [ ] 🔐 First release
+- [x] `cheese.json`; FFmpeg + native prebuild through `.github/actions/cheese-native` (ADR 0015), FFmpeg cache kept (key = hash of `native/ffmpeg/build.sh`) (PR #21, 2026-12-08)
+- [x] Reusable CI; the snapshot artifact step kept in `extra.yml` (PR #21)
+- [x] Remove `package.*`, `check-size.sh`, `size-budget.txt` (budgets → `cheese.json`) (PR #21)
+- [x] `changes/` + nightly (PR #22; nightly 1 `v0.3.0-nightly.20261208`)
+- [x] 🔐 First release: **0.3.0** (PR #24, 2026-12-08); update LocalFM 0.2.0 → 0.3.0 verified on the Linux AppImage. No APK until the `ANDROID_KEYSTORE_*` secrets exist
 
 ## P4: Runtime packages
 - [ ] Theme: `App.axaml` palette → tokens; `AccentTheme.cs` re-tint kept (default amber)
