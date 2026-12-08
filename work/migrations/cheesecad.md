@@ -31,13 +31,13 @@ Assessment: [../assessments/cheesecad.md](../assessments/cheesecad.md). 🔐 = n
   - PR https://github.com/CheeseSolutions/CheeseCAD/pull/12 (2026-12-07): SDK 0.2.0, tool pinned, `cheese.json` (xunit.v3 exception), doctor in CI (warn). Doctor: no warnings, 1 excepted. All checks green; merged 2026-12-07 with the user's permission
 
 ## P3: Build tool and CI
-- [ ] `cheese.json`: prebuild hooks (`native/` cmake on Linux/macOS, `native/build.ps1` on Windows), vcpkg cache key
-- [ ] Reusable CI on Linux/Windows; add macOS once the native build works
-- [ ] macOS native build of `cheese_occt`/`cheese_gcs`
-- [ ] Self-contained R2R publish; measure and set the size budget
-- [ ] Windows: link OCCT dynamically (vcpkg `x64-windows` instead of `x64-windows-static-md` in `native/CMakeLists.txt`, ship the `TK*.dll`s) before the first Windows package; the licensing standard requires LGPL components to stay dynamically linked. Then update THIRD-PARTY-NOTICES and ADR-0006, which describe the current static link
-- [ ] Packaging: AppImage (port the `ldd` bundling into `cheese`), deb/rpm, Flatpak, Setup/zip, pkg/dmg; file association on all OSes
-- [ ] Versioning + `changes/`; nightly
+- [x] `cheese.json` (app `src/CheeseCAD.App`, six RIDs); native prebuild through `.github/actions/cheese-native` (ADR 0015): vcpkg on every OS (overlay triplets `native/triplets/<arch>-<os>-cheese`: OCCT shared, the rest static, release only), cache key per RID = hash of `vcpkg.json` + triplets; `native.yml` fills the cache (cold OCCT > 60 min) (PR #15)
+- [ ] Reusable CI on all three OSes (PR #15; macOS natively through vcpkg)
+- [ ] macOS native build of `cheese_occt`/`cheese_gcs` (vcpkg, PR #15: CI decides)
+- [ ] Self-contained publish, the CLI published next to the app (`CheesePublishCli`). **No ReadyToRun:** it added 80 MB (linux-x64 without OCCT: 143 MB vs 223 MB). Size budget once CI measures with OCCT
+- [x] (PR #15) Windows: link OCCT dynamically (vcpkg `x64-windows` instead of `x64-windows-static-md` in `native/CMakeLists.txt`, ship the `TK*.dll`s) before the first Windows package; the licensing standard requires LGPL components to stay dynamically linked. Then update THIRD-PARTY-NOTICES and ADR-0006, which describe the current static link
+- [ ] Packaging through `cheese package` (PR #15): OCCT bundling stays in CheeseCAD's native build (`native/cmake/bundle-deps.cmake`, not in `cheese`); metainfo + `nfpm.yaml`; the app (main exe) hands CLI verbs to `cheesecad`; Velopack hooks in the app (no in-app update UI until P4). `.cheesecad` MIME in the distro tarball needs hub 0.6.0 (`5939d2d`). File association on Windows/macOS: later (Velopack does not register file types)
+- [ ] Versioning + `changes/`; nightly (PR #15: `release.yml`, `nightly.yml`, fragment `release-packages.md`)
 - [ ] 🔐 First release v0.1
 
 ## P4: Runtime packages
