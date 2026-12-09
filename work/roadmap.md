@@ -1,6 +1,6 @@
 # Roadmap
 
-Current phase: **P4** (2026-12-09: step 1 done, hub 0.7.0; step 2 theme in progress, hub 0.8.0-preview.2): P1–P3 done for CheeseGit, CheeseFM and CheeseCAD; RiffRind on hold. Hub stable `v0.7.0` on nuget.org; CheeseCAD pins `0.8.0-preview.2`, CheeseGit and CheeseFM `0.7.0`. Start at **Where we left off** below.
+Current phase: **P4** (2026-12-09: step 1 done, hub 0.7.0; step 2 theme in progress (CheeseCAD and CheeseGit done), hub 0.8.0-preview.2): P1–P3 done for CheeseGit, CheeseFM and CheeseCAD; RiffRind on hold. Hub stable `v0.7.0` on nuget.org; CheeseCAD and CheeseGit pin `0.8.0-preview.2`, CheeseFM `0.7.0`. Start at **Where we left off** below.
 
 | Phase | Goal | Exit criteria |
 |---|---|---|
@@ -61,24 +61,19 @@ Optional before step 7 (🔐): a test release to prove an installed 0.8.2 update
     switch with cross-fade, Fluent aliases, accent override, app colours). Published as **`v0.8.0-preview.2`**
     (`730030b`); `main` defaults to 0.8.0.
   - **CheeseCAD PR #23 merged** (`f6ed06e`): palette, Light + High contrast, Theme in Settings.
-  - **CheeseGit: branch `p4-theme` pushed (`0627f39`), PR NOT opened yet.** Done on it: `ThemeManager` replaced by
-    `CheeseTheme`, keys renamed to the suite names (100 references), 12 highlight categories → 9 suite code colours
-    (`Theming/SyntaxColors.cs`), graph lanes = series colours, the 18 graph corpus images re-recorded in Dark (shapes
-    unchanged; the test now forces Dark while rendering), changelog fragment `suite-palette.md`, pin
-    `0.8.0-preview.2`. Verified locally: build, `dotnet format`, App.Tests 283/283, Core.Tests 567/567. Snapshots looked right in all three variants.
+  - **CheeseGit PR #45 merged** (`34e893f`): `CheeseTheme` replaces `ThemeManager`, suite key names, 9 code colours
+    (`Theming/SyntaxColors.cs`), graph lanes = series colours, corpus images re-recorded in Dark. The macOS size job
+    never got a runner (twice); merged without it on the user's OK. The next macOS nightly will check the size.
 
 ### Next, in order
-1. **CheeseGit theme PR** (approved by the user: push + PR; the merge needs their OK): open the PR from `p4-theme` (title "Suite theme: colours from the CheeseSolutions palette (P4 step 2)",
-   body = the commit message + "Tested"), give the user the link, wait for CI, ask before merging. Then tick
-   `work/migrations/cheesegit.md` (theme item) and record the merge in `work/decisions.md`.
-2. **CheeseFM theme PR**: dark-only today with its own neutrals and hard-coded brushes; gains Light + High contrast
+1. **CheeseFM theme PR**: dark-only today with its own neutrals and hard-coded brushes; gains Light + High contrast
    (required by the standard). Accent **rose**; its album tint becomes `CheeseTheme.SetAccentOverride` (the accent
    foreground follows); delete red `#E5484D` → Danger; shadows → Scrim. Android head: Theme package only if needed.
-3. **Hub `v0.8.0`** once all three apps run on the preview (the user tags it), then re-pin PRs (as for 0.7.0).
-4. **P4 step 3:** `CheeseSolutions.Avalonia` icons (24×24 stroked, Lucide-based) + controls (update banner and What's
+2. **Hub `v0.8.0`** once all three apps run on the preview (the user tags it), then re-pin PRs (as for 0.7.0).
+3. **P4 step 3:** `CheeseSolutions.Avalonia` icons (24×24 stroked, Lucide-based) + controls (update banner and What's
    new, `MarkdownView`, window chrome, `WindowPlacement`), the CheeseFM brand mark (still LocalFM's note icon) and the
    What's-new clipping.
-5. **Check the scheduled nightlies** (the 02:17 UTC schedule fired for no app on 2026-12-09):
+4. **Check the scheduled nightlies** (the 02:17 UTC schedule fired for no app on 2026-12-09):
    `gh run list -R CheeseSolutions/<App> --workflow nightly.yml --limit 3`. "Not due" is a pass; if nothing ran,
    start one by hand. CheeseCAD nightly → nightly isolated update test once two nightlies exist.
 
