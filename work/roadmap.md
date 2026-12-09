@@ -60,7 +60,8 @@ Optional before step 7 (🔐): a test release to prove an installed 0.8.2 update
   builds default to 0.6.0. Pins: CheeseGit and CheeseFM `0.5.0`, CheeseCAD `0.6.0-preview.2`.
 
 ### Next, in order
-1. **Check the first scheduled nightlies** (2026-12-09, 02:17 UTC; none had run by schedule yet):
+1. **Check the first scheduled nightlies.** 2026-12-09: the 02:17 UTC schedule fired for **no** app; CheeseCAD's
+   first nightly by hand passed as "not due" (`main` = v0.1.0). Check again on 2026-12-10:
    `gh run list -R CheeseSolutions/<App> --workflow nightly.yml --limit 3` for CheeseGit, CheeseFM, CheeseCAD. A run
    that says "not due" (nothing changed on `main` since the last nightly) is a pass. If no scheduled run exists at
    all, start one by hand and look at GitHub's schedule behaviour again.
@@ -68,16 +69,15 @@ Optional before step 7 (🔐): a test release to prove an installed 0.8.2 update
    workflow refs). The user pushes the tag:
    `git tag -a v0.6.0 -m "Hub 0.6.0: MIME types in the distro tarball; app-release without manifest templates; cache-warming guidance for long native builds" && git push origin v0.6.0`.
    Wait for nuget.org's registration index (5–50 min) before restoring.
-3. **P4 runtime packages for all apps** (the user wants it ASAP): first a design ADR for approval (packages, what each
+3. **P4 runtime packages for all apps** (the user wants it ASAP): **ADR 0016 proposed 2026-12-09**, open D25–D27. First a design ADR for approval (packages, what each
    takes from which app, order). Suggested order: **`CheeseSolutions.Updater` first** (three copies now: CheeseGit,
    CheeseFM, CheeseCAD's simple one; nightly channel and apply-on-startup off are shared logic), then theme tokens +
    icons, Platform (paths, settings, logging), Avalonia controls. Include the **CheeseFM in-app brand mark** (still
    LocalFM's blue note icon next to "CheeseFM", user 2026-12-08; `work/migrations/cheesefm.md` P4).
 
 ### Working mode
-- One step at a time with options and a recommendation (CLAUDE.md), **except** the user allowed **bigger, mostly
-  autonomous steps** for CheeseCAD's P3 (2026-12-08, to reach P4 sooner): push app branches, open PRs, merge them when
-  the required checks are green, report at milestones. Ask at the start of P4 whether that mode continues.
+- One step at a time with options and a recommendation (CLAUDE.md). **P4 (2026-12-09):** Claude may push app branches
+  and open PRs, but **every merge needs the user's explicit OK**; always give the PR link for review.
 - Always asked first: releases (🔐), renames/relicensing/app-id changes, repo settings, new ADRs, hub tags.
 - **Hub tags: the user pushes them** with `!` (Claude gives the exact command). **Branch protection changes** are also
   run by the user (Claude writes the JSON to the scratchpad and gives the `gh api -X PATCH` command); the tool

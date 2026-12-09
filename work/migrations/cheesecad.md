@@ -43,7 +43,7 @@ Assessment: [../assessments/cheesecad.md](../assessments/cheesecad.md). 🔐 = n
 
 ## P4: Runtime packages
 - [ ] Collect hard-coded colours (`Panels.cs`, `Ribbon.cs`, `TitleBar.cs`, `SketchMode.cs`, `MeasureTool.cs`, `ScriptEditor.cs`, `ViewCube.cs`, `SceneRenderer.cs`) into one place
-- [ ] Switch to `CheeseSolutions.Theme` tokens (C# API); amber accent; viewport/selection colours as app tokens
+- [ ] Switch to `CheeseSolutions.Theme` tokens (C# API); blue accent (`fleet.json`, theming standard); viewport/selection colours as app tokens
 - [ ] `Icons.cs` vectors → shared icon set where overlapping; CAD-specific glyphs stay local
 - [ ] Settings/Recovery paths → `CheeseSolutions.Platform` (`CheeseHub/CheeseCAD`)
 - [ ] Updater integration (`CheeseSolutions.Updater` + Avalonia banner)

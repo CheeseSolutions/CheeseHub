@@ -20,3 +20,4 @@ App-specific decisions go in the app repo's own `docs/adr/`.
 | 0013 | [`cheese doctor` and exceptions in `cheese.json`](0013-cheese-doctor.md) | Accepted |
 | 0014 | [Release tooling: `cheese` commands, `cheese.json` and reusable workflows](0014-release-tooling.md) | Accepted |
 | 0015 | [Native prerequisites: a local `cheese-native` action](0015-native-prerequisites.md) | Accepted |
+| 0016 | [Runtime packages (P4)](0016-runtime-packages.md) | Proposed |
