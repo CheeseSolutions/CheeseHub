@@ -32,7 +32,8 @@ public static partial class AppLog
 {
     /// <summary>
     /// Starts the log. Dispose the factory when the app exits: that flushes what is queued. Also logs unhandled
-    /// exceptions (<see cref="AppDomain.UnhandledException"/>, unobserved tasks) under the category <c>Unhandled</c>.
+    /// exceptions (<see cref="AppDomain.UnhandledException"/>, unobserved tasks) under the category <c>Unhandled</c>,
+    /// and flushes the files when such an exception ends the process.
     /// </summary>
     public static ILoggerFactory Create(string appName, string logsFolder, AppLogOptions? options = null)
     {
@@ -54,15 +55,18 @@ public static partial class AppLog
                 shared: true));
         options.Configure?.Invoke(config);
         var factory = new SerilogLoggerFactory(config.CreateLogger(), dispose: true);
-        WatchUnhandled(factory.CreateLogger("Unhandled"));
+        WatchUnhandled(factory);
         return factory;
     }
 
-    private static void WatchUnhandled(Microsoft.Extensions.Logging.ILogger log)
+    private static void WatchUnhandled(SerilogLoggerFactory factory)
     {
+        var log = factory.CreateLogger("Unhandled");
         AppDomain.CurrentDomain.UnhandledException += (_, e) =>
         {
             if (e.ExceptionObject is Exception ex) Log.Crash(log, ex);
+            // The process is going down: write what the background queue holds, the crash included.
+            if (e.IsTerminating) factory.Dispose();
         };
         TaskScheduler.UnobservedTaskException += (_, e) => Log.Unobserved(log, e.Exception);
     }
