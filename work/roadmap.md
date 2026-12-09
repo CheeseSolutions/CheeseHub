@@ -1,6 +1,6 @@
 # Roadmap
 
-Current phase: **P4** (2026-12-09: step 1 done, hub 0.7.0): P1–P3 done for CheeseGit, CheeseFM and CheeseCAD; RiffRind on hold. Hub stable `v0.5.0`, `v0.6.0-preview.2` on nuget.org. Start at **Where we left off** below.
+Current phase: **P4** (2026-12-09: step 1 done, hub 0.7.0): P1–P3 done for CheeseGit, CheeseFM and CheeseCAD; RiffRind on hold. Hub stable `v0.7.0` on nuget.org; every app pins it. Start at **Where we left off** below.
 
 | Phase | Goal | Exit criteria |
 |---|---|---|
