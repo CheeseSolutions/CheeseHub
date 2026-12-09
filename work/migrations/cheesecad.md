@@ -58,7 +58,7 @@ Assessment: [../assessments/cheesecad.md](../assessments/cheesecad.md). 🔐 = n
   scratchpad: window up, daily log with start and close, clean exit, the user's real folders untouched
 - [ ] Update test after the fix: only from one nightly to the next, with `CHEESECAD_HOME` set. 0.1.0 always uses
   the real `%APPDATA%\CheeseCAD` and has no hook that presses When I quit, and the user's real folders exist on this machine
-- [ ] At the hub 0.7.0 pin: drop the `VelopackLocator.IsCurrentSet` check in `AppUpdates.Create` (hub `a1444a2` fixed
+- [x] At the hub 0.7.0 pin (PR #22): drop the `VelopackLocator.IsCurrentSet` check in `AppUpdates.Create` (hub `a1444a2` fixed
   `CheeseUpdates.Create`)
 - [ ] Offer the rebindable-shortcut system and the title bar as hub candidates
 
