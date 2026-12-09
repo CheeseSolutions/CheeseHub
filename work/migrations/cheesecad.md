@@ -45,8 +45,13 @@ Assessment: [../assessments/cheesecad.md](../assessments/cheesecad.md). 🔐 = n
 - [ ] Collect hard-coded colours (`Panels.cs`, `Ribbon.cs`, `TitleBar.cs`, `SketchMode.cs`, `MeasureTool.cs`, `ScriptEditor.cs`, `ViewCube.cs`, `SceneRenderer.cs`) into one place
 - [ ] Switch to `CheeseSolutions.Theme` tokens (C# API); blue accent (`fleet.json`, theming standard); viewport/selection colours as app tokens
 - [ ] `Icons.cs` vectors → shared icon set where overlapping; CAD-specific glyphs stay local
-- [ ] Settings/Recovery paths → `CheeseSolutions.Platform` (`CheeseHub/CheeseCAD`)
-- [ ] Updater integration (`CheeseSolutions.Updater` + Avalonia banner)
+- [x] Settings/Recovery paths → `CheeseSolutions.Platform` (`CheeseHub/CheeseCAD`; moved once, on Windows only
+  `recovery/` leaves `%LOCALAPPDATA%\CheeseCAD`), `settings.json` via `JsonSettingsStore`, daily `AppLog`
+  (PR https://github.com/CheeseSolutions/CheeseCAD/pull/20, open 2026-12-09)
+- [x] Updater integration (`CheeseSolutions.Updater`; the bar on `UpdateFlow` + Skip; Nightly builds setting) (PR #20).
+  The shared Avalonia banner and a rendered What's new come with step 3
+- [ ] At the hub 0.7.0 pin: drop the `VelopackLocator.IsCurrentSet` check in `AppUpdates.Create` (hub `a1444a2` fixed
+  `CheeseUpdates.Create`)
 - [ ] Offer the rebindable-shortcut system and the title bar as hub candidates
 
 ## P5: Template
