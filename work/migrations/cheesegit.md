@@ -61,9 +61,9 @@ Assessment: [../assessments/cheesegit.md](../assessments/cheesegit.md). 🔐 = n
 ## P4: Runtime packages
 - [ ] Donate ThemeManager palettes → `theme/tokens.json`; consume `CheeseSolutions.Theme.Avalonia`
 - [ ] Donate `Controls/Icon.cs` + icon geometry → shared icon set
-- [ ] Donate `Services/Updates.cs` → `CheeseSolutions.Updater`; consume it. The package adds the "Nightly builds" setting (decided 2026-12-07): on → Velopack `ExplicitChannel` `<rid>-nightly` with prereleases; off → stay put on the installed nightly until a stable release is newer (no downgrade), and the setting says so
+- [ ] (PR #42 open 2026-12-09, hub 0.7.0-preview.1) Donate `Services/Updates.cs` → `CheeseSolutions.Updater`; consume it. The package adds the "Nightly builds" setting (decided 2026-12-07): on → Velopack `ExplicitChannel` `<rid>-nightly` with prereleases; off → stay put on the installed nightly until a stable release is newer (no downgrade), and the setting says so
 - [ ] Donate ProblemReport, WindowPlacement and Snapshot mode → `CheeseSolutions.Avalonia`
-- [ ] Settings path → `CheeseSolutions.Platform.AppPaths` (`<config>/CheeseHub/CheeseGit`) with a one-time move
+- [ ] (PR #42) Settings path → `CheeseSolutions.Platform.AppPaths` (`<config>/CheeseHub/CheeseGit`) with a one-time move; log via `AppLog`; size budget 64 MB
 
 ## P5: Template
 - [ ] Use CheeseGit as the template's reference shape; template smoke test green
