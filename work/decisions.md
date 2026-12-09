@@ -88,3 +88,4 @@ Never act on an open decision; ask the user. Once one is decided, move it to **D
 | 2026-12-09 | CheeseFM PR #26 (P4 step 1) merged (user: "Yes go ahead with recommended, you can merge"), on hub `v0.7.0-preview.2` (user tagged it at `4eedb88`) | `work/migrations/cheesefm.md` |
 | 2026-12-09 | CheeseCAD PR #20 (P4 step 1) and PR #21 (VelopackApp call in `Main`, `vpk pack` checks JIT apps) merged with the user's OK. CheeseCAD stays JIT: Roslyn scripting needs it (user asked; no AOT) | `work/migrations/cheesecad.md`, `docs/standards/updater.md` |
 | 2026-12-09 | `no-changelog` label created in CheeseCAD and CheeseFM (as in CheeseGit), user's OK | — |
+| 2026-12-09 | Hub `v0.7.0` tagged at `c7e8e4d` (user); re-pin PRs CheeseGit #44, CheeseFM #27, CheeseCAD #22 merged (user: "All approved, so if you want to merge once CI passes go ahead") | `work/roadmap.md` |

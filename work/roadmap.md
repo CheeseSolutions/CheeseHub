@@ -1,6 +1,6 @@
 # Roadmap
 
-Current phase: **P4 next** (2026-12-09): P1–P3 done for CheeseGit, CheeseFM and CheeseCAD; RiffRind on hold. Hub stable `v0.5.0`, `v0.6.0-preview.2` on nuget.org. Start at **Where we left off** below.
+Current phase: **P4** (2026-12-09: step 1 done, hub 0.7.0): P1–P3 done for CheeseGit, CheeseFM and CheeseCAD; RiffRind on hold. Hub stable `v0.5.0`, `v0.6.0-preview.2` on nuget.org. Start at **Where we left off** below.
 
 | Phase | Goal | Exit criteria |
 |---|---|---|
@@ -71,7 +71,7 @@ Optional before step 7 (🔐): a test release to prove an installed 0.8.2 update
    Wait for nuget.org's registration index (5–50 min) before restoring.
 3. **P4 runtime packages for all apps** (the user wants it ASAP): **ADR 0016 accepted 2026-12-09.** Step 1 hub code
    done 2026-12-09 (`CheeseSolutions.Platform`, `.Updater`, `.Updater.Velopack`, tests, smoke test green on Windows):
-   `v0.7.0-preview.1` tagged; CheeseGit PR #42 merged; `v0.7.0-preview.2` tagged at `4eedb88`; **CheeseFM PR #26 merged** (nightly `0.4.0-nightly.20261209`, Windows update test passed); **CheeseCAD PR #20 + #21 merged** (nightly `0.2.0-nightly.20261209` on all six RIDs). Step 1 done for all three apps. Hub **`v0.7.0`** tagged at `c7e8e4d` (user, 2026-12-09); re-pin PRs open: CheeseGit #44, CheeseFM #27, CheeseCAD #22 (drops the temporary guard); then CheeseCAD. Original plan: the CheeseGit PR (size budget 60 → 64 MB, banner "Restart now" /
+   `v0.7.0-preview.1` tagged; CheeseGit PR #42 merged; `v0.7.0-preview.2` tagged at `4eedb88`; **CheeseFM PR #26 merged** (nightly `0.4.0-nightly.20261209`, Windows update test passed); **CheeseCAD PR #20 + #21 merged** (nightly `0.2.0-nightly.20261209` on all six RIDs). Step 1 done for all three apps. Hub **`v0.7.0`** tagged at `c7e8e4d` (user, 2026-12-09); all three apps pinned to 0.7.0 (CheeseGit #44 `a74f21b`, CheeseFM #27 `dcbc8fd`, CheeseCAD #22 `ad230d3`, merged with the user's OK). **Next: P4 step 2** (`CheeseSolutions.Theme` tokens); then CheeseCAD. Original plan: the CheeseGit PR (size budget 60 → 64 MB, banner "Restart now" /
    "When I quit", config folder moves to `CheeseHub/CheeseGit`), then CheeseFM, CheeseCAD. First a design ADR for approval (packages, what each
    takes from which app, order). Suggested order: **`CheeseSolutions.Updater` first** (three copies now: CheeseGit,
    CheeseFM, CheeseCAD's simple one; nightly channel and apply-on-startup off are shared logic), then theme tokens +
