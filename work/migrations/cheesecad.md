@@ -50,6 +50,12 @@ Assessment: [../assessments/cheesecad.md](../assessments/cheesecad.md). 🔐 = n
   (PR https://github.com/CheeseSolutions/CheeseCAD/pull/20, open 2026-12-09)
 - [x] Updater integration (`CheeseSolutions.Updater`; the bar on `UpdateFlow` + Skip; Nightly builds setting) (PR #20).
   The shared Avalonia banner and a rendered What's new come with step 3
+- [x] PR #20 merged 2026-12-09 (`362c95e`, user's OK). The first nightly failed in `vpk pack` on win-x64 ("Unable to
+  verify VelopackApp is called": the call moved into the hub package; AOT apps are not scanned). Fix PR
+  https://github.com/CheeseSolutions/CheeseCAD/pull/21 (call it in `Main`); verified locally with `vpk pack` on a
+  win-x64 publish. Nothing was published
+- [ ] Update test after the fix: only from one nightly to the next, with `CHEESECAD_HOME` set. 0.1.0 always uses
+  the real `%APPDATA%\CheeseCAD` and has no hook that presses When I quit, and the user's real folders exist on this machine
 - [ ] At the hub 0.7.0 pin: drop the `VelopackLocator.IsCurrentSet` check in `AppUpdates.Create` (hub `a1444a2` fixed
   `CheeseUpdates.Create`)
 - [ ] Offer the rebindable-shortcut system and the title bar as hub candidates

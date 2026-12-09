@@ -9,7 +9,8 @@ public static class CheeseUpdates
     /// Velopack's install, update and uninstall hooks: they start the app with special arguments and exit here, so this
     /// runs first in <c>Main</c>. No apply on startup: Velopack's download folder is shared by every copy of a packId,
     /// stable and nightly alike, so a pending package of the other channel would be installed over this copy (seen
-    /// 2026-12-08). Updates apply on "Restart now" or on exit.
+    /// 2026-12-08). Updates apply on "Restart now" or on exit. Apps that are not Native AOT write this call out in their
+    /// own <c>Main</c> instead: <c>vpk pack</c> scans their main assembly for <c>VelopackApp.Build().Run()</c>.
     /// </summary>
     public static void RunStartupHooks() => VelopackApp.Build().SetAutoApplyOnStartup(false).Run();
 

@@ -18,7 +18,9 @@
 - `CheeseSolutions.Updater` (ADR 0016): `IUpdateService`, `ReleaseNoticeService`, `UpdateFlow` + `IUpdateState` (check
   at start, check now, download, skip, What's new once), `Versions`. No UI, no Velopack (Android heads use it too).
 - `CheeseSolutions.Updater.Velopack`: `CheeseUpdates.RunStartupHooks()` first in `Main` (apply on startup **off**: the
-  download folder is shared by both channels), `CheeseUpdates.Create(options, state.NightlyBuilds)`.
+  download folder is shared by both channels), `CheeseUpdates.Create(options, state.NightlyBuilds)`. An app that is
+  **not** Native AOT MUST instead call `VelopackApp.Build().SetAutoApplyOnStartup(false).Run()` in its own `Main`:
+  `vpk pack` scans a JIT main assembly for that call and fails without it (CheeseCAD nightly, 2026-12-09).
 - **Nightly builds setting** (`IUpdateState.NightlyBuilds`): null follows the install; on: channel `<rid>-nightly` and
   GitHub prereleases; off on a nightly install: stays put until a stable release is newer. Nothing older than the
   running version is ever offered (no downgrade, in place of the prompt above).
