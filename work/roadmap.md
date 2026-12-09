@@ -71,7 +71,8 @@ Optional before step 7 (🔐): a test release to prove an installed 0.8.2 update
    Wait for nuget.org's registration index (5–50 min) before restoring.
 3. **P4 runtime packages for all apps** (the user wants it ASAP): **ADR 0016 accepted 2026-12-09.** Step 1 hub code
    done 2026-12-09 (`CheeseSolutions.Platform`, `.Updater`, `.Updater.Velopack`, tests, smoke test green on Windows):
-   next a `v0.7.0-preview.1` tag (user), then the CheeseGit PR (size budget 60 → 64 MB, banner "Restart now" /
+   `v0.7.0-preview.1` tagged; CheeseGit PR #42 merged; **CheeseFM PR #26 open** (needs a `v0.7.0-preview.2` tag at
+   `c8158c3` or later, then a re-pin; see `work/migrations/cheesefm.md`); then CheeseCAD. Original plan: the CheeseGit PR (size budget 60 → 64 MB, banner "Restart now" /
    "When I quit", config folder moves to `CheeseHub/CheeseGit`), then CheeseFM, CheeseCAD. First a design ADR for approval (packages, what each
    takes from which app, order). Suggested order: **`CheeseSolutions.Updater` first** (three copies now: CheeseGit,
    CheeseFM, CheeseCAD's simple one; nightly channel and apply-on-startup off are shared logic), then theme tokens +

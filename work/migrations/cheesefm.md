@@ -50,9 +50,13 @@ Assessment: [../assessments/cheesefm.md](../assessments/cheesefm.md). 🔐 = nee
   LocalFM's blue square with a music note; replace it with the new icon (D10). Check the other apps' in-app marks too
   (part of the P4 icons/theme work, `docs/standards/icons-branding.md`)
 - [ ] Theme: `App.axaml` palette → tokens; `AccentTheme.cs` re-tint kept (default amber)
-- [ ] Replace `Updates/*` with `CheeseSolutions.Updater`
-- [ ] `AppPaths` → `CheeseSolutions.Platform` (data root `CheeseHub/CheeseFM`); SQLite settings unchanged
-- [ ] `Log`/`LogFile` → offer as the basis for the `CheeseSolutions.Platform` logging
+- [x] Replace `Updates/*` with `CheeseSolutions.Updater` (PR https://github.com/CheeseSolutions/CheeseFM/pull/26, open
+  2026-12-09; "Nightly builds" setting added; kv keys unchanged, plus `update.nightly`)
+- [x] `AppPaths` → `CheeseSolutions.Platform` (data root `CheeseHub/CheeseFM` unchanged; `CHEESEFM_HOME` now holds
+  `config/data/cache`); SQLite settings unchanged (PR #26)
+- [x] `Log`/`LogFile` → `AppLog` (D27); the static `Log` API stays and routes through `LogSink` (PR #26)
+- [ ] PR #26 needs hub `v0.7.0-preview.2` (DesktopEntry `ExecArguments`, LocalFM entry removal, AppLog crash flush;
+  hub `c8158c3`): re-pin and set `ExecArguments = ""` in `AppUpdates.cs` before merge
 - [ ] `WindowChrome`/`CaptionButtons`/`MarkdownView` → `CheeseSolutions.Avalonia` (shared with CheeseGit)
 
 ## P5: Template
