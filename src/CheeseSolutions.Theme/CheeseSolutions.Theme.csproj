@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- The suite palette as C# values (ADR 0016, 0017). No UI toolkit: Avalonia apps, OpenGL renderers and SDL apps all
+       use it. Tokens.g.cs is generated from theme/tokens.json; a test fails when they differ (README). -->
+  <PropertyGroup>
+    <PackageId>CheeseSolutions.Theme</PackageId>
+    <Description>CheeseSolutions design tokens: the suite's neutral scale, app accents, status, code and series colours for dark, light and high contrast, and the type sizes. No UI toolkit.</Description>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <IsAotCompatible>true</IsAotCompatible>
+  </PropertyGroup>
+  <ItemGroup>
+    <None Include="README.md" Pack="true" PackagePath="/" />
+  </ItemGroup>
+</Project>

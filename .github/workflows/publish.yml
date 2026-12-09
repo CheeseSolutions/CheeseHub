@@ -34,10 +34,12 @@ jobs:
       - run: dotnet test --project tests/CheeseSolutions.Build.Tests -c Release --no-build --minimum-expected-tests 16
       - run: dotnet test --project tests/CheeseSolutions.Platform.Tests -c Release --no-build --minimum-expected-tests 26
       - run: dotnet test --project tests/CheeseSolutions.Updater.Tests -c Release --no-build --minimum-expected-tests 32
+      - run: dotnet test --project tests/CheeseSolutions.Theme.Tests -c Release --no-build --minimum-expected-tests 27
       - run: dotnet pack src/CheeseSolutions.Sdk -c Release -p:CheeseHubVersion=${{ steps.version.outputs.version }}
       - run: dotnet pack src/CheeseSolutions.Build -c Release -p:CheeseHubVersion=${{ steps.version.outputs.version }}
       - run: dotnet pack src/CheeseSolutions.Platform -c Release -p:CheeseHubVersion=${{ steps.version.outputs.version }}
       - run: dotnet pack src/CheeseSolutions.Updater -c Release -p:CheeseHubVersion=${{ steps.version.outputs.version }}
+      - run: dotnet pack src/CheeseSolutions.Theme -c Release -p:CheeseHubVersion=${{ steps.version.outputs.version }}
       - run: dotnet pack src/CheeseSolutions.Updater.Velopack -c Release -p:CheeseHubVersion=${{ steps.version.outputs.version }}
       - name: SDK smoke test
         run: tools/sdk-smoke.sh

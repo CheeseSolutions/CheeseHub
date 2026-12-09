@@ -1,5 +1,6 @@
 using System.Reflection;
 using CheeseSolutions.Platform;
+using CheeseSolutions.Theme;
 using CheeseSolutions.Updater;
 using Microsoft.Extensions.Logging;
 
@@ -16,7 +17,8 @@ using (var logs = AppLog.Create("CheeseSmoke", paths.Logs))
 }
 var mode = CheeseUpdates.Create(new UpdaterOptions("CheeseSmoke", "CheeseSolutions/CheeseHub", "1.0.0")).Mode;
 
-// Prints the metadata the SDK set and the update mode: tools/sdk-smoke.sh compares them.
+// Prints the metadata the SDK set, the brand accent (CheeseSolutions.Theme) and the update mode: tools/sdk-smoke.sh
+// compares them.
 // UTF-8 on every OS: the copyright has a ©.
 Console.OutputEncoding = System.Text.Encoding.UTF8;
 var assembly = typeof(Smoke).Assembly;
@@ -25,6 +27,7 @@ Console.WriteLine(string.Join('|',
     assembly.GetCustomAttribute<AssemblyCompanyAttribute>()?.Company,
     assembly.GetCustomAttribute<AssemblyCopyrightAttribute>()?.Copyright,
     Environment.Version.Major,
+    Tokens.Accent(SuiteAccent.Amber, ThemeVariant.Dark).ToHex(),
     mode));
 
 internal static partial class Smoke

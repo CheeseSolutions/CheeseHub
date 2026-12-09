@@ -11,6 +11,7 @@
        them): an app that updates itself, as vpk pack expects on Windows (it checks that VelopackApp runs). -->
   <ItemGroup>
     <PackageReference Include="CheeseSolutions.Platform" />
+    <PackageReference Include="CheeseSolutions.Theme" />
     <PackageReference Include="CheeseSolutions.Updater.Velopack" />
   </ItemGroup>
   <!-- The script builds once more with this on, to prove a warning fails the build. -->

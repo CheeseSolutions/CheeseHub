@@ -1,10 +1,14 @@
 # Theme and UI
 
 ## Source of truth
-- `theme/tokens.json` in the hub (written in P4) holds every colour, type size, radius and spacing value.
-- It is generated into three forms:
-  - `CheeseSolutions.Theme`: C# constants, independent of any UI toolkit (also usable from SDL/OpenGL renderers).
-  - `CheeseSolutions.Theme.Avalonia`: a ResourceDictionary, brushes with `DynamicResource` keys, palette switching, Fluent key mapping, and a C# API for apps that build their UI in code.
+- `theme/tokens.json` in the hub holds every colour and type size (radius and spacing join it with the Avalonia
+  theme). Change values there only.
+- It is used in three forms:
+  - `CheeseSolutions.Theme` (since hub 0.8.0): C# values, independent of any UI toolkit (also usable from SDL/OpenGL
+    renderers). Its `Tokens.g.cs` is generated from `tokens.json`
+    (`CHEESE_REGENERATE_TOKENS=1 dotnet test --project tests/CheeseSolutions.Theme.Tests`); a test fails when they
+    differ, and the contrast rules below are tested for every variant.
+  - `CheeseSolutions.Avalonia` (ADR 0016): resources and brushes with `DynamicResource` keys, palette switching, Fluent key mapping, and a C# API for apps that build their UI in code.
   - CSS for the website.
 - **MUST NOT**: apps hard-code colours. Every colour comes from a token or from a documented app-specific token.
 

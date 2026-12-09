@@ -26,6 +26,7 @@
   <ItemGroup Label="CheeseSolutions">
     <!-- The hub's runtime packages (ADR 0016), always the version of this SDK. -->
     <PackageVersion Include="CheeseSolutions.Platform" Version="$(CheeseSolutionsVersion)" />
+    <PackageVersion Include="CheeseSolutions.Theme" Version="$(CheeseSolutionsVersion)" />
     <PackageVersion Include="CheeseSolutions.Updater" Version="$(CheeseSolutionsVersion)" />
     <PackageVersion Include="CheeseSolutions.Updater.Velopack" Version="$(CheeseSolutionsVersion)" />
   </ItemGroup>

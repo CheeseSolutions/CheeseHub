@@ -3,7 +3,7 @@
 # global.json msbuild-sdks + a package source. Checks the settings, the metadata and IconGen's outputs. Then installs
 # the packed cheese tool (CheeseSolutions.Build) from a tool manifest, runs doctor on the smoke app, and packages it for
 # this machine's RID (cheese package: Velopack, plus the distro tarball, .deb and .rpm on Linux, the .dmg on macOS).
-# Usage: tools/sdk-smoke.sh   (after: dotnet pack of src/CheeseSolutions.Sdk, .Build, .Platform, .Updater and
+# Usage: tools/sdk-smoke.sh   (after: dotnet pack of src/CheeseSolutions.Sdk, .Build, .Platform, .Theme, .Updater and
 #        .Updater.Velopack -c Release)
 set -euo pipefail
 root=$(cd "$(dirname "$0")/.." && pwd)
@@ -51,7 +51,7 @@ dotnet build -c Release -nologo -v q --disable-build-servers
 for ext in ico icns png; do
     [ -s "obj/cheesesmoke.$ext" ] || { echo "FAIL: IconGen wrote no obj/cheesesmoke.$ext" >&2; exit 1; }
 done
-expected_meta="CheeseSmoke|CheeseSolutions|Copyright © CheeseSolutions contributors|11|None"
+expected_meta="CheeseSmoke|CheeseSolutions|Copyright © CheeseSolutions contributors|11|#f59e0b|None"
 actual=$(dotnet bin/Release/net11.0/cheesesmoke.dll | tr -d '\r')
 [ "$actual" = "$expected_meta" ] || { echo "FAIL: metadata '$actual', expected '$expected_meta'" >&2; exit 1; }
 ls home/data/logs/cheesesmoke-*.log > /dev/null 2>&1 || { echo "FAIL: CheeseSolutions.Platform wrote no log in home/data/logs" >&2; exit 1; }
