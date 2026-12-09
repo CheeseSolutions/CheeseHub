@@ -44,3 +44,17 @@ public override void OnFrameworkInitializationCompleted()
 - `Icon`: draws a geometry from a 24-unit box, scaled and centred, in the inherited `Foreground` (or `Stroke`);
   `StrokeThickness` 2 (grid units), `Filled` for solid glyphs, 16 px by default. Domain glyphs drawn on the same grid
   use it too.
+
+## MarkdownView
+`<cs:MarkdownView Markdown="{Binding Notes}" />`: release notes (What's new). Headings, bullet and numbered lists,
+paragraphs, fenced code, bold, italic, inline code and links (their text, underlined); anything else stays plain text.
+Code blocks use `Surface` with a `Border` outline and the suite mono fonts.
+
+## WindowPlacement
+```csharp
+// In the window's constructor, before it is shown:
+WindowPlacement.Track(this, settings.Window, placement => { settings.Window = placement; settings.Save(); });
+```
+Restores the last normal size, position (only when its title bar lands on a connected screen) and maximized state, and
+reports them when the window closes. `WindowPlacement` is a plain class with settable properties for the app's settings
+(JSON source generation); `Fit` is the screen logic on its own.

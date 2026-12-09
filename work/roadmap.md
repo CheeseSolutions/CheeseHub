@@ -71,7 +71,7 @@ Optional before step 7 (🔐): a test release to prove an installed 0.8.2 update
 
 ### Next, in order
 1. **P4 step 3** (ADR 0018, accepted 2026-12-09). Hub, in order: ✅ icon set (`icons/lucide/`, Lucide 1.89.0, 64 glyphs) +
-   `Icons` (generated) + `Icon`; next `MarkdownView` + `WindowPlacement`, then window chrome + `CaptionButtons`, then the
+   `Icons` (generated) + `Icon`; ✅ `MarkdownView` + `WindowPlacement` (`Track`); next window chrome + `CaptionButtons`, then the
    update view model and controls; then preview `0.9.0-preview.1` (user's OK), CheeseFM pilots. Originally: `CheeseSolutions.Avalonia` icons (24×24 stroked, Lucide-based) + controls (update banner and What's
    new, `MarkdownView`, window chrome, `WindowPlacement`), the CheeseFM brand mark (still LocalFM's note icon) and the
    What's-new clipping.
