@@ -56,6 +56,10 @@ Assessment: [../assessments/cheesefm.md](../assessments/cheesefm.md). 🔐 = nee
   `config/data/cache`); SQLite settings unchanged (PR #26)
 - [x] `Log`/`LogFile` → `AppLog` (D27); the static `Log` API stays and routes through `LogSink` (PR #26)
 - [x] PR #26 re-pinned to hub `v0.7.0-preview.2` (tagged 2026-12-09 at `4eedb88`): no `%F`, LocalFM's entry removed; CI green
+- [x] PR #26 merged 2026-12-09 (`274f212`, user's OK). Nightly `0.4.0-nightly.20261209` published. Windows update
+  test (portable zip, isolated in the scratchpad): `0.3.0-nightly.20261208` → When I quit → installed on exit; the new
+  version reads the same library, writes the daily log, shows What's new once (keys cleared) and is not offered
+  0.3.0 (no downgrade). In snapshot mode What's new only runs with `CHEESEFM_SNAPSHOT_UPDATE=quit|restart`.
 - [ ] `WindowChrome`/`CaptionButtons`/`MarkdownView` → `CheeseSolutions.Avalonia` (shared with CheeseGit)
 
 ## P5: Template
