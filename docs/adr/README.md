@@ -21,3 +21,4 @@ App-specific decisions go in the app repo's own `docs/adr/`.
 | 0014 | [Release tooling: `cheese` commands, `cheese.json` and reusable workflows](0014-release-tooling.md) | Accepted |
 | 0015 | [Native prerequisites: a local `cheese-native` action](0015-native-prerequisites.md) | Accepted |
 | 0016 | [Runtime packages (P4)](0016-runtime-packages.md) | Accepted |
+| 0017 | [Suite palette](0017-suite-palette.md) | Accepted |
