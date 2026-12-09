@@ -184,7 +184,17 @@ public sealed class UpdateBannerViewModel : INotifyPropertyChanged
     /// <summary>On start: silent when offline or turned off, and a skipped version stays skipped.</summary>
     public async Task CheckOnStartAsync()
     {
-        if (await _flow.CheckOnStartAsync().ConfigureAwait(true) is { } update) Offer(update);
+        AvailableUpdate? update;
+        try
+        {
+            update = await _flow.CheckOnStartAsync().ConfigureAwait(true);
+        }
+        catch (Exception)
+        {
+            // Unasked, so unheard: any failure (Velopack's own errors too) waits for the next start or "Check now".
+            return;
+        }
+        if (update is not null) Offer(update);
     }
 
     private async Task CheckNowAsync()

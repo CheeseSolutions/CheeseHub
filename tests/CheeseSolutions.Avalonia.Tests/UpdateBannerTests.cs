@@ -224,4 +224,14 @@ public sealed class UpdateBannerTests
         await model.RestartNowCommand.ExecuteAsync();
         Assert.Equal(["prepare", "failed", "Could not install the update: disk full"], host.Log);
     }
+
+    [AvaloniaFact]
+    public async Task The_start_up_check_never_throws()
+    {
+        var (model, service, _, host) = Make();
+        service.CheckFails = new InvalidOperationException("not installed");
+        await model.CheckOnStartAsync();
+        Assert.False(model.ShowBanner);
+        Assert.Empty(host.Log);
+    }
 }
