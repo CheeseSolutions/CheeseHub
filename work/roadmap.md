@@ -74,8 +74,8 @@ Optional before step 7 (🔐): a test release to prove an installed 0.8.2 update
    `Icons` (generated) + `Icon`; ✅ `MarkdownView` + `WindowPlacement` (`Track`); ✅ `CheeseWindowChrome` + `CaptionButtons` (macOS inset untested: check
    on CheeseFM's macOS CI screenshot); ✅ `UpdateBannerViewModel` + `IUpdateHost` + `UpdateBanner` + `WhatsNewView` (hub side done); ✅ `0.9.0-preview.1`
    published (user tag). The CheeseFM pilot found three gaps, fixed on hub `main` for `0.9.0-preview.2` (`Icon.Filled` also strokes,
-   `IUpdateHost.RestartFailed`, public `AsyncCommand`); CheeseFM branch `p4-shared-controls` is committed locally against
-   preview.2, waiting for that tag. Then preview `0.9.0-preview.1` (user's OK), CheeseFM pilots. Originally: `CheeseSolutions.Avalonia` icons (24×24 stroked, Lucide-based) + controls (update banner and What's
+   `IUpdateHost.RestartFailed`, public `AsyncCommand`); ✅ `0.9.0-preview.2` published; ✅ CheeseFM pilot merged (#30). Next: CheeseGit and
+   CheeseCAD in parallel on preview.2. Then preview `0.9.0-preview.1` (user's OK), CheeseFM pilots. Originally: `CheeseSolutions.Avalonia` icons (24×24 stroked, Lucide-based) + controls (update banner and What's
    new, `MarkdownView`, window chrome, `WindowPlacement`), the CheeseFM brand mark (still LocalFM's note icon) and the
    What's-new clipping.
 2. **Nightlies:** the 02:17 UTC schedule did run on 2026-12-09, about 12 h late (14:50–14:55 UTC, all three green).
