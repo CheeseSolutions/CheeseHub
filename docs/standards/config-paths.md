@@ -15,7 +15,11 @@
 - Shared suite settings (e.g. update channel, theme variant default) MAY live in `<config root>/CheeseHub/suite.json` later (not yet used).
 
 ## Implementation
-- `CheeseSolutions.Platform.AppPaths` (P4). On macOS, .NET's `SpecialFolder.ApplicationData` resolves to `~/.config`, which is **wrong** for us, so the macOS paths must be built explicitly.
+- `CheeseSolutions.Platform` (ADR 0016): `AppPaths.For("<App>")`, `FolderMove.MoveOnce(old, new[, entries])` for the
+  one-time move, `JsonSettingsStore` for settings files. On macOS, .NET's `SpecialFolder.ApplicationData` resolves to
+  `~/.config`, which is **wrong** for us, so the macOS paths are built explicitly.
+- Under `CHEESEHUB_HOME`: `config/<App>`, `data/<App>`, `cache/<App>`. Under `<NAME>_HOME`: `config/`, `data/`,
+  `cache/`. Logs: `<data>/logs` in both.
 
 ## Migration from old locations (MAY)
 On startup: if the new folder does not exist and the old one does, **move** it once and log that. That is the only migration we do. Anything more complex is skipped and noted in the release notes.

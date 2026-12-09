@@ -2,11 +2,11 @@
 
 ## Behaviour (MUST)
 - **Velopack** checks GitHub Releases of the app repo. No token is needed, and deltas are used when available.
-- Three modes, chosen at build time:
+- Three modes, chosen at build time and at start:
   | Mode | Builds | Behaviour |
   |---|---|---|
   | `InApp` | Setup.exe, portable zip, AppImage, macOS pkg/dmg | Banner: "Restart now" / "When I quit" / "Skip this version" / dismiss |
-  | `NoticeOnly` | deb, rpm, AUR, Flatpak, apt/dnf repo, Homebrew, winget-installed | Says a new version exists and how to update through the package manager. Compiled with `-p:<Name>Updater=false` → `NO_UPDATER` |
+  | `NoticeOnly` | deb, rpm, AUR, Flatpak, apt/dnf repo, Homebrew, winget-installed | Says a new version exists and how to update through the package manager. Built with `-p:CheeseUpdater=false` (cheese.json `distroProperties`) → `NO_UPDATER` and assembly metadata the updater reads |
   | `None` | dev builds | No checks |
 - **Channels**: stable is `<rid>` and nightly is `<rid>-nightly`. Users switch channel in settings, and moving from nightly back to stable is allowed (downgrade prompt).
 - **Release notes** are shown once after an update, as "What's new".
@@ -15,6 +15,13 @@
 - Program entry calls `VelopackApp.Build().Run()` first thing.
 
 ## Implementation
-- Today CheeseGit's `Services/Updates.cs` is the reference, and LocalFM has a port of it.
-- In P4 it moves into `CheeseSolutions.Updater` (core service, UI-independent) and `CheeseSolutions.Avalonia` (banner). Non-Avalonia apps draw their own banner on top of the core service.
+- `CheeseSolutions.Updater` (ADR 0016): `IUpdateService`, `ReleaseNoticeService`, `UpdateFlow` + `IUpdateState` (check
+  at start, check now, download, skip, What's new once), `Versions`. No UI, no Velopack (Android heads use it too).
+- `CheeseSolutions.Updater.Velopack`: `CheeseUpdates.RunStartupHooks()` first in `Main` (apply on startup **off**: the
+  download folder is shared by both channels), `CheeseUpdates.Create(options, state.NightlyBuilds)`.
+- **Nightly builds setting** (`IUpdateState.NightlyBuilds`): null follows the install; on: channel `<rid>-nightly` and
+  GitHub prereleases; off on a nightly install: stays put until a stable release is newer. Nothing older than the
+  running version is ever offered (no downgrade, in place of the prompt above).
+- The banner moves into `CheeseSolutions.Avalonia` (P4 step 3); until then each app keeps its own on top of `UpdateFlow`.
+  Non-Avalonia apps draw their own banner on top of the core.
 - When a repo moves into the org, do a GitHub **repo transfer** rather than a fresh repo, so that old builds' update checks follow the redirect.

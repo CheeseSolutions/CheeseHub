@@ -7,10 +7,11 @@
     <!-- Native AOT, as the apps publish: the smoke test runs the binary cheese package published. -->
     <PublishAot>true</PublishAot>
   </PropertyGroup>
-  <!-- An app that updates itself, as vpk pack expects on Windows (it checks that VelopackApp runs); the version comes
-       from the suite baseline. -->
+  <!-- The hub's runtime packages (ADR 0016), from the local packages at the SDK's version (the suite baseline pins
+       them): an app that updates itself, as vpk pack expects on Windows (it checks that VelopackApp runs). -->
   <ItemGroup>
-    <PackageReference Include="Velopack" />
+    <PackageReference Include="CheeseSolutions.Platform" />
+    <PackageReference Include="CheeseSolutions.Updater.Velopack" />
   </ItemGroup>
   <!-- The script builds once more with this on, to prove a warning fails the build. -->
   <ItemGroup Condition="'$(SmokeWarning)' != 'true'">

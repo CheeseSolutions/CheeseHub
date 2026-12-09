@@ -1,4 +1,7 @@
 <Project>
+  <!-- CheeseSolutionsVersion: this package's own version, written at pack time. The package baseline pins the hub's
+       runtime packages (CheeseSolutions.Platform, .Updater, …) to it. -->
+  <Import Project="CheeseSolutions.Version.props" Condition="Exists('$(MSBuildThisFileDirectory)CheeseSolutions.Version.props')" />
   <!-- CheeseSolutions.Sdk: the suite build settings (CheeseHub docs/standards/coding.md, naming-branding.md).
        An app imports this first in its Directory.Build.props:
          <Import Project="Sdk.props" Sdk="CheeseSolutions.Sdk" />

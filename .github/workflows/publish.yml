@@ -32,8 +32,13 @@ jobs:
       - run: dotnet build CheeseHub.slnx -c Release -p:CheeseHubVersion=${{ steps.version.outputs.version }}
       - run: dotnet test --project tests/CheeseSolutions.IconGen.Tests -c Release --no-build --minimum-expected-tests 17
       - run: dotnet test --project tests/CheeseSolutions.Build.Tests -c Release --no-build --minimum-expected-tests 16
+      - run: dotnet test --project tests/CheeseSolutions.Platform.Tests -c Release --no-build --minimum-expected-tests 24
+      - run: dotnet test --project tests/CheeseSolutions.Updater.Tests -c Release --no-build --minimum-expected-tests 32
       - run: dotnet pack src/CheeseSolutions.Sdk -c Release -p:CheeseHubVersion=${{ steps.version.outputs.version }}
       - run: dotnet pack src/CheeseSolutions.Build -c Release -p:CheeseHubVersion=${{ steps.version.outputs.version }}
+      - run: dotnet pack src/CheeseSolutions.Platform -c Release -p:CheeseHubVersion=${{ steps.version.outputs.version }}
+      - run: dotnet pack src/CheeseSolutions.Updater -c Release -p:CheeseHubVersion=${{ steps.version.outputs.version }}
+      - run: dotnet pack src/CheeseSolutions.Updater.Velopack -c Release -p:CheeseHubVersion=${{ steps.version.outputs.version }}
       - name: SDK smoke test
         run: tools/sdk-smoke.sh
       # Right before the push: the key is valid for one hour.

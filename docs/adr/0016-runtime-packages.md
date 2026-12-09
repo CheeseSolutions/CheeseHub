@@ -30,8 +30,8 @@ All live in the hub's `src/`, are tested in its CI and ship in lockstep with the
 | Package | Depends on | Holds | Taken from |
 |---|---|---|---|
 | `CheeseSolutions.Platform` | — | `AppPaths` (config/data/cache/logs per `config-paths.md`, `CHEESEHUB_HOME`/`<NAME>_HOME`, one-time move from an old folder), `JsonSettingsStore<T>` (source-gen, atomic write, `version`), logging (D27), Linux `DesktopEntry` | CheeseFM `AppPaths`, `Log`, `LogFile`; CheeseGit `SettingsStore`, `DesktopEntry` |
-| `CheeseSolutions.Updater` | Platform | UI-free core: `UpdateMode`, `IUpdateService`, `AvailableUpdate`, release source and version compare, `ReleaseNoticeService` (distro builds), skip / pending "What's new" state behind an `IUpdateState` the app stores, the "Nightly builds" setting logic (decided 2026-12-07) | CheeseGit `Updates.cs`, CheeseFM's split |
-| `CheeseSolutions.Updater.Velopack` | Updater, Velopack | `VelopackUpdateService`, startup helper (`Run()` with apply-on-startup off), `<APP>_UPDATE_SOURCE` | the same code from all three |
+| `CheeseSolutions.Updater` | — | UI-free core: `UpdateMode`, `IUpdateService`, `AvailableUpdate`, release source and version compare, `ReleaseNoticeService` (distro builds), skip / pending "What's new" state behind an `IUpdateState` the app stores, the "Nightly builds" setting logic (decided 2026-12-07) | CheeseGit `Updates.cs`, CheeseFM's split |
+| `CheeseSolutions.Updater.Velopack` | Updater, Velopack | `VelopackUpdateService`, `CheeseUpdates` (startup hooks with apply-on-startup off, `Create`), `<APP>_UPDATE_SOURCE` | the same code from all three |
 | `CheeseSolutions.Theme` | — | `theme/tokens.json` generated into C# constants: neutrals, the suite accents, semantic colours (warning distinct from every accent), type, radius, spacing | CheeseGit palettes; CheeseFM and CheeseCAD seeds |
 | `CheeseSolutions.Avalonia` | Theme, Updater, Avalonia | Theme: palette resources, Dark/Light/High contrast switch, Fluent aliases, accent override (dynamic accent mode). Shared icon set (24×24 stroked, Lucide-based, ISC) + `Icon` control. Controls: update banner and What's new, `MarkdownView`, window chrome / caption buttons, `WindowPlacement` | CheeseGit `ThemeManager`, `Icon`, `MarkdownView`, `WindowPlacement`; CheeseFM `AccentTheme`, `WindowChrome` |
 
@@ -59,6 +59,9 @@ Each step: hub code + tests, a hub preview on nuget.org, then one PR per app, th
 ## Consequences
 - The banner wording is set once for the suite: "Restart now" / "When I quit" (D26). CheeseGit changes its labels.
 - CheeseGit's 16×16 glyphs are redrawn on the 24×24 grid with the shared set.
-- `distroProperties` gets one suite switch (`CheeseUpdater=false` → `NO_UPDATER`) instead of one per app (ADR 0014).
+- `distroProperties` gets one suite switch (`CheeseUpdater=false` → `NO_UPDATER` and assembly metadata) instead of one
+  per app (ADR 0014). The SDK pins the runtime packages to its own version in the baseline.
+- `<NAME>_HOME` means a root with `config/`, `data/`, `cache/` (config-paths.md), so CheeseFM's `CHEESEFM_HOME` (until
+  now the data folder itself) moves its data one level down; noted in CheeseFM's PR.
 - Hub CI grows: unit tests for paths, settings, version compare and channel logic; headless Avalonia tests for the
   controls.

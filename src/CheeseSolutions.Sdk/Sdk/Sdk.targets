@@ -10,6 +10,16 @@
     <RepositoryUrl Condition="'$(RepositoryUrl)' == ''">https://github.com/CheeseSolutions/$(CheeseAppName)</RepositoryUrl>
   </PropertyGroup>
 
+  <!-- Builds the system's package manager updates (cheese.json distroProperties: CheeseUpdater=false): NO_UPDATER for
+       the app's own code, and assembly metadata that CheeseSolutions.Updater reads (UpdaterOptions.IsSystemManagedBuild),
+       so such a build only shows the "new version" notice. ADR 0016. -->
+  <PropertyGroup Condition="'$(CheeseUpdater)' == 'false'">
+    <DefineConstants>$(DefineConstants);NO_UPDATER</DefineConstants>
+  </PropertyGroup>
+  <ItemGroup Condition="'$(CheeseUpdater)' == 'false' And '$(OutputType)' != 'Library'">
+    <AssemblyMetadata Include="CheeseUpdater" Value="false" />
+  </ItemGroup>
+
   <!-- IconGen: CheeseAppIcon (the master icon.svg, or a PNG) becomes obj/<AssemblyName>.ico, .icns and .png (512 px) at
        build time, so none of them is committed. The .ico is the ApplicationIcon unless the project sets one: Avalonia
        embeds it as the default window icon and the compiler as the Windows exe icon. -->

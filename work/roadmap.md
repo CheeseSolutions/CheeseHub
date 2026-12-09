@@ -65,11 +65,14 @@ Optional before step 7 (🔐): a test release to prove an installed 0.8.2 update
    `gh run list -R CheeseSolutions/<App> --workflow nightly.yml --limit 3` for CheeseGit, CheeseFM, CheeseCAD. A run
    that says "not due" (nothing changed on `main` since the last nightly) is a pass. If no scheduled run exists at
    all, start one by hand and look at GitHub's schedule behaviour again.
-2. **Hub `v0.6.0`**, then pin PRs for all three apps (same 5 lines each: `global.json`, `dotnet-tools.json`, the three
+2. **Hub `v0.6.0` at `9d1315f`** (the last commit before P4 code; `main` defaults to 0.7.0 since 2026-12-09), then pin PRs for all three apps (same 5 lines each: `global.json`, `dotnet-tools.json`, the three
    workflow refs). The user pushes the tag:
-   `git tag -a v0.6.0 -m "Hub 0.6.0: MIME types in the distro tarball; app-release without manifest templates; cache-warming guidance for long native builds" && git push origin v0.6.0`.
+   `git tag -a v0.6.0 9d1315f -m "Hub 0.6.0: MIME types in the distro tarball; app-release without manifest templates; cache-warming guidance for long native builds" && git push origin v0.6.0`.
    Wait for nuget.org's registration index (5–50 min) before restoring.
-3. **P4 runtime packages for all apps** (the user wants it ASAP): **ADR 0016 proposed 2026-12-09**, open D25–D27. First a design ADR for approval (packages, what each
+3. **P4 runtime packages for all apps** (the user wants it ASAP): **ADR 0016 accepted 2026-12-09.** Step 1 hub code
+   done 2026-12-09 (`CheeseSolutions.Platform`, `.Updater`, `.Updater.Velopack`, tests, smoke test green on Windows):
+   next a `v0.7.0-preview.1` tag (user), then the CheeseGit PR (size budget 60 → 64 MB, banner "Restart now" /
+   "When I quit", config folder moves to `CheeseHub/CheeseGit`), then CheeseFM, CheeseCAD. First a design ADR for approval (packages, what each
    takes from which app, order). Suggested order: **`CheeseSolutions.Updater` first** (three copies now: CheeseGit,
    CheeseFM, CheeseCAD's simple one; nightly channel and apply-on-startup off are shared logic), then theme tokens +
    icons, Platform (paths, settings, logging), Avalonia controls. Include the **CheeseFM in-app brand mark** (still

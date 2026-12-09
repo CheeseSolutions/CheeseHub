@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- The updater's logic without Velopack or a UI (ADR 0016): Android heads and distro builds use it alone;
+       CheeseSolutions.Updater.Velopack adds the in-app updates. -->
+  <PropertyGroup>
+    <PackageId>CheeseSolutions.Updater</PackageId>
+    <Description>CheeseSolutions updater core: update modes, the "a new version exists" notice for package-manager installs, skip / What's new state and the nightly channel rules. No UI, no Velopack.</Description>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <IsAotCompatible>true</IsAotCompatible>
+  </PropertyGroup>
+  <ItemGroup>
+    <None Include="README.md" Pack="true" PackagePath="/" />
+  </ItemGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="CheeseSolutions.Updater.Tests" />
+  </ItemGroup>
+</Project>

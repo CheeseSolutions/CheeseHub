@@ -1,0 +1,19 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- In-app updates through Velopack against GitHub releases (ADR 0016). -->
+  <PropertyGroup>
+    <PackageId>CheeseSolutions.Updater.Velopack</PackageId>
+    <Description>CheeseSolutions in-app updates: Velopack against the app's GitHub releases, stable and nightly channels, no apply on startup.</Description>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <IsAotCompatible>true</IsAotCompatible>
+    <RootNamespace>CheeseSolutions.Updater</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <None Include="README.md" Pack="true" PackagePath="/" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="Velopack" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="../CheeseSolutions.Updater/CheeseSolutions.Updater.csproj" />
+  </ItemGroup>
+</Project>

@@ -2,10 +2,15 @@
   <Folder Name="/src/">
     <Project Path="src/CheeseSolutions.Build/CheeseSolutions.Build.csproj" />
     <Project Path="src/CheeseSolutions.IconGen/CheeseSolutions.IconGen.csproj" />
+    <Project Path="src/CheeseSolutions.Platform/CheeseSolutions.Platform.csproj" />
     <Project Path="src/CheeseSolutions.Sdk/CheeseSolutions.Sdk.csproj" />
+    <Project Path="src/CheeseSolutions.Updater/CheeseSolutions.Updater.csproj" />
+    <Project Path="src/CheeseSolutions.Updater.Velopack/CheeseSolutions.Updater.Velopack.csproj" />
   </Folder>
   <Folder Name="/tests/">
     <Project Path="tests/CheeseSolutions.Build.Tests/CheeseSolutions.Build.Tests.csproj" />
     <Project Path="tests/CheeseSolutions.IconGen.Tests/CheeseSolutions.IconGen.Tests.csproj" />
+    <Project Path="tests/CheeseSolutions.Platform.Tests/CheeseSolutions.Platform.Tests.csproj" />
+    <Project Path="tests/CheeseSolutions.Updater.Tests/CheeseSolutions.Updater.Tests.csproj" />
   </Folder>
 </Solution>

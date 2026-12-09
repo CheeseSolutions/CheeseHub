@@ -41,6 +41,11 @@ Source: `src/CheeseSolutions.Sdk/` and `src/CheeseSolutions.IconGen/` in the hub
   </ItemGroup>
 </Project>
 ```
+- The baseline pins the hub's runtime packages (`CheeseSolutions.Platform`, `.Updater`, `.Updater.Velopack`) to the
+  SDK's own version (`$(CheeseSolutionsVersion)`, written into the package at pack time): an app adds
+  `<PackageReference Include="CheeseSolutions.Platform" />` without a version.
+- `-p:CheeseUpdater=false` (cheese.json `distroProperties`, for builds a package manager updates) defines `NO_UPDATER`
+  and stamps assembly metadata that `CheeseSolutions.Updater` reads, so the build only shows the update notice.
 - A package in the baseline MUST NOT get its own `PackageVersion Include` (duplicate, NU1506). To deviate, use `PackageVersion Update="X" Version="…"` and write the reason next to it.
 - An override of an SDK setting after the import is an exception: give the reason in a comment and as an exception in `cheese.json` (`cheese doctor` reports it; [cheese-tool.md](cheese-tool.md)).
 

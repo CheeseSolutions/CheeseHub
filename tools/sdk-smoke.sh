@@ -3,7 +3,8 @@
 # global.json msbuild-sdks + a package source. Checks the settings, the metadata and IconGen's outputs. Then installs
 # the packed cheese tool (CheeseSolutions.Build) from a tool manifest, runs doctor on the smoke app, and packages it for
 # this machine's RID (cheese package: Velopack, plus the distro tarball, .deb and .rpm on Linux, the .dmg on macOS).
-# Usage: tools/sdk-smoke.sh   (after: dotnet pack src/CheeseSolutions.Sdk and src/CheeseSolutions.Build -c Release)
+# Usage: tools/sdk-smoke.sh   (after: dotnet pack of src/CheeseSolutions.Sdk, .Build, .Platform, .Updater and
+#        .Updater.Velopack -c Release)
 set -euo pipefail
 root=$(cd "$(dirname "$0")/.." && pwd)
 packages="$root/artifacts/packages"
@@ -41,15 +42,25 @@ export DOTNET_CLI_HOME="$(native "$work")"
 # A build server would keep an older copy of the SDK files of the same version.
 export MSBUILDDISABLENODEREUSE=1 DOTNET_CLI_USE_MSBUILD_SERVER=0
 
+# The smoke app's folders (AppPaths): its log goes here.
+export CHEESESMOKE_HOME="$(native "$work/home")"
+
 cd "$work"
 echo "== build with CheeseSolutions.Sdk $version"
 dotnet build -c Release -nologo -v q --disable-build-servers
 for ext in ico icns png; do
     [ -s "obj/cheesesmoke.$ext" ] || { echo "FAIL: IconGen wrote no obj/cheesesmoke.$ext" >&2; exit 1; }
 done
-expected_meta="CheeseSmoke|CheeseSolutions|Copyright © CheeseSolutions contributors|11"
+expected_meta="CheeseSmoke|CheeseSolutions|Copyright © CheeseSolutions contributors|11|None"
 actual=$(dotnet bin/Release/net11.0/cheesesmoke.dll | tr -d '\r')
 [ "$actual" = "$expected_meta" ] || { echo "FAIL: metadata '$actual', expected '$expected_meta'" >&2; exit 1; }
+ls home/data/logs/cheesesmoke-*.log > /dev/null 2>&1 || { echo "FAIL: CheeseSolutions.Platform wrote no log in home/data/logs" >&2; exit 1; }
+grep -q "Smoke test on .NET 11" home/data/logs/cheesesmoke-*.log || { echo "FAIL: the log line is missing" >&2; exit 1; }
+
+echo "== a build the package manager updates (-p:CheeseUpdater=false) only gets the notice"
+dotnet build -c Release -nologo -v q --disable-build-servers -p:CheeseUpdater=false
+actual=$(dotnet bin/Release/net11.0/cheesesmoke.dll | tr -d '\r')
+[ "$actual" = "${expected_meta%|None}|NoticeOnly" ] || { echo "FAIL: with CheeseUpdater=false the app printed '$actual'" >&2; exit 1; }
 
 echo "== a warning must fail the build"
 if dotnet build -c Release -nologo -v q --disable-build-servers -p:SmokeWarning=true > build.log 2>&1; then

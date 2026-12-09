@@ -15,7 +15,7 @@
     <NoWarn>$(NoWarn);NU5128</NoWarn>
     <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
     <IconGenPublishDir>$(BaseIntermediateOutputPath)icongen/</IconGenPublishDir>
-    <BeforePack>$(BeforePack);PublishIconGen</BeforePack>
+    <BeforePack>$(BeforePack);PublishIconGen;WriteVersionProps</BeforePack>
   </PropertyGroup>
   <ItemGroup>
     <None Include="Sdk/**" Pack="true" PackagePath="Sdk/" />
@@ -30,6 +30,18 @@
   <PropertyGroup>
     <IconGenHostRids>;linux-x64;linux-arm64;osx;win-x64;win-arm64;</IconGenHostRids>
   </PropertyGroup>
+  <!-- Sdk/CheeseSolutions.Version.props: the version the baseline pins the runtime packages to (Sdk.props imports it). -->
+  <Target Name="WriteVersionProps">
+    <PropertyGroup>
+      <_VersionProps>$(IntermediateOutputPath)CheeseSolutions.Version.props</_VersionProps>
+    </PropertyGroup>
+    <WriteLinesToFile File="$(_VersionProps)" Overwrite="true" WriteOnlyWhenDifferent="true"
+                      Lines="&lt;Project&gt;;  &lt;PropertyGroup&gt;;    &lt;CheeseSolutionsVersion&gt;$(Version)&lt;/CheeseSolutionsVersion&gt;;  &lt;/PropertyGroup&gt;;&lt;/Project&gt;" />
+    <ItemGroup>
+      <None Include="$(_VersionProps)" Pack="true" PackagePath="Sdk/" />
+    </ItemGroup>
+  </Target>
+
   <Target Name="PublishIconGen">
     <PropertyGroup>
       <_IconGenDir>$([MSBuild]::NormalizeDirectory('$(MSBuildProjectDirectory)', '$(IconGenPublishDir)'))</_IconGenDir>

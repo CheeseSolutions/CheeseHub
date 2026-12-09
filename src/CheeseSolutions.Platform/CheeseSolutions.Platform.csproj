@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Runtime basics shared by every app (ADR 0016): where files go, settings files, the log, the Linux launcher entry.
+       No UI toolkit: Avalonia apps, Android heads and SDL apps all use it. -->
+  <PropertyGroup>
+    <PackageId>CheeseSolutions.Platform</PackageId>
+    <Description>CheeseSolutions app basics: config/data/cache/log folders (CheeseHub standard), JSON settings files written atomically, a rolling file log behind Microsoft.Extensions.Logging, the AppImage launcher entry.</Description>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <IsAotCompatible>true</IsAotCompatible>
+  </PropertyGroup>
+  <ItemGroup>
+    <None Include="README.md" Pack="true" PackagePath="/" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="Serilog" />
+    <PackageReference Include="Serilog.Extensions.Logging" />
+    <PackageReference Include="Serilog.Sinks.Async" />
+    <PackageReference Include="Serilog.Sinks.File" />
+  </ItemGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="CheeseSolutions.Platform.Tests" />
+  </ItemGroup>
+</Project>

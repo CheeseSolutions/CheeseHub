@@ -3,7 +3,7 @@
   <Import Project="src/CheeseSolutions.Sdk/Sdk/Sdk.props" />
   <PropertyGroup>
     <!-- All hub packages share one version (ADR 0010). Releases pass -p:CheeseHubVersion=. -->
-    <CheeseHubVersion Condition="'$(CheeseHubVersion)' == ''">0.6.0</CheeseHubVersion>
+    <CheeseHubVersion Condition="'$(CheeseHubVersion)' == ''">0.7.0</CheeseHubVersion>
     <Version>$(CheeseHubVersion)</Version>
     <Product>CheeseHub</Product>
     <RepositoryUrl>https://github.com/CheeseSolutions/CheeseHub</RepositoryUrl>

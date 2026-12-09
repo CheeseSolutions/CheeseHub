@@ -16,6 +16,19 @@
     <PackageVersion Include="SkiaSharp" Version="3.119.4" />
     <PackageVersion Include="SkiaSharp.NativeAssets.Linux" Version="3.119.4" />
   </ItemGroup>
+  <ItemGroup Label="Logging">
+    <!-- ADR 0016, D27: the Microsoft.Extensions.Logging API, Serilog's rolling file behind it (CheeseSolutions.Platform). -->
+    <PackageVersion Include="Serilog" Version="4.4.2" />
+    <PackageVersion Include="Serilog.Extensions.Logging" Version="11.0.1" />
+    <PackageVersion Include="Serilog.Sinks.Async" Version="2.2.0" />
+    <PackageVersion Include="Serilog.Sinks.File" Version="8.0.0" />
+  </ItemGroup>
+  <ItemGroup Label="CheeseSolutions">
+    <!-- The hub's runtime packages (ADR 0016), always the version of this SDK. -->
+    <PackageVersion Include="CheeseSolutions.Platform" Version="$(CheeseSolutionsVersion)" />
+    <PackageVersion Include="CheeseSolutions.Updater" Version="$(CheeseSolutionsVersion)" />
+    <PackageVersion Include="CheeseSolutions.Updater.Velopack" Version="$(CheeseSolutionsVersion)" />
+  </ItemGroup>
   <ItemGroup Label="Updater">
     <!-- Keep in step with the vpk tool in each app's dotnet-tools.json. -->
     <PackageVersion Include="Velopack" Version="1.2.161" />
