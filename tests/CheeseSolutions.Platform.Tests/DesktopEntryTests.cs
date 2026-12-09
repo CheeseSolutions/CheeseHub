@@ -18,6 +18,25 @@ public sealed class DesktopEntryTests
         Assert.Equal(expected, DesktopEntry.ExecLine(program));
 
     [Fact]
+    public void Exec_arguments_can_be_left_out() =>
+        Assert.Equal("\"/a b/x\"", DesktopEntry.ExecLine("/a b/x", ""));
+
+    [Fact]
+    public void Register_removes_an_entry_left_under_a_former_app_id()
+    {
+        using var dir = new TempDir();
+        Directory.CreateDirectory(dir["applications"]);
+        File.WriteAllText(dir["applications/io.github.Old.CheeseTest.desktop"], "old");
+        var info = Info with { FileName = "io.github.CheeseSolutions.CheeseTest.desktop", ExecArguments = "" };
+
+        DesktopEntry.Register(info, "/opt/CheeseTest.AppImage", dir.Path, [1]);
+
+        Assert.False(File.Exists(dir["applications/io.github.Old.CheeseTest.desktop"]));
+        Assert.Contains("Exec=/opt/CheeseTest.AppImage\n", File.ReadAllText(DesktopEntry.DesktopFilePath(info, dir.Path)), StringComparison.Ordinal);
+        Assert.Equal(DesktopEntryStatus.Current, DesktopEntry.Check(info, "/opt/CheeseTest.AppImage", dir.Path));
+    }
+
+    [Fact]
     public void Not_an_AppImage_is_not_applicable()
     {
         using var dir = new TempDir();

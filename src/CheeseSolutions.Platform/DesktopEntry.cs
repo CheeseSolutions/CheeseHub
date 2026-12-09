@@ -26,8 +26,11 @@ public enum DesktopEntryStatus
 /// <param name="Keywords">Search words, each ending in <c>;</c>.</param>
 public sealed record DesktopEntryInfo(string AppId, string FileName, string Name, string GenericName, string Comment, string Categories, string Keywords)
 {
-    /// <summary>Earlier app ids: their icon files are deleted when the entry is written.</summary>
+    /// <summary>Earlier app ids: their icon files, and entries named <c>&lt;id&gt;.desktop</c>, are deleted when the entry is written.</summary>
     public IReadOnlyList<string> FormerAppIds { get; init; } = [];
+
+    /// <summary>What follows the program on the <c>Exec=</c> line: a field code (<c>%F</c>: the files opened with the app), or empty.</summary>
+    public string ExecArguments { get; init; } = "%F";
 
     /// <summary>Extra lines (<c>MimeType=…</c>), each a full <c>Key=Value</c>.</summary>
     public IReadOnlyList<string> ExtraLines { get; init; } = [];
@@ -68,8 +71,8 @@ public static class DesktopEntry
             return DesktopEntryStatus.Missing;
         }
         var exec = text.Split('\n').Select(l => l.Trim()).FirstOrDefault(l => l.StartsWith("Exec=", StringComparison.Ordinal));
-        if (exec != "Exec=" + ExecLine(appImage)) return DesktopEntryStatus.Stale;
-        return text == Contents(info, ExecLine(appImage), IconPath(info, dataHome)) ? DesktopEntryStatus.Current : DesktopEntryStatus.Outdated;
+        if (exec != "Exec=" + ExecLine(appImage, info.ExecArguments)) return DesktopEntryStatus.Stale;
+        return text == Contents(info, ExecLine(appImage, info.ExecArguments), IconPath(info, dataHome)) ? DesktopEntryStatus.Current : DesktopEntryStatus.Outdated;
     }
 
     /// <summary>Writes the icon and the entry. Throws on I/O errors; the caller reports them.</summary>
@@ -79,13 +82,18 @@ public static class DesktopEntry
         Directory.CreateDirectory(IconDirectory(dataHome));
         var icon = IconPath(info, dataHome);
         File.WriteAllBytes(icon, iconPng);
-        foreach (var former in info.FormerAppIds) File.Delete(Path.Combine(IconDirectory(dataHome), former + ".png"));
-
         var file = DesktopFilePath(info, dataHome);
         Directory.CreateDirectory(Path.GetDirectoryName(file)!);
         var temp = file + ".tmp";
-        File.WriteAllText(temp, Contents(info, ExecLine(appImage), icon));
+        File.WriteAllText(temp, Contents(info, ExecLine(appImage, info.ExecArguments), icon));
         File.Move(temp, file, overwrite: true);
+
+        // What an earlier app id left behind: its icon, and its entry when the file had another name.
+        foreach (var former in info.FormerAppIds)
+        {
+            File.Delete(Path.Combine(IconDirectory(dataHome), former + ".png"));
+            if (former + ".desktop" != info.FileName) File.Delete(Path.Combine(dataHome, "applications", former + ".desktop"));
+        }
     }
 
     internal static string Contents(DesktopEntryInfo info, string exec, string icon)
@@ -106,8 +114,8 @@ public static class DesktopEntry
         return text.ToString();
     }
 
-    /// <summary>The program quoted by the Desktop Entry rules (spaces, quotes, $ and backticks), then the file arguments.</summary>
-    internal static string ExecLine(string program)
+    /// <summary>The program quoted by the Desktop Entry rules (spaces, quotes, $ and backticks), then <paramref name="arguments"/>.</summary>
+    internal static string ExecLine(string program, string arguments = "%F")
     {
         var needsQuotes = program.Any(c => c is ' ' or '\t' or '"' or '\'' or '\\' or '>' or '<' or '~' or '|' or '&' or ';' or '$' or '*' or '?' or '#' or '(' or ')' or '`');
         var escaped = new StringBuilder();
@@ -119,6 +127,6 @@ public static class DesktopEntry
         }
         // Inside a desktop file's string value, a backslash is itself escaped once more.
         var value = needsQuotes ? "\"" + escaped.ToString().Replace("\\", "\\\\", StringComparison.Ordinal) + "\"" : escaped.ToString();
-        return value + " %F";
+        return arguments.Length == 0 ? value : value + " " + arguments;
     }
 }

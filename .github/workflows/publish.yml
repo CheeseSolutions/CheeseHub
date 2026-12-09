@@ -32,7 +32,7 @@ jobs:
       - run: dotnet build CheeseHub.slnx -c Release -p:CheeseHubVersion=${{ steps.version.outputs.version }}
       - run: dotnet test --project tests/CheeseSolutions.IconGen.Tests -c Release --no-build --minimum-expected-tests 17
       - run: dotnet test --project tests/CheeseSolutions.Build.Tests -c Release --no-build --minimum-expected-tests 16
-      - run: dotnet test --project tests/CheeseSolutions.Platform.Tests -c Release --no-build --minimum-expected-tests 24
+      - run: dotnet test --project tests/CheeseSolutions.Platform.Tests -c Release --no-build --minimum-expected-tests 26
       - run: dotnet test --project tests/CheeseSolutions.Updater.Tests -c Release --no-build --minimum-expected-tests 32
       - run: dotnet pack src/CheeseSolutions.Sdk -c Release -p:CheeseHubVersion=${{ steps.version.outputs.version }}
       - run: dotnet pack src/CheeseSolutions.Build -c Release -p:CheeseHubVersion=${{ steps.version.outputs.version }}
