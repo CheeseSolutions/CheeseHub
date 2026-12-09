@@ -59,7 +59,7 @@ Assessment: [../assessments/cheesegit.md](../assessments/cheesegit.md). 🔐 = n
 - [x] **Bug (found 2026-12-08; fixed by PR #40 `f2f3f1e`, apply-on-startup off; same fix in CheeseFM #22 and CheeseCAD):** Velopack's apply-on-startup takes any downloaded package from the shared cache `/var/tmp/velopack/CheeseGit/packages/` (one packId for both channels) and ignores the channel: a 0.8.2 AppImage started on a machine that had downloaded nightly 2 turned into nightly 2 (log: `/tmp/velopack_CheeseGit.log`). The reverse can happen too (a nightly picks up a downloaded stable). Fix: `VelopackApp.Build().SetAutoApplyOnStartup(false)` (the app applies updates itself, on restart or on exit), or check the package's channel; fold into the P4 `CheeseSolutions.Updater` work. 0.8.2 cannot be fixed
 
 ## P4: Runtime packages
-- [ ] Donate ThemeManager palettes → `theme/tokens.json`; consume `CheeseSolutions.Theme.Avalonia`
+- [ ] Theme: ThemeManager → `CheeseSolutions.Avalonia` `CheeseTheme` (palettes donated to `theme/tokens.json`, ADR 0017): branch `p4-theme` (`0627f39`), PR to open
 - [ ] Donate `Controls/Icon.cs` + icon geometry → shared icon set
 - [x] (PR #42, merged 2026-12-09, hub 0.7.0-preview.1; banner in CheeseSolutions.Avalonia later) Donate `Services/Updates.cs` → `CheeseSolutions.Updater`; consume it. The package adds the "Nightly builds" setting (decided 2026-12-07): on → Velopack `ExplicitChannel` `<rid>-nightly` with prereleases; off → stay put on the installed nightly until a stable release is newer (no downgrade), and the setting says so
 - [ ] Donate ProblemReport, WindowPlacement and Snapshot mode → `CheeseSolutions.Avalonia`

@@ -1,6 +1,6 @@
 # Roadmap
 
-Current phase: **P4** (2026-12-09: step 1 done, hub 0.7.0): P1–P3 done for CheeseGit, CheeseFM and CheeseCAD; RiffRind on hold. Hub stable `v0.7.0` on nuget.org; every app pins it. Start at **Where we left off** below.
+Current phase: **P4** (2026-12-09: step 1 done, hub 0.7.0; step 2 theme in progress, hub 0.8.0-preview.2): P1–P3 done for CheeseGit, CheeseFM and CheeseCAD; RiffRind on hold. Hub stable `v0.7.0` on nuget.org; CheeseCAD pins `0.8.0-preview.2`, CheeseGit and CheeseFM `0.7.0`. Start at **Where we left off** below.
 
 | Phase | Goal | Exit criteria |
 |---|---|---|
@@ -51,32 +51,36 @@ Optional before step 7 (🔐): a test release to prove an installed 0.8.2 update
 
 ### ▶ Start here
 - **P1–P3 are done** for CheeseGit, CheeseFM and CheeseCAD (RiffRind on hold). Each app builds, tests, releases and
-  publishes nightlies through the hub's `cheese` tool and reusable workflows; their own build scripts are gone.
-  Per-app history and follow-ups: `work/migrations/<app>.md`; every decision: `work/decisions.md`.
-- **Releases** (all 2026-12-08, six RIDs each): CheeseGit **0.9.0**, CheeseFM **0.3.0** (Velopack packId still `LocalFM`;
-  LocalFM 0.2.0 → 0.3.0 update verified on Linux), CheeseCAD **0.1.0** (first release; simple in-app updater).
-- **Hub versions:** latest stable **`v0.5.0`**; **`v0.6.0-preview.2`** is on nuget.org (MIME types in the distro
-  tarball; `app-release.yml` works without manifest templates). `main` has nothing else unreleased but docs. Local
-  builds default to 0.6.0. Pins: CheeseGit and CheeseFM `0.5.0`, CheeseCAD `0.6.0-preview.2`.
+  publishes nightlies through the hub's `cheese` tool and reusable workflows. Per-app history and follow-ups:
+  `work/migrations/<app>.md`; every decision: `work/decisions.md`.
+- **P4 runtime packages (ADR 0016).** Step 1 (Platform, Updater, Updater.Velopack) is done in all three apps; hub
+  stable **`v0.7.0`**, which all `main` branches pin. **Step 2 (theme) is in progress:**
+  - Palette **accepted** (D28, ADR 0017): `theme/tokens.json`, the source of every colour; `docs/standards/theming.md`.
+  - Hub packages on `main`: `CheeseSolutions.Theme` (C# values generated from tokens.json, contrast tests) and
+    `CheeseSolutions.Avalonia` (`CheeseTheme`: brushes per `ThemeKeys` key, System / Light / Dark / High contrast
+    switch with cross-fade, Fluent aliases, accent override, app colours). Published as **`v0.8.0-preview.2`**
+    (`730030b`); `main` defaults to 0.8.0.
+  - **CheeseCAD PR #23 merged** (`f6ed06e`): palette, Light + High contrast, Theme in Settings.
+  - **CheeseGit: branch `p4-theme` pushed (`0627f39`), PR NOT opened yet.** Done on it: `ThemeManager` replaced by
+    `CheeseTheme`, keys renamed to the suite names (100 references), 12 highlight categories → 9 suite code colours
+    (`Theming/SyntaxColors.cs`), graph lanes = series colours, the 18 graph corpus images re-recorded in Dark (shapes
+    unchanged; the test now forces Dark while rendering), changelog fragment `suite-palette.md`, pin
+    `0.8.0-preview.2`. Verified locally: build, `dotnet format`, App.Tests 283/283, Core.Tests 567/567. Snapshots looked right in all three variants.
 
 ### Next, in order
-1. **Check the first scheduled nightlies.** 2026-12-09: the 02:17 UTC schedule fired for **no** app; CheeseCAD's
-   first nightly by hand passed as "not due" (`main` = v0.1.0). Check again on 2026-12-10:
-   `gh run list -R CheeseSolutions/<App> --workflow nightly.yml --limit 3` for CheeseGit, CheeseFM, CheeseCAD. A run
-   that says "not due" (nothing changed on `main` since the last nightly) is a pass. If no scheduled run exists at
-   all, start one by hand and look at GitHub's schedule behaviour again.
-2. **Hub `v0.6.0` at `9d1315f`** (the last commit before P4 code; `main` defaults to 0.7.0 since 2026-12-09), then pin PRs for all three apps (same 5 lines each: `global.json`, `dotnet-tools.json`, the three
-   workflow refs). The user pushes the tag:
-   `git tag -a v0.6.0 9d1315f -m "Hub 0.6.0: MIME types in the distro tarball; app-release without manifest templates; cache-warming guidance for long native builds" && git push origin v0.6.0`.
-   Wait for nuget.org's registration index (5–50 min) before restoring.
-3. **P4 runtime packages for all apps** (the user wants it ASAP): **ADR 0016 accepted 2026-12-09.** Step 1 hub code
-   done 2026-12-09 (`CheeseSolutions.Platform`, `.Updater`, `.Updater.Velopack`, tests, smoke test green on Windows):
-   `v0.7.0-preview.1` tagged; CheeseGit PR #42 merged; `v0.7.0-preview.2` tagged at `4eedb88`; **CheeseFM PR #26 merged** (nightly `0.4.0-nightly.20261209`, Windows update test passed); **CheeseCAD PR #20 + #21 merged** (nightly `0.2.0-nightly.20261209` on all six RIDs). Step 1 done for all three apps. Hub **`v0.7.0`** tagged at `c7e8e4d` (user, 2026-12-09); all three apps pinned to 0.7.0 (CheeseGit #44 `a74f21b`, CheeseFM #27 `dcbc8fd`, CheeseCAD #22 `ad230d3`, merged with the user's OK). **P4 step 2** (`CheeseSolutions.Theme` tokens): palette proposal for review (2026-12-09, page https://claude.ai/artifact/BJDNGTL5Kvrri6VDbHgnzk, private to the user): one zinc neutral scale, 5 accents (amber, rose, blue, violet, teal), warning → orange, shared code and series colours, CheeseCAD app tokens. Accepted (D28, ADR 0017); `theme/tokens.json` written. `CheeseSolutions.Theme` package done on `main` (generated from tokens.json, 27 tests incl. contrast; light danger → `#d02525`, light series 6 → `#b88003` to pass); hub default version 0.8.0. `v0.8.0-preview.1` tagged (user). `CheeseSolutions.Avalonia` theme (`CheeseTheme`, `ThemeKeys`, 9 headless tests) on `main`; suite enum renamed `ThemeVariant` → `PaletteVariant` (clashed with Avalonia's). `v0.8.0-preview.2` published. CheeseCAD PR #23 (palette, Light + High contrast) merged. Next: CheeseGit (in progress), then CheeseFM (gains Light + High contrast); then CheeseCAD. Original plan: the CheeseGit PR (size budget 60 → 64 MB, banner "Restart now" /
-   "When I quit", config folder moves to `CheeseHub/CheeseGit`), then CheeseFM, CheeseCAD. First a design ADR for approval (packages, what each
-   takes from which app, order). Suggested order: **`CheeseSolutions.Updater` first** (three copies now: CheeseGit,
-   CheeseFM, CheeseCAD's simple one; nightly channel and apply-on-startup off are shared logic), then theme tokens +
-   icons, Platform (paths, settings, logging), Avalonia controls. Include the **CheeseFM in-app brand mark** (still
-   LocalFM's blue note icon next to "CheeseFM", user 2026-12-08; `work/migrations/cheesefm.md` P4).
+1. **CheeseGit theme PR** (approved by the user: push + PR; the merge needs their OK): open the PR from `p4-theme` (title "Suite theme: colours from the CheeseSolutions palette (P4 step 2)",
+   body = the commit message + "Tested"), give the user the link, wait for CI, ask before merging. Then tick
+   `work/migrations/cheesegit.md` (theme item) and record the merge in `work/decisions.md`.
+2. **CheeseFM theme PR**: dark-only today with its own neutrals and hard-coded brushes; gains Light + High contrast
+   (required by the standard). Accent **rose**; its album tint becomes `CheeseTheme.SetAccentOverride` (the accent
+   foreground follows); delete red `#E5484D` → Danger; shadows → Scrim. Android head: Theme package only if needed.
+3. **Hub `v0.8.0`** once all three apps run on the preview (the user tags it), then re-pin PRs (as for 0.7.0).
+4. **P4 step 3:** `CheeseSolutions.Avalonia` icons (24×24 stroked, Lucide-based) + controls (update banner and What's
+   new, `MarkdownView`, window chrome, `WindowPlacement`), the CheeseFM brand mark (still LocalFM's note icon) and the
+   What's-new clipping.
+5. **Check the scheduled nightlies** (the 02:17 UTC schedule fired for no app on 2026-12-09):
+   `gh run list -R CheeseSolutions/<App> --workflow nightly.yml --limit 3`. "Not due" is a pass; if nothing ran,
+   start one by hand. CheeseCAD nightly → nightly isolated update test once two nightlies exist.
 
 ### Working mode
 - One step at a time with options and a recommendation (CLAUDE.md). **P4 (2026-12-09):** Claude may push app branches
@@ -102,6 +106,16 @@ Optional before step 7 (🔐): a test release to prove an installed 0.8.2 update
   emergency bypass).
 
 ### Gotchas (so they cost no time again)
+- **Theme work:** the suite enum is `PaletteVariant` (Avalonia has its own `ThemeVariant`). Controls that draw
+  themselves need a redraw on `CheeseTheme.Tick` (CheeseCAD: `AppTheme.Follow`). `CheeseTheme.Brush(key)` brushes are
+  live (mutable); a brush with opacity made once does not follow a switch (CheeseCAD: `AppTheme.LiveBrush`).
+- **Screenshots without touching real settings:** CheeseGit: `CHEESEGIT_HOME=<scratch> CHEESEGIT_SNAPSHOT=<png>
+  CHEESEGIT_SNAPSHOT_THEME=Dark|Light|"High contrast" CHEESEGIT_SNAPSHOT_HISTORY=<row> CHEESEGIT_SNAPSHOT_FILE=<path>
+  CheeseGit.exe <repo>`. CheeseCAD has no snapshot mode: start it with `CHEESECAD_HOME=<scratch>` (write
+  `config/settings.json` with `"theme"`), `CHEESECAD_VIEW=35,25`, open `examples/bracket/out/bracket.cheese`, and
+  capture its window with `PrintWindow` after `SetProcessDPIAware` (a screen copy catches notifications).
+  `CHEESECAD_SKETCH` only acts when `CHEESECAD_TOOL`/`_EDIT`/`_CLICKS` is also set.
+- A **new package id** on nuget.org (first version of a package) takes longer to appear than a new version.
 - **GitHub caches are per branch:** a cache saved on a PR is not visible to `main`. After merging a change to
   CheeseCAD's `native/`, `main`'s `native.yml` must finish (cold OCCT: 24 min to 1 h 15 min per RID) before a release
   or nightly can restore it; a cold build in the hub's 60-minute jobs fails.
