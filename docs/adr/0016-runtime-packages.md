@@ -39,8 +39,9 @@ All live in the hub's `src/`, are tested in its CI and ship in lockstep with the
   non-Avalonia app (RiffRind) can use them.
 - App hooks (CheeseFM pauses playback before a restart, CheeseCAD asks to save) are an interface the app implements,
   not app code in the package.
-- Logging: a standard, mature logger is preferred over our own (user, 2026-12-09); the choice follows a size experiment
-  on CheeseGit's AOT build (D27).
+- Logging: `Microsoft.Extensions.Logging` for the API, Serilog.Sinks.File (through Serilog.Extensions.Logging) for the
+  rolling file log (D27, `work/spikes/logging-size.md`: +1.36 MB on CheeseGit AOT, no AOT warnings). CheeseGit's
+  linux-x64 size budget goes from 60 to 64 MB with it.
 - CheeseFM keeps its settings in SQLite; only `AppPaths`, logging and the updater state move.
 - Domain colours, CAD glyphs, the problem report and dialogs stay in the apps for now; CheeseGit's problem report and
   CheeseCAD's title bar and shortcut system may follow later as separate steps.

@@ -4,7 +4,6 @@ Never act on an open decision; ask the user. Once one is decided, move it to **D
 
 | # | Decision | Options / recommendation | Blocks |
 |---|---|---|---|
-| D27 | Logging | The user prefers a **standard, mature logger** over our own; a size experiment on CheeseGit (AOT) decides between `Microsoft.Extensions.Logging` (+ a file sink), Serilog and the CheeseFM logger | P4 step 1 |
 
 ### On hold: RiffRind (formerly FretBuzz)
 **Postponed by the user (2026-12-04)** until they are at their main work PC. Do not touch the RiffRind repo or its items until the user resumes.
@@ -80,6 +79,8 @@ Never act on an open decision; ask the user. Once one is decided, move it to **D
 | 2026-12-09 | Working mode for **P4**: Claude may push app branches and open PRs, but **every merge needs the user's explicit OK**; each PR to review is given as a link (user: "You can still open PRs but will need my explicit confirmation to merge them. Please always provide a link"). Scheduled nightlies at 02:17 UTC did not fire on 2026-12-09 for any app; CheeseCAD's first nightly started by hand | work/roadmap.md |
 | 2026-12-09 | D25: **ADR 0016 accepted** (P4 packages Platform, Updater, Updater.Velopack, Theme, Avalonia; order Platform + Updater → Theme → Avalonia) (user: "the plan is approved by me") | ADR 0016 |
 | 2026-12-09 | D26: update banner wording suite-wide **"Restart now" / "When I quit"** (user: "I accept the proposed names") | docs/standards/updater.md |
+| 2026-12-09 | D27: logging = **Microsoft.Extensions.Logging** (`ILogger`, `[LoggerMessage]` source generation) with **Serilog.Sinks.File** behind it (rolling, keep 10, 8 MB) via Serilog.Extensions.Logging; +1.36 MB on CheeseGit AOT, no AOT warnings (`work/spikes/logging-size.md`). CheeseGit's linux-x64 size budget 60 → 64 MB in its P4 PR (user: "Yes go ahead with recommended") | ADR 0016, docs/standards/coding.md |
+| 2026-12-09 | **Prefer established libraries** for solved problems (logging, CLI parsing, …): investigate the mature option and use it when it fits (AOT, licence, size, maintenance) rather than writing our own (user) | docs/standards/coding.md |
 | 2026-12-07 | A "Nightly builds" setting for stable installs comes in P4 with `CheeseSolutions.Updater` (all apps alike), not as a CheeseGit-only switch. Switching back is **stay put**: turning it off keeps the installed nightly until a stable release is newer, and the setting says so; no downgrade. Until then, users opt in by installing a nightly (CheeseGit PR #33) | docs/guides/release-process.md, work/migrations/cheesegit.md |
 | 2026-12-07 | `cheese sync` / `cheese readme` design accepted (user: "Go with all three recommendations"): sync overwrites a managed file unless `cheese.json` excepts it; live install channels in each app's `cheese.json` → `channels`; the hub-version bump PR of an app also runs `cheese readme` and `cheese sync` (new doctor checks are not softened) | ADR 0014 |
 | 2026-12-07 | Actions moved to their Node 24 majors (Node 20 is deprecated): checkout v7, setup-dotnet v6, upload-artifact v7, download-artifact v8 (a digest mismatch now fails), create-github-app-token v3; ships in hub 0.4.0 (user: "Yes do the bump") | .github/workflows |

@@ -26,7 +26,8 @@ The build enforces as many rules as possible. This file is the source for the ma
 - System.Text.Json uses source generation (AOT).
 - No reflection-based serializers or libraries in AOT apps.
 - Hot paths use spans and avoid allocations. Real-time threads (audio) follow the app's analyzer rules.
-- Logging goes through the shared logging abstraction (CheeseSolutions.Platform, P4). Until then, keep the app's existing logging.
+- Logging uses `Microsoft.Extensions.Logging` (`ILogger`, `[LoggerMessage]` source generation); `CheeseSolutions.Platform` sets up the file log (Serilog.Sinks.File, ADR 0016). Until an app adopts it, it keeps its existing logging.
+- **Prefer established libraries** for problems others have solved well (logging, CLI parsing, serialization, …): investigate the mature option first and use it when it fits: AOT-compatible, GPL-compatible licence, acceptable size, maintained. Write our own only when none fits, and say why in the PR (user, 2026-12-09). Size-sensitive choices get a measurement (example: `work/spikes/logging-size.md`).
 
 ## Enforcement
 - CI runs `dotnet format --verify-no-changes` and builds with warnings as errors.
