@@ -107,7 +107,7 @@ public sealed class UpdateBannerTests
         Assert.False(model.ShowBanner);
         await model.CheckOnStartAsync();
         Assert.False(model.ShowBanner);
-        await model.CheckNowAndWait();
+        await model.CheckNowCommand.ExecuteAsync();
         Assert.True(model.ShowBanner);
         Assert.Equal("CheeseFM 1.3.0 is available.", model.StatusText);
     }
@@ -117,7 +117,7 @@ public sealed class UpdateBannerTests
     {
         var (model, service, state, host) = Make();
         await model.CheckOnStartAsync();
-        await model.WhenIQuitAndWait();
+        await model.WhenIQuitCommand.ExecuteAsync();
         Assert.Equal(["download 1.3.0", "on exit 1.3.0"], service.Calls);
         Assert.False(model.ShowBanner);
         Assert.True(model.ReadyOnExit);
@@ -132,10 +132,10 @@ public sealed class UpdateBannerTests
         var (model, service, _, host) = Make();
         await model.CheckOnStartAsync();
         host.PrepareSays = false;
-        await model.RestartNowAndWait();
+        await model.RestartNowCommand.ExecuteAsync();
         Assert.Equal(["download 1.3.0"], service.Calls);
         host.PrepareSays = true;
-        await model.RestartNowAndWait();
+        await model.RestartNowCommand.ExecuteAsync();
         Assert.Equal("restart 1.3.0", service.Calls[^1]);
         Assert.Equal(2, host.Log.Count(l => l == "prepare"));
     }
@@ -150,7 +150,7 @@ public sealed class UpdateBannerTests
         model.RestartConditionsChanged();
         Assert.False(banner.Parts.RestartNow.IsVisible);
         Assert.False(model.RestartNowCommand.CanExecute(null));
-        await model.RestartNowAndWait();
+        await model.RestartNowCommand.ExecuteAsync();
         Assert.Empty(service.Calls);
     }
 
@@ -165,7 +165,7 @@ public sealed class UpdateBannerTests
         Assert.True(banner.Parts.ReleaseNotes.IsVisible);
         model.OpenReleasePageCommand.Execute(null);
         Assert.Contains("open https://example.invalid/r/1.3.0", host.Log);
-        await model.WhenIQuitAndWait();
+        await model.WhenIQuitCommand.ExecuteAsync();
         Assert.Empty(service.Calls);
     }
 
@@ -176,11 +176,11 @@ public sealed class UpdateBannerTests
         service.CheckFails = new HttpRequestException("offline");
         await model.CheckOnStartAsync();
         Assert.False(model.ShowBanner);
-        await model.CheckNowAndWait();
+        await model.CheckNowCommand.ExecuteAsync();
         Assert.Equal("Could not check for updates: offline", model.StatusText);
         service.CheckFails = null;
         service.Offer = null;
-        await model.CheckNowAndWait();
+        await model.CheckNowCommand.ExecuteAsync();
         Assert.Equal("CheeseFM 1.2.0 is up to date.", model.StatusText);
     }
 
@@ -221,7 +221,7 @@ public sealed class UpdateBannerTests
         var (model, service, _, host) = Make();
         await model.CheckOnStartAsync();
         service.ApplyFails = new IOException("disk full");
-        await model.RestartNowAndWait();
+        await model.RestartNowCommand.ExecuteAsync();
         Assert.Equal(["prepare", "failed", "Could not install the update: disk full"], host.Log);
     }
 }

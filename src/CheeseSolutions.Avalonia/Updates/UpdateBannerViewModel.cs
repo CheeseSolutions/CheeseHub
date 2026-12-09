@@ -1,6 +1,5 @@
 using System.ComponentModel;
 using System.Runtime.CompilerServices;
-using System.Windows.Input;
 using Avalonia.Threading;
 using CheeseSolutions.Updater;
 
@@ -17,7 +16,7 @@ public sealed class UpdateBannerViewModel : INotifyPropertyChanged
     private readonly UpdaterOptions _options;
     private readonly UpdateFlow _flow;
     private readonly IUpdateHost _host;
-    private readonly Command _checkNow, _whenIQuit, _restartNow, _skip, _dismiss, _openReleasePage, _closeWhatsNew;
+    private readonly AsyncCommand _checkNow, _whenIQuit, _restartNow, _skip, _dismiss, _openReleasePage, _closeWhatsNew;
     private AvailableUpdate? _available;
     private bool _isDownloading, _isChecking, _readyOnExit, _whatsNewOpen;
     private int _progress;
@@ -31,13 +30,13 @@ public sealed class UpdateBannerViewModel : INotifyPropertyChanged
         _options = options;
         _flow = flow;
         _host = host;
-        _checkNow = new Command(CheckNowAsync, () => !IsChecking && CanCheck);
-        _whenIQuit = new Command(WhenIQuitAsync, () => IsInApp && CanAct);
-        _restartNow = new Command(RestartNowAsync, () => CanRestart && CanAct);
-        _skip = new Command(Skip, () => Available is not null && CanAct);
-        _dismiss = new Command(() => Available = null, () => CanAct);
-        _openReleasePage = new Command(() => _host.OpenUrlAsync(Available?.ReleaseUrl ?? _options.ReleasesPage + "/latest"));
-        _closeWhatsNew = new Command(() => WhatsNewOpen = false);
+        _checkNow = new AsyncCommand(CheckNowAsync, () => !IsChecking && CanCheck);
+        _whenIQuit = new AsyncCommand(WhenIQuitAsync, () => IsInApp && CanAct);
+        _restartNow = new AsyncCommand(RestartNowAsync, () => CanRestart && CanAct);
+        _skip = new AsyncCommand(Skip, () => Available is not null && CanAct);
+        _dismiss = new AsyncCommand(() => Available = null, () => CanAct);
+        _openReleasePage = new AsyncCommand(() => _host.OpenUrlAsync(Available?.ReleaseUrl ?? _options.ReleasesPage + "/latest"));
+        _closeWhatsNew = new AsyncCommand(() => WhatsNewOpen = false);
     }
 
     public event PropertyChangedEventHandler? PropertyChanged;
@@ -158,22 +157,22 @@ public sealed class UpdateBannerViewModel : INotifyPropertyChanged
 
     public string? StatusText => ReadyOnExit ? $"The update installs when you quit {AppName}." : LastCheck;
 
-    public ICommand CheckNowCommand => _checkNow;
+    public AsyncCommand CheckNowCommand => _checkNow;
 
     /// <summary>Download now, install once the app quits (the gentle default).</summary>
-    public ICommand WhenIQuitCommand => _whenIQuit;
+    public AsyncCommand WhenIQuitCommand => _whenIQuit;
 
     /// <summary>Install now and restart.</summary>
-    public ICommand RestartNowCommand => _restartNow;
+    public AsyncCommand RestartNowCommand => _restartNow;
 
     /// <summary>Skip this version: not offered at start again, still found by a manual check.</summary>
-    public ICommand SkipCommand => _skip;
+    public AsyncCommand SkipCommand => _skip;
 
     /// <summary>Remind me later: the next start offers it again.</summary>
-    public ICommand DismissCommand => _dismiss;
+    public AsyncCommand DismissCommand => _dismiss;
 
     /// <summary>Package-manager installs: open the release notes.</summary>
-    public ICommand OpenReleasePageCommand => _openReleasePage;
+    public AsyncCommand OpenReleasePageCommand => _openReleasePage;
 
     /// <summary><see cref="IUpdateHost.CanRestartNow"/> changed.</summary>
     public void RestartConditionsChanged()
@@ -312,7 +311,7 @@ public sealed class UpdateBannerViewModel : INotifyPropertyChanged
 
     public string WhatsNewTitle => $"What's new in {CurrentVersion}";
 
-    public ICommand CloseWhatsNewCommand => _closeWhatsNew;
+    public AsyncCommand CloseWhatsNewCommand => _closeWhatsNew;
 
     /// <summary>The first start of a new version shows its notes once; notes of an update that never got installed are dropped.</summary>
     public void ShowWhatsNewIfUpdated()
@@ -345,10 +344,4 @@ public sealed class UpdateBannerViewModel : INotifyPropertyChanged
         foreach (var name in names) PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(name));
     }
 
-    /// <summary>For tests: run the commands and wait for them.</summary>
-    internal Task WhenIQuitAndWait() => _whenIQuit.ExecuteAsync();
-
-    internal Task RestartNowAndWait() => _restartNow.ExecuteAsync();
-
-    internal Task CheckNowAndWait() => _checkNow.ExecuteAsync();
 }

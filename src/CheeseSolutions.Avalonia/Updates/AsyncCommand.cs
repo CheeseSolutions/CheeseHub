@@ -2,12 +2,15 @@ using System.Windows.Input;
 
 namespace CheeseSolutions.Avalonia.Updates;
 
-/// <summary>A command for the update view model (no MVVM toolkit dependency). Async work runs once at a time.</summary>
-internal sealed class Command(Func<Task> execute, Func<bool>? canExecute = null) : ICommand
+/// <summary>
+/// A command of <see cref="UpdateBannerViewModel"/> (no MVVM toolkit dependency): its work runs once at a time, and
+/// <see cref="ExecuteAsync"/> lets app code and tests wait for it.
+/// </summary>
+public sealed class AsyncCommand(Func<Task> execute, Func<bool>? canExecute = null) : ICommand
 {
     private bool _running;
 
-    public Command(Action execute, Func<bool>? canExecute = null)
+    public AsyncCommand(Action execute, Func<bool>? canExecute = null)
         : this(() => { execute(); return Task.CompletedTask; }, canExecute)
     {
     }
@@ -18,7 +21,7 @@ internal sealed class Command(Func<Task> execute, Func<bool>? canExecute = null)
 
     public async void Execute(object? parameter) => await ExecuteAsync();
 
-    /// <summary>Runs the command and waits for it (tests and app code).</summary>
+    /// <summary>Runs the command, when it can run, and waits for it.</summary>
     public async Task ExecuteAsync()
     {
         if (!CanExecute(null)) return;
@@ -35,5 +38,5 @@ internal sealed class Command(Func<Task> execute, Func<bool>? canExecute = null)
         }
     }
 
-    public void Changed() => CanExecuteChanged?.Invoke(this, EventArgs.Empty);
+    internal void Changed() => CanExecuteChanged?.Invoke(this, EventArgs.Empty);
 }
