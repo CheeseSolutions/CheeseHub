@@ -7,7 +7,7 @@ namespace CheeseSolutions.Avalonia;
 
 /// <summary>
 /// A suite icon (ADR 0018): a geometry on a 24×24 grid (<see cref="Icons"/>, or an app's own glyph on the same grid),
-/// scaled to the control's size and centred. It strokes with round caps and joins, or fills when <see cref="Filled"/>.
+/// scaled to the control's size and centred. It strokes with round caps and joins; <see cref="Filled"/> also fills.
 /// Without an explicit <see cref="Stroke"/> it uses the inherited foreground, so inside a button it follows the colour
 /// Fluent gives the button's presenter on hover. Its default size is 16 px.
 /// </summary>
@@ -53,7 +53,10 @@ public sealed class Icon : Control
         set => SetValue(StrokeThicknessProperty, value);
     }
 
-    /// <summary>Fill the shapes instead of stroking them (solid glyphs such as play and pause).</summary>
+    /// <summary>
+    /// Solid glyphs (play, pause, skip): fill the shapes and stroke them too, as Lucide's <c>fill="currentColor"</c>
+    /// does, so line parts (the bar of skip-forward) stay and corners stay round.
+    /// </summary>
     public bool Filled
     {
         get => GetValue(FilledProperty);
@@ -75,8 +78,7 @@ public sealed class Icon : Control
         var dy = (Bounds.Height - size) / 2;
         using (context.PushTransform(Matrix.CreateScale(scale, scale) * Matrix.CreateTranslation(dx, dy)))
         {
-            if (Filled) context.DrawGeometry(brush, null, data);
-            else context.DrawGeometry(null, new Pen(brush, StrokeThickness, lineCap: PenLineCap.Round, lineJoin: PenLineJoin.Round), data);
+            context.DrawGeometry(Filled ? brush : null, new Pen(brush, StrokeThickness, lineCap: PenLineCap.Round, lineJoin: PenLineJoin.Round), data);
         }
     }
 }

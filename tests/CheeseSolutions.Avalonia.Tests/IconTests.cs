@@ -76,4 +76,24 @@ public sealed class IconTests
         free.Measure(new Size(100, 100));
         Assert.Equal(new Size(16, 16), free.DesiredSize);
     }
+
+    [AvaloniaFact]
+    public void Filled_glyphs_are_filled_and_stroked_so_their_lines_stay()
+    {
+        var icon = new Icon { Data = Icons.SkipForward, Filled = true, Foreground = global::Avalonia.Media.Brushes.Red };
+        var window = new global::Avalonia.Controls.Window { Content = icon };
+        window.Show();
+        var group = new global::Avalonia.Media.DrawingGroup();
+        using (var context = group.Open()) icon.Render(context);
+        var drawing = Flatten(group).Single();
+        Assert.NotNull(drawing.Brush);
+        Assert.NotNull(drawing.Pen);
+
+        static IEnumerable<global::Avalonia.Media.GeometryDrawing> Flatten(global::Avalonia.Media.Drawing d) => d switch
+        {
+            global::Avalonia.Media.GeometryDrawing g => [g],
+            global::Avalonia.Media.DrawingGroup g => g.Children.SelectMany(Flatten),
+            _ => [],
+        };
+    }
 }
