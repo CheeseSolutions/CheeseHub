@@ -16,6 +16,14 @@ public interface IUpdateHost
     /// </summary>
     Task<bool> PrepareRestartAsync() => Task.FromResult(true);
 
+    /// <summary>
+    /// The update could not be applied after <see cref="PrepareRestartAsync"/> said yes: undo what it set up for the
+    /// next start (CheeseFM: the flag that resumes playback). The user is told through <see cref="Notify"/>.
+    /// </summary>
+    void RestartFailed()
+    {
+    }
+
     /// <summary>A short message for the app's notice area (status bar, toast).</summary>
     void Notify(string message);
 

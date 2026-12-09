@@ -247,10 +247,19 @@ public sealed class UpdateBannerViewModel : INotifyPropertyChanged
         try
         {
             if (!await _host.PrepareRestartAsync().ConfigureAwait(true)) return;
+        }
+        catch (Exception e)
+        {
+            _host.Notify($"Could not prepare the restart: {e.Message}");
+            return;
+        }
+        try
+        {
             _flow.Service.ApplyAndRestart(update);
         }
         catch (Exception e)
         {
+            _host.RestartFailed();
             _host.Notify($"Could not install the update: {e.Message}");
         }
     }

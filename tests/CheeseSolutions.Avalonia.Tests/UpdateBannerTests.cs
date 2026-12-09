@@ -25,7 +25,13 @@ public sealed class UpdateBannerTests
             return Task.CompletedTask;
         }
 
-        public void ApplyAndRestart(AvailableUpdate update) => Calls.Add("restart " + update.Version);
+        public Exception? ApplyFails { get; set; }
+
+        public void ApplyAndRestart(AvailableUpdate update)
+        {
+            if (ApplyFails is { } e) throw e;
+            Calls.Add("restart " + update.Version);
+        }
 
         public void ApplyOnExit(AvailableUpdate update) => Calls.Add("on exit " + update.Version);
     }
@@ -56,6 +62,8 @@ public sealed class UpdateBannerTests
         }
 
         public void Notify(string message) => Log.Add(message);
+
+        public void RestartFailed() => Log.Add("failed");
 
         public Task OpenUrlAsync(string url)
         {
@@ -205,5 +213,15 @@ public sealed class UpdateBannerTests
         Assert.False(view.IsVisible);
         model.ShowWhatsNewIfUpdated();
         Assert.False(model.WhatsNewOpen);
+    }
+
+    [AvaloniaFact]
+    public async Task A_failed_restart_tells_the_host()
+    {
+        var (model, service, _, host) = Make();
+        await model.CheckOnStartAsync();
+        service.ApplyFails = new IOException("disk full");
+        await model.RestartNowAndWait();
+        Assert.Equal(["prepare", "failed", "Could not install the update: disk full"], host.Log);
     }
 }
