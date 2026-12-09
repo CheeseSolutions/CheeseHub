@@ -63,6 +63,12 @@ Assessment: [../assessments/cheesegit.md](../assessments/cheesegit.md). 🔐 = n
 - [ ] Donate `Controls/Icon.cs` + icon geometry → shared icon set
 - [x] (PR #42, merged 2026-12-09, hub 0.7.0-preview.1; banner in CheeseSolutions.Avalonia later) Donate `Services/Updates.cs` → `CheeseSolutions.Updater`; consume it. The package adds the "Nightly builds" setting (decided 2026-12-07): on → Velopack `ExplicitChannel` `<rid>-nightly` with prereleases; off → stay put on the installed nightly until a stable release is newer (no downgrade), and the setting says so
 - [ ] Donate ProblemReport, WindowPlacement and Snapshot mode → `CheeseSolutions.Avalonia`
+- [x] **Update test on Windows (2026-12-09, first Windows update):** portable zip of nightly 0.9.0-nightly.20261208.2,
+  isolated (`CHEESEGIT_CONFIG_DIR`, `CHEESEGIT_HOME` in a scratch folder), updated through its own updater to nightly 3
+  `0.10.0-nightly.20261209` (P4 code) on exit; nightly 3 showed What's new once, its shared updater found nothing newer
+  ("up to date"), and the log was written. Velopack's `--veloapp-updated` hook took 12.6 s (first run of the new exe;
+  likely Defender). Not covered: the move of a real `%APPDATA%\CheeseGit`, and new → newer through the shared updater
+  (next nightly).
 - [x] (PR #42, merged 2026-12-09) Settings path → `CheeseSolutions.Platform.AppPaths` (`<config>/CheeseHub/CheeseGit`) with a one-time move; log via `AppLog`; size budget 64 MB
 
 ## P5: Template
