@@ -1,9 +1,9 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <!-- The suite's Avalonia layer (ADR 0016, 0018): the theme (palette resources, Dark / Light / High contrast switch,
-       Fluent's keys pointed at it, the app's accent), the icon set and the Icon control, MarkdownView, WindowPlacement, window chrome and CaptionButtons. More controls follow (P4 step 3). -->
+       Fluent's keys pointed at it, the app's accent), the icon set and the Icon control, MarkdownView, WindowPlacement, window chrome and CaptionButtons, the update banner and What's new (P4 step 3). -->
   <PropertyGroup>
     <PackageId>CheeseSolutions.Avalonia</PackageId>
-    <Description>CheeseSolutions for Avalonia: the suite palette as DynamicResource brushes, a Dark / Light / High contrast switch with a cross-fade, Fluent controls following the palette, the app's accent and app colours; the suite icon set (Lucide, 24×24) and an Icon control; MarkdownView for release notes; WindowPlacement; the window chrome and caption buttons.</Description>
+    <Description>CheeseSolutions for Avalonia: the suite palette as DynamicResource brushes, a Dark / Light / High contrast switch with a cross-fade, Fluent controls following the palette, the app's accent and app colours; the suite icon set (Lucide, 24×24) and an Icon control; MarkdownView for release notes; WindowPlacement; the window chrome and caption buttons; the update banner and What's new.</Description>
     <PackageReadmeFile>README.md</PackageReadmeFile>
     <IsAotCompatible>true</IsAotCompatible>
   </PropertyGroup>
@@ -17,6 +17,7 @@
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="../CheeseSolutions.Theme/CheeseSolutions.Theme.csproj" />
+    <ProjectReference Include="../CheeseSolutions.Updater/CheeseSolutions.Updater.csproj" />
   </ItemGroup>
   <ItemGroup>
     <InternalsVisibleTo Include="CheeseSolutions.Avalonia.Tests" />

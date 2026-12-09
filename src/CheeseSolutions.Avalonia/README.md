@@ -72,3 +72,23 @@ TitleRow.Margin = CheeseWindowChrome.TitleBarInset; // room for macOS's traffic 
   Maximize hides when the window cannot resize; on macOS the whole control hides and the traffic lights stay.
 - `MakeBorderless` keeps the native border, shadow and snapping, and on Windows keeps a window's size when it is
   dragged between monitors with different scaling.
+
+## Update banner and What's new
+```csharp
+// The app implements IUpdateHost (notify, open a URL; optionally CanRestartNow and PrepareRestartAsync)
+// and IUpdateState (CheeseSolutions.Updater: its settings).
+var flow = new UpdateFlow(AppUpdates.CreateService(), state, AppUpdates.Options.CurrentVersion);
+Updates = new UpdateBannerViewModel(AppUpdates.Options, flow, host);
+Updates.ShowWhatsNewIfUpdated();
+await Updates.CheckOnStartAsync();
+```
+```xml
+<u:UpdateBanner DataContext="{Binding Updates}" />  <!-- xmlns:u="using:CheeseSolutions.Avalonia.Updates" -->
+<u:WhatsNewView DataContext="{Binding Updates}" />  <!-- inside the app's side panel or dialog -->
+```
+- `UpdateBannerViewModel`: "When I quit" (download now, install on exit), "Restart now" (after
+  `IUpdateHost.PrepareRestartAsync`, which can cancel), Skip, Remind me later, Release notes for package-manager
+  installs, Check now, the Check on start and Nightly builds settings, and What's new once the new version runs.
+- `IUpdateHost.CanRestartNow` withholds "Restart now" (CheeseFM during a vibe); call `RestartConditionsChanged()`.
+- The controls are built in code and follow the view model without reflection bindings (AOT). Their buttons carry the
+  `primary` and `flat` classes, so the app's button styles apply.

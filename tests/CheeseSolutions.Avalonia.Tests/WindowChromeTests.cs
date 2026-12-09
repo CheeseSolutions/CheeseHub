@@ -15,11 +15,15 @@ public sealed class WindowChromeTests
     private static (Window Window, CaptionButtons Buttons, Panel Root) Show(bool canResize = true)
     {
         var buttons = new CaptionButtons { HorizontalAlignment = global::Avalonia.Layout.HorizontalAlignment.Right, VerticalAlignment = global::Avalonia.Layout.VerticalAlignment.Top };
+        buttons.IsVisible = true; // hidden on macOS by default; the behaviour is tested everywhere
         var root = new Panel { Children = { buttons } };
         var window = new Window { Width = 600, Height = 400, CanResize = canResize, Content = root };
         window.Show();
         return (window, buttons, root);
     }
+
+    [AvaloniaFact]
+    public void Caption_buttons_hide_on_macOS_only() => Assert.Equal(!OperatingSystem.IsMacOS(), new CaptionButtons().IsVisible);
 
     [AvaloniaFact]
     public void Borderless_keeps_the_native_frame_but_drops_the_title_bar()
