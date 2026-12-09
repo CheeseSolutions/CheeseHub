@@ -343,5 +343,4 @@ public sealed class UpdateBannerViewModel : INotifyPropertyChanged
     {
         foreach (var name in names) PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(name));
     }
-
 }
