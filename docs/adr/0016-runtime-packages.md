@@ -1,5 +1,5 @@
 # 0016 — Runtime packages (P4): what they hold, where it comes from, in what order
-**Status:** Proposed (2026-12-09)
+**Status:** Accepted (2026-12-09)
 
 ## Context
 P4 moves the code the apps copy between them into hub packages (`docs/standards/updater.md`, `theming.md`,
@@ -29,7 +29,7 @@ All live in the hub's `src/`, are tested in its CI and ship in lockstep with the
 
 | Package | Depends on | Holds | Taken from |
 |---|---|---|---|
-| `CheeseSolutions.Platform` | — | `AppPaths` (config/data/cache/logs per `config-paths.md`, `CHEESEHUB_HOME`/`<NAME>_HOME`, one-time move from an old folder), `JsonSettingsStore<T>` (source-gen, atomic write, `version`), `Log` + `LogFile`, Linux `DesktopEntry` | CheeseFM `AppPaths`, `Log`, `LogFile`; CheeseGit `SettingsStore`, `DesktopEntry` |
+| `CheeseSolutions.Platform` | — | `AppPaths` (config/data/cache/logs per `config-paths.md`, `CHEESEHUB_HOME`/`<NAME>_HOME`, one-time move from an old folder), `JsonSettingsStore<T>` (source-gen, atomic write, `version`), logging (D27), Linux `DesktopEntry` | CheeseFM `AppPaths`, `Log`, `LogFile`; CheeseGit `SettingsStore`, `DesktopEntry` |
 | `CheeseSolutions.Updater` | Platform | UI-free core: `UpdateMode`, `IUpdateService`, `AvailableUpdate`, release source and version compare, `ReleaseNoticeService` (distro builds), skip / pending "What's new" state behind an `IUpdateState` the app stores, the "Nightly builds" setting logic (decided 2026-12-07) | CheeseGit `Updates.cs`, CheeseFM's split |
 | `CheeseSolutions.Updater.Velopack` | Updater, Velopack | `VelopackUpdateService`, startup helper (`Run()` with apply-on-startup off), `<APP>_UPDATE_SOURCE` | the same code from all three |
 | `CheeseSolutions.Theme` | — | `theme/tokens.json` generated into C# constants: neutrals, the suite accents, semantic colours (warning distinct from every accent), type, radius, spacing | CheeseGit palettes; CheeseFM and CheeseCAD seeds |
@@ -39,7 +39,8 @@ All live in the hub's `src/`, are tested in its CI and ship in lockstep with the
   non-Avalonia app (RiffRind) can use them.
 - App hooks (CheeseFM pauses playback before a restart, CheeseCAD asks to save) are an interface the app implements,
   not app code in the package.
-- Logging stays our own small logger (no `Microsoft.Extensions.Logging`): AOT size and CheeseGit's size budget.
+- Logging: a standard, mature logger is preferred over our own (user, 2026-12-09); the choice follows a size experiment
+  on CheeseGit's AOT build (D27).
 - CheeseFM keeps its settings in SQLite; only `AppPaths`, logging and the updater state move.
 - Domain colours, CAD glyphs, the problem report and dialogs stay in the apps for now; CheeseGit's problem report and
   CheeseCAD's title bar and shortcut system may follow later as separate steps.
@@ -55,7 +56,7 @@ Each step: hub code + tests, a hub preview on nuget.org, then one PR per app, th
    note glyph); CheeseCAD's colours become tokens.
 
 ## Consequences
-- The banner wording is set once for the suite (see open question in `work/decisions.md`).
+- The banner wording is set once for the suite: "Restart now" / "When I quit" (D26). CheeseGit changes its labels.
 - CheeseGit's 16×16 glyphs are redrawn on the 24×24 grid with the shared set.
 - `distroProperties` gets one suite switch (`CheeseUpdater=false` → `NO_UPDATER`) instead of one per app (ADR 0014).
 - Hub CI grows: unit tests for paths, settings, version compare and channel logic; headless Avalonia tests for the

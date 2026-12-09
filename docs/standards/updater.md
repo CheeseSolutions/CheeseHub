@@ -5,7 +5,7 @@
 - Three modes, chosen at build time:
   | Mode | Builds | Behaviour |
   |---|---|---|
-  | `InApp` | Setup.exe, portable zip, AppImage, macOS pkg/dmg | Banner: "Restart now" / "On exit" / "Skip this version" / dismiss |
+  | `InApp` | Setup.exe, portable zip, AppImage, macOS pkg/dmg | Banner: "Restart now" / "When I quit" / "Skip this version" / dismiss |
   | `NoticeOnly` | deb, rpm, AUR, Flatpak, apt/dnf repo, Homebrew, winget-installed | Says a new version exists and how to update through the package manager. Compiled with `-p:<Name>Updater=false` → `NO_UPDATER` |
   | `None` | dev builds | No checks |
 - **Channels**: stable is `<rid>` and nightly is `<rid>-nightly`. Users switch channel in settings, and moving from nightly back to stable is allowed (downgrade prompt).

@@ -4,9 +4,7 @@ Never act on an open decision; ask the user. Once one is decided, move it to **D
 
 | # | Decision | Options / recommendation | Blocks |
 |---|---|---|---|
-| D25 | ADR 0016: P4 package split and order | Accept as proposed (Platform + Updater first, then Theme, then CheeseSolutions.Avalonia) | P4 |
-| D26 | Update banner wording, suite-wide | **"Restart now" / "When I quit"** (CheeseFM, CheeseCAD; tested in the update runs) vs CheeseGit's "Update now" / "On exit" (the current standard) | P4 step 1 |
-| D27 | Logging | **Own small logger** from CheeseFM (AOT size) vs `Microsoft.Extensions.Logging` | P4 step 1 |
+| D27 | Logging | The user prefers a **standard, mature logger** over our own; a size experiment on CheeseGit (AOT) decides between `Microsoft.Extensions.Logging` (+ a file sink), Serilog and the CheeseFM logger | P4 step 1 |
 
 ### On hold: RiffRind (formerly FretBuzz)
 **Postponed by the user (2026-12-04)** until they are at their main work PC. Do not touch the RiffRind repo or its items until the user resumes.
@@ -80,6 +78,8 @@ Never act on an open decision; ask the user. Once one is decided, move it to **D
 | 2026-12-08 | Order: **CheeseCAD P3 before P4**, then P4 for all apps. Working mode for CheeseCAD P3: **bigger steps, mostly autonomous** (user: "I'll let you work in bigger steps, mostly autonomously"). Claude pushes CheeseCAD branches, opens PRs and merges them when green, reporting at milestones. Still asked first: releases (🔐 first release), renames/relicensing/app-id changes, repo settings, new suite-level decisions (ADRs) | work/roadmap.md |
 | 2026-12-08 | CheeseCAD gets a **simple in-app updater before its first release** (user: "add a simple auto-update to CheeseCAD first before the first 0.1.0 is released"): Velopack against GitHub releases, a bar with Restart now / When I quit / What's new, nightly installs follow nightlies (CheeseCAD PR #18). P4's `CheeseSolutions.Updater` replaces it | work/migrations/cheesecad.md |
 | 2026-12-09 | Working mode for **P4**: Claude may push app branches and open PRs, but **every merge needs the user's explicit OK**; each PR to review is given as a link (user: "You can still open PRs but will need my explicit confirmation to merge them. Please always provide a link"). Scheduled nightlies at 02:17 UTC did not fire on 2026-12-09 for any app; CheeseCAD's first nightly started by hand | work/roadmap.md |
+| 2026-12-09 | D25: **ADR 0016 accepted** (P4 packages Platform, Updater, Updater.Velopack, Theme, Avalonia; order Platform + Updater → Theme → Avalonia) (user: "the plan is approved by me") | ADR 0016 |
+| 2026-12-09 | D26: update banner wording suite-wide **"Restart now" / "When I quit"** (user: "I accept the proposed names") | docs/standards/updater.md |
 | 2026-12-07 | A "Nightly builds" setting for stable installs comes in P4 with `CheeseSolutions.Updater` (all apps alike), not as a CheeseGit-only switch. Switching back is **stay put**: turning it off keeps the installed nightly until a stable release is newer, and the setting says so; no downgrade. Until then, users opt in by installing a nightly (CheeseGit PR #33) | docs/guides/release-process.md, work/migrations/cheesegit.md |
 | 2026-12-07 | `cheese sync` / `cheese readme` design accepted (user: "Go with all three recommendations"): sync overwrites a managed file unless `cheese.json` excepts it; live install channels in each app's `cheese.json` → `channels`; the hub-version bump PR of an app also runs `cheese readme` and `cheese sync` (new doctor checks are not softened) | ADR 0014 |
 | 2026-12-07 | Actions moved to their Node 24 majors (Node 20 is deprecated): checkout v7, setup-dotnet v6, upload-artifact v7, download-artifact v8 (a digest mismatch now fails), create-github-app-token v3; ships in hub 0.4.0 (user: "Yes do the bump") | .github/workflows |
