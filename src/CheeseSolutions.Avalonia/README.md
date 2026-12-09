@@ -1,6 +1,6 @@
 # CheeseSolutions.Avalonia
 
-The CheeseSolutions suite theme for Avalonia apps (CheeseHub ADR 0016, 0017). Icons and shared controls follow.
+The CheeseSolutions suite theme and icons for Avalonia apps (CheeseHub ADR 0016, 0017, 0018). Shared controls follow.
 
 ```csharp
 public override void OnFrameworkInitializationCompleted()
@@ -29,3 +29,18 @@ public override void OnFrameworkInitializationCompleted()
 - **Accent override** (`SetAccentOverride`): a colour made at run time, such as an album tint, replaces the accent;
   the accent foreground follows it.
 - **Code**: `Brush(key)`, `Color(key)`, `Palette` (the current `CheeseSolutions.Theme` values), `Rgba.ToColor()`.
+
+## Icons
+```xml
+<Button xmlns:cs="using:CheeseSolutions.Avalonia" ToolTip.Tip="Delete">
+  <cs:Icon Data="{x:Static cs:Icons.Trash2}" />
+</Button>
+<cs:Icon Data="{x:Static cs:Icons.Play}" Filled="True" Width="20" Height="20" />
+```
+
+- `Icons.<Name>`: the suite's generic glyphs, [Lucide](https://lucide.dev) 1.89.0 on a 24×24 grid (PascalCase of the
+  Lucide name: `ChevronDown`, `Trash2`). `Icons.Find("chevron-down")` looks one up by name at run time. Lucide's
+  licence ships in the package (`lucide-LICENSE.txt`); list it in the app's third-party notices.
+- `Icon`: draws a geometry from a 24-unit box, scaled and centred, in the inherited `Foreground` (or `Stroke`);
+  `StrokeThickness` 2 (grid units), `Filled` for solid glyphs, 16 px by default. Domain glyphs drawn on the same grid
+  use it too.

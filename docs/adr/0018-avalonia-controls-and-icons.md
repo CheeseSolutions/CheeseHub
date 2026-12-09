@@ -1,5 +1,5 @@
 # 0018 — CheeseSolutions.Avalonia: icon set, update UI, MarkdownView, window chrome, window placement
-**Status:** Proposed (2026-12-09)
+**Status:** Accepted (2026-12-09)
 
 ## Context
 ADR 0016 step 3 puts the shared Avalonia pieces into `CheeseSolutions.Avalonia`, next to the theme (step 2, done in
@@ -54,8 +54,8 @@ all three apps on hub 0.8.0). A survey of the apps on 2026-12-09 found the follo
     `Stroke` wins over it.
   - `StrokeThickness` defaults to Lucide's 2 (1.33 px at 16 px), and `Filled` fills instead of stroking.
   - Default size 16 px; 20 px for primary toolbar buttons (SHOULD).
-- **Licence:** Lucide's ISC notice ships in the package (`THIRD-PARTY-NOTICES.md`) and is listed in each app's
-  notices.
+- **Licence:** Lucide's licence (ISC, with Feather's MIT notice) ships in the package (`lucide-LICENSE.txt`) and is
+  listed in each app's notices.
 
 ### MarkdownView
 CheeseGit's control with CheeseFM's fixes. Its brushes come from `ThemeKeys`; code uses
