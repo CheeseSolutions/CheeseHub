@@ -15,12 +15,15 @@ public static class CheeseUpdates
 
     /// <summary>
     /// The service for this copy: the notice in builds the system updates (<c>-p:CheeseUpdater=false</c>), Velopack
-    /// when Velopack installed it, otherwise none (dev builds, runs from a folder).
+    /// when Velopack installed it, otherwise none (dev builds, runs from a folder, hosts that did not call
+    /// <see cref="RunStartupHooks"/>).
     /// </summary>
     public static IUpdateService Create(UpdaterOptions options, bool? nightlyBuilds = null)
     {
         ArgumentNullException.ThrowIfNull(options);
         if (UpdaterOptions.IsSystemManagedBuild()) return new ReleaseNoticeService(options);
+        // Without RunStartupHooks (tests, other hosts) Velopack has no locator and its UpdateManager throws.
+        if (!Velopack.Locators.VelopackLocator.IsCurrentSet) return new NoUpdateService();
         var velopack = new VelopackUpdateService(options, nightlyBuilds);
         return velopack.Mode == UpdateMode.InApp ? velopack : new NoUpdateService();
     }
