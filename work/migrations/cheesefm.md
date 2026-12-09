@@ -50,6 +50,7 @@ Assessment: [../assessments/cheesefm.md](../assessments/cheesefm.md). 🔐 = nee
   LocalFM's blue square with a music note; replace it with the new icon (D10). Check the other apps' in-app marks too
   (part of the P4 icons/theme work, `docs/standards/icons-branding.md`)
 - [ ] Theme: `App.axaml` palette → `CheeseSolutions.Avalonia` keys; accent rose (ADR 0017); `AccentTheme.cs` re-tint → `CheeseTheme.SetAccentOverride`; gains Light + High contrast
+  — PR https://github.com/CheeseSolutions/CheeseFM/pull/28 (branch `p4-theme`, `9be2072`), open 2026-12-09; tint fitted per variant (`CoverTint.Fit`), app colours `Fill`, `OnCover`, `CoverBadge`
 - [x] Replace `Updates/*` with `CheeseSolutions.Updater` (PR https://github.com/CheeseSolutions/CheeseFM/pull/26, open
   2026-12-09; "Nightly builds" setting added; kv keys unchanged, plus `update.nightly`)
 - [x] `AppPaths` → `CheeseSolutions.Platform` (data root `CheeseHub/CheeseFM` unchanged; `CHEESEFM_HOME` now holds

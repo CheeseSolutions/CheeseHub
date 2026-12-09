@@ -66,7 +66,8 @@ Optional before step 7 (🔐): a test release to prove an installed 0.8.2 update
     never got a runner (twice); merged without it on the user's OK. The next macOS nightly will check the size.
 
 ### Next, in order
-1. **CheeseFM theme PR**: dark-only today with its own neutrals and hard-coded brushes; gains Light + High contrast
+1. **CheeseFM theme PR #28** (open 2026-12-09, merge needs the user's OK): https://github.com/CheeseSolutions/CheeseFM/pull/28.
+   Was: dark-only with its own neutrals and hard-coded brushes; gains Light + High contrast
    (required by the standard). Accent **rose**; its album tint becomes `CheeseTheme.SetAccentOverride` (the accent
    foreground follows); delete red `#E5484D` → Danger; shadows → Scrim. Android head: Theme package only if needed.
 2. **Hub `v0.8.0`** once all three apps run on the preview (the user tags it), then re-pin PRs (as for 0.7.0).
