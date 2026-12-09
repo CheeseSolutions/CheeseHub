@@ -22,3 +22,4 @@ App-specific decisions go in the app repo's own `docs/adr/`.
 | 0015 | [Native prerequisites: a local `cheese-native` action](0015-native-prerequisites.md) | Accepted |
 | 0016 | [Runtime packages (P4)](0016-runtime-packages.md) | Accepted |
 | 0017 | [Suite palette](0017-suite-palette.md) | Accepted |
+| 0018 | [CheeseSolutions.Avalonia: icons, update UI, MarkdownView, window chrome, placement](0018-avalonia-controls-and-icons.md) | Proposed |

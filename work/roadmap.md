@@ -70,7 +70,7 @@ Optional before step 7 (🔐): a test release to prove an installed 0.8.2 update
     never got a runner (twice); merged without it on the user's OK. The next macOS nightly will check the size.
 
 ### Next, in order
-1. **P4 step 3:** `CheeseSolutions.Avalonia` icons (24×24 stroked, Lucide-based) + controls (update banner and What's
+1. **P4 step 3** (design: ADR 0018, *Proposed* 2026-12-09, waiting for the user's review and the open questions): `CheeseSolutions.Avalonia` icons (24×24 stroked, Lucide-based) + controls (update banner and What's
    new, `MarkdownView`, window chrome, `WindowPlacement`), the CheeseFM brand mark (still LocalFM's note icon) and the
    What's-new clipping.
 2. **Nightlies:** the 02:17 UTC schedule did run on 2026-12-09, about 12 h late (14:50–14:55 UTC, all three green).
