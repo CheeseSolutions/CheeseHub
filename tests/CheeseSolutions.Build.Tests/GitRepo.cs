@@ -7,6 +7,10 @@ internal sealed class GitRepo : IDisposable
     {
         Root = Directory.CreateTempSubdirectory("cheese-changes-").FullName;
         Git("init", "-q", "-b", "main");
+        // No background maintenance or gc after commits: it can still be writing in .git when Dispose deletes it
+        // (seen on macOS CI: maintenance.lock vanished mid-delete).
+        Git("config", "maintenance.auto", "false");
+        Git("config", "gc.auto", "0");
         Write("src/App/Program.cs", "// app\n");
         Commit("initial");
     }
@@ -57,7 +61,14 @@ internal sealed class GitRepo : IDisposable
         // git makes its object files read-only, which Directory.Delete refuses on Windows.
         foreach (var file in Directory.EnumerateFiles(Root, "*", SearchOption.AllDirectories))
         {
-            File.SetAttributes(file, FileAttributes.Normal);
+            try
+            {
+                File.SetAttributes(file, FileAttributes.Normal);
+            }
+            catch (FileNotFoundException)
+            {
+                // Gone already (a lock file git removed).
+            }
         }
         Directory.Delete(Root, recursive: true);
     }
