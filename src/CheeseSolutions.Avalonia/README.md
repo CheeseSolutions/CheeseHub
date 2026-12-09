@@ -58,3 +58,17 @@ WindowPlacement.Track(this, settings.Window, placement => { settings.Window = pl
 Restores the last normal size, position (only when its title bar lands on a connected screen) and maximized state, and
 reports them when the window closes. `WindowPlacement` is a plain class with settable properties for the app's settings
 (JSON source generation); `Fit` is the screen logic on its own.
+
+## Window chrome
+```csharp
+// In the window's constructor: the app draws its own title bar (TitleRow), with CaptionButtons at its right.
+CheeseWindowChrome.MakeBorderless(this);
+CheeseWindowChrome.TitleBar(this, TitleRow);     // drag to move, double-click to maximize (also on Linux)
+CheeseWindowChrome.ResizeGrips(this, RootPanel); // edges and corners, hidden while maximized
+CheeseWindowChrome.Outline(this, Frame);         // a 1 px Border outline on Linux, where the WM draws none
+TitleRow.Margin = CheeseWindowChrome.TitleBarInset; // room for macOS's traffic lights
+```
+- `CaptionButtons`: minimize, maximize/restore and close as flat buttons in the theme (close turns `Danger` on hover).
+  Maximize hides when the window cannot resize; on macOS the whole control hides and the traffic lights stay.
+- `MakeBorderless` keeps the native border, shadow and snapping, and on Windows keeps a window's size when it is
+  dragged between monitors with different scaling.
