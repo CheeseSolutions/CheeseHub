@@ -15,7 +15,10 @@ A local-first music player and music knowledge base. Features: gapless playback,
 | Releases | Hub `cheese` tool and workflows (CI, release PR, nightly 02:17 UTC; `cheese-native` builds FFmpeg); latest 0.3.0 (2026-12-08); Android APK only once the signing secrets exist |
 
 ## Exceptions to standards
-- **Accent:** re-tints dynamically from the album art, with amber as the default.
+- **Accent:** rose (ADR 0017). With *Cover colours* on, the album art's colour replaces it (`CoverTint`, through
+  `CheeseTheme.SetAccentOverride`), fitted per variant to the suite accent's contrast; rose when no shade reads.
+- **Theme:** System / Light / Dark / High contrast (Sources → Appearance, `ui.theme`). App colours: `Fill` (filled
+  controls; Light uses the surface grey, as raised is white there), `OnCover` and `CoverBadge` (over cover art).
 - **Globalization:** ICU kept (invariant mode off).
 - **Native toolchain:** FFmpeg build and CMake; Windows needs MSVC and MSYS2.
 - **Settings storage:** a SQLite kv table rather than JSON.

@@ -1,6 +1,6 @@
 # Roadmap
 
-Current phase: **P4** (2026-12-09: step 1 done, hub 0.7.0; step 2 theme in progress (CheeseCAD and CheeseGit done), hub 0.8.0-preview.2): P1–P3 done for CheeseGit, CheeseFM and CheeseCAD; RiffRind on hold. Hub stable `v0.7.0` on nuget.org; CheeseCAD and CheeseGit pin `0.8.0-preview.2`, CheeseFM `0.7.0`. Start at **Where we left off** below.
+Current phase: **P4** (2026-12-09: step 1 done, hub 0.7.0; step 2 theme done in all three apps, hub 0.8.0-preview.2; next: hub v0.8.0): P1–P3 done for CheeseGit, CheeseFM and CheeseCAD; RiffRind on hold. Hub stable `v0.7.0` on nuget.org; all three apps pin `0.8.0-preview.2`. Start at **Where we left off** below.
 
 | Phase | Goal | Exit criteria |
 |---|---|---|
@@ -61,20 +61,20 @@ Optional before step 7 (🔐): a test release to prove an installed 0.8.2 update
     switch with cross-fade, Fluent aliases, accent override, app colours). Published as **`v0.8.0-preview.2`**
     (`730030b`); `main` defaults to 0.8.0.
   - **CheeseCAD PR #23 merged** (`f6ed06e`): palette, Light + High contrast, Theme in Settings.
+  - **CheeseFM PR #28 merged** (`44ab148`): Light + High contrast (Sources → Appearance), rose accent, album tint
+    fitted per variant (`CoverTint.Fit`, falls back to rose), app colours `Fill` (Light's raised = page white, so
+    filled controls use the surface grey there), `OnCover`, `CoverBadge`. Android CI's NDK download failed once
+    (corrupt archive), green on re-run.
   - **CheeseGit PR #45 merged** (`34e893f`): `CheeseTheme` replaces `ThemeManager`, suite key names, 9 code colours
     (`Theming/SyntaxColors.cs`), graph lanes = series colours, corpus images re-recorded in Dark. The macOS size job
     never got a runner (twice); merged without it on the user's OK. The next macOS nightly will check the size.
 
 ### Next, in order
-1. **CheeseFM theme PR #28** (open 2026-12-09, merge needs the user's OK): https://github.com/CheeseSolutions/CheeseFM/pull/28.
-   Was: dark-only with its own neutrals and hard-coded brushes; gains Light + High contrast
-   (required by the standard). Accent **rose**; its album tint becomes `CheeseTheme.SetAccentOverride` (the accent
-   foreground follows); delete red `#E5484D` → Danger; shadows → Scrim. Android head: Theme package only if needed.
-2. **Hub `v0.8.0`** once all three apps run on the preview (the user tags it), then re-pin PRs (as for 0.7.0).
-3. **P4 step 3:** `CheeseSolutions.Avalonia` icons (24×24 stroked, Lucide-based) + controls (update banner and What's
+1. **Hub `v0.8.0`** once all three apps run on the preview (the user tags it), then re-pin PRs (as for 0.7.0).
+2. **P4 step 3:** `CheeseSolutions.Avalonia` icons (24×24 stroked, Lucide-based) + controls (update banner and What's
    new, `MarkdownView`, window chrome, `WindowPlacement`), the CheeseFM brand mark (still LocalFM's note icon) and the
    What's-new clipping.
-4. **Check the scheduled nightlies** (the 02:17 UTC schedule fired for no app on 2026-12-09):
+3. **Check the scheduled nightlies** (the 02:17 UTC schedule fired for no app on 2026-12-09):
    `gh run list -R CheeseSolutions/<App> --workflow nightly.yml --limit 3`. "Not due" is a pass; if nothing ran,
    start one by hand. CheeseCAD nightly → nightly isolated update test once two nightlies exist.
 
