@@ -27,7 +27,7 @@ Console.WriteLine(string.Join('|',
     assembly.GetCustomAttribute<AssemblyCompanyAttribute>()?.Company,
     assembly.GetCustomAttribute<AssemblyCopyrightAttribute>()?.Copyright,
     Environment.Version.Major,
-    Tokens.Accent(SuiteAccent.Amber, ThemeVariant.Dark).ToHex(),
+    Tokens.Accent(SuiteAccent.Amber, PaletteVariant.Dark).ToHex(),
     mode));
 
 internal static partial class Smoke

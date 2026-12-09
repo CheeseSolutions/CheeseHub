@@ -38,8 +38,8 @@ public sealed class RgbaTests
     [Fact]
     public void Accent_tints_follow_the_alphas()
     {
-        Assert.Equal(Tokens.Accent(SuiteAccent.Rose, ThemeVariant.Dark).WithAlpha(Tokens.AccentAlphaMedium), Tokens.AccentMedium(SuiteAccent.Rose, ThemeVariant.Dark));
-        Assert.Equal(Rgba.Parse("#e0567a"), Tokens.Accent(SuiteAccent.Rose, ThemeVariant.Dark));
-        Assert.Equal(Rgba.Parse("#1d63d8"), Tokens.Accent(SuiteAccent.Blue, ThemeVariant.Light));
+        Assert.Equal(Tokens.Accent(SuiteAccent.Rose, PaletteVariant.Dark).WithAlpha(Tokens.AccentAlphaMedium), Tokens.AccentMedium(SuiteAccent.Rose, PaletteVariant.Dark));
+        Assert.Equal(Rgba.Parse("#e0567a"), Tokens.Accent(SuiteAccent.Rose, PaletteVariant.Dark));
+        Assert.Equal(Rgba.Parse("#1d63d8"), Tokens.Accent(SuiteAccent.Blue, PaletteVariant.Light));
     }
 }

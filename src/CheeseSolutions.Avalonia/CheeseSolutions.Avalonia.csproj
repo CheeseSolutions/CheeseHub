@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- The suite's Avalonia layer (ADR 0016). So far the theme: the palette as application resources, the Dark / Light /
+       High contrast switch, Fluent's keys pointed at it, the app's accent. Icons and controls follow (P4 step 3). -->
+  <PropertyGroup>
+    <PackageId>CheeseSolutions.Avalonia</PackageId>
+    <Description>CheeseSolutions for Avalonia: the suite palette as DynamicResource brushes, a Dark / Light / High contrast switch with a cross-fade, Fluent controls following the palette, the app's accent and app colours.</Description>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <IsAotCompatible>true</IsAotCompatible>
+  </PropertyGroup>
+  <ItemGroup>
+    <None Include="README.md" Pack="true" PackagePath="/" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="Avalonia" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="../CheeseSolutions.Theme/CheeseSolutions.Theme.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="CheeseSolutions.Avalonia.Tests" />
+  </ItemGroup>
+</Project>

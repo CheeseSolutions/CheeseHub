@@ -8,7 +8,10 @@
     renderers). Its `Tokens.g.cs` is generated from `tokens.json`
     (`CHEESE_REGENERATE_TOKENS=1 dotnet test --project tests/CheeseSolutions.Theme.Tests`); a test fails when they
     differ, and the contrast rules below are tested for every variant.
-  - `CheeseSolutions.Avalonia` (ADR 0016): resources and brushes with `DynamicResource` keys, palette switching, Fluent key mapping, and a C# API for apps that build their UI in code.
+  - `CheeseSolutions.Avalonia` (since hub 0.8.0, ADR 0016): `CheeseTheme` puts one brush per key into the
+    application resources (`{DynamicResource Surface}`; keys in `ThemeKeys`, named after `tokens.json`), switches
+    System / Light / Dark / High contrast with a cross-fade, points Fluent's keys at the same brushes, and takes the
+    app's accent, an accent override and app colours. Apps MUST use these keys, not their own copies of the palette.
   - CSS for the website.
 - **MUST NOT**: apps hard-code colours. Every colour comes from a token or from a documented app-specific token.
 

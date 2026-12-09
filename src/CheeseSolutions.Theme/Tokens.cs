@@ -1,7 +1,7 @@
 namespace CheeseSolutions.Theme;
 
 /// <summary>The three variants every token has a value for.</summary>
-public enum ThemeVariant
+public enum PaletteVariant
 {
     Dark,
     Light,
@@ -33,7 +33,7 @@ public sealed record SyntaxColors(
 
 /// <summary>Every shared colour of one variant. The app adds its accent (<see cref="Tokens.Accent"/>).</summary>
 public sealed record Palette(
-    ThemeVariant Variant,
+    PaletteVariant Variant,
     Rgba Background,
     Rgba Surface,
     Rgba Raised,
@@ -58,23 +58,23 @@ public sealed record Palette(
 public static partial class Tokens
 {
     /// <summary>All shared colours of <paramref name="variant"/>.</summary>
-    public static Palette For(ThemeVariant variant) => variant switch
+    public static Palette For(PaletteVariant variant) => variant switch
     {
-        ThemeVariant.Dark => Dark,
-        ThemeVariant.Light => Light,
-        ThemeVariant.HighContrast => HighContrast,
+        PaletteVariant.Dark => Dark,
+        PaletteVariant.Light => Light,
+        PaletteVariant.HighContrast => HighContrast,
         _ => throw new ArgumentOutOfRangeException(nameof(variant)),
     };
 
     /// <summary>The accent's value in <paramref name="variant"/>; text on it uses <see cref="Palette.AccentForeground"/>.</summary>
-    public static Rgba Accent(SuiteAccent accent, ThemeVariant variant) => Accents[(int)accent][(int)variant];
+    public static Rgba Accent(SuiteAccent accent, PaletteVariant variant) => Accents[(int)accent][(int)variant];
 
     /// <summary>The accent at <see cref="AccentAlphaSoft"/>: hover rows, selected chips.</summary>
-    public static Rgba AccentSoft(SuiteAccent accent, ThemeVariant variant) => Accent(accent, variant).WithAlpha(AccentAlphaSoft);
+    public static Rgba AccentSoft(SuiteAccent accent, PaletteVariant variant) => Accent(accent, variant).WithAlpha(AccentAlphaSoft);
 
     /// <summary>The accent at <see cref="AccentAlphaMedium"/>: selected rows.</summary>
-    public static Rgba AccentMedium(SuiteAccent accent, ThemeVariant variant) => Accent(accent, variant).WithAlpha(AccentAlphaMedium);
+    public static Rgba AccentMedium(SuiteAccent accent, PaletteVariant variant) => Accent(accent, variant).WithAlpha(AccentAlphaMedium);
 
     /// <summary>The accent at <see cref="AccentAlphaStrong"/>: text selection, pressed states.</summary>
-    public static Rgba AccentStrong(SuiteAccent accent, ThemeVariant variant) => Accent(accent, variant).WithAlpha(AccentAlphaStrong);
+    public static Rgba AccentStrong(SuiteAccent accent, PaletteVariant variant) => Accent(accent, variant).WithAlpha(AccentAlphaStrong);
 }

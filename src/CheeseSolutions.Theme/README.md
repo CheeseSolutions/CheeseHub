@@ -4,9 +4,9 @@ The CheeseSolutions suite palette (CheeseHub ADR 0017) as C# values, with no UI 
 renderers and SDL apps use the same numbers.
 
 ```csharp
-var p = Tokens.For(ThemeVariant.Dark);          // neutrals, status, code and series colours
-var accent = Tokens.Accent(SuiteAccent.Blue, ThemeVariant.Dark);
-var selectedRow = Tokens.AccentMedium(SuiteAccent.Blue, ThemeVariant.Dark).Over(p.Surface);  // a solid colour for a renderer
+var p = Tokens.For(PaletteVariant.Dark);          // neutrals, status, code and series colours
+var accent = Tokens.Accent(SuiteAccent.Blue, PaletteVariant.Dark);
+var selectedRow = Tokens.AccentMedium(SuiteAccent.Blue, PaletteVariant.Dark).Over(p.Surface);  // a solid colour for a renderer
 bool readable = Contrast.Ratio(myTint, p.Background) >= Contrast.Text;                       // colours made at run time
 ```
 

@@ -3,7 +3,7 @@ namespace CheeseSolutions.Theme.Tests;
 /// <summary>ADR 0017's contrast rules, for every variant.</summary>
 public sealed class ContrastTests
 {
-    public static TheoryData<ThemeVariant> Variants => [ThemeVariant.Dark, ThemeVariant.Light, ThemeVariant.HighContrast];
+    public static TheoryData<PaletteVariant> Variants => [PaletteVariant.Dark, PaletteVariant.Light, PaletteVariant.HighContrast];
 
     private static void AtLeast(double minimum, Rgba fg, Rgba bg, string what) =>
         Assert.True(Contrast.Ratio(fg, bg) >= minimum, $"{what}: {fg} on {bg} is {Contrast.Ratio(fg, bg):0.00}:1, needs {minimum}:1");
@@ -13,7 +13,7 @@ public sealed class ContrastTests
 
     [Theory]
     [MemberData(nameof(Variants))]
-    public void Text_reads_on_every_ground(ThemeVariant variant)
+    public void Text_reads_on_every_ground(PaletteVariant variant)
     {
         var p = Tokens.For(variant);
         foreach (var (name, ground) in Grounds(p))
@@ -25,7 +25,7 @@ public sealed class ContrastTests
 
     [Theory]
     [MemberData(nameof(Variants))]
-    public void Accents_read_as_text_and_carry_their_foreground(ThemeVariant variant)
+    public void Accents_read_as_text_and_carry_their_foreground(PaletteVariant variant)
     {
         var p = Tokens.For(variant);
         foreach (var accent in Enum.GetValues<SuiteAccent>())
@@ -39,7 +39,7 @@ public sealed class ContrastTests
 
     [Theory]
     [MemberData(nameof(Variants))]
-    public void Status_colours_read_on_background_and_surface(ThemeVariant variant)
+    public void Status_colours_read_on_background_and_surface(PaletteVariant variant)
     {
         var p = Tokens.For(variant);
         foreach (var (name, c) in new[] { ("danger", p.Danger), ("warning", p.Warning), ("success", p.Success) })
@@ -51,7 +51,7 @@ public sealed class ContrastTests
 
     [Theory]
     [MemberData(nameof(Variants))]
-    public void Code_colours_read_where_code_sits(ThemeVariant variant)
+    public void Code_colours_read_where_code_sits(PaletteVariant variant)
     {
         var p = Tokens.For(variant);
         var s = p.Syntax;
@@ -64,7 +64,7 @@ public sealed class ContrastTests
 
     [Theory]
     [MemberData(nameof(Variants))]
-    public void Series_colours_stand_out_as_graphics(ThemeVariant variant)
+    public void Series_colours_stand_out_as_graphics(PaletteVariant variant)
     {
         var p = Tokens.For(variant);
         Assert.Equal(8, p.Series.Count);
@@ -74,7 +74,7 @@ public sealed class ContrastTests
     [Fact]
     public void Warning_is_no_accent()
     {
-        foreach (var variant in Enum.GetValues<ThemeVariant>())
+        foreach (var variant in Enum.GetValues<PaletteVariant>())
         {
             foreach (var accent in Enum.GetValues<SuiteAccent>()) Assert.NotEqual(Tokens.Accent(accent, variant), Tokens.For(variant).Warning);
         }

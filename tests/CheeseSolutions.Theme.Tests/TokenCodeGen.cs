@@ -59,7 +59,7 @@ internal static class TokenCodeGen
             var s = root.GetProperty("status");
             var y = root.GetProperty("syntax");
             sb.Append(CultureInfo.InvariantCulture, $"    /// <summary>The {VariantNames[v]} palette.</summary>\n");
-            sb.Append(CultureInfo.InvariantCulture, $"    public static Palette {VariantNames[v]} {{ get; }} = new(\n        ThemeVariant.{VariantNames[v]},\n");
+            sb.Append(CultureInfo.InvariantCulture, $"    public static Palette {VariantNames[v]} {{ get; }} = new(\n        PaletteVariant.{VariantNames[v]},\n");
             foreach (var k in Neutrals) sb.Append(CultureInfo.InvariantCulture, $"        Rgba.Parse(\"{V(n.GetProperty(k), v)}\"), // {k}\n");
             sb.Append(CultureInfo.InvariantCulture, $"        Rgba.Parse(\"{V(root.GetProperty("accentForeground"), v)}\"), // accentForeground\n");
             foreach (var k in Status) sb.Append(CultureInfo.InvariantCulture, $"        Rgba.Parse(\"{V(s.GetProperty(k), v)}\"), // {k}\n");
@@ -71,7 +71,7 @@ internal static class TokenCodeGen
             sb.Append("]);\n\n");
         }
         var acc = root.GetProperty("accents");
-        sb.Append("    // [accent][variant], in SuiteAccent and ThemeVariant order.\n    private static readonly Rgba[][] Accents =\n    [\n");
+        sb.Append("    // [accent][variant], in SuiteAccent and PaletteVariant order.\n    private static readonly Rgba[][] Accents =\n    [\n");
         foreach (var a in Accents)
         {
             sb.Append("        [");

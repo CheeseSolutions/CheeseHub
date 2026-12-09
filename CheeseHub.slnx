@@ -1,5 +1,6 @@
 <Solution>
   <Folder Name="/src/">
+    <Project Path="src/CheeseSolutions.Avalonia/CheeseSolutions.Avalonia.csproj" />
     <Project Path="src/CheeseSolutions.Build/CheeseSolutions.Build.csproj" />
     <Project Path="src/CheeseSolutions.IconGen/CheeseSolutions.IconGen.csproj" />
     <Project Path="src/CheeseSolutions.Platform/CheeseSolutions.Platform.csproj" />
@@ -9,6 +10,7 @@
     <Project Path="src/CheeseSolutions.Updater.Velopack/CheeseSolutions.Updater.Velopack.csproj" />
   </Folder>
   <Folder Name="/tests/">
+    <Project Path="tests/CheeseSolutions.Avalonia.Tests/CheeseSolutions.Avalonia.Tests.csproj" />
     <Project Path="tests/CheeseSolutions.Build.Tests/CheeseSolutions.Build.Tests.csproj" />
     <Project Path="tests/CheeseSolutions.IconGen.Tests/CheeseSolutions.IconGen.Tests.csproj" />
     <Project Path="tests/CheeseSolutions.Platform.Tests/CheeseSolutions.Platform.Tests.csproj" />

@@ -18,7 +18,7 @@ public static partial class Tokens
 
     /// <summary>The Dark palette.</summary>
     public static Palette Dark { get; } = new(
-        ThemeVariant.Dark,
+        PaletteVariant.Dark,
         Rgba.Parse("#141417"), // background
         Rgba.Parse("#1c1c20"), // surface
         Rgba.Parse("#26262b"), // raised
@@ -47,7 +47,7 @@ public static partial class Tokens
 
     /// <summary>The Light palette.</summary>
     public static Palette Light { get; } = new(
-        ThemeVariant.Light,
+        PaletteVariant.Light,
         Rgba.Parse("#ffffff"), // background
         Rgba.Parse("#f4f4f5"), // surface
         Rgba.Parse("#ffffff"), // raised
@@ -76,7 +76,7 @@ public static partial class Tokens
 
     /// <summary>The HighContrast palette.</summary>
     public static Palette HighContrast { get; } = new(
-        ThemeVariant.HighContrast,
+        PaletteVariant.HighContrast,
         Rgba.Parse("#000000"), // background
         Rgba.Parse("#0d0d0d"), // surface
         Rgba.Parse("#1a1a1a"), // raised
@@ -103,7 +103,7 @@ public static partial class Tokens
             Rgba.Parse("#d4d4d8") /* punctuation */),
         [Rgba.Parse("#7dd3fc"), Rgba.Parse("#c4b5fd"), Rgba.Parse("#fdba74"), Rgba.Parse("#86efac"), Rgba.Parse("#fca5a5"), Rgba.Parse("#fde047"), Rgba.Parse("#f9a8d4"), Rgba.Parse("#5eead4")]);
 
-    // [accent][variant], in SuiteAccent and ThemeVariant order.
+    // [accent][variant], in SuiteAccent and PaletteVariant order.
     private static readonly Rgba[][] Accents =
     [
         [Rgba.Parse("#f59e0b"), Rgba.Parse("#b45309"), Rgba.Parse("#fbbf24")], // amber
