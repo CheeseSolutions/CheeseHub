@@ -1,6 +1,6 @@
 # Roadmap
 
-Current phase: **P4** (2026-12-09: step 1 done, hub 0.7.0; step 2 theme done in all three apps, hub 0.8.0-preview.2; next: hub v0.8.0): P1–P3 done for CheeseGit, CheeseFM and CheeseCAD; RiffRind on hold. Hub stable `v0.7.0` on nuget.org; all three apps pin `0.8.0-preview.2`. Start at **Where we left off** below.
+Current phase: **P4** (2026-12-09: step 1 done, hub 0.7.0; step 2 theme done in all three apps, hub `v0.8.0` released; re-pin PRs open): P1–P3 done for CheeseGit, CheeseFM and CheeseCAD; RiffRind on hold. Hub stable `v0.7.0` on nuget.org; all three apps pin `0.8.0-preview.2`. Start at **Where we left off** below.
 
 | Phase | Goal | Exit criteria |
 |---|---|---|
@@ -70,13 +70,14 @@ Optional before step 7 (🔐): a test release to prove an installed 0.8.2 update
     never got a runner (twice); merged without it on the user's OK. The next macOS nightly will check the size.
 
 ### Next, in order
-1. **Hub `v0.8.0`** once all three apps run on the preview (the user tags it), then re-pin PRs (as for 0.7.0).
+1. **Re-pin PRs to hub `v0.8.0`** (tagged by the user 2026-12-09 at `f72b307`, on nuget.org): CheeseGit #46, CheeseFM #29,
+   CheeseCAD #24 open; each merge needs the user's OK.
 2. **P4 step 3:** `CheeseSolutions.Avalonia` icons (24×24 stroked, Lucide-based) + controls (update banner and What's
    new, `MarkdownView`, window chrome, `WindowPlacement`), the CheeseFM brand mark (still LocalFM's note icon) and the
    What's-new clipping.
-3. **Check the scheduled nightlies** (the 02:17 UTC schedule fired for no app on 2026-12-09):
-   `gh run list -R CheeseSolutions/<App> --workflow nightly.yml --limit 3`. "Not due" is a pass; if nothing ran,
-   start one by hand. CheeseCAD nightly → nightly isolated update test once two nightlies exist.
+3. **Nightlies:** the 02:17 UTC schedule did run on 2026-12-09, about 12 h late (14:50–14:55 UTC, all three green).
+   Next: the CheeseGit nightly's macOS size job (skipped on PR #45); CheeseCAD nightly → nightly isolated update test
+   once two nightlies exist.
 
 ### Working mode
 - One step at a time with options and a recommendation (CLAUDE.md). **P4 (2026-12-09):** Claude may push app branches

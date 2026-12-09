@@ -94,3 +94,4 @@ Never act on an open decision; ask the user. Once one is decided, move it to **D
 | 2026-12-09 | CheeseCAD PR #23 (suite theme, Light + High contrast) merged (user: "Approved, you can merge and move onto CheeseGit") | CheeseCAD `f6ed06e` |
 | 2026-12-09 | CheeseGit PR #45 (suite theme) merged although the macOS size job never got a runner (twice; all tests incl. macOS green); the next macOS nightly checks the size (user: "Yes go ahead") | CheeseGit `34e893f` |
 | 2026-12-09 | CheeseFM PR #28 (suite theme, Light + High contrast) merged; macOS test job never got a runner, ignored (user: "If ci succeeds you can do option 1. OS-X timeouting with no runner can be ignored"). App colour `Fill` added for filled controls (Light raised = white) | CheeseFM `44ab148` |
+| 2026-12-09 | Hub **`v0.8.0`** tagged at `f72b307` (user; same packages as 0.8.0-preview.2, theme); published to nuget.org; re-pin PRs CheeseGit #46, CheeseFM #29, CheeseCAD #24 opened | `work/roadmap.md` |
