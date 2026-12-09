@@ -55,8 +55,7 @@ Assessment: [../assessments/cheesefm.md](../assessments/cheesefm.md). 🔐 = nee
 - [x] `AppPaths` → `CheeseSolutions.Platform` (data root `CheeseHub/CheeseFM` unchanged; `CHEESEFM_HOME` now holds
   `config/data/cache`); SQLite settings unchanged (PR #26)
 - [x] `Log`/`LogFile` → `AppLog` (D27); the static `Log` API stays and routes through `LogSink` (PR #26)
-- [ ] PR #26 needs hub `v0.7.0-preview.2` (DesktopEntry `ExecArguments`, LocalFM entry removal, AppLog crash flush;
-  hub `c8158c3`): re-pin and set `ExecArguments = ""` in `AppUpdates.cs` before merge
+- [x] PR #26 re-pinned to hub `v0.7.0-preview.2` (tagged 2026-12-09 at `4eedb88`): no `%F`, LocalFM's entry removed; CI green
 - [ ] `WindowChrome`/`CaptionButtons`/`MarkdownView` → `CheeseSolutions.Avalonia` (shared with CheeseGit)
 
 ## P5: Template
