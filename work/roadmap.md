@@ -104,6 +104,9 @@ Optional before step 7 (🔐): a test release to prove an installed 0.8.2 update
   `ilammy/msvc-dev-cmd@v1` is still Node 20 (no newer release). A harmless MSVC `strncpy` warning in `ffmpeg.c`.
 - CheeseGit: an update from an installed 0.8.2 on macOS (new bundle id) untested; Windows/macOS updates untested in
   general (Linux verified). Flaky tests: `work/migrations/cheesegit.md`.
+- All apps: `dotnet-tools.json` (`cheesesolutions.build`) and the hub workflow refs still say `0.8.0`/`@v0.8.0` while
+  `global.json` pins `0.9.1`. Harmless today (v0.8.0..v0.9.1 changed only the hub's own CI); bump them together at the
+  next hub pin.
 - **Undecided:** "enforce for admins" in branch protection (refuses red merges even from admins, but removes the
   emergency bypass).
 
