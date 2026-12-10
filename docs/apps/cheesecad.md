@@ -13,7 +13,7 @@ A parametric CAD app with sketch constraints, a feature timeline and C# scriptin
 | Document format | `.cheesecad` (zip; was `.cheese`), MIME `application/x-cheesecad` |
 | Icon | permanent: a cheese hexagon with a cube cut out (`packaging/icon/icon.svg`) |
 | License | GPL-3.0-or-later since 2026-12-06 (was LGPL-2.1-or-later); `THIRD-PARTY-NOTICES.md` ships with every build |
-| Releases | Hub `cheese` tool and workflows (CI, release PR, nightly 02:17 UTC); first release 0.1.0 (2026-12-08); a simple in-app updater (until P4) |
+| Releases | Hub `cheese` tool and workflows (CI, release PR, nightly 02:17 UTC); latest 0.2.0 (2026-12-10, all of P4; 0.1.0 updates to it in-app) |
 
 ## Exceptions to standards
 - **AOT:** not possible because of Roslyn scripting. A self-contained publish without trimming or ReadyToRun (R2R added

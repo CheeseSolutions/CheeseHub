@@ -46,7 +46,7 @@ Assessment: [../assessments/cheesefm.md](../assessments/cheesefm.md). 🔐 = nee
 - [x] 🔐 First release: **0.3.0** (PR #24, 2026-12-08); update LocalFM 0.2.0 → 0.3.0 verified on the Linux AppImage. No APK until the `ANDROID_KEYSTORE_*` secrets exist
 
 ## P4: Runtime packages
-- [ ] **Branding (user, 2026-12-08):** the in-app brand mark next to "CheeseFM" (top left of the main window) is still
+- [x] (PR #30: the app icon replaces the note glyph) **Branding (user, 2026-12-08):** the in-app brand mark next to "CheeseFM" (top left of the main window) is still
   LocalFM's blue square with a music note; replace it with the new icon (D10). Check the other apps' in-app marks too
   (part of the P4 icons/theme work, `docs/standards/icons-branding.md`)
 - [x] Theme: `App.axaml` palette → `CheeseSolutions.Avalonia` keys; accent rose (ADR 0017); `AccentTheme.cs` re-tint → `CheeseTheme.SetAccentOverride`; gains Light + High contrast
@@ -61,7 +61,8 @@ Assessment: [../assessments/cheesefm.md](../assessments/cheesefm.md). 🔐 = nee
   test (portable zip, isolated in the scratchpad): `0.3.0-nightly.20261208` → When I quit → installed on exit; the new
   version reads the same library, writes the daily log, shows What's new once (keys cleared) and is not offered
   0.3.0 (no downgrade). In snapshot mode What's new only runs with `CHEESEFM_SNAPSHOT_UPDATE=quit|restart`.
-- [ ] `WindowChrome`/`CaptionButtons`/`MarkdownView` → `CheeseSolutions.Avalonia` (shared with CheeseGit)
+- [x] `WindowChrome`/`CaptionButtons`/`MarkdownView` → `CheeseSolutions.Avalonia` (PR #30, hub 0.9.0); snap layouts
+  on Windows 11 are new for CheeseFM with hub 0.9.1 (PR #32)
 
 ## P5: Template
 - [ ] Contribute the native prebuild-hook pattern to the template docs

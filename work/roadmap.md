@@ -62,28 +62,20 @@ Optional before step 7 (🔐): a test release to prove an installed 0.8.2 update
 - Per-app history and follow-ups: `work/migrations/<app>.md`; every decision: `work/decisions.md`.
 
 ### Next, in order
-1. ✅ **P4 step 3 done** (2026-12-10: all three apps on CheeseSolutions `0.9.0`). (ADR 0018, accepted 2026-12-09.) Hub, in order: ✅ icon set (`icons/lucide/`, Lucide 1.89.0, 64 glyphs) +
-   `Icons` (generated) + `Icon`; ✅ `MarkdownView` + `WindowPlacement` (`Track`); ✅ `CheeseWindowChrome` + `CaptionButtons` (macOS inset untested: check
-   on CheeseFM's macOS CI screenshot); ✅ `UpdateBannerViewModel` + `IUpdateHost` + `UpdateBanner` + `WhatsNewView` (hub side done); ✅ `0.9.0-preview.1`
-   published (user tag). The CheeseFM pilot found three gaps, fixed on hub `main` for `0.9.0-preview.2` (`Icon.Filled` also strokes,
-   `IUpdateHost.RestartFailed`, public `AsyncCommand`); ✅ `0.9.0-preview.2` published; ✅ CheeseFM pilot merged (#30). ✅ CheeseGit #47 (`aadd8e7`) and
-   CheeseCAD #25 (`1be54e5`) merged. Hub `main` since preview.2: the start-up check never throws (`01e5281`). ✅ Hub `v0.9.0`
-   published (user tag at `01e5281`). Re-pin PRs merged: CheeseFM #31 (`5aa86e1`), CheeseGit #48 (`37b0f72`), CheeseCAD #26
-   (`c495983`). Unchecked on a real Mac:
-   traffic lights against the title bar; the Windows 11 snap-layout flyout lost in CheeseGit is back in `CaptionButtons` on hub `main` (`e764125`, element
-   roles; CI green): ✅ `v0.9.1` published (user tag) and pinned in all three apps (CheeseFM #32 `a00bdd6`, CheeseGit #49
-   `a13b9e2`, CheeseCAD #27 `2539813`). ✅ CheeseCAD Restart now update test passed on Linux (2026-12-10,
-   `20261210` → `20261210.2`). ✅ Snap-layout flyout confirmed on Windows 11 by the user (CheeseCAD
-   `0.2.0-nightly.20261210.2` Portable: "Works perfectly!"). Step 3 follow-ups closed; still open: traffic lights on a
-   real Mac. Originally: `CheeseSolutions.Avalonia` icons (24×24 stroked, Lucide-based) + controls (update banner and What's
-   new, `MarkdownView`, window chrome, `WindowPlacement`), the CheeseFM brand mark (still LocalFM's note icon) and the
-   What's-new clipping.
-2. **Nightlies:** the 02:17 UTC schedule did run on 2026-12-09, about 12 h late (14:50–14:55 UTC, all three green).
-   ✅ CheeseGit osx-arm64 size checked again (size job green on #47 and #48). ✅ CheeseCAD Linux update test (2026-12-10):
-   old-bar nightly → first banner nightly `0.2.0-nightly.20261210` (dispatched by hand, user's OK) via When I quit,
-   What's new once, up to date, placement kept. Next: **Restart now** banner → banner once the next CheeseCAD nightly
-   exists (the schedule skips days without a `main` change); the updated AppImage and isolated home stay in the
-   scratchpad (`cadupd/`) until then.
+1. **P5 template** (`dotnet new cheese-app`), in a new session. Start by drafting the plan for the user's approval:
+   what the template holds (CheeseGit's layout is the reference shape: `src/`, `tests/`, slnx, `global.json` pinning
+   the SDK, `dotnet-tools.json` pinning `cheesesolutions.build`, the CI/nightly/release wrappers, managed files,
+   `changes/unreleased/`, README/CLAUDE.md, the runtime packages wired up: `AppPaths`, `AppLog`, `CheeseTheme`, window
+   chrome, update banner) and how hub CI proves it (generate, build, test, `cheese doctor` clean on Linux, Windows,
+   macOS). Read ADR 0014–0018, `docs/standards/requirements.md` and the `scaffold-app` skill first.
+2. **P4 history** (done 2026-12-10, details in `work/decisions.md` and `work/migrations/<app>.md`): step 1 hub 0.7.0,
+   step 2 hub 0.8.0, step 3 hub 0.9.0 (pilot CheeseFM #30, then CheeseGit #47 and CheeseCAD #25) and 0.9.1 (snap
+   layouts). Update tests: CheeseCAD 0.1.0 → new and nightly → nightly (When I quit, Restart now with the save prompt)
+   on Linux; snap layouts confirmed on Windows 11 by the user. Stable releases: CheeseGit 0.10.0, CheeseFM 0.4.0,
+   CheeseCAD 0.2.0. Still unchecked: macOS on a real Mac (traffic lights, updates); a stable update through the
+   shared banner on Windows/macOS.
+3. **Nightlies** run at 02:17 UTC (often hours late) and only when `main` changed; CheeseCAD's were dispatched by
+   hand twice on 2026-12-10 (user's OK each time).
 
 ### Working mode
 - One step at a time with options and a recommendation (CLAUDE.md). **P4 (2026-12-09):** Claude may push app branches
@@ -112,6 +104,17 @@ Optional before step 7 (🔐): a test release to prove an installed 0.8.2 update
   emergency bypass).
 
 ### Gotchas (so they cost no time again)
+- **Testing an update from an old stable copy before releasing** (done for CheeseCAD 0.1.0): run the old AppImage with
+  its config/data env vars in the scratchpad (`XDG_CONFIG_HOME`, `XDG_DATA_HOME`, or `<APP>_HOME`) and
+  `<APP>_UPDATE_SOURCE=<folder>` holding a nightly's full `.nupkg` plus its `releases.<rid>-nightly.json` copied as
+  `releases.<rid>.json`. Drive it under `Xvfb :9x` with `CHEESECAD_X11=1`, `env -u WAYLAND_DISPLAY`, `xdotool`
+  (clicks, `ctrl+q`) and `import -window root` for screenshots.
+- Never `pkill -f`/`pgrep -f` a pattern that also appears in your own command line: it matches the shell itself.
+  Stop Xvfb by PID (`pgrep -x Xvfb -a`).
+- A release: dispatch `release.yml` → "Release vX.Y.Z" PR from the release App; fix wording by committing to its
+  branch; merging tags and builds. A macOS job without a runner on that PR may be ignored (it only touches the
+  changelog). winget is skipped until `WINGET_TOKEN` exists (P6).
+- `gh pr create` from a loop: run it inside the repo folder; `gh repo view` on a remote URL returned nothing.
 - **Theme work:** the suite enum is `PaletteVariant` (Avalonia has its own `ThemeVariant`). Controls that draw
   themselves need a redraw on `CheeseTheme.Tick` (CheeseCAD: `AppTheme.Follow`). `CheeseTheme.Brush(key)` brushes are
   live (mutable); a brush with opacity made once does not follow a switch (CheeseCAD: `AppTheme.LiveBrush`).

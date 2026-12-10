@@ -42,9 +42,11 @@ Assessment: [../assessments/cheesecad.md](../assessments/cheesecad.md). 🔐 = n
 - [x] 🔐 First release **0.1.0** (PR #19 `8e0a886`, run 48182079321, 2026-12-08): six RIDs, Latest, 42 files
 
 ## P4: Runtime packages
-- [ ] Collect hard-coded colours (`Panels.cs`, `Ribbon.cs`, `TitleBar.cs`, `SketchMode.cs`, `MeasureTool.cs`, `ScriptEditor.cs`, `ViewCube.cs`, `SceneRenderer.cs`) into one place
+- [x] Collect hard-coded colours into one place: `AppTheme.cs` (app tokens per theme variant; PR #23)
 - [x] Switch to `CheeseSolutions.Theme` tokens (C# API); blue accent (`fleet.json`, theming standard); viewport/selection colours as app tokens: PR #23 (merged `f6ed06e`)
-- [ ] `Icons.cs` vectors → shared icon set where overlapping; CAD-specific glyphs stay local
+- [x] `Icons.cs` vectors → shared icon set where overlapping (nine: new, open, save, undo, redo, settings, measure,
+  delete, finish; PR #25); CAD and constraint glyphs stay local. Follow-ups: the local glyphs use stroke 1.6, the
+  shared ones 2; CheeseCAD has no snapshot mode, so the banner has no snapshot hook
 - [x] Settings/Recovery paths → `CheeseSolutions.Platform` (`CheeseHub/CheeseCAD`; moved once, on Windows only
   `recovery/` leaves `%LOCALAPPDATA%\CheeseCAD`), `settings.json` via `JsonSettingsStore`, daily `AppLog`
   (PR https://github.com/CheeseSolutions/CheeseCAD/pull/20, open 2026-12-09)

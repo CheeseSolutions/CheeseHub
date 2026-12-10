@@ -60,9 +60,10 @@ Assessment: [../assessments/cheesegit.md](../assessments/cheesegit.md). 🔐 = n
 
 ## P4: Runtime packages
 - [x] Theme: ThemeManager → `CheeseSolutions.Avalonia` `CheeseTheme` (palettes donated to `theme/tokens.json`, ADR 0017): PR #45, merged 2026-12-09 (`34e893f`)
-- [ ] Donate `Controls/Icon.cs` + icon geometry → shared icon set
+- [x] Donate `Controls/Icon.cs` + icon geometry → shared icon set (hub 0.9.0; PR #47 uses it; domain glyphs stay)
 - [x] (PR #42, merged 2026-12-09, hub 0.7.0-preview.1; banner in CheeseSolutions.Avalonia later) Donate `Services/Updates.cs` → `CheeseSolutions.Updater`; consume it. The package adds the "Nightly builds" setting (decided 2026-12-07): on → Velopack `ExplicitChannel` `<rid>-nightly` with prereleases; off → stay put on the installed nightly until a stable release is newer (no downgrade), and the setting says so
-- [ ] Donate ProblemReport, WindowPlacement and Snapshot mode → `CheeseSolutions.Avalonia`
+- [x] WindowPlacement → `CheeseSolutions.Avalonia` (`WindowPlacement.Track`, PR #47)
+- [ ] Donate ProblemReport and Snapshot mode → `CheeseSolutions.Avalonia` (ADR 0016: later, separate steps)
 - [x] **Update test on Windows (2026-12-09, first Windows update):** portable zip of nightly 0.9.0-nightly.20261208.2,
   isolated (`CHEESEGIT_CONFIG_DIR`, `CHEESEGIT_HOME` in a scratch folder), updated through its own updater to nightly 3
   `0.10.0-nightly.20261209` (P4 code) on exit; nightly 3 showed What's new once, its shared updater found nothing newer

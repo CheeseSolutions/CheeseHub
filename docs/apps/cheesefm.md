@@ -12,7 +12,7 @@ A local-first music player and music knowledge base. Features: gapless playback,
 | Platforms | linux-x64/arm64, win-x64/arm64, osx-arm64/x64 |
 | Icon | permanent: a cheese wedge with a play button (`src/CheeseFM.UI/Assets/icon.svg`) |
 | License | GPL-3.0-or-later (was MIT up to 0.2.0); bundles LGPL FFmpeg |
-| Releases | Hub `cheese` tool and workflows (CI, release PR, nightly 02:17 UTC; `cheese-native` builds FFmpeg); latest 0.3.0 (2026-12-08); Android APK only once the signing secrets exist |
+| Releases | Hub `cheese` tool and workflows (CI, release PR, nightly 02:17 UTC; `cheese-native` builds FFmpeg); latest 0.4.0 (2026-12-10, all of P4); Android APK only once the signing secrets exist |
 
 ## Exceptions to standards
 - **Accent:** rose (ADR 0017). With *Cover colours* on, the album art's colour replaces it (`CoverTint`, through

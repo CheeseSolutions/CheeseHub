@@ -24,6 +24,9 @@
 - **Nightly builds setting** (`IUpdateState.NightlyBuilds`): null follows the install; on: channel `<rid>-nightly` and
   GitHub prereleases; off on a nightly install: stays put until a stable release is newer. Nothing older than the
   running version is ever offered (no downgrade, in place of the prompt above).
-- The banner moves into `CheeseSolutions.Avalonia` (P4 step 3); until then each app keeps its own on top of `UpdateFlow`.
+- The banner and What's new live in `CheeseSolutions.Avalonia` (ADR 0018, hub 0.9.0): `UpdateBannerViewModel` on top of
+  `UpdateFlow`, drawn by `UpdateBanner` and `WhatsNewView`. Apps MUST use them. App hooks go through `IUpdateHost`
+  (`CanRestartNow`, `PrepareRestartAsync` (e.g. ask to save), `RestartFailed` (undo what Prepare did), `Notify`,
+  `OpenUrlAsync`). The start-up check never throws: any failure waits for the next start or "Check now".
   Non-Avalonia apps draw their own banner on top of the core.
 - When a repo moves into the org, do a GitHub **repo transfer** rather than a fresh repo, so that old builds' update checks follow the redirect.

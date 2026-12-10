@@ -1,5 +1,8 @@
 # 0018 — CheeseSolutions.Avalonia: icon set, update UI, MarkdownView, window chrome, window placement
-**Status:** Accepted (2026-12-09)
+**Status:** Accepted (2026-12-09). Implemented in hub `v0.9.0` and `v0.9.1` (2026-12-10); all three apps use it and
+ship it in their stable releases (CheeseGit 0.10.0, CheeseFM 0.4.0, CheeseCAD 0.2.0). Changes found while rolling out:
+`Icon.Filled` fills and strokes; `IUpdateHost.RestartFailed`; `AsyncCommand` is public; the start-up check never
+throws; `CaptionButtons` carry Avalonia's caption element roles, so Windows 11 shows snap layouts on maximize.
 
 ## Context
 ADR 0016 step 3 puts the shared Avalonia pieces into `CheeseSolutions.Avalonia`, next to the theme (step 2, done in

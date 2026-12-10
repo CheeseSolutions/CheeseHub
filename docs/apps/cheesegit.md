@@ -11,7 +11,7 @@ A fast, native Git GUI. It is the first Cheese app and the **reference implement
 | Platforms | linux-x64/arm64, win-x64/arm64, osx-arm64/x64 |
 | Icon | permanent (the suite's style reference) |
 | License | GPL-3.0-or-later (was MIT up to 0.8.x) |
-| Releases | Hub `cheese` tool and workflows (CI, release PR, nightly 02:17 UTC); latest 0.9.0 (2026-12-08) |
+| Releases | Hub `cheese` tool and workflows (CI, release PR, nightly 02:17 UTC); latest 0.10.0 (2026-12-10, all of P4) |
 
 ## Role in the suite
 Donor for the shared pieces: theme palettes (accent #f59e0b), Icon control, Velopack updater, packaging scripts, ProblemReport, WindowPlacement, Snapshot mode. It is the pilot for every new hub mechanism.
