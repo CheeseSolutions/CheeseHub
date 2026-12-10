@@ -22,7 +22,9 @@ case "$(uname -s)-$(uname -m)" in
     MINGW*-x86_64 | MSYS*-x86_64) rid=win-x64 ;; *) fail "unknown host $(uname -s)-$(uname -m)" ;;
 esac
 
-work=$(mktemp -d)
+# The real path: on macOS the temp folder is a symlink (/var → /private/var), and the compiler, which sees the real
+# path, would not match the .editorconfig sections (tests/**: CA1707 off) of an app found through the link.
+work=$(cd "$(mktemp -d)" && pwd -P)
 trap 'rm -rf "$work"' EXIT
 # A fresh package cache: a rebuilt package keeps its version, and a cached copy would hide the change.
 export NUGET_PACKAGES="$(native "$work/.packages")"
