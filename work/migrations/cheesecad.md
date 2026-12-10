@@ -62,6 +62,11 @@ Assessment: [../assessments/cheesecad.md](../assessments/cheesecad.md). 🔐 = n
   the new title bar and What's new once (Markdown rendered; notes cleared from settings after "Got it"), no banner on
   start, Help ▸ Check for updates → "CheeseCAD 0.2.0-nightly.20261210 is up to date.", window placement saved and
   restored. Not covered then: **Restart now**, Windows and macOS
+- [x] **0.1.0 → new build on Linux (2026-12-10):** the 0.1.0 AppImage with `XDG_CONFIG_HOME`/`XDG_DATA_HOME` in the
+  scratchpad and `CHEESECAD_UPDATE_SOURCE` = a folder with nightly `.2`'s full package and its releases file copied as
+  `releases.linux-x64.json`: 0.1.0's own bar offered it, When I quit applied it; the new version moved
+  `config/cheesecad` → `config/CheeseHub/CheeseCAD` (logged) with every value kept. No What's new (0.1.0 stores no
+  notes). Done before releasing 0.2.0
 - [x] **Restart now on Linux (2026-12-10):** the same isolated copy, now `0.2.0-nightly.20261210` (shared banner), offered
   `0.2.0-nightly.20261210.2` (dispatched by hand). With an unsaved parameter: Restart now downloaded with progress in
   the banner (buttons disabled), then asked to save; **Cancel** kept CheeseCAD and the change, the banner offered the
