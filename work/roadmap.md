@@ -54,6 +54,8 @@ Optional before step 7 (🔐): a test release to prove an installed 0.8.2 update
   publishes nightlies through the hub's `cheese` tool and reusable workflows, and uses the runtime packages
   (ADR 0016): Platform, Updater (+ Velopack), Theme, Avalonia (theme, Lucide icons, window chrome, update banner and
   What's new, `MarkdownView`, `WindowPlacement`). Hub stable **`v0.9.1`**, pinned by every `main`.
+- ✅ **CheeseGit v0.10.0** released 2026-12-10 (all of P4). Next: CheeseFM and CheeseCAD releases; a stable
+  0.9.0 → 0.10.0 update on Windows/macOS would test the shared banner's stable path there.
 - Since the last stable app releases, each app has many unreleased fragments (`changes/unreleased/`): the new
   palette and themes, the shared update banner, the title bar and icons, window placement, the settings move.
 - Verified: Linux update paths (CheeseGit; CheeseCAD old bar → banner and Restart now), CheeseGit's Windows update,
