@@ -1,6 +1,6 @@
 # Roadmap
 
-Current phase: **P4 done** (2026-12-10: steps 1–3 of ADR 0016 shipped in all three apps; hub `v0.9.1`, which all `main` branches pin; RiffRind, on hold, is the only P4 exit criterion left). P1–P4 done for CheeseGit, CheeseFM and CheeseCAD. Next: the user's choice between P5 (template) and stable app releases. Start at **Where we left off** below.
+Current phase: **P4 done** (2026-12-10: steps 1–3 of ADR 0016 shipped in all three apps; hub `v0.9.1`, which all `main` branches pin; RiffRind, on hold, is the only P4 exit criterion left). P1–P4 done for CheeseGit, CheeseFM and CheeseCAD. Stable releases of all three shipped the same day (CheeseGit v0.10.0, CheeseFM v0.4.0, CheeseCAD v0.2.0). Next: P5 (template). Start at **Where we left off** below.
 
 | Phase | Goal | Exit criteria |
 |---|---|---|
@@ -54,10 +54,9 @@ Optional before step 7 (🔐): a test release to prove an installed 0.8.2 update
   publishes nightlies through the hub's `cheese` tool and reusable workflows, and uses the runtime packages
   (ADR 0016): Platform, Updater (+ Velopack), Theme, Avalonia (theme, Lucide icons, window chrome, update banner and
   What's new, `MarkdownView`, `WindowPlacement`). Hub stable **`v0.9.1`**, pinned by every `main`.
-- ✅ **CheeseGit v0.10.0** released 2026-12-10 (all of P4). Next: CheeseFM and CheeseCAD releases; a stable
-  0.9.0 → 0.10.0 update on Windows/macOS would test the shared banner's stable path there.
-- Since the last stable app releases, each app has many unreleased fragments (`changes/unreleased/`): the new
-  palette and themes, the shared update banner, the title bar and icons, window placement, the settings move.
+- ✅ **Stable releases with all of P4** (2026-12-10): CheeseGit v0.10.0, CheeseFM v0.4.0, CheeseCAD v0.2.0 (its
+  0.1.0 → new update tested on Linux first). A stable update on Windows/macOS (e.g. CheeseGit 0.9.0 → 0.10.0) would
+  test the shared code's stable path there.
 - Verified: Linux update paths (CheeseGit; CheeseCAD old bar → banner and Restart now), CheeseGit's Windows update,
   Windows 11 snap layouts (user). Not yet: macOS on a real Mac, Windows/macOS update through the shared banner.
 - Per-app history and follow-ups: `work/migrations/<app>.md`; every decision: `work/decisions.md`.
