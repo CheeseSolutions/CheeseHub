@@ -1,5 +1,7 @@
 # Builds and tests the hub packages on all three OSes, then builds a small app against the packed SDK and runs the packed
-# cheese tool on it (tools/sdk-smoke.sh). The tool embeds templates/, so template changes run CI too.
+# cheese tool on it (tools/sdk-smoke.sh), and generates apps from the packed dotnet new template and checks them as an
+# app's CI would (tools/template-smoke.sh, ADR 0019). The tool and the template embed templates/, so template changes run
+# CI too.
 name: ci
 
 on:
@@ -15,14 +17,17 @@ concurrency:
 
 jobs:
   # The reusable app workflows (app-ci.yml, app-release.yml) have no app here to run on: they are linted, and run for
-  # real in the apps (CheeseGit first).
+  # real in the apps (CheeseGit first). The template's workflow wrappers are linted as stored (its #if lines are
+  # comments or inside run blocks, so the files stay valid YAML).
   workflows:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@v7
       - name: actionlint
-        run: docker run --rm -v "$PWD:/repo" -w /repo rhysd/actionlint:latest -color
+        run: |
+          docker run --rm -v "$PWD:/repo" -w /repo rhysd/actionlint:latest -color
+          docker run --rm -v "$PWD:/repo" -w /repo rhysd/actionlint:latest -color src/CheeseSolutions.Templates/content/cheese-app/.github/workflows/*.yml
 
   build:
     strategy:
@@ -58,6 +63,7 @@ jobs:
       - run: dotnet pack src/CheeseSolutions.Theme -c Release
       - run: dotnet pack src/CheeseSolutions.Avalonia -c Release
       - run: dotnet pack src/CheeseSolutions.Updater.Velopack -c Release
+      - run: dotnet pack src/CheeseSolutions.Templates -c Release
       # Velopack's AppImage needs mksquashfs; nfpm runs in its container (docker/podman are on the runner).
       - name: Linux packaging tools
         if: runner.os == 'Linux'
@@ -65,6 +71,10 @@ jobs:
       - name: SDK smoke test
         shell: bash
         run: tools/sdk-smoke.sh
+      # dotnet new cheese-app for every --ui value: build, tests, doctor --strict, sync/readme --check, an AOT publish.
+      - name: Template smoke test
+        shell: bash
+        run: tools/template-smoke.sh
       - uses: actions/upload-artifact@v7
         if: runner.os == 'Linux'
         with:

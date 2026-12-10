@@ -43,8 +43,11 @@ jobs:
       - run: dotnet pack src/CheeseSolutions.Theme -c Release -p:CheeseHubVersion=${{ steps.version.outputs.version }}
       - run: dotnet pack src/CheeseSolutions.Avalonia -c Release -p:CheeseHubVersion=${{ steps.version.outputs.version }}
       - run: dotnet pack src/CheeseSolutions.Updater.Velopack -c Release -p:CheeseHubVersion=${{ steps.version.outputs.version }}
+      - run: dotnet pack src/CheeseSolutions.Templates -c Release -p:CheeseHubVersion=${{ steps.version.outputs.version }}
       - name: SDK smoke test
         run: tools/sdk-smoke.sh
+      - name: Template smoke test
+        run: tools/template-smoke.sh
       # Right before the push: the key is valid for one hour.
       - name: NuGet login (OIDC → temporary API key)
         id: login

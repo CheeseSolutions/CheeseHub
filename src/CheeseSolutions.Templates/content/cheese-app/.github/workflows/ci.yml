@@ -24,7 +24,7 @@ jobs:
       test-command: |
         status=0
         dotnet test --project tests/CheeseTemplateApp.Core.Tests --minimum-expected-tests 1 || status=1
-#if (hasApp)
+        #if (hasApp)
         dotnet test --project tests/CheeseTemplateApp.App.Tests --minimum-expected-tests 1 || status=1
-#endif
+        #endif
         exit $status
