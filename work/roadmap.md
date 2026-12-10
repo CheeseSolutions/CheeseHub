@@ -82,8 +82,9 @@ Optional before step 7 (🔐): a test release to prove an installed 0.8.2 update
    new, `MarkdownView`, window chrome, `WindowPlacement`), the CheeseFM brand mark (still LocalFM's note icon) and the
    What's-new clipping.
 2. **Nightlies:** the 02:17 UTC schedule did run on 2026-12-09, about 12 h late (14:50–14:55 UTC, all three green).
-   Next: the CheeseGit nightly's macOS size job (no runner on PRs #45 and #46, so the osx-arm64 size is unchecked since the theme); CheeseCAD nightly → nightly isolated update test
-   once two nightlies exist.
+   ✅ CheeseGit osx-arm64 size checked again (size job green on #47 and #48). Next: the CheeseCAD nightly → nightly isolated
+   update test (two CheeseCAD nightlies exist since 2026-12-09); the first nightlies with the shared update banner come
+   from today's schedule.
 
 ### Working mode
 - One step at a time with options and a recommendation (CLAUDE.md). **P4 (2026-12-09):** Claude may push app branches
