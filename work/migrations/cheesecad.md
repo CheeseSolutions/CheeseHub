@@ -61,8 +61,13 @@ Assessment: [../assessments/cheesecad.md](../assessments/cheesecad.md). 🔐 = n
   dispatched by hand) with **When I quit**: Velopack replaced the AppImage in place on exit (~1 s). The new copy showed
   the new title bar and What's new once (Markdown rendered; notes cleared from settings after "Got it"), no banner on
   start, Help ▸ Check for updates → "CheeseCAD 0.2.0-nightly.20261210 is up to date.", window placement saved and
-  restored. Not covered: **Restart now** with the save prompt and banner → banner (needs the next nightly), Windows and
-  macOS
+  restored. Not covered then: **Restart now**, Windows and macOS
+- [x] **Restart now on Linux (2026-12-10):** the same isolated copy, now `0.2.0-nightly.20261210` (shared banner), offered
+  `0.2.0-nightly.20261210.2` (dispatched by hand). With an unsaved parameter: Restart now downloaded with progress in
+  the banner (buttons disabled), then asked to save; **Cancel** kept CheeseCAD and the change, the banner offered the
+  update again; Restart now → **Don't save** applied and restarted into `.2` (~1 s), What's new once, no recovery
+  prompt, notes cleared. Nit: the restarted-from session logs no "Closed" line (the process leaves through Velopack).
+  Not covered: Save in the prompt, Windows (the user's snap-layout test on the `.2` Portable zip) and macOS
 - [x] At the hub 0.7.0 pin (PR #22): drop the `VelopackLocator.IsCurrentSet` check in `AppUpdates.Create` (hub `a1444a2` fixed
   `CheeseUpdates.Create`)
 - [ ] Offer the rebindable-shortcut system and the title bar as hub candidates
