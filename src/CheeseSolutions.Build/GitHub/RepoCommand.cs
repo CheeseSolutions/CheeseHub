@@ -12,7 +12,7 @@ namespace CheeseSolutions.Build.GitHub;
 /// <c>--local</c>) <c>CheeseSolutions/&lt;App&gt;</c>, private unless <c>--public</c>, with <c>main</c> pushed and
 /// squash merge only + delete head branches (D14).</item>
 /// <item><c>protect</c>: private vulnerability reporting (R29) and branch protection on <c>main</c> (D17), requiring
-/// the jobs of the last green CI run on <c>main</c> plus <c>dco</c>. Public repos only (GitHub Free).</item>
+/// the jobs of the newest CI run on <c>main</c> that passed (minus <c>--exclude</c>) plus <c>dco</c>. Public repos only (GitHub Free).</item>
 /// <item><c>check</c>: compares the live settings with the standard; exit 1 when one differs.</item>
 /// </list>
 /// </summary>
@@ -126,24 +126,31 @@ internal sealed class RepoCommand(string root, TextWriter output, IProcessRunner
         return problems.Count == 0;
     }
 
-    /// <summary>The checks to require: every job of the last successful CI run on main, minus <paramref name="exclude"/>, plus dco.</summary>
+    /// <summary>
+    /// The checks to require: the jobs of the newest finished CI run on main in which every job not excluded succeeded
+    /// (skipped jobs are left out), plus dco. With <c>--exclude macos</c>, a macOS job that never got a runner does not
+    /// block it.
+    /// </summary>
     private List<string> RequiredChecks(string slug, IReadOnlyCollection<string> exclude)
     {
-        var runs = Api($"repos/{slug}/actions/workflows/ci.yml/runs?branch=main&status=success&per_page=1")?["workflow_runs"]?.AsArray();
-        if (runs is not { Count: > 0 } || runs[0]?["id"]?.GetValue<long>() is not { } run)
+        bool Kept(string name) => !exclude.Any(x => name.Contains(x, StringComparison.OrdinalIgnoreCase));
+        var runs = Api($"repos/{slug}/actions/workflows/ci.yml/runs?branch=main&status=completed&per_page=10")?["workflow_runs"]?.AsArray() ?? [];
+        foreach (var run in runs.Select(r => r?["id"]?.GetValue<long>()).OfType<long>())
         {
-            throw new CommandException($"no successful CI run on main of {slug} yet: push to main, wait for ci.yml to pass, then run this again.");
+            var jobs = (Api($"repos/{slug}/actions/runs/{run}/jobs?per_page=100")?["jobs"]?.AsArray() ?? [])
+                .Select(j => (Name: j?["name"]?.GetValue<string>() ?? "", Conclusion: j?["conclusion"]?.GetValue<string>()))
+                .Where(j => Kept(j.Name))
+                .ToList();
+            if (jobs.Any(j => j.Conclusion == "success") && jobs.All(j => j.Conclusion is "success" or "skipped"))
+            {
+                return jobs.Where(j => j.Conclusion == "success").Select(j => j.Name)
+                    .Append(DcoCheck)
+                    .Distinct(StringComparer.Ordinal)
+                    .Order(StringComparer.Ordinal)
+                    .ToList();
+            }
         }
-        var jobs = Api($"repos/{slug}/actions/runs/{run}/jobs?per_page=100")?["jobs"]?.AsArray() ?? [];
-        var names = jobs
-            .Where(j => j?["conclusion"]?.GetValue<string>() == "success")
-            .Select(j => j!["name"]!.GetValue<string>())
-            .Where(n => !exclude.Any(x => n.Contains(x, StringComparison.OrdinalIgnoreCase)))
-            .Append(DcoCheck)
-            .Distinct(StringComparer.Ordinal)
-            .Order(StringComparer.Ordinal)
-            .ToList();
-        return names;
+        throw new CommandException($"no CI run on main of {slug} in which every required job passed yet: push to main, wait for ci.yml to pass (--exclude leaves jobs out), then run this again.");
     }
 
     /// <summary>D17: PR with 0 approvals, the checks pinned to GitHub Actions and not strict, linear history, conversations resolved, no force-push or deletion, admins may bypass.</summary>

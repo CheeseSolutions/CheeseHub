@@ -183,7 +183,8 @@ post-action (`--repo false`: `create --local`).
 - `create`: without `.git`, `git init -b main` and a signed-off first commit of everything. Then (unless `--local`)
   `gh repo create` (private unless `--public`) with `main` pushed, and squash merge only + delete head branches (D14).
 - `protect`: public repos only (GitHub Free). Turns on private vulnerability reporting (R29) and protects `main` (D17):
-  the required checks are the jobs of the last successful `ci.yml` run on `main` plus `dco` (which runs on PRs only),
+  the required checks are the jobs of the newest finished `ci.yml` run on `main` in which every job not excluded passed
+  (skipped jobs are left out), plus `dco` (which runs on PRs only),
   pinned to GitHub Actions. Run it after the first green CI on `main`. `--exclude macos` leaves the macOS jobs out
   while they are not required (until the end of P7, `work/roadmap.md`). Re-run it when the CI jobs change.
 - `check`: exit 1 when a merge setting, vulnerability reporting or the protection differs; private repos are only

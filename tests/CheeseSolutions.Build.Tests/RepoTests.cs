@@ -47,14 +47,22 @@ public sealed class RepoTests : IDisposable
     private static string Repo(bool isPrivate = false, bool squashOnly = true) =>
         $$"""{ "private": {{(isPrivate ? "true" : "false")}}, "allow_squash_merge": true, "allow_merge_commit": {{(squashOnly ? "false" : "true")}}, "allow_rebase_merge": false, "delete_branch_on_merge": true }""";
 
-    private void GreenRun(params (string Name, string Conclusion)[] jobs)
+    private const string RunsPath = $"repos/{Slug}/actions/workflows/ci.yml/runs?branch=main&status=completed&per_page=10";
+
+    /// <summary>Finished CI runs on main, newest first: run id → its jobs.</summary>
+    private void Runs(params (long Id, (string Name, string Conclusion)[] Jobs)[] runs)
     {
-        _api[$"repos/{Slug}/actions/workflows/ci.yml/runs?branch=main&status=success&per_page=1"] = """{ "workflow_runs": [ { "id": 42 } ] }""";
-        _api[$"repos/{Slug}/actions/runs/42/jobs?per_page=100"] = new JsonObject
+        _api[RunsPath] = new JsonObject { ["workflow_runs"] = new JsonArray(runs.Select(r => (JsonNode)new JsonObject { ["id"] = r.Id }).ToArray()) }.ToJsonString();
+        foreach (var (id, jobs) in runs)
         {
-            ["jobs"] = new JsonArray(jobs.Select(j => (JsonNode)new JsonObject { ["name"] = j.Name, ["conclusion"] = j.Conclusion }).ToArray()),
-        }.ToJsonString();
+            _api[$"repos/{Slug}/actions/runs/{id}/jobs?per_page=100"] = new JsonObject
+            {
+                ["jobs"] = new JsonArray(jobs.Select(j => (JsonNode)new JsonObject { ["name"] = j.Name, ["conclusion"] = j.Conclusion }).ToArray()),
+            }.ToJsonString();
+        }
     }
+
+    private void GreenRun(params (string Name, string Conclusion)[] jobs) => Runs((42, jobs));
 
     [Fact]
     public void Create_local_makes_the_repo_and_a_signed_off_first_commit_without_GitHub()
@@ -111,9 +119,10 @@ public sealed class RepoTests : IDisposable
     public void Protect_needs_a_green_run_on_main()
     {
         _api[$"repos/{Slug}"] = Repo();
-        _api[$"repos/{Slug}/actions/workflows/ci.yml/runs?branch=main&status=success&per_page=1"] = """{ "workflow_runs": [] }""";
+        Runs((7, [("ci / checks", "failure"), ("ci / test (ubuntu-22.04)", "success")]));
         Assert.Equal(1, Cheese("protect"));
-        Assert.Contains("no successful CI run on main", _error.ToString(), StringComparison.Ordinal);
+        Assert.Contains("in which every required job passed", _error.ToString(), StringComparison.Ordinal);
+        Assert.Null(_sentProtection);
     }
 
     [Fact]
@@ -137,6 +146,23 @@ public sealed class RepoTests : IDisposable
         Assert.Equal(0, _sentProtection["required_pull_request_reviews"]!["required_approving_review_count"]!.GetValue<int>());
         Assert.False(_sentProtection["enforce_admins"]!.GetValue<bool>());
         Assert.False(_sentProtection["allow_force_pushes"]!.GetValue<bool>());
+    }
+
+    [Fact]
+    public void Protect_takes_the_newest_run_whose_kept_jobs_passed()
+    {
+        _api[$"repos/{Slug}"] = Repo();
+        Runs(
+            (9, [("ci / checks", "failure"), ("ci / test (ubuntu-22.04)", "success")]),
+            (8, [("ci / checks", "success"), ("ci / test (ubuntu-22.04)", "success"), ("ci / test (macos-latest)", "cancelled")]));
+
+        Assert.Equal(1, Cheese("protect"));
+        Assert.Null(_sentProtection);
+
+        Assert.Equal(0, Cheese("protect", "--exclude", "macos"));
+        Assert.Equal(
+            ["ci / checks", "ci / test (ubuntu-22.04)", "dco"],
+            _sentProtection!["required_status_checks"]!["checks"]!.AsArray().Select(c => c!["context"]!.GetValue<string>()));
     }
 
     private void Protected(string contexts, int appId = RepoCommand.ActionsAppId) =>
