@@ -1,6 +1,6 @@
 # Roadmap
 
-Current phase: **P4** (2026-12-09: step 1 done, hub 0.7.0; step 2 theme done in all three apps, hub `v0.8.0`, which all `main` branches pin; next: step 3): P1–P3 done for CheeseGit, CheeseFM and CheeseCAD; RiffRind on hold. Hub stable `v0.7.0` on nuget.org; all three apps pin `0.8.0`. Start at **Where we left off** below.
+Current phase: **P4 done** (2026-12-10: steps 1–3 of ADR 0016 shipped in all three apps; hub `v0.9.1`, which all `main` branches pin; RiffRind, on hold, is the only P4 exit criterion left). P1–P4 done for CheeseGit, CheeseFM and CheeseCAD. Next: the user's choice between P5 (template) and stable app releases. Start at **Where we left off** below.
 
 | Phase | Goal | Exit criteria |
 |---|---|---|
@@ -47,27 +47,18 @@ Optional before step 7 (🔐): a test release to prove an installed 0.8.2 update
 
 **RiffRind is on hold** (see `work/decisions.md`). Nothing happens in that repo until the user resumes it.
 
-## Where we left off (2026-12-09)
+## Where we left off (2026-12-10)
 
 ### ▶ Start here
-- **P1–P3 are done** for CheeseGit, CheeseFM and CheeseCAD (RiffRind on hold). Each app builds, tests, releases and
-  publishes nightlies through the hub's `cheese` tool and reusable workflows. Per-app history and follow-ups:
-  `work/migrations/<app>.md`; every decision: `work/decisions.md`.
-- **P4 runtime packages (ADR 0016).** Step 1 (Platform, Updater, Updater.Velopack) is done in all three apps; hub
-  stable **`v0.7.0`**, which all `main` branches pin. **Step 2 (theme) is in progress:**
-  - Palette **accepted** (D28, ADR 0017): `theme/tokens.json`, the source of every colour; `docs/standards/theming.md`.
-  - Hub packages on `main`: `CheeseSolutions.Theme` (C# values generated from tokens.json, contrast tests) and
-    `CheeseSolutions.Avalonia` (`CheeseTheme`: brushes per `ThemeKeys` key, System / Light / Dark / High contrast
-    switch with cross-fade, Fluent aliases, accent override, app colours). Published as **`v0.8.0-preview.2`**
-    (`730030b`); `main` defaults to 0.8.0.
-  - **CheeseCAD PR #23 merged** (`f6ed06e`): palette, Light + High contrast, Theme in Settings.
-  - **CheeseFM PR #28 merged** (`44ab148`): Light + High contrast (Sources → Appearance), rose accent, album tint
-    fitted per variant (`CoverTint.Fit`, falls back to rose), app colours `Fill` (Light's raised = page white, so
-    filled controls use the surface grey there), `OnCover`, `CoverBadge`. Android CI's NDK download failed once
-    (corrupt archive), green on re-run.
-  - **CheeseGit PR #45 merged** (`34e893f`): `CheeseTheme` replaces `ThemeManager`, suite key names, 9 code colours
-    (`Theming/SyntaxColors.cs`), graph lanes = series colours, corpus images re-recorded in Dark. The macOS size job
-    never got a runner (twice); merged without it on the user's OK. The next macOS nightly will check the size.
+- **P1–P4 are done** for CheeseGit, CheeseFM and CheeseCAD (RiffRind on hold). Each app builds, tests, releases and
+  publishes nightlies through the hub's `cheese` tool and reusable workflows, and uses the runtime packages
+  (ADR 0016): Platform, Updater (+ Velopack), Theme, Avalonia (theme, Lucide icons, window chrome, update banner and
+  What's new, `MarkdownView`, `WindowPlacement`). Hub stable **`v0.9.1`**, pinned by every `main`.
+- Since the last stable app releases, each app has many unreleased fragments (`changes/unreleased/`): the new
+  palette and themes, the shared update banner, the title bar and icons, window placement, the settings move.
+- Verified: Linux update paths (CheeseGit; CheeseCAD old bar → banner and Restart now), CheeseGit's Windows update,
+  Windows 11 snap layouts (user). Not yet: macOS on a real Mac, Windows/macOS update through the shared banner.
+- Per-app history and follow-ups: `work/migrations/<app>.md`; every decision: `work/decisions.md`.
 
 ### Next, in order
 1. ✅ **P4 step 3 done** (2026-12-10: all three apps on CheeseSolutions `0.9.0`). (ADR 0018, accepted 2026-12-09.) Hub, in order: ✅ icon set (`icons/lucide/`, Lucide 1.89.0, 64 glyphs) +
