@@ -77,7 +77,12 @@ Optional before step 7 (🔐): a test release to prove an installed 0.8.2 update
    `CheeseAppName`/`CheeseAppIcon`); the icon placeholder is in the template (IconGen allows only `<style>`/`<path>`, so
    `branding/icon-template.svg` cannot be used); README `cheese:*` blocks are copied from a `cheese readme` run.
    Variant files live in `content/cheese-app/ui-<ui>/` (copied over the shared files); shared files use `//#if` (C#),
-   `<!--#if -->` (csproj, slnx, md) and `#if` (yml) on the `custom`/`avalonia` symbols.
+   `<!--#if -->` (csproj, slnx, md) and `#if` (yml, indented inside run blocks so the stored file stays valid YAML)
+   on the `custom`/`avalonia` symbols. Template follow-ups from hub CI (2026-12-10): the Avalonia variant's win-x64
+   publish is 152.3 MB (no budget; check what besides the exe lands there, as with CheeseCAD's PDBs) and only
+   linux-x64 has a budget; Avalonia's build telemetry (Avalonia.BuildServices) runs in every app build: decide whether
+   the template opts out (`AVALONIA_TELEMETRY_OPTOUT`). Hub CI's packs default to `CheeseHubVersion` 0.8.0
+   (`Directory.Build.props`), harmless but stale. `pkill -f <pattern>` in the Bash tool matches its own shell: don't.
 2. **P4 history** (done 2026-12-10, details in `work/decisions.md` and `work/migrations/<app>.md`): step 1 hub 0.7.0,
    step 2 hub 0.8.0, step 3 hub 0.9.0 (pilot CheeseFM #30, then CheeseGit #47 and CheeseCAD #25) and 0.9.1 (snap
    layouts). Update tests: CheeseCAD 0.1.0 → new and nightly → nightly (When I quit, Restart now with the save prompt)
