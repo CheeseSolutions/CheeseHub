@@ -1,5 +1,5 @@
 # 0019 — App template: `dotnet new cheese-app`, the UI toolkit as a choice, `cheese repo`
-**Status:** Proposed (2026-12-10)
+**Status:** Accepted (2026-12-10)
 
 ## Context
 P5 needs a way to start a new app that meets the standards on day one. Until now the `scaffold-app` skill builds one
@@ -64,12 +64,11 @@ test, `cheese doctor --strict`, `cheese sync --check`, `cheese readme --check`, 
 AOT `cheese publish` for the runner's RID. actionlint also lints the generated workflows. `tests/sdk-smoke` stays for
 the SDK's own edge cases (a warning fails the build, `CheeseUpdater=false`, IconGen).
 
-## Open questions
-- **Visibility:** `cheese repo create` makes the repo private by default (`--public` to override), and
-  `cheese repo protect` runs when it goes public (on GitHub Free, private repos have neither branch protection nor
-  private vulnerability reporting)? Or public from the start, with protection applied after the first CI run?
-- **Protection timing:** `protect` as its own step after the first green CI on `main` (recommended: real check names),
-  or applied at creation from the names the template's workflows will produce?
+### Visibility and protection (user, 2026-12-10)
+- `cheese repo create` makes the repo **private** by default; `--public` overrides it.
+- `cheese repo protect` is its own step, run after the first green CI on `main` once the repo is public (GitHub Free
+  offers neither branch protection nor private vulnerability reporting on private repos), so it requires the real
+  check names.
 
 ## Consequences
 - The `scaffold-app` skill shrinks to: name check, `dotnet new cheese-app`, register in `fleet.json` and
