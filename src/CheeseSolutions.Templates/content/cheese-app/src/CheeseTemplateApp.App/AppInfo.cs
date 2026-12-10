@@ -8,6 +8,9 @@ internal static class AppInfo
 {
     public const string Name = "CheeseTemplateApp";
 
+    /// <summary>The app id: desktop file, AppStream, macOS bundle, X11 WM_CLASS and Wayland app id.</summary>
+    public const string Id = "io.github.CheeseSolutions.CheeseTemplateApp";
+
     public const string Repository = "CheeseSolutions/CheeseTemplateApp";
 
     /// <summary>The suite accent (ADR 0017): read colours from <see cref="Tokens"/> with it.</summary>

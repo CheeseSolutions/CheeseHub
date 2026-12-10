@@ -5,12 +5,12 @@
 
 ```sh
 dotnet new install CheeseSolutions.Templates
-dotnet new cheese-app -n CheeseThing --ui custom
+dotnet new cheese-app -n CheeseThing --ui avalonia
 ```
 
 | Option | Default | |
 |---|---|---|
-| `--ui` | required | `custom`: a plain executable with the suite startup wired up; bring your own UI toolkit |
+| `--ui` | required | `avalonia`: Avalonia with the suite theme, window chrome, update banner, What's new and window placement; `custom`: a plain executable with the suite startup wired up, bring your own UI toolkit (SDL, Silk.NET, ...) |
 | `--cli` | `true` | add `src/<App>.Cli` |
 | `--accent` | `Amber` | the suite accent: Amber, Rose, Blue, Violet, Teal |
 | `--categories` | `Utility` | the freedesktop main category |

@@ -3,14 +3,14 @@
 # it the way an app's CI would (ADR 0019): build (warnings are errors), tests, cheese doctor --strict, cheese sync and
 # readme --check, a changelog fragment round trip, and a Native AOT cheese publish for this machine's RID against the
 # size budget. The packages come from artifacts/packages (a local source before nuget.org), as in sdk-smoke.sh.
-# Usage: tools/template-smoke.sh [ui...]   (default: custom; after dotnet pack of every hub package -c Release)
+# Usage: tools/template-smoke.sh [ui...]   (default: custom avalonia; after dotnet pack of every hub package -c Release)
 set -euo pipefail
 root=$(cd "$(dirname "$0")/.." && pwd)
 packages="$root/artifacts/packages"
 version=$(ls "$packages" | sed -n 's/^CheeseSolutions\.Templates\.\(.*\)\.nupkg$/\1/p' | sort -V | tail -1)
 [ -n "$version" ] || { echo "no CheeseSolutions.Templates package in $packages: run dotnet pack first" >&2; exit 1; }
 uis=("$@")
-[ ${#uis[@]} -gt 0 ] || uis=(custom)
+[ ${#uis[@]} -gt 0 ] || uis=(custom avalonia)
 
 # Git Bash on Windows: dotnet needs Windows paths.
 native() { if command -v cygpath > /dev/null; then cygpath -w "$1"; else echo "$1"; fi; }
@@ -40,7 +40,7 @@ for ui in "${uis[@]}"; do
     dotnet new cheese-app -n "$app" --ui "$ui" --debug:custom-hive "$hive" > /dev/null
     cd "$work/$app"
     [ ! -e .template.config ] || fail "the template's config was copied into the app"
-    if grep -rIl -i -e CheeseTemplateApp -e CHEESEHUB_VERSION -e AccentPlaceholder -e CategoryPlaceholder -e '{{App}}' \
+    if grep -rIl -i -e CheeseTemplateApp -e CHEESEHUB_VERSION -e AccentPlaceholder -e CategoryPlaceholder -e SIZE_BUDGET_MB -e '#if (' -e '#endif' -e '{{App}}' \
         --exclude-dir=.git . > leftovers.txt; then
         cat leftovers.txt >&2; fail "placeholders left in the files above"
     fi

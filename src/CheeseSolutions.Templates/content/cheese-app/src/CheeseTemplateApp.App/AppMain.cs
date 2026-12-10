@@ -1,12 +1,16 @@
+//#if (custom)
 using CheeseTemplateApp.Core;
 using CheeseSolutions.Theme;
+//#endif
 using Microsoft.Extensions.Logging;
 
 namespace CheeseTemplateApp.App;
 
 /// <summary>
-/// The app's composition: folders, log, settings and the updater (CheeseHub ADR 0016), then the UI. The UI toolkit is
-/// yours to choose (ADR 0019); start its main loop in <see cref="RunAsync"/>.
+/// The app's composition: folders, log, settings and the updater (CheeseHub ADR 0016), made before the UI starts.
+//#if (custom)
+/// The UI toolkit is yours to choose (ADR 0019); start its main loop in <see cref="RunAsync"/>.
+//#endif
 /// </summary>
 internal sealed partial class AppMain : IDisposable
 {
@@ -26,11 +30,13 @@ internal sealed partial class AppMain : IDisposable
 
     public JsonSettingsStore<Settings> Settings { get; }
 
-    /// <summary>The update banner's logic: check at start, download, restart, skip, What's new (draw its UI yourself).</summary>
+    /// <summary>The update banner's logic: check at start, download, restart, skip, What's new.</summary>
     public UpdateFlow Updates { get; }
 
+//#if (custom)
     /// <summary>The palette of the chosen theme, for the UI.</summary>
     public Palette Palette => Tokens.For(Enum.TryParse<PaletteVariant>(Settings.Settings.Theme, out var variant) ? variant : PaletteVariant.Dark);
+//#endif
 
     /// <param name="paths">The app's folders; <c>CHEESETEMPLATEAPP_HOME</c> moves them all (tests do).</param>
     /// <param name="updates">Replaces this copy's updater (tests).</param>
@@ -52,6 +58,7 @@ internal sealed partial class AppMain : IDisposable
         return app;
     }
 
+//#if (custom)
     /// <summary>Runs the app until it quits; returns the exit code.</summary>
     public async Task<int> RunAsync(CancellationToken ct = default)
     {
@@ -74,6 +81,7 @@ internal sealed partial class AppMain : IDisposable
         Log.Greeting(_log, greeting);
         return 0;
     }
+//#endif
 
     public void Dispose()
     {
@@ -89,6 +97,7 @@ internal sealed partial class AppMain : IDisposable
         [LoggerMessage(Level = LogLevel.Warning, Message = "Settings could not be read and start from the defaults: {Problem}")]
         public static partial void SettingsReset(ILogger log, string problem);
 
+//#if (custom)
         [LoggerMessage(Level = LogLevel.Information, Message = "Updated to {Version}")]
         public static partial void WhatsNew(ILogger log, string version);
 
@@ -97,5 +106,6 @@ internal sealed partial class AppMain : IDisposable
 
         [LoggerMessage(Level = LogLevel.Information, Message = "{Greeting}")]
         public static partial void Greeting(ILogger log, string greeting);
+//#endif
     }
 }

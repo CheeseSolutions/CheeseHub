@@ -64,13 +64,17 @@ Optional before step 7 (🔐): a test release to prove an installed 0.8.2 update
 ### Next, in order
 1. **P5 template** (ADR 0019, accepted 2026-12-10). Order: (1) ✅ ADR; (2) `CheeseSolutions.Templates`:
    ✅ `--ui custom` (2026-12-10: generate → build → test → format → doctor --strict → sync/readme --check → AOT publish
-   11.8 MB, all green on Linux via `tools/template-smoke.sh`), then `--ui avalonia`, then `--ui none`, then
+   11.8 MB, all green on Linux via `tools/template-smoke.sh`); ✅ `--ui avalonia` (2026-12-10: same checks green,
+   AOT 44.5 MB of a 52 MB budget; the AOT app run under Xvfb: chrome, settings panel, theme switch, settings and
+   window placement saved); then `--ui none`, then
    `cheese repo create|protect|check` and the template post-action (`--no-repo`); (3) `template-smoke.sh` in hub CI on
    three OSes + packing Templates in `publish.yml`; (4) hub `v0.10.0-preview.1` (🔐 user tags); (5) docs
    (`docs/guides/template.md`, `scaffold-app`, `requirements.md`), hub `v0.10.0` with the apps' re-pin (global-op).
    Template gotchas: the placeholder name is `CheeseTemplateApp` (`CheeseApp` would also rewrite the SDK's
    `CheeseAppName`/`CheeseAppIcon`); the icon placeholder is in the template (IconGen allows only `<style>`/`<path>`, so
    `branding/icon-template.svg` cannot be used); README `cheese:*` blocks are copied from a `cheese readme` run.
+   Variant files live in `content/cheese-app/ui-<ui>/` (copied over the shared files); shared files use `//#if` (C#),
+   `<!--#if -->` (csproj, slnx, md) and `#if` (yml) on the `custom`/`avalonia` symbols.
 2. **P4 history** (done 2026-12-10, details in `work/decisions.md` and `work/migrations/<app>.md`): step 1 hub 0.7.0,
    step 2 hub 0.8.0, step 3 hub 0.9.0 (pilot CheeseFM #30, then CheeseGit #47 and CheeseCAD #25) and 0.9.1 (snap
    layouts). Update tests: CheeseCAD 0.1.0 → new and nightly → nightly (When I quit, Restart now with the save prompt)

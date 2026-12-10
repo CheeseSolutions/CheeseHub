@@ -1,6 +1,11 @@
 # CheeseTemplateApp
 
+<!--#if (avalonia) -->
+TODO: one paragraph on what CheeseTemplateApp is. Stack: .NET 11, C#, Native AOT, Avalonia with CheeseSolutions.Avalonia
+(suite theme, icons, window chrome, update banner).
+<!--#else -->
 TODO: one paragraph on what CheeseTemplateApp is. Stack: .NET 11, C#, Native AOT; the UI toolkit is the app's own choice.
+<!--#endif -->
 
 This app follows the CheeseHub standards (https://github.com/CheeseSolutions/CheeseHub, `docs/standards/`); the
 `cheesehub` Claude Code plugin is enabled in `.claude/settings.json` and brings the suite's skills.
@@ -21,12 +26,20 @@ dotnet cheese changes add --type added --summary "…" # a changelog fragment (o
 | Project | What |
 |---|---|
 | `src/CheeseTemplateApp.Core` | The headless domain and the app's API: no UI references, AOT-compatible |
-| `src/CheeseTemplateApp.App` | The app: composition (`AppMain`: folders, log, settings, updater) and the UI |
+<!--#if (avalonia) -->
+| `src/CheeseTemplateApp.App` | The app: composition (`AppMain`: folders, log, settings, updater), `App` (theme), `MainWindow` + `MainViewModel` |
+<!--#else -->
+| `src/CheeseTemplateApp.App` | The app: composition (`AppMain`: folders, log, settings, updater) and the UI (`AppMain.RunAsync`) |
+<!--#endif -->
 | `src/CheeseTemplateApp.Cli` | A headless command line over the Core (if present) |
 | `tests/` | One xUnit v3 test project per project with logic (Microsoft.Testing.Platform) |
 
 ## Rules
 - Dependencies point inward: App → Core, never the reverse.
+<!--#if (avalonia) -->
+- Colours come from the theme (`{DynamicResource Accent}`, `Surface`, `Text`, ...; CheeseSolutions.Avalonia), icons from
+  `cs:Icons`, never hard-coded. Compiled bindings (`x:DataType`) only: the app is Native AOT.
+<!--#endif -->
 - Settings, data, cache and logs go through `AppPaths` (`CHEESETEMPLATEAPP_HOME` moves them all); never hard-code a folder.
 - Every user-visible change gets a changelog fragment in `changes/unreleased/`.
 - Managed files (`.editorconfig`, `.gitattributes`, `dco.yml`, community files) come from the hub: change them there and

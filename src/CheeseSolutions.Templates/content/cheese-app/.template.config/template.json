@@ -26,6 +26,10 @@
         {
           "choice": "custom",
           "description": "A plain executable with the suite startup wired up; bring your own toolkit (SDL, Silk.NET, ...)."
+        },
+        {
+          "choice": "avalonia",
+          "description": "Avalonia with the suite theme, window chrome, update banner, What's new and WindowPlacement (CheeseSolutions.Avalonia)."
         }
       ]
     },
@@ -85,6 +89,33 @@
     "hasApp": {
       "type": "computed",
       "value": "(ui != \"none\")"
+    },
+    "avalonia": {
+      "type": "computed",
+      "value": "(ui == \"avalonia\")"
+    },
+    "custom": {
+      "type": "computed",
+      "value": "(ui == \"custom\")"
+    },
+    "sizeBudget": {
+      "type": "generated",
+      "generator": "switch",
+      "replaces": "SIZE_BUDGET_MB",
+      "parameters": {
+        "evaluator": "C++",
+        "datatype": "string",
+        "cases": [
+          {
+            "condition": "(ui == \"avalonia\")",
+            "value": "52"
+          },
+          {
+            "condition": "(true)",
+            "value": "20"
+          }
+        ]
+      }
     }
   },
   "forms": {
@@ -97,6 +128,17 @@
   },
   "sources": [
     {
+      "source": "./",
+      "target": "./",
+      "exclude": [
+        "**/[Bb]in/**",
+        "**/[Oo]bj/**",
+        ".template.config/**/*",
+        "**/*.filelist",
+        "**/*.user",
+        "**/*.lock.json",
+        "ui-*/**"
+      ],
       "modifiers": [
         {
           "condition": "(!hasCli)",
@@ -112,10 +154,20 @@
           ]
         }
       ]
+    },
+    {
+      "source": "ui-custom/",
+      "target": "./",
+      "condition": "(custom)"
+    },
+    {
+      "source": "ui-avalonia/",
+      "target": "./",
+      "condition": "(avalonia)"
     }
   ],
   "specialCustomOperations": {
-    "**/*.slnx": {
+    "**/*.{slnx,md}": {
       "operations": [
         {
           "type": "conditional",
