@@ -4,6 +4,6 @@
     "id": "io.github.CheeseSolutions.CheeseTemplateApp",
     "categories": "CategoryPlaceholder"
   },
-  "sizeBudgetMB": { "linux-x64": SIZE_BUDGET_MB },
+  "sizeBudgetMB": { SIZE_BUDGETS },
   "distroProperties": { "CheeseUpdater": "false" }
 }

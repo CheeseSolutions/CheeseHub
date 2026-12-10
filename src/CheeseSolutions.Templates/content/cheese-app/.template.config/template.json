@@ -101,18 +101,18 @@
     "sizeBudget": {
       "type": "generated",
       "generator": "switch",
-      "replaces": "SIZE_BUDGET_MB",
+      "replaces": "SIZE_BUDGETS",
       "parameters": {
         "evaluator": "C++",
         "datatype": "string",
         "cases": [
           {
             "condition": "(ui == \"avalonia\")",
-            "value": "52"
+            "value": "\"linux-x64\": 52, \"win-x64\": 55, \"osx-arm64\": 53, \"osx-x64\": 54"
           },
           {
             "condition": "(true)",
-            "value": "20"
+            "value": "\"linux-x64\": 20, \"win-x64\": 20, \"osx-arm64\": 20, \"osx-x64\": 20"
           }
         ]
       }

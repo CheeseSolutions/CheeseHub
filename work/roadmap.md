@@ -69,11 +69,15 @@ Optional before step 7 (🔐): a test release to prove an installed 0.8.2 update
    OS, from nuget.org alone, and on a real org repo (CheeseTest, since deleted). All three apps pin 0.10.0 everywhere
    (CheeseGit #51, CheeseFM #34, CheeseCAD #29). Left in P5, to choose from:
    - `--ui none` (Core + Cli as the shipped program; no app needs it yet).
-   - The Avalonia variant's win-x64 publish is 152.3 MB: find what besides the exe lands there (as with CheeseCAD's
-     PDBs), then give win-x64 (and the other RIDs) a budget in the template; today only linux-x64 has one.
+   - ✅ (2026-12-10, in hub main, not released) the 152.3 MB win-x64 publish was ~100 MB of `.pdb` (NuGet's native
+     assets, e.g. libSkiaSharp.pdb 82 MB, plus Native AOT's program .pdb): the SDK keeps `.pdb` out of every publish
+     (as CheeseFM did on its own); the Avalonia variant is now 47.3 MB on win-x64. The template has budgets for
+     linux-x64, win-x64, osx-arm64, osx-x64. The smoke tests map `CheeseSolutions.*` to the local packs (0.8.0 was
+     also on nuget.org) and local packs are `0.0.0-dev`. Ships in hub 0.10.1; then the apps: CheeseGit can add
+     win-x64/osx budgets (Windows 165 → ~58 MB expected), CheeseFM can drop its own `DropPublishedPdbs`, CheeseCAD's
+     "~100 MB never reaches the packages" follow-up should be gone (it is libSkiaSharp.pdb, not OCCT): re-measure.
    - Avalonia's build telemetry (Avalonia.BuildServices) runs in every app build: should the template (and the apps)
      opt out (`AVALONIA_TELEMETRY_OPTOUT`)?
-   - Hub CI's packs default to `CheeseHubVersion` 0.8.0 (`Directory.Build.props`): harmless but stale.
    Template gotchas: the placeholder name is `CheeseTemplateApp` (`CheeseApp` would also rewrite the SDK's
    `CheeseAppName`); IconGen allows only `<style>`/`<path>`; README `cheese:*` blocks are copied from a `cheese readme`
    run; `#if` in yml goes inside run blocks; `dotnet new` needs `--allow-scripts` when not interactive; nuget.org can

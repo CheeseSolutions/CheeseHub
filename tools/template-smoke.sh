@@ -69,7 +69,7 @@ for ui in "${uis[@]}"; do
     git log -1 --format=%B | grep -q "^Signed-off-by: smoke" || { cat "$work/new.log" >&2; fail "the post-action made no signed-off first commit"; }
     [ -z "$(git status --porcelain)" ] || { git status --short >&2; fail "files left out of the first commit"; }
     [ ! -e .template.config ] || fail "the template's config was copied into the app"
-    if grep -rIl -i -e CheeseTemplateApp -e CHEESEHUB_VERSION -e AccentPlaceholder -e CategoryPlaceholder -e SIZE_BUDGET_MB -e '#if (' -e '#endif' -e '{{App}}' \
+    if grep -rIl -i -e CheeseTemplateApp -e CHEESEHUB_VERSION -e AccentPlaceholder -e CategoryPlaceholder -e SIZE_BUDGETS -e '#if (' -e '#endif' -e '{{App}}' \
         --exclude-dir=.git . > leftovers.txt; then
         cat leftovers.txt >&2; fail "placeholders left in the files above"
     fi

@@ -43,7 +43,8 @@ A failed post-action prints the command to run by hand; the files are complete e
   The App starts with an empty window (or main loop) that already uses settings, logs, the updater and the theme.
 - `cheese.json`, the README in the standard structure, `CLAUDE.md`, `docs/architecture.md`, `CHANGELOG.md`,
   `THIRD-PARTY-NOTICES.md`, a placeholder icon and the packaging manifests (Linux, Flatpak, AUR, winget).
-- A size budget for linux-x64 only (`avalonia` 52 MB, `custom` 20 MB). Add the other RIDs once CI has measured them.
+- Size budgets for linux-x64, win-x64, osx-arm64 and osx-x64 (`avalonia` 52–55 MB, measured at 44–47 MB; `custom`
+  20 MB, measured at 11 MB). Add the arm64 Linux and Windows RIDs once a release has measured them.
 
 It builds with warnings as errors, its tests pass, `cheese doctor --strict` has no warnings and it publishes with Native
 AOT, as generated (hub CI proves this on Linux, Windows and macOS: `tools/template-smoke.sh`).
@@ -64,7 +65,7 @@ AOT, as generated (hub CI proves this on Linux, Windows and macOS: `tools/templa
   copied over the shared ones.
 - The placeholder name is `CheeseTemplateApp` (not `CheeseApp`, which would also rewrite the SDK's `CheeseAppName`).
   `CHEESEHUB_VERSION` and `{{App}}` are replaced at pack time; `AccentPlaceholder`, `CategoryPlaceholder` and
-  `SIZE_BUDGET_MB` by `dotnet new`.
+  `SIZE_BUDGETS` by `dotnet new`.
 - Conditions: `//#if (avalonia)` in C#, `<!--#if (avalonia) -->` in csproj, slnx and md, `#if (hasApp)` in yml
   (indented inside `run` blocks, so the stored file stays valid YAML for actionlint).
 - Never copy a managed file into `content/`: the pack takes them from `templates/`.
