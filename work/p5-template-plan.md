@@ -1,7 +1,7 @@
 # P5 plan: `dotnet new cheese-app` (draft, for the user's approval)
 
-Status: **draft** (2026-12-10). Nothing is built until the user approves it and answers the questions at the end.
-After approval, the design becomes ADR 0019 and this file is pruned.
+Status: answered by the user (2026-12-10); the design is now **ADR 0019 (Proposed)**, which supersedes this file
+(repo creation via `cheese repo`, Q1–Q5 answers). This file is pruned once ADR 0019 is accepted.
 
 ## Goal and exit criteria (roadmap)
 `dotnet new cheese-app -n <App>` makes a repo that builds, tests, packages and passes `cheese doctor --strict` with no

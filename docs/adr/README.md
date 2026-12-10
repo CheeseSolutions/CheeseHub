@@ -23,3 +23,4 @@ App-specific decisions go in the app repo's own `docs/adr/`.
 | 0016 | [Runtime packages (P4)](0016-runtime-packages.md) | Accepted |
 | 0017 | [Suite palette](0017-suite-palette.md) | Accepted |
 | 0018 | [CheeseSolutions.Avalonia: icons, update UI, MarkdownView, window chrome, placement](0018-avalonia-controls-and-icons.md) | Accepted |
+| 0019 | [App template `dotnet new cheese-app`, UI toolkit as a choice, `cheese repo`](0019-app-template.md) | Proposed |
