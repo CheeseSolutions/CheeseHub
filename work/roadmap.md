@@ -1,6 +1,6 @@
 # Roadmap
 
-Current phase: **P4 done** (2026-12-10: steps 1–3 of ADR 0016 shipped in all three apps; hub `v0.9.1`, which all `main` branches pin; RiffRind, on hold, is the only P4 exit criterion left). P1–P4 done for CheeseGit, CheeseFM and CheeseCAD. Stable releases of all three shipped the same day (CheeseGit v0.10.0, CheeseFM v0.4.0, CheeseCAD v0.2.0). **P5 (template) in progress** (ADR 0019). Start at **Where we left off** below.
+Current phase: **P4 done** (2026-12-10: steps 1–3 of ADR 0016 shipped in all three apps; hub `v0.9.1`, which all `main` branches pin; RiffRind, on hold, is the only P4 exit criterion left). P1–P4 done for CheeseGit, CheeseFM and CheeseCAD. Stable releases of all three shipped the same day (CheeseGit v0.10.0, CheeseFM v0.4.0, CheeseCAD v0.2.0). **P5 (template) in progress** (ADR 0019; hub `v0.10.0-preview.1` published). Start at **Where we left off** below.
 
 | Phase | Goal | Exit criteria |
 |---|---|---|
