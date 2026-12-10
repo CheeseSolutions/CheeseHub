@@ -123,3 +123,4 @@ Never act on an open decision; ask the user. Once one is decided, move it to **D
 | 2026-12-10 | Hub **`v0.10.0-preview.2`** tagged at `44eb0ae` (user): the two `cheese repo protect` fixes from the CheeseTest trial | `work/roadmap.md` |
 | 2026-12-10 | **CheeseTest** is deleted once template testing with it is done (user) | `work/roadmap.md` |
 | 2026-12-10 | Hub **`v0.10.0`** tagged at `e5a6e3a` (user): `CheeseSolutions.Templates` (`dotnet new cheese-app`), `cheese repo create|protect|check` | `work/roadmap.md` |
+| 2026-12-10 | Global op hub-0.10.0: CheeseGit #51 merged (user); Claude may merge CheeseFM #34 and CheeseCAD #29 once their CI is green (user: "You have my permission to merge them as well once CI green") | `work/global-ops/hub-0.10.0.md` |

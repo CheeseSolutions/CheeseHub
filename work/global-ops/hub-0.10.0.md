@@ -21,7 +21,7 @@ CheeseGit (pilot), then CheeseFM and CheeseCAD once CheeseGit's PR is green. Rif
 ## Status
 | App | Branch | Build | Tests | PR | Notes |
 |---|---|---|---|---|---|
-| CheeseGit | hub-0.10.0 | ✅ 0 warnings | ✅ 848; doctor, sync, readme, repo check clean | https://github.com/CheeseSolutions/CheeseGit/pull/51 | CI green but `size (macos-latest)`: no runner (capacity), re-run; not required on CheeseGit |
-| CheeseFM | | | | | |
-| CheeseCAD | | | | | |
+| CheeseGit | hub-0.10.0 | ✅ 0 warnings | ✅ 848; doctor, sync, readme, repo check clean | https://github.com/CheeseSolutions/CheeseGit/pull/51 (merged, `e8c6f58`) | required checks green; `size (macos-latest)` got no runner (not required on CheeseGit) |
+| CheeseFM | hub-0.10.0 | ✅ 0 warnings | ✅; doctor, repo check clean | https://github.com/CheeseSolutions/CheeseFM/pull/34 | merge once CI is green (user) |
+| CheeseCAD | hub-0.10.0 | ✅ 0 warnings | ✅; doctor, repo check clean | https://github.com/CheeseSolutions/CheeseCAD/pull/29 | merge once CI is green (user) |
 | RiffRind | | | | | on hold |
