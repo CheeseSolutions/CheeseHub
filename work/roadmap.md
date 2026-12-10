@@ -77,7 +77,7 @@ Optional before step 7 (🔐): a test release to prove an installed 0.8.2 update
    run whose kept jobs passed; `9498afa`: GitHub's `?status=` filter misses runs made green by a re-run), then run
    from the hub build: protection equals CheeseGit's, except that macOS is required as the standard says. For the
    guide: run `dotnet new` from the parent folder (`-n` makes the app folder); a private repo may get no macOS
-   runners. ✅ hub `v0.10.0-preview.2` (the user tagged `44eb0ae`; nuget.org listed it ~1 h after the push), verified from nuget.org alone (both variants); (5) docs
+   runners. ✅ hub `v0.10.0-preview.2` (the user tagged `44eb0ae`; nuget.org listed it ~1 h after the push), verified from nuget.org alone (both variants); its `protect`, run again on CheeseTest, failed: GitHub answers the vulnerability-reporting PUT on a repo that has it with an empty error (fixed in `060e9f9`: PUT only when off; needs preview.3 or 0.10.0); (5) docs
    (`docs/guides/template.md`, `scaffold-app`, `requirements.md`), hub `v0.10.0` with the apps' re-pin (global-op).
    Template gotchas: the placeholder name is `CheeseTemplateApp` (`CheeseApp` would also rewrite the SDK's
    `CheeseAppName`/`CheeseAppIcon`); the icon placeholder is in the template (IconGen allows only `<style>`/`<path>`, so
