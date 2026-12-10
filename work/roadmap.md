@@ -70,14 +70,14 @@ Optional before step 7 (🔐): a test release to prove an installed 0.8.2 update
     never got a runner (twice); merged without it on the user's OK. The next macOS nightly will check the size.
 
 ### Next, in order
-1. **P4 step 3** (ADR 0018, accepted 2026-12-09). Hub, in order: ✅ icon set (`icons/lucide/`, Lucide 1.89.0, 64 glyphs) +
+1. ✅ **P4 step 3 done** (2026-12-10: all three apps on CheeseSolutions `0.9.0`). (ADR 0018, accepted 2026-12-09.) Hub, in order: ✅ icon set (`icons/lucide/`, Lucide 1.89.0, 64 glyphs) +
    `Icons` (generated) + `Icon`; ✅ `MarkdownView` + `WindowPlacement` (`Track`); ✅ `CheeseWindowChrome` + `CaptionButtons` (macOS inset untested: check
    on CheeseFM's macOS CI screenshot); ✅ `UpdateBannerViewModel` + `IUpdateHost` + `UpdateBanner` + `WhatsNewView` (hub side done); ✅ `0.9.0-preview.1`
    published (user tag). The CheeseFM pilot found three gaps, fixed on hub `main` for `0.9.0-preview.2` (`Icon.Filled` also strokes,
    `IUpdateHost.RestartFailed`, public `AsyncCommand`); ✅ `0.9.0-preview.2` published; ✅ CheeseFM pilot merged (#30). ✅ CheeseGit #47 (`aadd8e7`) and
    CheeseCAD #25 (`1be54e5`) merged. Hub `main` since preview.2: the start-up check never throws (`01e5281`). ✅ Hub `v0.9.0`
-   published (user tag at `01e5281`). Re-pin PRs CheeseFM #31, CheeseGit #48, CheeseCAD #26 all green, waiting for the
-   user's merge OK; merging them closes step 3. Unchecked on a real Mac:
+   published (user tag at `01e5281`). Re-pin PRs merged: CheeseFM #31 (`5aa86e1`), CheeseGit #48 (`37b0f72`), CheeseCAD #26
+   (`c495983`). Unchecked on a real Mac:
    traffic lights against the title bar; lost in CheeseGit: the Windows 11 snap-layout flyout. Originally: `CheeseSolutions.Avalonia` icons (24×24 stroked, Lucide-based) + controls (update banner and What's
    new, `MarkdownView`, window chrome, `WindowPlacement`), the CheeseFM brand mark (still LocalFM's note icon) and the
    What's-new clipping.
