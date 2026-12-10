@@ -67,7 +67,8 @@ Assessment: [../assessments/cheesecad.md](../assessments/cheesecad.md). 🔐 = n
   the banner (buttons disabled), then asked to save; **Cancel** kept CheeseCAD and the change, the banner offered the
   update again; Restart now → **Don't save** applied and restarted into `.2` (~1 s), What's new once, no recovery
   prompt, notes cleared. Nit: the restarted-from session logs no "Closed" line (the process leaves through Velopack).
-  Not covered: Save in the prompt, Windows (the user's snap-layout test on the `.2` Portable zip) and macOS
+  Windows 11 (user, `.2` Portable zip): snap layouts on maximize, caption buttons, title bar "work perfectly".
+  Not covered: Save in the prompt, the Windows update path, macOS
 - [x] At the hub 0.7.0 pin (PR #22): drop the `VelopackLocator.IsCurrentSet` check in `AppUpdates.Create` (hub `a1444a2` fixed
   `CheeseUpdates.Create`)
 - [ ] Offer the rebindable-shortcut system and the title bar as hub candidates

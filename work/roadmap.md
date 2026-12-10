@@ -81,8 +81,9 @@ Optional before step 7 (🔐): a test release to prove an installed 0.8.2 update
    traffic lights against the title bar; the Windows 11 snap-layout flyout lost in CheeseGit is back in `CaptionButtons` on hub `main` (`e764125`, element
    roles; CI green): ✅ `v0.9.1` published (user tag) and pinned in all three apps (CheeseFM #32 `a00bdd6`, CheeseGit #49
    `a13b9e2`, CheeseCAD #27 `2539813`). ✅ CheeseCAD Restart now update test passed on Linux (2026-12-10,
-   `20261210` → `20261210.2`). Next: the user checks the snap-layout flyout on Windows 11 with the
-   `0.2.0-nightly.20261210.2` win-x64 Portable zip. Originally: `CheeseSolutions.Avalonia` icons (24×24 stroked, Lucide-based) + controls (update banner and What's
+   `20261210` → `20261210.2`). ✅ Snap-layout flyout confirmed on Windows 11 by the user (CheeseCAD
+   `0.2.0-nightly.20261210.2` Portable: "Works perfectly!"). Step 3 follow-ups closed; still open: traffic lights on a
+   real Mac. Originally: `CheeseSolutions.Avalonia` icons (24×24 stroked, Lucide-based) + controls (update banner and What's
    new, `MarkdownView`, window chrome, `WindowPlacement`), the CheeseFM brand mark (still LocalFM's note icon) and the
    What's-new clipping.
 2. **Nightlies:** the 02:17 UTC schedule did run on 2026-12-09, about 12 h late (14:50–14:55 UTC, all three green).
