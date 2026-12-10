@@ -171,6 +171,24 @@ something would change. They fix what doctor reports as `managed-file`, `communi
 - Every input is local: `CheeseAppName`, `app.repo`, the git tags, the workflow files, `rids`, `channels`.
 - An app moving to a hub version with new doctor checks runs both in the same PR, so `doctor --strict` stays green.
 
+## repo (from 0.10.0)
+```sh
+dotnet cheese repo create [--public] [--local]   # local repo + first commit if missing, then the GitHub repo
+dotnet cheese repo protect [--exclude <text>]    # vulnerability reporting + branch protection on main
+dotnet cheese repo check                         # the live settings against docs/guides/repo-settings.md
+```
+The settings of [repo-settings.md](repo-settings.md) as code (ADR 0019), through the GitHub CLI (`gh`, logged in as an
+org admin). The repo is `app.repo`, else `CheeseSolutions/<CheeseAppName>`. `dotnet new cheese-app` runs `create` as a
+post-action (`--repo false`: `create --local`).
+- `create`: without `.git`, `git init -b main` and a signed-off first commit of everything. Then (unless `--local`)
+  `gh repo create` (private unless `--public`) with `main` pushed, and squash merge only + delete head branches (D14).
+- `protect`: public repos only (GitHub Free). Turns on private vulnerability reporting (R29) and protects `main` (D17):
+  the required checks are the jobs of the last successful `ci.yml` run on `main` plus `dco` (which runs on PRs only),
+  pinned to GitHub Actions. Run it after the first green CI on `main`. `--exclude macos` leaves the macOS jobs out
+  while they are not required (until the end of P7, `work/roadmap.md`). Re-run it when the CI jobs change.
+- `check`: exit 1 when a merge setting, vulnerability reporting or the protection differs; private repos are only
+  checked for the merge settings.
+
 ### All `cheese.json` fields
 | Field | Used by | Default |
 |---|---|---|

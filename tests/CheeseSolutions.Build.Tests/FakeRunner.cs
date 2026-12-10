@@ -20,6 +20,9 @@ internal sealed class FakeRunner(string root) : IProcessRunner
     /// <summary>A call that fails: (program, first argument) → exit code.</summary>
     public (string Program, string Arg, int Exit)? Fail { get; set; }
 
+    /// <summary>Answers a captured call (gh api …) instead of the default msbuild properties; null falls through.</summary>
+    public Func<ProcessSpec, (int Exit, string Output)?>? OnCapture { get; set; }
+
     public IEnumerable<string> Commands => Calls.Select(c => c.ToString());
 
     public int Run(ProcessSpec spec)
@@ -67,6 +70,10 @@ internal sealed class FakeRunner(string root) : IProcessRunner
     public (int Exit, string Output) Capture(ProcessSpec spec)
     {
         Calls.Add(spec);
+        if (OnCapture?.Invoke(spec) is { } answer)
+        {
+            return answer;
+        }
         var obj = Path.Combine(root, "src", "CheeseTest", "obj").Replace("\\", "\\\\", StringComparison.Ordinal);
         return (0, $$"""
             { "Properties": { "CheeseAppName": "CheeseTest", "AssemblyName": "CheeseTest", "Authors": "CheeseSolutions contributors",

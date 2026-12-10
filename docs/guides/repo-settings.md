@@ -1,6 +1,8 @@
 # GitHub settings for an app repo
 
 Apply these once per app repo (`gh` logged in as an org admin). They follow D14, D17, D18 and R29.
+`dotnet cheese repo create|protect|check` (from 0.10.0, [cheese-tool.md](cheese-tool.md#repo-from-0100)) applies and
+checks them; the commands below are what it runs.
 
 **Private repos:** the org is on GitHub Free, which offers neither branch protection nor private vulnerability
 reporting for private repos (HTTP 403 / 404). Apply those two when the repo goes public. Until then, check every

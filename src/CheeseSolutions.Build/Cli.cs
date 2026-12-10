@@ -2,6 +2,7 @@ using System.CommandLine;
 using System.Globalization;
 using CheeseSolutions.Build.Changes;
 using CheeseSolutions.Build.Doctor;
+using CheeseSolutions.Build.GitHub;
 using CheeseSolutions.Build.Package;
 using CheeseSolutions.Build.Publish;
 using CheeseSolutions.Build.Readme;
@@ -55,6 +56,7 @@ internal static class Cli
         root.Subcommands.Add(Manifests(c));
         root.Subcommands.Add(Sync(c));
         root.Subcommands.Add(ReadmeBlocksCommand(c));
+        root.Subcommands.Add(RepoCommands(c));
         return root;
     }
 
@@ -192,6 +194,28 @@ internal static class Cli
     private static Command Sync(CliContext c) =>
         Writer(c, "sync", "Writes the hub-owned files (.editorconfig, .gitattributes, dco.yml, community files); cheese.json exceptions are left alone.",
             (root, check) => new SyncCommand(root, c.Output).Run(check), "file(s) differ from the hub; run cheese sync.");
+
+    private static Command RepoCommands(CliContext c)
+    {
+        var isPublic = new Option<bool>("--public") { Description = "Make the GitHub repo public (default: private)." };
+        var local = new Option<bool>("--local") { Description = "Only the local repo and its first commit; no GitHub repo." };
+        var create = new Command("create", "Makes the local repo and first commit if missing, then CheeseSolutions/<App> on GitHub with the suite settings, main pushed.") { isPublic, local };
+        create.SetAction(r => Handle(c, "repo create", () => new RepoCommand(c.Root, c.Output, c.Runner).Create(r.GetValue(isPublic), r.GetValue(local))));
+
+        var exclude = new Option<string[]>("--exclude") { Description = "Leave out required checks whose name contains this (repeatable), e.g. macos.", HelpName = "text", DefaultValueFactory = _ => [] };
+        var protect = new Command("protect", "Private vulnerability reporting and branch protection on main, requiring the jobs of the last green CI run plus dco (public repos).") { exclude };
+        protect.SetAction(r => Handle(c, "repo protect", () => new RepoCommand(c.Root, c.Output, c.Runner).Protect(r.GetValue(exclude)!)));
+
+        var check = new Command("check", "Compares the GitHub repo's settings with docs/guides/repo-settings.md; exit 1 when one differs.");
+        check.SetAction(r =>
+        {
+            var matches = false;
+            var code = Handle(c, "repo check", () => matches = new RepoCommand(c.Root, c.Output, c.Runner).Check());
+            return code == 0 && !matches ? 1 : code;
+        });
+
+        return new Command("repo", "The app's GitHub repo and its settings, through the GitHub CLI (docs/guides/repo-settings.md).") { create, protect, check };
+    }
 
     private static Command ReadmeBlocksCommand(CliContext c) =>
         Writer(c, "readme", "Regenerates README.md's cheese:badges, cheese:install and cheese:footer blocks.",
