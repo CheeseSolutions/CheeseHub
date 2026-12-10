@@ -25,12 +25,15 @@ esac
 # The real path: on macOS the temp folder is a symlink (/var → /private/var), and the compiler, which sees the real
 # path, would not match the .editorconfig sections (tests/**: CA1707 off) of an app found through the link.
 work=$(cd "$(mktemp -d)" && pwd -P)
-trap 'rm -rf "$work"' EXIT
+# Best effort: on Windows a process the build started can still hold a file for a moment.
+trap 'rm -rf "$work" 2> /dev/null || true' EXIT
 # A fresh package cache: a rebuilt package keeps its version, and a cached copy would hide the change.
 export NUGET_PACKAGES="$(native "$work/.packages")"
 export DOTNET_CLI_HOME="$(native "$work")"
 export MSBUILDDISABLENODEREUSE=1 DOTNET_CLI_USE_MSBUILD_SERVER=0
 export DOTNET_NOLOGO=1 DOTNET_CLI_TELEMETRY_OPTOUT=1 DOTNET_SKIP_WORKLOAD_INTEGRITY_CHECK=1
+# Avalonia's build telemetry (Avalonia.BuildServices) runs a background process that kept a file open on Windows.
+export AVALONIA_TELEMETRY_OPTOUT=1
 # The post-action's first commit needs an identity (CI runners have none).
 export GIT_AUTHOR_NAME=smoke GIT_AUTHOR_EMAIL=smoke@example.invalid GIT_COMMITTER_NAME=smoke GIT_COMMITTER_EMAIL=smoke@example.invalid
 # The local packages first (not on nuget.org yet). NuGet reads nuget.config from the folders above the app, so the
