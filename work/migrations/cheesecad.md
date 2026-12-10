@@ -56,8 +56,13 @@ Assessment: [../assessments/cheesecad.md](../assessments/cheesecad.md). 🔐 = n
   win-x64 publish. Nothing was published. PR #21 merged 2026-12-09 (`38c93d1`, user's OK; labelled `no-changelog`).
   Nightly `0.2.0-nightly.20261209` published, all six RIDs. The win-x64 portable started with `CHEESECAD_HOME` in the
   scratchpad: window up, daily log with start and close, clean exit, the user's real folders untouched
-- [ ] Update test after the fix: only from one nightly to the next, with `CHEESECAD_HOME` set. 0.1.0 always uses
-  the real `%APPDATA%\CheeseCAD` and has no hook that presses When I quit, and the user's real folders exist on this machine
+- [x] **Update test on Linux (2026-12-10):** AppImage of nightly `0.2.0-nightly.20261209.2` (old bar), isolated
+  (`CHEESECAD_HOME` in the scratchpad, Xvfb + X11), updated to `0.2.0-nightly.20261210` (first with the shared banner,
+  dispatched by hand) with **When I quit**: Velopack replaced the AppImage in place on exit (~1 s). The new copy showed
+  the new title bar and What's new once (Markdown rendered; notes cleared from settings after "Got it"), no banner on
+  start, Help ▸ Check for updates → "CheeseCAD 0.2.0-nightly.20261210 is up to date.", window placement saved and
+  restored. Not covered: **Restart now** with the save prompt and banner → banner (needs the next nightly), Windows and
+  macOS
 - [x] At the hub 0.7.0 pin (PR #22): drop the `VelopackLocator.IsCurrentSet` check in `AppUpdates.Create` (hub `a1444a2` fixed
   `CheeseUpdates.Create`)
 - [ ] Offer the rebindable-shortcut system and the title bar as hub candidates
