@@ -32,6 +32,12 @@ cat > "$work/nuget.config" <<XML
     <add key="local" value="$(native "$packages")" />
     <add key="nuget.org" value="https://api.nuget.org/v3/index.json" />
   </packageSources>
+  <!-- The hub's packages only from the local packs: their version can also be on nuget.org (the default
+       CheeseHubVersion, or a release), and NuGet would take either. -->
+  <packageSourceMapping>
+    <packageSource key="local"><package pattern="CheeseSolutions.*" /></packageSource>
+    <packageSource key="nuget.org"><package pattern="*" /></packageSource>
+  </packageSourceMapping>
 </configuration>
 XML
 # A fresh package cache: a rebuilt package keeps its version, and a cached copy would hide the change.

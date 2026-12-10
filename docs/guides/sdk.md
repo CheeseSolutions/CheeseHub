@@ -59,6 +59,7 @@ Source: `src/CheeseSolutions.Sdk/` and `src/CheeseSolutions.IconGen/` in the hub
 | `InvariantGlobalization` | `true` |
 | `DebugType` | `embedded` |
 | `ManagePackageVersionsCentrally` | `true` |
+| `CopyOutputSymbolsToPublishDirectory` | `false`, and no `.pdb` in the publish (from 0.10.1): the folder is packaged as is, so the size budget measures what ships. On Windows, NuGet's native assets (`libSkiaSharp.pdb`, 82 MB) and Native AOT's program `.pdb` added ~100 MB |
 | `UseLdClassicXCodeLinker` | `false`: Native AOT on macOS uses Apple's current linker; `ld_classic` fails osx-x64 on .NET 11 |
 | `Company`, `Authors`, `PackageLicenseExpression` | `CheeseSolutions`, `CheeseSolutions contributors`, `GPL-3.0-or-later` |
 | `Product`, `Copyright`, `RepositoryUrl` | from `CheeseAppName`, unless the project sets them |

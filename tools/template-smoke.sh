@@ -37,7 +37,7 @@ export AVALONIA_TELEMETRY_OPTOUT=1
 # The post-action's first commit needs an identity (CI runners have none).
 export GIT_AUTHOR_NAME=smoke GIT_AUTHOR_EMAIL=smoke@example.invalid GIT_COMMITTER_NAME=smoke GIT_COMMITTER_EMAIL=smoke@example.invalid
 # The local packages first (not on nuget.org yet). NuGet reads nuget.config from the folders above the app, so the
-# template's post-action (dotnet tool restore) finds them too; the app itself restores from nuget.org.
+# template's post-action (dotnet tool restore) finds them too.
 cat > "$work/nuget.config" <<XML
 <?xml version="1.0" encoding="utf-8"?>
 <configuration>
@@ -46,6 +46,12 @@ cat > "$work/nuget.config" <<XML
     <add key="local" value="$(native "$packages")" />
     <add key="nuget.org" value="https://api.nuget.org/v3/index.json" />
   </packageSources>
+  <!-- The hub's packages only from the local packs: their version can also be on nuget.org (the default
+       CheeseHubVersion, or a release), and NuGet would take either. -->
+  <packageSourceMapping>
+    <packageSource key="local"><package pattern="CheeseSolutions.*" /></packageSource>
+    <packageSource key="nuget.org"><package pattern="*" /></packageSource>
+  </packageSourceMapping>
 </configuration>
 XML
 hive="$(native "$work/hive")"
@@ -88,6 +94,10 @@ for ui in "${uis[@]}"; do
 
     echo "== cheese publish -r $rid (Native AOT, size budget)"
     dotnet cheese publish -r "$rid" --output "$(native "$work/publish-$lower")"
+    # The SDK keeps symbol files out of the publish (Windows: the program's native .pdb, libSkiaSharp.pdb, ...).
+    symbols=$(find "$work/publish-$lower" -name '*.pdb' -o -name '*.dbg' -o -name '*.dSYM')
+    [ -z "$symbols" ] || fail "symbol files in the publish: $symbols"
+    (cd "$work/publish-$lower" && find . -type f -size +1M -exec ls -l {} + | awk '{printf "  %6.1f MB %s\n", $5/1048576, $9}')
     echo "OK: $app (--ui $ui)"
 done
 echo "OK: CheeseSolutions.Templates $version (${uis[*]})"

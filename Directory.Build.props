@@ -2,8 +2,9 @@
   <!-- The hub's own packages build with the suite settings they ship: the SDK's props, imported by path. -->
   <Import Project="src/CheeseSolutions.Sdk/Sdk/Sdk.props" />
   <PropertyGroup>
-    <!-- All hub packages share one version (ADR 0010). Releases pass -p:CheeseHubVersion=. -->
-    <CheeseHubVersion Condition="'$(CheeseHubVersion)' == ''">0.8.0</CheeseHubVersion>
+    <!-- All hub packages share one version (ADR 0010). Releases pass -p:CheeseHubVersion=; local packs are 0.0.0-dev,
+         which is never on nuget.org. -->
+    <CheeseHubVersion Condition="'$(CheeseHubVersion)' == ''">0.0.0-dev</CheeseHubVersion>
     <Version>$(CheeseHubVersion)</Version>
     <Product>CheeseHub</Product>
     <RepositoryUrl>https://github.com/CheeseSolutions/CheeseHub</RepositoryUrl>

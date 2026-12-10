@@ -43,4 +43,16 @@
       <FileWrites Include="$(CheeseAppIco);$(CheeseAppIcns);$(CheeseAppPng)" />
     </ItemGroup>
   </Target>
+
+  <!-- No .pdb files in the publish folder: it is packaged as is (and Velopack drops them anyway), so the size budget
+       measures what ships. NuGet's native assets bring their own symbols on Windows (libSkiaSharp.pdb alone is 82 MB)
+       and Native AOT copies the program's native symbols. Managed code embeds its own (DebugType embedded). -->
+  <PropertyGroup>
+    <CopyOutputSymbolsToPublishDirectory>false</CopyOutputSymbolsToPublishDirectory>
+  </PropertyGroup>
+  <Target Name="CheeseDropPublishedSymbols" AfterTargets="ComputeResolvedFilesToPublishList">
+    <ItemGroup>
+      <ResolvedFileToPublish Remove="@(ResolvedFileToPublish)" Condition="'%(Extension)' == '.pdb'" />
+    </ItemGroup>
+  </Target>
 </Project>
