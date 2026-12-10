@@ -70,6 +70,7 @@ TitleRow.Margin = CheeseWindowChrome.TitleBarInset; // room for macOS's traffic 
 ```
 - `CaptionButtons`: minimize, maximize/restore and close as flat buttons in the theme (close turns `Danger` on hover).
   Maximize hides when the window cannot resize; on macOS the whole control hides and the traffic lights stay.
+  On Windows they are caption buttons to the system, so hovering maximize opens Windows 11's snap layouts.
 - `MakeBorderless` keeps the native border, shadow and snapping, and on Windows keeps a window's size when it is
   dragged between monitors with different scaling.
 

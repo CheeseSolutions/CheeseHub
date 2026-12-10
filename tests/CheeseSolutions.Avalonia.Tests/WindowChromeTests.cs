@@ -1,5 +1,6 @@
 using Avalonia;
 using Avalonia.Controls;
+using Avalonia.Controls.Chrome;
 using Avalonia.Controls.Presenters;
 using Avalonia.Headless;
 using Avalonia.Headless.XUnit;
@@ -102,5 +103,15 @@ public sealed class WindowChromeTests
         Assert.All(root.Children, g => Assert.True(g.IsVisible));
         window.WindowState = WindowState.Maximized;
         Assert.All(root.Children, g => Assert.False(g.IsVisible));
+    }
+
+    [AvaloniaFact]
+    public void Caption_buttons_are_caption_buttons_to_the_system()
+    {
+        // On Windows this makes the maximize button open snap layouts.
+        var (minimize, maximize, close) = new CaptionButtons().Buttons;
+        Assert.Equal(WindowDecorationsElementRole.MinimizeButton, WindowDecorationProperties.GetElementRole(minimize));
+        Assert.Equal(WindowDecorationsElementRole.MaximizeButton, WindowDecorationProperties.GetElementRole(maximize));
+        Assert.Equal(WindowDecorationsElementRole.CloseButton, WindowDecorationProperties.GetElementRole(close));
     }
 }

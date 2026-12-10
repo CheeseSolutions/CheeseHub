@@ -1,7 +1,9 @@
 using Avalonia;
 using Avalonia.Controls;
+using Avalonia.Controls.Chrome;
 using Avalonia.Controls.Presenters;
 using Avalonia.Controls.Primitives;
+using Avalonia.Input;
 using Avalonia.Layout;
 using Avalonia.Markup.Xaml.MarkupExtensions;
 using Avalonia.Media;
@@ -13,7 +15,8 @@ namespace CheeseSolutions.Avalonia;
 /// Minimize, maximize/restore and close for a window drawn by the app (<see cref="CheeseWindowChrome"/>; ADR 0018, from
 /// CheeseFM). Flat buttons in the theme's muted text; hover shows <see cref="ThemeKeys.Hover"/>, and close turns
 /// <see cref="ThemeKeys.Danger"/>. Maximize hides when the window cannot resize. On macOS the system's traffic lights do
-/// this, so the control hides itself there.
+/// this, so the control hides itself there. On Windows the buttons answer the system's hit test as caption buttons, so
+/// hovering maximize opens Windows 11's snap layouts; X11 and Wayland ignore those roles.
 /// </summary>
 public sealed class CaptionButtons : StackPanel
 {
@@ -38,6 +41,11 @@ public sealed class CaptionButtons : StackPanel
         _maximize = Caption(_maximizeIcon, "Maximize");
         _close = Caption(Glyph(CloseGlyph), "Close");
         _close.Classes.Add("close");
+        // Windows hit-tests these as HTMINBUTTON / HTMAXBUTTON / HTCLOSE (snap layouts on maximize); Avalonia hands the
+        // clicks back to the buttons, so Click stays the only action.
+        WindowDecorationProperties.SetElementRole(_minimize, WindowDecorationsElementRole.MinimizeButton);
+        WindowDecorationProperties.SetElementRole(_maximize, WindowDecorationsElementRole.MaximizeButton);
+        WindowDecorationProperties.SetElementRole(_close, WindowDecorationsElementRole.CloseButton);
         _minimize.Click += (_, _) => { if (_window is { } w) w.WindowState = WindowState.Minimized; };
         _maximize.Click += (_, _) => { if (_window is { } w) CheeseWindowChrome.ToggleMaximized(w); };
         _close.Click += (_, _) => _window?.Close();
