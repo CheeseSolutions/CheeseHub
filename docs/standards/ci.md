@@ -16,6 +16,10 @@ All build, package and release logic lives in C#: the `cheese` dotnet tool, publ
 - Reusable workflows are referenced by the **hub release tag** (`@v0.3.0`), in lockstep with the SDK in `global.json` and the tool in `dotnet-tools.json`; one bump PR moves all three. Renovate opens it ([ADR 0014](../adr/0014-release-tooling.md)).
 - Secrets are org-level (signing, `WINGET_TOKEN`, repo GPG key) and passed with `secrets: inherit`.
 - Every job sets a timeout. Concurrency cancels superseded PR runs.
+- Build-time telemetry of dependencies is off in CI (MUST, from hub 0.10.2): the reusable workflows and the hub's own set
+  `AVALONIA_TELEMETRY_OPTOUT=1` (Avalonia.BuildServices reports every build of an Avalonia project: machine id, OS,
+  hardware class, IDE, CI, AI agent). The suite has no Avalonia licence key, which keeps the opt-out free. On their own
+  machines contributors decide (MAY: set the same variable). Shipped apps never contain it (R19 is unaffected).
 - Native prerequisites (MUST, when an app has native code): a local composite action `.github/actions/cheese-native/action.yml` with an input `rid`. Every hub job that builds (test, size, release build) runs it before `dotnet`; the action caches its own outputs (e.g. `actions/cache` keyed on its build scripts). Design: ADR 0015 (hub 0.5.0).
   - A native build that takes longer than the hub's 60-minute jobs (SHOULD): a workflow of the app's own (CheeseCAD's
     `native.yml`) runs the action for every RID with a long `timeout-minutes` whenever the native inputs change, on

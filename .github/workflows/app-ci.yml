@@ -43,6 +43,11 @@ on:
 permissions:
   contents: read
 
+# Avalonia's build telemetry (Avalonia.BuildServices) reports every build of an Avalonia project; CI builds opt out
+# (decision 2026-12-10). The suite has no Avalonia licence key, which leaves the opt-out free.
+env:
+  AVALONIA_TELEMETRY_OPTOUT: "1"
+
 jobs:
   checks:
     runs-on: ubuntu-latest

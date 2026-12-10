@@ -15,6 +15,11 @@ concurrency:
   group: ci-${{ github.ref }}
   cancel-in-progress: true
 
+# Avalonia's build telemetry (Avalonia.BuildServices) reports every build of an Avalonia project; CI builds opt out
+# (decision 2026-12-10). The suite has no Avalonia licence key, which leaves the opt-out free.
+env:
+  AVALONIA_TELEMETRY_OPTOUT: "1"
+
 jobs:
   # The reusable app workflows (app-ci.yml, app-release.yml) have no app here to run on: they are linted, and run for
   # real in the apps (CheeseGit first). The template's workflow wrappers are linted as stored (its #if lines are

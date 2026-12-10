@@ -60,6 +60,9 @@ AOT, as generated (hub CI proves this on Linux, Windows and macOS: `tools/templa
    Both are safe to run again from hub `0.10.0`. See [cheese-tool.md](cheese-tool.md#repo-from-0100).
 5. The icon: the `design-icon` skill, before the first public release.
 
+Avalonia apps: Avalonia's build telemetry is off in the suite's CI; to turn it off on your machine as well, set
+`AVALONIA_TELEMETRY_OPTOUT=1` ([ci.md](../standards/ci.md)).
+
 ## Changing the template
 - Shared files live in `content/cheese-app/`; files that differ per `--ui` live in `content/cheese-app/ui-<ui>/` and are
   copied over the shared ones.
