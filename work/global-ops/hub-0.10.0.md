@@ -1,5 +1,5 @@
 # Global op: hub-0.10.0
-**Status:** in progress (2026-12-10). CheeseGit is the pilot.
+**Status:** done (2026-12-10): CheeseGit, CheeseFM and CheeseCAD pin hub 0.10.0 everywhere. Prune after the next release cycle.
 
 **Goal:** every app pins hub `0.10.0` everywhere, so all three pins agree again and the apps get `cheese repo`
 (ADR 0019). Nothing in the SDK, the runtime packages, the reusable workflows or `templates/` changed since the apps'
@@ -22,6 +22,6 @@ CheeseGit (pilot), then CheeseFM and CheeseCAD once CheeseGit's PR is green. Rif
 | App | Branch | Build | Tests | PR | Notes |
 |---|---|---|---|---|---|
 | CheeseGit | hub-0.10.0 | ✅ 0 warnings | ✅ 848; doctor, sync, readme, repo check clean | https://github.com/CheeseSolutions/CheeseGit/pull/51 (merged, `e8c6f58`) | required checks green; `size (macos-latest)` got no runner (not required on CheeseGit) |
-| CheeseFM | hub-0.10.0 | ✅ 0 warnings | ✅; doctor, repo check clean | https://github.com/CheeseSolutions/CheeseFM/pull/34 | merge once CI is green (user) |
-| CheeseCAD | hub-0.10.0 | ✅ 0 warnings | ✅; doctor, repo check clean | https://github.com/CheeseSolutions/CheeseCAD/pull/29 | merge once CI is green (user) |
+| CheeseFM | hub-0.10.0 | ✅ 0 warnings | ✅; doctor, repo check clean | https://github.com/CheeseSolutions/CheeseFM/pull/34 (merged, `33fa306`) | required checks and screenshots green; macOS (not required) was still waiting for runners |
+| CheeseCAD | hub-0.10.0 | ✅ 0 warnings | ✅; doctor, repo check clean | https://github.com/CheeseSolutions/CheeseCAD/pull/29 (merged, `3f4cc03`) | required checks green; macOS (not required) was still waiting for runners |
 | RiffRind | | | | | on hold |

@@ -1,6 +1,6 @@
 # Roadmap
 
-Current phase: **P4 done** (2026-12-10: steps 1–3 of ADR 0016 shipped in all three apps; hub `v0.9.1`, which all `main` branches pin; RiffRind, on hold, is the only P4 exit criterion left). P1–P4 done for CheeseGit, CheeseFM and CheeseCAD. Stable releases of all three shipped the same day (CheeseGit v0.10.0, CheeseFM v0.4.0, CheeseCAD v0.2.0). **P5 (template) in progress** (ADR 0019; hub `v0.10.0-preview.1` published). Start at **Where we left off** below.
+Current phase: **P4 done** (2026-12-10: steps 1–3 of ADR 0016 shipped in all three apps; hub `v0.9.1`, which all `main` branches pin; RiffRind, on hold, is the only P4 exit criterion left). P1–P4 done for CheeseGit, CheeseFM and CheeseCAD. Stable releases of all three shipped the same day (CheeseGit v0.10.0, CheeseFM v0.4.0, CheeseCAD v0.2.0). **P5 (template) done except `--ui none`** (ADR 0019; hub `v0.10.0`, pinned by all three apps). Start at **Where we left off** below.
 
 | Phase | Goal | Exit criteria |
 |---|---|---|
@@ -53,7 +53,8 @@ Optional before step 7 (🔐): a test release to prove an installed 0.8.2 update
 - **P1–P4 are done** for CheeseGit, CheeseFM and CheeseCAD (RiffRind on hold). Each app builds, tests, releases and
   publishes nightlies through the hub's `cheese` tool and reusable workflows, and uses the runtime packages
   (ADR 0016): Platform, Updater (+ Velopack), Theme, Avalonia (theme, Lucide icons, window chrome, update banner and
-  What's new, `MarkdownView`, `WindowPlacement`). Hub stable **`v0.9.1`**, pinned by every `main`.
+  What's new, `MarkdownView`, `WindowPlacement`). Hub stable **`v0.10.0`** (adds the app template and `cheese repo`),
+  pinned by every `main` (SDK, tool and workflows alike).
 - ✅ **Stable releases with all of P4** (2026-12-10): CheeseGit v0.10.0, CheeseFM v0.4.0, CheeseCAD v0.2.0 (its
   0.1.0 → new update tested on Linux first). A stable update on Windows/macOS (e.g. CheeseGit 0.9.0 → 0.10.0) would
   test the shared code's stable path there.
@@ -62,33 +63,21 @@ Optional before step 7 (🔐): a test release to prove an installed 0.8.2 update
 - Per-app history and follow-ups: `work/migrations/<app>.md`; every decision: `work/decisions.md`.
 
 ### Next, in order
-1. **P5 template** (ADR 0019, accepted 2026-12-10). Order: (1) ✅ ADR; (2) `CheeseSolutions.Templates`:
-   ✅ `--ui custom` (2026-12-10: generate → build → test → format → doctor --strict → sync/readme --check → AOT publish
-   11.8 MB, all green on Linux via `tools/template-smoke.sh`); ✅ `--ui avalonia` (2026-12-10: same checks green,
-   AOT 44.5 MB of a 52 MB budget; the AOT app run under Xvfb: chrome, settings panel, theme switch, settings and
-   window placement saved); ✅ `cheese repo create|protect|check` + the template post-actions (tool restore, then
-   `cheese repo create`; `--repo false` → `--local`, `--public`), 11 unit tests on a scripted gh, smoke green
-   later `--ui none`; (3) ✅ (2026-12-10) `template-smoke.sh` in the hub CI matrix and in `publish.yml`, actionlint
-   on the template's wrappers; (4) ✅ hub `v0.10.0-preview.1` (the user tagged `28d572a`), verified from nuget.org
-   alone (both variants; nuget.org listed the versions ~10 min after the .nupkg URLs answered); ✅ real `cheese repo`
-   trial (2026-12-10, `CheeseSolutions/CheeseTest`, `--ui avalonia`): `create` OK (private, signed-off first commit,
-   merge settings, `check` clean). First CI green except macOS, whose jobs got no runner while the repo was private;
-   green once public and re-run. `protect` failed in the published tool and was fixed in the hub (`6b51560`: newest
-   run whose kept jobs passed; `9498afa`: GitHub's `?status=` filter misses runs made green by a re-run), then run
-   from the hub build: protection equals CheeseGit's, except that macOS is required as the standard says. For the
-   guide: run `dotnet new` from the parent folder (`-n` makes the app folder); a private repo may get no macOS
-   runners. ✅ hub `v0.10.0-preview.2` (the user tagged `44eb0ae`; nuget.org listed it ~1 h after the push), verified from nuget.org alone (both variants); its `protect`, run again on CheeseTest, failed: GitHub answers the vulnerability-reporting PUT on a repo that has it with an empty error (fixed in `060e9f9`: PUT only when off; needs preview.3 or 0.10.0); `CheeseSolutions/CheeseTest` is deleted (by the user) once template testing is done; ✅ docs (2026-12-10): `docs/guides/template.md`, `scaffold-app` on the template, "New apps" in `requirements.md`; ✅ hub **`v0.10.0`** (the user tagged `e5a6e3a`; published 17:27 UTC, listed on nuget.org 18:11), verified from nuget.org alone (both variants); ✅ the published `protect` + `check` run again on CheeseTest (it left vulnerability reporting alone, same 8 checks, settings match): `cheese repo` works end to end from nuget.org; CheeseTest deleted by the user (2026-12-10); the apps' re-pin to 0.10.0: global op `work/global-ops/hub-0.10.0.md`, CheeseGit PR #51 first; (5) docs
-   (`docs/guides/template.md`, `scaffold-app`, `requirements.md`), hub `v0.10.0` with the apps' re-pin (global-op).
+1. **P5 template: done except `--ui none`** (ADR 0019; details in `work/decisions.md`, `work/global-ops/hub-0.10.0.md`).
+   Hub **`v0.10.0`** (2026-12-10): `CheeseSolutions.Templates` (`dotnet new cheese-app --ui custom|avalonia`, guide
+   `docs/guides/template.md`, `scaffold-app` on it) and `cheese repo create|protect|check`, proven in hub CI on every
+   OS, from nuget.org alone, and on a real org repo (CheeseTest, since deleted). All three apps pin 0.10.0 everywhere
+   (CheeseGit #51, CheeseFM #34, CheeseCAD #29). Left in P5, to choose from:
+   - `--ui none` (Core + Cli as the shipped program; no app needs it yet).
+   - The Avalonia variant's win-x64 publish is 152.3 MB: find what besides the exe lands there (as with CheeseCAD's
+     PDBs), then give win-x64 (and the other RIDs) a budget in the template; today only linux-x64 has one.
+   - Avalonia's build telemetry (Avalonia.BuildServices) runs in every app build: should the template (and the apps)
+     opt out (`AVALONIA_TELEMETRY_OPTOUT`)?
+   - Hub CI's packs default to `CheeseHubVersion` 0.8.0 (`Directory.Build.props`): harmless but stale.
    Template gotchas: the placeholder name is `CheeseTemplateApp` (`CheeseApp` would also rewrite the SDK's
-   `CheeseAppName`/`CheeseAppIcon`); the icon placeholder is in the template (IconGen allows only `<style>`/`<path>`, so
-   `branding/icon-template.svg` cannot be used); README `cheese:*` blocks are copied from a `cheese readme` run.
-   Variant files live in `content/cheese-app/ui-<ui>/` (copied over the shared files); shared files use `//#if` (C#),
-   `<!--#if -->` (csproj, slnx, md) and `#if` (yml, indented inside run blocks so the stored file stays valid YAML)
-   on the `custom`/`avalonia` symbols. Template follow-ups from hub CI (2026-12-10): the Avalonia variant's win-x64
-   publish is 152.3 MB (no budget; check what besides the exe lands there, as with CheeseCAD's PDBs) and only
-   linux-x64 has a budget; Avalonia's build telemetry (Avalonia.BuildServices) runs in every app build: decide whether
-   the template opts out (`AVALONIA_TELEMETRY_OPTOUT`). Hub CI's packs default to `CheeseHubVersion` 0.8.0
-   (`Directory.Build.props`), harmless but stale. `pkill -f <pattern>` in the Bash tool matches its own shell: don't.
+   `CheeseAppName`); IconGen allows only `<style>`/`<path>`; README `cheese:*` blocks are copied from a `cheese readme`
+   run; `#if` in yml goes inside run blocks; `dotnet new` needs `--allow-scripts` when not interactive; nuget.org can
+   take ~1 h to list a new version after the push. `pkill -f <pattern>` in the Bash tool matches its own shell: don't.
 2. **P4 history** (done 2026-12-10, details in `work/decisions.md` and `work/migrations/<app>.md`): step 1 hub 0.7.0,
    step 2 hub 0.8.0, step 3 hub 0.9.0 (pilot CheeseFM #30, then CheeseGit #47 and CheeseCAD #25) and 0.9.1 (snap
    layouts). Update tests: CheeseCAD 0.1.0 → new and nightly → nightly (When I quit, Restart now with the save prompt)
@@ -118,9 +107,6 @@ Optional before step 7 (🔐): a test release to prove an installed 0.8.2 update
   `ilammy/msvc-dev-cmd@v1` is still Node 20 (no newer release). A harmless MSVC `strncpy` warning in `ffmpeg.c`.
 - CheeseGit: an update from an installed 0.8.2 on macOS (new bundle id) untested; Windows/macOS updates untested in
   general (Linux verified). Flaky tests: `work/migrations/cheesegit.md`.
-- All apps: `dotnet-tools.json` (`cheesesolutions.build`) and the hub workflow refs still say `0.8.0`/`@v0.8.0` while
-  `global.json` pins `0.9.1`. Harmless today (v0.8.0..v0.9.1 changed only the hub's own CI); bump them together at the
-  next hub pin.
 - **Undecided:** "enforce for admins" in branch protection (refuses red merges even from admins, but removes the
   emergency bypass).
 
