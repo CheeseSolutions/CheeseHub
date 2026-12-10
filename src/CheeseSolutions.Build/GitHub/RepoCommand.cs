@@ -134,8 +134,10 @@ internal sealed class RepoCommand(string root, TextWriter output, IProcessRunner
     private List<string> RequiredChecks(string slug, IReadOnlyCollection<string> exclude)
     {
         bool Kept(string name) => !exclude.Any(x => name.Contains(x, StringComparison.OrdinalIgnoreCase));
-        var runs = Api($"repos/{slug}/actions/workflows/ci.yml/runs?branch=main&status=completed&per_page=10")?["workflow_runs"]?.AsArray() ?? [];
-        foreach (var run in runs.Select(r => r?["id"]?.GetValue<long>()).OfType<long>())
+        // Not ?status=: GitHub's filter misses a run whose result came from a re-run (CheeseTest, 2026-12-10). The jobs
+        // endpoint gives the latest attempt.
+        var runs = Api($"repos/{slug}/actions/workflows/ci.yml/runs?branch=main&per_page=10")?["workflow_runs"]?.AsArray() ?? [];
+        foreach (var run in runs.Where(r => r?["status"]?.GetValue<string>() == "completed").Select(r => r?["id"]?.GetValue<long>()).OfType<long>())
         {
             var jobs = (Api($"repos/{slug}/actions/runs/{run}/jobs?per_page=100")?["jobs"]?.AsArray() ?? [])
                 .Select(j => (Name: j?["name"]?.GetValue<string>() ?? "", Conclusion: j?["conclusion"]?.GetValue<string>()))

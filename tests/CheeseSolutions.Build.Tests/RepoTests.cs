@@ -47,12 +47,12 @@ public sealed class RepoTests : IDisposable
     private static string Repo(bool isPrivate = false, bool squashOnly = true) =>
         $$"""{ "private": {{(isPrivate ? "true" : "false")}}, "allow_squash_merge": true, "allow_merge_commit": {{(squashOnly ? "false" : "true")}}, "allow_rebase_merge": false, "delete_branch_on_merge": true }""";
 
-    private const string RunsPath = $"repos/{Slug}/actions/workflows/ci.yml/runs?branch=main&status=completed&per_page=10";
+    private const string RunsPath = $"repos/{Slug}/actions/workflows/ci.yml/runs?branch=main&per_page=10";
 
-    /// <summary>Finished CI runs on main, newest first: run id → its jobs.</summary>
+    /// <summary>CI runs on main, newest first: run id → its jobs (none: still in progress).</summary>
     private void Runs(params (long Id, (string Name, string Conclusion)[] Jobs)[] runs)
     {
-        _api[RunsPath] = new JsonObject { ["workflow_runs"] = new JsonArray(runs.Select(r => (JsonNode)new JsonObject { ["id"] = r.Id }).ToArray()) }.ToJsonString();
+        _api[RunsPath] = new JsonObject { ["workflow_runs"] = new JsonArray(runs.Select(r => (JsonNode)new JsonObject { ["id"] = r.Id, ["status"] = r.Jobs.Length == 0 ? "in_progress" : "completed" }).ToArray()) }.ToJsonString();
         foreach (var (id, jobs) in runs)
         {
             _api[$"repos/{Slug}/actions/runs/{id}/jobs?per_page=100"] = new JsonObject
@@ -153,6 +153,7 @@ public sealed class RepoTests : IDisposable
     {
         _api[$"repos/{Slug}"] = Repo();
         Runs(
+            (10, []),
             (9, [("ci / checks", "failure"), ("ci / test (ubuntu-22.04)", "success")]),
             (8, [("ci / checks", "success"), ("ci / test (ubuntu-22.04)", "success"), ("ci / test (macos-latest)", "cancelled")]));
 
