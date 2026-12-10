@@ -149,6 +149,19 @@ public sealed class RepoTests : IDisposable
     }
 
     [Fact]
+    public void Protect_again_leaves_vulnerability_reporting_that_is_on()
+    {
+        _api[$"repos/{Slug}"] = Repo();
+        _api[$"repos/{Slug}/private-vulnerability-reporting"] = """{ "enabled": true }""";
+        GreenRun(("ci / checks", "success"));
+
+        Assert.Equal(0, Cheese("protect"));
+
+        Assert.DoesNotContain($"gh api -X PUT repos/{Slug}/private-vulnerability-reporting", _runner.Commands);
+        Assert.NotNull(_sentProtection);
+    }
+
+    [Fact]
     public void Protect_takes_the_newest_run_whose_kept_jobs_passed()
     {
         _api[$"repos/{Slug}"] = Repo();

@@ -72,7 +72,11 @@ internal sealed class RepoCommand(string root, TextWriter output, IProcessRunner
             throw new CommandException($"{slug} is private: GitHub Free has no branch protection or private vulnerability reporting for private repos. Make it public first.");
         }
         var checks = RequiredChecks(slug, exclude);
-        GhApi("-X", "PUT", $"repos/{slug}/private-vulnerability-reporting");
+        // Only when off: GitHub answers a PUT on a repo that already has it with an empty error (CheeseTest, 2026-12-10).
+        if (Api($"repos/{slug}/private-vulnerability-reporting")?["enabled"]?.GetValue<bool>() != true)
+        {
+            GhApi("-X", "PUT", $"repos/{slug}/private-vulnerability-reporting");
+        }
         var file = Path.Combine(Path.GetTempPath(), $"cheese-protection-{Guid.NewGuid():N}.json");
         try
         {
