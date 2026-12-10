@@ -1,0 +1,30 @@
+# CI from CheeseHub's reusable workflow (CheeseHub docs/standards/ci.md, ADR 0014): code style, cheese doctor, the
+# changelog fragment check (PRs; the no-changelog label skips it), the tests on three OSes, and an AOT publish per RID
+# against the size budget in cheese.json. The hub tag moves with the SDK and tool pins.
+name: ci
+
+on:
+  push:
+    branches: [main]
+  # No path filter on PRs: these checks are required by branch protection. Labels: no-changelog.
+  pull_request:
+    types: [opened, synchronize, reopened, labeled, unlabeled]
+  workflow_dispatch:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  ci:
+    uses: CheeseSolutions/CheeseHub/.github/workflows/app-ci.yml@vCHEESEHUB_VERSION
+    with:
+      # One suite per command: dotnet test ignores --minimum-expected-tests for a whole solution, and a suite whose
+      # tests fail to start still exits 0. Raise the minimums as the suites grow.
+      test-command: |
+        status=0
+        dotnet test --project tests/CheeseTemplateApp.Core.Tests --minimum-expected-tests 1 || status=1
+#if (hasApp)
+        dotnet test --project tests/CheeseTemplateApp.App.Tests --minimum-expected-tests 1 || status=1
+#endif
+        exit $status

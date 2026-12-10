@@ -1,0 +1,32 @@
+# Flatpak manifest template; dotnet cheese manifests fills in @VERSION@ and the sha256 of each architecture's distro
+# tarball. Flathub builds from the filled-in manifest. The app is the release tarball built with
+# -p:CheeseUpdater=false: Flatpak updates it, so the app only says when a new version exists.
+id: io.github.CheeseSolutions.CheeseTemplateApp
+runtime: org.freedesktop.Platform
+runtime-version: '26.08'
+sdk: org.freedesktop.Sdk
+command: cheesetemplateapp
+finish-args:
+  - --share=ipc
+  - --socket=x11
+  - --socket=wayland
+  - --device=dri
+  # The update notice reads the latest release from GitHub.
+  - --share=network
+modules:
+  - name: cheesetemplateapp
+    buildsystem: simple
+    build-commands:
+      - mkdir -p /app/lib/cheesetemplateapp /app/bin
+      - cp -a lib/. /app/lib/cheesetemplateapp/
+      - ln -s /app/lib/cheesetemplateapp/CheeseTemplateApp /app/bin/cheesetemplateapp
+      - cp -a share/. /app/share/
+    sources:
+      - type: archive
+        only-arches: [x86_64]
+        url: https://github.com/CheeseSolutions/CheeseTemplateApp/releases/download/v@VERSION@/cheesetemplateapp-@VERSION@-linux-x64.tar.gz
+        sha256: '@SHA256_LINUX_X64@'
+      - type: archive
+        only-arches: [aarch64]
+        url: https://github.com/CheeseSolutions/CheeseTemplateApp/releases/download/v@VERSION@/cheesetemplateapp-@VERSION@-linux-arm64.tar.gz
+        sha256: '@SHA256_LINUX_ARM64@'

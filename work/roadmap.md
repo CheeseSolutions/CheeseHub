@@ -1,6 +1,6 @@
 # Roadmap
 
-Current phase: **P4 done** (2026-12-10: steps 1–3 of ADR 0016 shipped in all three apps; hub `v0.9.1`, which all `main` branches pin; RiffRind, on hold, is the only P4 exit criterion left). P1–P4 done for CheeseGit, CheeseFM and CheeseCAD. Stable releases of all three shipped the same day (CheeseGit v0.10.0, CheeseFM v0.4.0, CheeseCAD v0.2.0). Next: P5 (template). Start at **Where we left off** below.
+Current phase: **P4 done** (2026-12-10: steps 1–3 of ADR 0016 shipped in all three apps; hub `v0.9.1`, which all `main` branches pin; RiffRind, on hold, is the only P4 exit criterion left). P1–P4 done for CheeseGit, CheeseFM and CheeseCAD. Stable releases of all three shipped the same day (CheeseGit v0.10.0, CheeseFM v0.4.0, CheeseCAD v0.2.0). **P5 (template) in progress** (ADR 0019). Start at **Where we left off** below.
 
 | Phase | Goal | Exit criteria |
 |---|---|---|
@@ -62,12 +62,15 @@ Optional before step 7 (🔐): a test release to prove an installed 0.8.2 update
 - Per-app history and follow-ups: `work/migrations/<app>.md`; every decision: `work/decisions.md`.
 
 ### Next, in order
-1. **P5 template** (`dotnet new cheese-app`), in a new session. Start by drafting the plan for the user's approval:
-   what the template holds (CheeseGit's layout is the reference shape: `src/`, `tests/`, slnx, `global.json` pinning
-   the SDK, `dotnet-tools.json` pinning `cheesesolutions.build`, the CI/nightly/release wrappers, managed files,
-   `changes/unreleased/`, README/CLAUDE.md, the runtime packages wired up: `AppPaths`, `AppLog`, `CheeseTheme`, window
-   chrome, update banner) and how hub CI proves it (generate, build, test, `cheese doctor` clean on Linux, Windows,
-   macOS). Read ADR 0014–0018, `docs/standards/requirements.md` and the `scaffold-app` skill first.
+1. **P5 template** (ADR 0019, accepted 2026-12-10). Order: (1) ✅ ADR; (2) `CheeseSolutions.Templates`:
+   ✅ `--ui custom` (2026-12-10: generate → build → test → format → doctor --strict → sync/readme --check → AOT publish
+   11.8 MB, all green on Linux via `tools/template-smoke.sh`), then `--ui avalonia`, then `--ui none`, then
+   `cheese repo create|protect|check` and the template post-action (`--no-repo`); (3) `template-smoke.sh` in hub CI on
+   three OSes + packing Templates in `publish.yml`; (4) hub `v0.10.0-preview.1` (🔐 user tags); (5) docs
+   (`docs/guides/template.md`, `scaffold-app`, `requirements.md`), hub `v0.10.0` with the apps' re-pin (global-op).
+   Template gotchas: the placeholder name is `CheeseTemplateApp` (`CheeseApp` would also rewrite the SDK's
+   `CheeseAppName`/`CheeseAppIcon`); the icon placeholder is in the template (IconGen allows only `<style>`/`<path>`, so
+   `branding/icon-template.svg` cannot be used); README `cheese:*` blocks are copied from a `cheese readme` run.
 2. **P4 history** (done 2026-12-10, details in `work/decisions.md` and `work/migrations/<app>.md`): step 1 hub 0.7.0,
    step 2 hub 0.8.0, step 3 hub 0.9.0 (pilot CheeseFM #30, then CheeseGit #47 and CheeseCAD #25) and 0.9.1 (snap
    layouts). Update tests: CheeseCAD 0.1.0 → new and nightly → nightly (When I quit, Restart now with the save prompt)

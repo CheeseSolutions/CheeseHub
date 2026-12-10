@@ -1,0 +1,49 @@
+# deb and rpm from the distro tarball's folder: `dotnet cheese package` runs nfpm inside it (nfpm does not expand
+# variables in content paths) and sets NFPM_ARCH and VERSION. The system package manager updates these packages, so
+# the app inside is built with -p:CheeseUpdater=false (cheese.json distroProperties).
+name: cheesetemplateapp
+arch: ${NFPM_ARCH}
+platform: linux
+version: ${VERSION}
+section: misc
+priority: optional
+maintainer: Peter Lenkefi <lenkefi.peti@gmail.com>
+description: |
+  TODO: one line on what CheeseTemplateApp does.
+vendor: CheeseSolutions
+homepage: https://github.com/CheeseSolutions/CheeseTemplateApp
+license: GPL-3.0-or-later
+contents:
+  # tree keeps the folder (and the package owns it); a plain directory source is globbed flat.
+  - src: ./lib
+    dst: /usr/lib/cheesetemplateapp
+    type: tree
+  # The binary finds its native libraries next to itself through /proc/self/exe, which resolves this link.
+  - src: /usr/lib/cheesetemplateapp/CheeseTemplateApp
+    dst: /usr/bin/cheesetemplateapp
+    type: symlink
+  # The shared folders under /usr/share belong to the system, so only these files are listed.
+  - src: ./share/applications/io.github.CheeseSolutions.CheeseTemplateApp.desktop
+    dst: /usr/share/applications/io.github.CheeseSolutions.CheeseTemplateApp.desktop
+  - src: ./share/metainfo/io.github.CheeseSolutions.CheeseTemplateApp.metainfo.xml
+    dst: /usr/share/metainfo/io.github.CheeseSolutions.CheeseTemplateApp.metainfo.xml
+  - src: ./share/icons/hicolor/512x512/apps/io.github.CheeseSolutions.CheeseTemplateApp.png
+    dst: /usr/share/icons/hicolor/512x512/apps/io.github.CheeseSolutions.CheeseTemplateApp.png
+  # rpm marks it %license; Debian keeps it as the package's copyright file.
+  - src: ./share/licenses/cheesetemplateapp/LICENSE
+    dst: /usr/share/licenses/cheesetemplateapp/LICENSE
+    type: license
+    packager: rpm
+  - src: ./share/licenses/cheesetemplateapp/LICENSE
+    dst: /usr/share/doc/cheesetemplateapp/copyright
+    packager: deb
+  # Every bundled component and its licence.
+  - src: ./share/licenses/cheesetemplateapp/THIRD-PARTY-NOTICES.md
+    dst: /usr/share/licenses/cheesetemplateapp/THIRD-PARTY-NOTICES.md
+overrides:
+  deb:
+    depends:
+      - libc6 (>= 2.35)
+  rpm:
+    depends:
+      - glibc >= 2.35

@@ -1,0 +1,18 @@
+# yaml-language-server: $schema=https://aka.ms/winget-manifest.defaultLocale.1.9.0.schema.json
+PackageIdentifier: CheeseSolutions.CheeseTemplateApp
+PackageVersion: @VERSION@
+PackageLocale: en-US
+Publisher: Peter Lenkefi
+PublisherUrl: https://github.com/LPeter1997
+PackageName: CheeseTemplateApp
+PackageUrl: https://github.com/CheeseSolutions/CheeseTemplateApp
+License: GPL-3.0-or-later
+LicenseUrl: https://github.com/CheeseSolutions/CheeseTemplateApp/blob/main/LICENSE
+ShortDescription: 'TODO: one line on what CheeseTemplateApp does'
+Description: 'TODO: what CheeseTemplateApp does and for whom.'
+Moniker: cheesetemplateapp
+Tags:
+  - TODO
+ReleaseNotesUrl: https://github.com/CheeseSolutions/CheeseTemplateApp/releases/tag/v@VERSION@
+ManifestType: defaultLocale
+ManifestVersion: 1.9.0

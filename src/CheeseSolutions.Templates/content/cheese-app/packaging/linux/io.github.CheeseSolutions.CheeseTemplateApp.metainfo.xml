@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- AppStream metadata for the Flatpak, deb and rpm (software centres, Flathub). Release entries are added by
+     dotnet cheese package from the version it builds. -->
+<component type="desktop-application">
+  <id>io.github.CheeseSolutions.CheeseTemplateApp</id>
+  <name>CheeseTemplateApp</name>
+  <summary>TODO: one line on what CheeseTemplateApp does</summary>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>GPL-3.0-or-later</project_license>
+  <developer id="io.github.lpeter1997">
+    <name>Peter Lenkefi</name>
+  </developer>
+  <description>
+    <p>
+      TODO: what CheeseTemplateApp does and for whom.
+    </p>
+  </description>
+  <launchable type="desktop-id">io.github.CheeseSolutions.CheeseTemplateApp.desktop</launchable>
+  <url type="homepage">https://github.com/CheeseSolutions/CheeseTemplateApp</url>
+  <url type="bugtracker">https://github.com/CheeseSolutions/CheeseTemplateApp/issues</url>
+  <url type="vcs-browser">https://github.com/CheeseSolutions/CheeseTemplateApp</url>
+  <content_rating type="oars-1.1" />
+  <provides>
+    <binary>cheesetemplateapp</binary>
+  </provides>
+  <supports>
+    <control>pointing</control>
+    <control>keyboard</control>
+  </supports>
+  <categories>
+    <category>CategoryPlaceholder</category>
+  </categories>
+  <releases>
+    <!-- @RELEASES@ -->
+  </releases>
+</component>

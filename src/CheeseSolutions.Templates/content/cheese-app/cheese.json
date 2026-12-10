@@ -1,0 +1,9 @@
+{
+  "app": {
+    "project": "src/CheeseTemplateApp.App",
+    "id": "io.github.CheeseSolutions.CheeseTemplateApp",
+    "categories": "CategoryPlaceholder"
+  },
+  "sizeBudgetMB": { "linux-x64": 20 },
+  "distroProperties": { "CheeseUpdater": "false" }
+}

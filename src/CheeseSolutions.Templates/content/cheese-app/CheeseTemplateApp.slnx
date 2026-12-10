@@ -1,0 +1,17 @@
+<Solution>
+  <Folder Name="/src/">
+<!--#if (hasApp) -->
+    <Project Path="src/CheeseTemplateApp.App/CheeseTemplateApp.App.csproj" />
+<!--#endif -->
+<!--#if (hasCli) -->
+    <Project Path="src/CheeseTemplateApp.Cli/CheeseTemplateApp.Cli.csproj" />
+<!--#endif -->
+    <Project Path="src/CheeseTemplateApp.Core/CheeseTemplateApp.Core.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+<!--#if (hasApp) -->
+    <Project Path="tests/CheeseTemplateApp.App.Tests/CheeseTemplateApp.App.Tests.csproj" />
+<!--#endif -->
+    <Project Path="tests/CheeseTemplateApp.Core.Tests/CheeseTemplateApp.Core.Tests.csproj" />
+  </Folder>
+</Solution>

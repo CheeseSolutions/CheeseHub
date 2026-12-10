@@ -1,0 +1,65 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- The dotnet new template package (ADR 0019): `dotnet new install CheeseSolutions.Templates`, then
+       `dotnet new cheese-app -n App -ui custom`. No assembly of its own.
+       content/ is the template as written; at pack time it is staged into obj/, where the hub version is stamped in
+       (CHEESEHUB_VERSION) and the hub's managed files are copied from templates/ and LICENSE, so the
+       template cannot drift from what cheese sync and cheese doctor expect. -->
+  <PropertyGroup>
+    <PackageId>CheeseSolutions.Templates</PackageId>
+    <PackageType>Template</PackageType>
+    <Description>dotnet new templates for CheeseSolutions apps (cheese-app).</Description>
+    <PackageTags>dotnet-new templates cheesesolutions</PackageTags>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <IncludeBuildOutput>false</IncludeBuildOutput>
+    <IncludeSymbols>false</IncludeSymbols>
+    <SuppressDependenciesWhenPacking>true</SuppressDependenciesWhenPacking>
+    <NoDefaultExcludes>true</NoDefaultExcludes>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <DefaultItemExcludes>$(DefaultItemExcludes);content/**</DefaultItemExcludes>
+    <!-- No lib/ folder on purpose (NU5128); a template package has none. -->
+    <NoWarn>$(NoWarn);NU5128</NoWarn>
+    <BeforePack>$(BeforePack);StageTemplates</BeforePack>
+    <_Hub>$(MSBuildThisFileDirectory)../../</_Hub>
+    <_Stage>$(MSBuildThisFileDirectory)$(BaseIntermediateOutputPath)content/</_Stage>
+  </PropertyGroup>
+  <ItemGroup>
+    <None Include="README.md" Pack="true" PackagePath="/" />
+  </ItemGroup>
+
+  <!-- Text substitutions in every staged text file: the hub version, and {{App}} from templates/ (the sourceName, which
+       dotnet new then replaces). WriteLinesToFile would split the text on semicolons, hence a task. -->
+  <UsingTask TaskName="CheeseStampTemplates" TaskFactory="RoslynCodeTaskFactory" AssemblyFile="$(MSBuildToolsPath)/Microsoft.Build.Tasks.Core.dll">
+    <ParameterGroup>
+      <Folder ParameterType="System.String" Required="true" />
+      <Version ParameterType="System.String" Required="true" />
+    </ParameterGroup>
+    <Task>
+      <Code Type="Fragment" Language="cs"><![CDATA[
+        foreach (var file in System.IO.Directory.EnumerateFiles(Folder, "*", System.IO.SearchOption.AllDirectories))
+        {
+            if (file.EndsWith(".svg") || file.EndsWith(".png") || System.IO.Path.GetFileName(file) == "LICENSE") continue;
+            var text = System.IO.File.ReadAllText(file);
+            var stamped = text.Replace("CHEESEHUB_VERSION", Version).Replace("{{App}}", "CheeseTemplateApp");
+            if (stamped != text) System.IO.File.WriteAllText(file, stamped);
+        }
+      ]]></Code>
+    </Task>
+  </UsingTask>
+
+  <!-- Also run by tools/template-smoke.sh's local loop through `dotnet pack`. -->
+  <Target Name="StageTemplates">
+    <ItemGroup>
+      <_Content Include="content/**/*" />
+      <!-- Hub files every app carries unchanged ({{App}} becomes the sourceName, which dotnet new replaces). -->
+      <_Managed Include="$(_Hub)templates/**/*" />
+    </ItemGroup>
+    <RemoveDir Directories="$(_Stage)" />
+    <Copy SourceFiles="@(_Content)" DestinationFiles="@(_Content->'$(_Stage)%(RecursiveDir)%(Filename)%(Extension)')" />
+    <Copy SourceFiles="@(_Managed)" DestinationFiles="@(_Managed->'$(_Stage)cheese-app/%(RecursiveDir)%(Filename)%(Extension)')" />
+    <Copy SourceFiles="$(_Hub)LICENSE" DestinationFolder="$(_Stage)cheese-app/" />
+    <CheeseStampTemplates Folder="$(_Stage)" Version="$(Version)" />
+    <ItemGroup>
+      <None Include="$(_Stage)**/*" Pack="true" PackagePath="content/" />
+    </ItemGroup>
+  </Target>
+</Project>

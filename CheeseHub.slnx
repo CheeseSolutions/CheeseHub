@@ -5,6 +5,7 @@
     <Project Path="src/CheeseSolutions.IconGen/CheeseSolutions.IconGen.csproj" />
     <Project Path="src/CheeseSolutions.Platform/CheeseSolutions.Platform.csproj" />
     <Project Path="src/CheeseSolutions.Sdk/CheeseSolutions.Sdk.csproj" />
+    <Project Path="src/CheeseSolutions.Templates/CheeseSolutions.Templates.csproj" />
     <Project Path="src/CheeseSolutions.Theme/CheeseSolutions.Theme.csproj" />
     <Project Path="src/CheeseSolutions.Updater/CheeseSolutions.Updater.csproj" />
     <Project Path="src/CheeseSolutions.Updater.Velopack/CheeseSolutions.Updater.Velopack.csproj" />

@@ -1,0 +1,26 @@
+# Maintainer: Peter Lenkefi <lenkefi.peti at gmail dot com>
+# AUR package from the release's distro tarball (built with -p:CheeseUpdater=false: pacman updates it).
+# dotnet cheese manifests fills in the version and checksums.
+pkgname=cheesetemplateapp-bin
+pkgver=@VERSION@
+pkgrel=1
+pkgdesc='TODO: one line on what CheeseTemplateApp does'
+arch=('x86_64' 'aarch64')
+url='https://github.com/CheeseSolutions/CheeseTemplateApp'
+license=('GPL-3.0-or-later')
+depends=('glibc')
+provides=('cheesetemplateapp')
+conflicts=('cheesetemplateapp')
+options=('!strip' '!debug')
+source_x86_64=("https://github.com/CheeseSolutions/CheeseTemplateApp/releases/download/v${pkgver}/cheesetemplateapp-${pkgver}-linux-x64.tar.gz")
+source_aarch64=("https://github.com/CheeseSolutions/CheeseTemplateApp/releases/download/v${pkgver}/cheesetemplateapp-${pkgver}-linux-arm64.tar.gz")
+sha256sums_x86_64=('@SHA256_LINUX_X64@')
+sha256sums_aarch64=('@SHA256_LINUX_ARM64@')
+
+package() {
+  cd "cheesetemplateapp-${pkgver}"
+  install -d "$pkgdir/usr/lib/cheesetemplateapp" "$pkgdir/usr/bin"
+  cp -a lib/. "$pkgdir/usr/lib/cheesetemplateapp/"
+  ln -s /usr/lib/cheesetemplateapp/CheeseTemplateApp "$pkgdir/usr/bin/cheesetemplateapp"
+  cp -a share/. "$pkgdir/usr/share/"
+}

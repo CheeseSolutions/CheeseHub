@@ -1,0 +1,23 @@
+# yaml-language-server: $schema=https://aka.ms/winget-manifest.installer.1.9.0.schema.json
+# Velopack's Setup.exe installs per user (no admin) into %LocalAppData%\CheeseTemplateApp and updates itself.
+PackageIdentifier: CheeseSolutions.CheeseTemplateApp
+PackageVersion: @VERSION@
+InstallerType: exe
+Scope: user
+InstallModes:
+  - silent
+  - interactive
+InstallerSwitches:
+  Silent: --silent
+  SilentWithProgress: --silent
+UpgradeBehavior: install
+ReleaseDate: @DATE@
+Installers:
+  - Architecture: x64
+    InstallerUrl: https://github.com/CheeseSolutions/CheeseTemplateApp/releases/download/v@VERSION@/CheeseTemplateApp-win-x64-Setup.exe
+    InstallerSha256: @SHA256_WIN_X64@
+  - Architecture: arm64
+    InstallerUrl: https://github.com/CheeseSolutions/CheeseTemplateApp/releases/download/v@VERSION@/CheeseTemplateApp-win-arm64-Setup.exe
+    InstallerSha256: @SHA256_WIN_ARM64@
+ManifestType: installer
+ManifestVersion: 1.9.0

@@ -1,0 +1,101 @@
+using CheeseTemplateApp.Core;
+using CheeseSolutions.Theme;
+using Microsoft.Extensions.Logging;
+
+namespace CheeseTemplateApp.App;
+
+/// <summary>
+/// The app's composition: folders, log, settings and the updater (CheeseHub ADR 0016), then the UI. The UI toolkit is
+/// yours to choose (ADR 0019); start its main loop in <see cref="RunAsync"/>.
+/// </summary>
+internal sealed partial class AppMain : IDisposable
+{
+    private readonly ILoggerFactory _logs;
+    private readonly ILogger _log;
+
+    private AppMain(AppPaths paths, ILoggerFactory logs, JsonSettingsStore<Settings> settings, UpdateFlow updates)
+    {
+        Paths = paths;
+        _logs = logs;
+        _log = logs.CreateLogger("CheeseTemplateApp");
+        Settings = settings;
+        Updates = updates;
+    }
+
+    public AppPaths Paths { get; }
+
+    public JsonSettingsStore<Settings> Settings { get; }
+
+    /// <summary>The update banner's logic: check at start, download, restart, skip, What's new (draw its UI yourself).</summary>
+    public UpdateFlow Updates { get; }
+
+    /// <summary>The palette of the chosen theme, for the UI.</summary>
+    public Palette Palette => Tokens.For(Enum.TryParse<PaletteVariant>(Settings.Settings.Theme, out var variant) ? variant : PaletteVariant.Dark);
+
+    /// <param name="paths">The app's folders; <c>CHEESETEMPLATEAPP_HOME</c> moves them all (tests do).</param>
+    /// <param name="updates">Replaces this copy's updater (tests).</param>
+    public static AppMain Start(AppPaths paths, IUpdateService? updates = null)
+    {
+        var logs = AppLog.Create(AppInfo.Name, paths.Logs);
+        var settings = JsonSettingsStore.Load(Path.Combine(paths.Config, "settings.json"), SettingsJson.Default.Settings);
+        var service = updates ?? CheeseUpdates.Create(AppInfo.UpdaterOptions, settings.Settings.NightlyBuilds);
+        var app = new AppMain(paths, logs, settings, new UpdateFlow(service, new SettingsUpdateState(settings), AppInfo.Version));
+        if (settings.LoadProblem is { } problem)
+        {
+            Log.SettingsReset(app._log, problem);
+        }
+        if (settings.IsNew)
+        {
+            settings.Save();
+        }
+        Log.Started(app._log, AppInfo.Version, service.Mode);
+        return app;
+    }
+
+    /// <summary>Runs the app until it quits; returns the exit code.</summary>
+    public async Task<int> RunAsync(CancellationToken ct = default)
+    {
+        // What's new: the notes of the update that brought this version, once.
+        if (Updates.TakeWhatsNew() is { } whatsNew)
+        {
+            Log.WhatsNew(_log, whatsNew.Version);
+        }
+
+        // At start, unless turned off in the settings; a copy that cannot update itself finds nothing.
+        var update = await Updates.CheckOnStartAsync(ct).ConfigureAwait(false);
+        if (update is not null)
+        {
+            Log.UpdateAvailable(_log, update.Version);
+        }
+
+        // TODO: start your UI toolkit's main loop here: create the window in the Palette's colours (Tokens), show
+        // update (Updates: "Restart now" / "When I quit") and leave when the user quits.
+        var greeting = Greeting.For("");
+        Log.Greeting(_log, greeting);
+        return 0;
+    }
+
+    public void Dispose()
+    {
+        Settings.Save();
+        _logs.Dispose();
+    }
+
+    private static partial class Log
+    {
+        [LoggerMessage(Level = LogLevel.Information, Message = "CheeseTemplateApp {Version} started (updates: {Mode})")]
+        public static partial void Started(ILogger log, string version, UpdateMode mode);
+
+        [LoggerMessage(Level = LogLevel.Warning, Message = "Settings could not be read and start from the defaults: {Problem}")]
+        public static partial void SettingsReset(ILogger log, string problem);
+
+        [LoggerMessage(Level = LogLevel.Information, Message = "Updated to {Version}")]
+        public static partial void WhatsNew(ILogger log, string version);
+
+        [LoggerMessage(Level = LogLevel.Information, Message = "Update available: {Version}")]
+        public static partial void UpdateAvailable(ILogger log, string version);
+
+        [LoggerMessage(Level = LogLevel.Information, Message = "{Greeting}")]
+        public static partial void Greeting(ILogger log, string greeting);
+    }
+}
