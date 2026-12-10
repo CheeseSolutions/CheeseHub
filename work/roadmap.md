@@ -68,10 +68,16 @@ Optional before step 7 (🔐): a test release to prove an installed 0.8.2 update
    AOT 44.5 MB of a 52 MB budget; the AOT app run under Xvfb: chrome, settings panel, theme switch, settings and
    window placement saved); ✅ `cheese repo create|protect|check` + the template post-actions (tool restore, then
    `cheese repo create`; `--repo false` → `--local`, `--public`), 11 unit tests on a scripted gh, smoke green
-   (the real GitHub calls are untested until the user creates a first app); later `--ui none`; (3) ✅ (pushed
-   2026-12-10, `6ce5db0`) `template-smoke.sh` in the hub CI matrix and in `publish.yml`, actionlint on the template's
-   wrappers; `template-smoke.sh` in hub CI on
-   three OSes + packing Templates in `publish.yml`; (4) hub `v0.10.0-preview.1` (🔐 user tags); (5) docs
+   later `--ui none`; (3) ✅ (2026-12-10) `template-smoke.sh` in the hub CI matrix and in `publish.yml`, actionlint
+   on the template's wrappers; (4) ✅ hub `v0.10.0-preview.1` (the user tagged `28d572a`), verified from nuget.org
+   alone (both variants; nuget.org listed the versions ~10 min after the .nupkg URLs answered); ✅ real `cheese repo`
+   trial (2026-12-10, `CheeseSolutions/CheeseTest`, `--ui avalonia`): `create` OK (private, signed-off first commit,
+   merge settings, `check` clean). First CI green except macOS, whose jobs got no runner while the repo was private;
+   green once public and re-run. `protect` failed in the published tool and was fixed in the hub (`6b51560`: newest
+   run whose kept jobs passed; `9498afa`: GitHub's `?status=` filter misses runs made green by a re-run), then run
+   from the hub build: protection equals CheeseGit's, except that macOS is required as the standard says. For the
+   guide: run `dotnet new` from the parent folder (`-n` makes the app folder); a private repo may get no macOS
+   runners. Next: `v0.10.0-preview.2` so the published tool has the fixes; (5) docs
    (`docs/guides/template.md`, `scaffold-app`, `requirements.md`), hub `v0.10.0` with the apps' re-pin (global-op).
    Template gotchas: the placeholder name is `CheeseTemplateApp` (`CheeseApp` would also rewrite the SDK's
    `CheeseAppName`/`CheeseAppIcon`); the icon placeholder is in the template (IconGen allows only `<style>`/`<path>`, so
