@@ -48,4 +48,7 @@ Whether a rule applies is decided per app. Every exception needs a written reaso
 4. Migrating user data or config is **not required**. Do it only when it is trivial, such as moving the old config folder once.
 
 ## New apps
-Use the `scaffold-app` skill (later `dotnet new cheese-app`). A new app must meet all MUST rows before its first stable release.
+- MUST: start from the app template, `dotnet new cheese-app` ([template guide](../guides/template.md), ADR 0019), through
+  the `scaffold-app` skill (name check, template, registration). The template meets every rule `cheese doctor` checks.
+- MUST: run `dotnet cheese repo protect` once the repo is public and CI on `main` is green.
+- A new app must meet all MUST rows before its first stable release.

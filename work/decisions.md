@@ -121,3 +121,4 @@ Never act on an open decision; ask the user. Once one is decided, move it to **D
 | 2026-12-10 | Hub **`v0.10.0-preview.1`** tagged at `28d572a` (user): first `CheeseSolutions.Templates` (`dotnet new cheese-app`, `--ui custom|avalonia`) and `cheese repo` | `work/roadmap.md` |
 | 2026-12-10 | `cheese repo` trial on a new org repo **`CheeseSolutions/CheeseTest`** (user created it with `dotnet new cheese-app --ui avalonia`, made it public, ran `protect` from the hub build): create/protect/check work after two `protect` fixes (`6b51560`, `9498afa`) | `work/roadmap.md` |
 | 2026-12-10 | Hub **`v0.10.0-preview.2`** tagged at `44eb0ae` (user): the two `cheese repo protect` fixes from the CheeseTest trial | `work/roadmap.md` |
+| 2026-12-10 | **CheeseTest** is deleted once template testing with it is done (user) | `work/roadmap.md` |

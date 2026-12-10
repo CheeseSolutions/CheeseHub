@@ -29,13 +29,13 @@ The machine-readable list is [`fleet.json`](fleet.json).
 |---|---|
 | [`docs/standards/`](docs/standards/) | What every CheeseHub app must, should or may do. Start at [`requirements.md`](docs/standards/requirements.md) |
 | [`docs/adr/`](docs/adr/) | Architecture decisions for the whole suite |
-| [`docs/guides/`](docs/guides/) | How-tos: release, Linux distribution, signing, global operations, AI workflow |
+| [`docs/guides/`](docs/guides/) | How-tos: new apps (template), release, Linux distribution, signing, global operations, AI workflow |
 | [`docs/apps/`](docs/apps/) | One permanent profile per app, including documented exceptions |
 | [`work/`](work/) | Temporary material: assessments, migration checklists, open decisions, roadmap |
 | [`.claude/skills/`](.claude/skills/) | AI playbooks: assess, migrate, scaffold, global op, icon design |
 | `branding/`, `theme/` | Suite brand assets and design tokens *(filled in phase P4)* |
-| [`src/`](src/), [`tests/`](tests/) | Shared packages: [`CheeseSolutions.Sdk`](docs/guides/sdk.md) (build settings, package baseline, IconGen) and the [`cheese` build tool](docs/guides/cheese-tool.md) (`doctor`); later the runtime packages *(P3–P4)* |
-| [`templates/`](templates/) | Managed files copied into every app (`.editorconfig`, `.gitattributes`, community files, `dco.yml`, `changes/unreleased/.gitkeep`); later the `dotnet new` template *(P5)* |
+| [`src/`](src/), [`tests/`](tests/) | Shared packages: [`CheeseSolutions.Sdk`](docs/guides/sdk.md) (build settings, package baseline, IconGen) the [`cheese` build tool](docs/guides/cheese-tool.md), the runtime packages (Platform, Updater, Theme, Avalonia) and the [app template](docs/guides/template.md) (`dotnet new cheese-app`) |
+| [`templates/`](templates/) | Managed files copied into every app (`.editorconfig`, `.gitattributes`, community files, `dco.yml`, `changes/unreleased/.gitkeep`); the app template takes them from here at pack time |
 
 The roadmap is [`work/roadmap.md`](work/roadmap.md).
 

@@ -52,13 +52,13 @@ delete head branches, private vulnerability reporting, branch protection with ch
   - `cheese repo protect`: private vulnerability reporting (R29) and branch protection on `main` (D17), with the
     required checks read from the last CI run on `main` (a required name that never runs would block every PR).
   - `cheese repo check`: compares the live settings with the standard (for `global-op` and the existing apps).
-- The template's post-action runs `git init`, a signed-off initial commit and `dotnet cheese repo create`. `--no-repo`
+- The template's post-action runs `git init`, a signed-off initial commit and `dotnet cheese repo create`. `--repo false`
   suppresses the repo creation (the local `git init` and commit still happen). `dotnet new` asks before running a post-action
   script unless `--allow-scripts yes` is given.
 - `gh` must be logged in as an org admin. Without `gh`, the post-action prints the command to run later.
 
 ### Proof in hub CI
-`tools/template-smoke.sh`, in the existing build matrix: install the packed template, generate with `--no-repo`
+`tools/template-smoke.sh`, in the existing build matrix: install the packed template, generate with `--repo false`
 (all three `--ui` values on Linux; `custom` and `avalonia` on Windows and macOS), then build (warnings are errors),
 test, `cheese doctor --strict`, `cheese sync --check`, `cheese readme --check`, `cheese changes check` and a Native
 AOT `cheese publish` for the runner's RID. actionlint also lints the generated workflows. `tests/sdk-smoke` stays for
