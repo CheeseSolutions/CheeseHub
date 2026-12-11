@@ -1,5 +1,5 @@
 # 0021 — Self-hosted Flatpak repository instead of Flathub
-**Status:** Proposed (2026-12-11)
+**Status:** Accepted (2026-12-11)
 
 ## Context
 ADR 0008 lists Flathub as the third channel. The P6 spike (`work/spikes/flathub-source-build.md`) showed that an
@@ -43,8 +43,7 @@ submission by the user.
   `build-update-repo --gpg-sign`), writes the site files and deploys to Pages. The repo is rebuilt from scratch every
   time, keeping only the newest version and no static deltas. Clients see a new commit and update.
 - **Key:** the suite key from ADR 0020. Its secrets move from `packages`-only to **org secrets limited to
-  `packages` and `flatpak`**, so one key has one place to rotate. (Alternative: a second copy as `flatpak` repo
-  secrets.)
+  `packages` and `flatpak`** (user, 2026-12-11), so one key has one place to rotate.
 - **Verification:** after deploy, a job in a `fedora:latest` container runs `flatpak remote-add` from the live
   `.flatpakrepo` and installs every app (x86_64). It fails on an unsigned or bad repo.
 

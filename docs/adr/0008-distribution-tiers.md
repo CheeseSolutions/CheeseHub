@@ -8,7 +8,8 @@ We build deb and rpm packages but no repository serves them. Getting into the of
 The channels, in priority order:
 1. GitHub Releases.
 2. winget.
-3. Flathub.
+3. Flathub. *(Changed by ADR 0021, 2026-12-11: our own signed Flatpak repo, `CheeseSolutions/flatpak`; Flathub only as
+   an optional listing written and submitted by the maintainer.)*
 4. AUR `-bin`.
 5. Homebrew tap.
 6. A self-hosted signed apt/dnf repo (`CheeseSolutions/packages`, GitHub Pages).

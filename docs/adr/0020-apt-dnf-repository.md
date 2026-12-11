@@ -21,7 +21,7 @@ bandwidth limit of 100 GB a month.
   (RHEL 8) can verify it.
 - The user generates it and keeps the offline backup. In GitHub it exists **only** as the repo secrets
   `PACKAGES_GPG_KEY` and `PACKAGES_GPG_PASSPHRASE` of `CheeseSolutions/packages`. No app repo and no org secret holds
-  it.
+  it. *(Changed by ADR 0021: org secrets limited to `packages` and `flatpak`.)*
 - Created 2026-12-11: fingerprint **`CC65 8973 533D 3CE2 1527  2E79 A91F C809 7C2D 265C`**, expires 2028-12-10
   (extend before then). It replaced the first key (`33AC…DA29`), whose backup leaked the same day and which never
   signed anything; see `work/decisions.md`.
