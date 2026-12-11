@@ -1,6 +1,6 @@
 # Roadmap
 
-Current phase: **P4 done** (2026-12-10: steps 1–3 of ADR 0016 shipped in all three apps; hub `v0.9.1`, which all `main` branches pin; RiffRind, on hold, is the only P4 exit criterion left). P1–P4 done for CheeseGit, CheeseFM and CheeseCAD. Stable releases of all three shipped the same day (CheeseGit v0.10.0, CheeseFM v0.4.0, CheeseCAD v0.2.0). **P5 (template) done except `--ui none`** (ADR 0019; hub `v0.10.0`, pinned by all three apps). Start at **Where we left off** below.
+Current phase: **P4 done** (2026-12-10: steps 1–3 of ADR 0016 shipped in all three apps; hub `v0.9.1`, which all `main` branches pin; RiffRind, on hold, is the only P4 exit criterion left). P1–P4 done for CheeseGit, CheeseFM and CheeseCAD. Stable releases of all three shipped the same day (CheeseGit v0.10.0, CheeseFM v0.4.0, CheeseCAD v0.2.0). **P5 (template) done except `--ui none`** (ADR 0019; hub `v0.10.2`, pinned by all three apps). Start at **Where we left off** below.
 
 | Phase | Goal | Exit criteria |
 |---|---|---|
@@ -47,14 +47,15 @@ Optional before step 7 (🔐): a test release to prove an installed 0.8.2 update
 
 **RiffRind is on hold** (see `work/decisions.md`). Nothing happens in that repo until the user resumes it.
 
-## Where we left off (2026-12-10)
+## Where we left off (2026-12-11)
 
 ### ▶ Start here
 - **P1–P4 are done** for CheeseGit, CheeseFM and CheeseCAD (RiffRind on hold). Each app builds, tests, releases and
   publishes nightlies through the hub's `cheese` tool and reusable workflows, and uses the runtime packages
   (ADR 0016): Platform, Updater (+ Velopack), Theme, Avalonia (theme, Lucide icons, window chrome, update banner and
-  What's new, `MarkdownView`, `WindowPlacement`). Hub stable **`v0.10.0`** (adds the app template and `cheese repo`),
-  pinned by every `main` (SDK, tool and workflows alike).
+  What's new, `MarkdownView`, `WindowPlacement`). Hub stable **`v0.10.2`** (0.10.0 added the app template and `cheese repo`;
+  0.10.1 no `.pdb` in publishes; 0.10.2 CI opts out of Avalonia telemetry), pinned by every `main` (SDK, tool and
+  workflows alike; global op `work/global-ops/hub-0.10.2.md`, done 2026-12-11).
 - ✅ **Stable releases with all of P4** (2026-12-10): CheeseGit v0.10.0, CheeseFM v0.4.0, CheeseCAD v0.2.0 (its
   0.1.0 → new update tested on Linux first). A stable update on Windows/macOS (e.g. CheeseGit 0.9.0 → 0.10.0) would
   test the shared code's stable path there.
@@ -69,15 +70,11 @@ Optional before step 7 (🔐): a test release to prove an installed 0.8.2 update
    OS, from nuget.org alone, and on a real org repo (CheeseTest, since deleted). All three apps pin 0.10.0 everywhere
    (CheeseGit #51, CheeseFM #34, CheeseCAD #29). Left in P5, to choose from:
    - `--ui none` (Core + Cli as the shipped program; no app needs it yet).
-   - ✅ (2026-12-10, in hub main, not released) the 152.3 MB win-x64 publish was ~100 MB of `.pdb` (NuGet's native
-     assets, e.g. libSkiaSharp.pdb 82 MB, plus Native AOT's program .pdb): the SDK keeps `.pdb` out of every publish
-     (as CheeseFM did on its own); the Avalonia variant is now 47.3 MB on win-x64. The template has budgets for
-     linux-x64, win-x64, osx-arm64, osx-x64. The smoke tests map `CheeseSolutions.*` to the local packs (0.8.0 was
-     also on nuget.org) and local packs are `0.0.0-dev`. Ships in hub 0.10.1; then the apps: CheeseGit can add
-     win-x64/osx budgets (Windows 165 → ~58 MB expected), CheeseFM can drop its own `DropPublishedPdbs`, CheeseCAD's
-     "~100 MB never reaches the packages" follow-up should be gone (it is libSkiaSharp.pdb, not OCCT): re-measure.
-   - Avalonia's build telemetry (Avalonia.BuildServices) runs in every app build: should the template (and the apps)
-     opt out (`AVALONIA_TELEMETRY_OPTOUT`)?
+   - ✅ `.pdb` out of every publish (hub 0.10.1) and Avalonia build telemetry off in CI (hub 0.10.2, decision
+     2026-12-10). Re-pinned 2026-12-11 (CheeseGit #52, CheeseFM #35, CheeseCAD #30): CheeseGit win-x64 164.6 → 59.7 MB
+     (budgets win-x64 66, osx-arm64 64 added); CheeseFM dropped its own `.pdb` target; CheeseCAD win-x64 190.9 MB
+     (budget 325 → 210). Follow-up: CheeseCAD's win-arm64 budget (340) is unmeasured since; lower it after the next
+     release or nightly reports it.
    Template gotchas: the placeholder name is `CheeseTemplateApp` (`CheeseApp` would also rewrite the SDK's
    `CheeseAppName`); IconGen allows only `<style>`/`<path>`; README `cheese:*` blocks are copied from a `cheese readme`
    run; `#if` in yml goes inside run blocks; `dotnet new` needs `--allow-scripts` when not interactive; nuget.org can
