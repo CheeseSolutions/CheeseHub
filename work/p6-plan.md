@@ -55,9 +55,9 @@ same as P4: Claude opens PRs, and every app-repo merge needs the user's OK.
 | # | Step | Hub work | App work | Needs from the user |
 |---|---|---|---|---|
 | 0 | **Signing track (parallel, mostly waiting)** | Apply to SignPath Foundation (D6 revisit); wire signing into `app-release.yml` once accepted | none until accepted | Decide D6 now; the application is in the user's name |
-| 1 | **winget** | Document the first submission; keep the existing step | CheeseCAD templates; first manifests submitted by hand for 3 apps; `channels.winget` | Token owner (Q2); the first PRs are opened from the user's account |
+| 1 | **winget** (submitted 2026-12-11, in review) | Document the first submission; keep the existing step | CheeseCAD templates; first manifests submitted by hand for 3 apps; `channels.winget` | Token owner (Q2); the first PRs are opened from the user's account |
 | 2 | **AUR `-bin`** (deferred 2026-12-11: AUR registration closed) | `.SRCINFO` + push step in `app-release.yml` | CheeseCAD `PKGBUILD.in`; check `depends` per app; `channels.aur` | AUR account, SSH key as an org secret |
-| 3 | **apt/dnf repo** | GPG key, `CheeseSolutions/packages` + Pages, a new `cheese` repo-publish command, container install tests, publish step after a stable release | CheeseCAD `distroProperties`; `channels.apt` | Key custody (Q4); the user creates the key and stores the secrets |
+| 3 | **apt/dnf repo** (live 2026-12-11) | GPG key, `CheeseSolutions/packages` + Pages, a new `cheese` repo-publish command, container install tests, publish step after a stable release | CheeseCAD `distroProperties`; `channels.apt` | Key custody (Q4); the user creates the key and stores the secrets |
 | 4 | **Flathub** | Spike first: offline AOT source build of CheeseGit with `flatpak-builder`. Then the guide plus generator automation | Source manifests, `nuget-sources.json`, metainfo screenshots/OARS; one Flathub PR per app | Source vs. binary (Q3); the Flathub submission is the user's |
 | 5 | **Homebrew tap** | `homebrew-tap` repo, cask `.in` template, push via the release App | cask template; `channels.homebrew` | Ship unsigned or wait for D5 (Q5) |
 | 6 | **Dashboard site** | `cheesesolutions.github.io`: apps, latest versions, CI and nightly status, install links, generated from `fleet.json` + the GitHub API, rebuilt on a schedule | none | Technology and hosting (Q6) |

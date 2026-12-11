@@ -84,11 +84,11 @@ Optional before step 7 (🔐): a test release to prove an installed 0.8.2 update
    merged 2026-12-11: CheeseGit #53 `6e68d7b`, CheeseFM #36 `dfe3505` (template fixes), CheeseCAD #31 `4f94cf5`
    (templates, `winget-id`, `distroProperties` + fragment). When each winget PR merges: `channels.winget` in
    `cheese.json` + `cheese readme`, and a `winget install` test on Windows (exit criterion). **Step 2 AUR deferred**
-   (AUR registration closed for now; check again later). **Step 3 apt/dnf started:** repo `CheeseSolutions/packages` (public, Pages via Actions);
-   ADR 0020 accepted; key created and secrets set (fingerprint `CC65…265C`, after the first key's leak; expires
-   2028-12-10). `cheese packages` in hub **`v0.11.0-preview.1`**. Next: push the `packages` workflow, a
-   first manual run, protect its `main`. Ubuntu 26.04 `.deb` fix merged (CheeseFM #37, CheeseCAD #32;
-   the workflow skips those two on `ubuntu:latest` until their next releases).
+   (AUR registration closed for now; check again later). **Step 3 apt/dnf live (2026-12-11):** https://cheesesolutions.github.io/packages/ from
+   `CheeseSolutions/packages` (hub `v0.11.0-preview.1`, key `CC65…265C`, expires 2028-12-10). Results in
+   `work/p6-install-tests.md`. Ubuntu 26.04 `.deb` fix merged (CheeseFM #37, CheeseCAD #32); after their next
+   releases, drop `KNOWN_BROKEN` in `packages`. To do: `channels.apt` in each app's `cheese.json` + `cheese readme`
+   (app PRs); hub `v0.11.0` stable + re-pin `packages`. Next step: 4 Flathub (spike first; needs Q3).
 2. **P5 history** (closed 2026-12-11; ADR 0019, `work/decisions.md`): hub `v0.10.0` shipped `CheeseSolutions.Templates`
    (`dotnet new cheese-app --ui custom|avalonia`, guide `docs/guides/template.md`, `scaffold-app` on it) and
    `cheese repo create|protect|check`, proven in hub CI on every OS, from nuget.org alone and on a real org repo
