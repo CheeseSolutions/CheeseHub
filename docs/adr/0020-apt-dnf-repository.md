@@ -1,5 +1,5 @@
 # 0020 — Signed apt/dnf repository: `CheeseSolutions/packages`
-**Status:** Proposed (2026-12-11)
+**Status:** Accepted (2026-12-11)
 
 ## Context
 ADR 0008 puts a self-hosted, signed apt/dnf repo sixth in the channel list. P6 brings it forward (step 3) because it
