@@ -179,7 +179,8 @@ internal static class ReadmeBlocks
     {
         if (channels.TryGetValue("apt", out var apt))
         {
-            yield return $"apt/dnf repo (`{apt}`)";
+            // The site has the setup steps for apt and dnf (ADR 0020).
+            yield return $"[apt/dnf repo]({Packages.PackagesCommand.DefaultSite}/) (`{apt}`)";
         }
         if (channels.TryGetValue("aur", out var aur))
         {

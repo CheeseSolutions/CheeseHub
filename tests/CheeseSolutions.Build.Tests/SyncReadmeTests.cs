@@ -156,6 +156,14 @@ public sealed class SyncReadmeTests : IDisposable
     }
 
     [Fact]
+    public void The_apt_channel_links_the_packages_site()
+    {
+        var text = Render(Inputs(rids: ["linux-x64"], channels: new() { ["apt"] = "cheesetest" }));
+
+        Assert.Contains("| Linux | AppImage | [apt/dnf repo](https://cheesesolutions.github.io/packages/) (`cheesetest`), .deb, .rpm, tar.gz. Flathub and AUR: not yet |", text, StringComparison.Ordinal);
+    }
+
+    [Fact]
     public void Nightly_workflow_adds_the_nightly_badge_and_line()
     {
         var text = Render(Inputs(nightly: true));

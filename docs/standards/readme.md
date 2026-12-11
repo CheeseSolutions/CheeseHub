@@ -33,7 +33,7 @@ Every app README follows this order (MUST). Sections may be short but none may b
 |---|---|---|
 | Windows | `winget install CheeseSolutions.<Name>` or Setup.exe | Portable zip |
 | macOS | `brew install --cask cheesesolutions/tap/<name>` or .dmg | .pkg, zip |
-| Linux | Flathub `io.github.CheeseSolutions.<Name>` or AppImage | apt/dnf repo, AUR `<name>-bin`, .deb, .rpm, tar.gz |
+| Linux | Flathub `io.github.CheeseSolutions.<Name>` or AppImage | [apt/dnf repo](https://cheesesolutions.github.io/packages/) (`<name>`), AUR `<name>-bin`, .deb, .rpm, tar.gz |
 <!-- /cheese:install -->
 
 ## Updating
