@@ -1,5 +1,5 @@
 # 0022 — Download site: `cheesesolutions.github.io`
-**Status:** Proposed (2026-12-11)
+**Status:** Accepted (2026-12-11)
 
 ## Context
 P6 step 6 is a suite site. `release-process.md` already names `cheesesolutions.github.io`. The user chose (2026-12-11,
