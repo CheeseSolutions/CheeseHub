@@ -1,0 +1,44 @@
+# P8 plan: shared app core (draft, not approved)
+
+Goal: move what the three apps still write three times into the hub (audit `work/audit-2026-12-11.md` §3), so a new
+app needs less glue and the apps cannot drift. Each step ships in a hub release and reaches the apps through Renovate
+plus one global op (`cheese fleet pr`) that deletes the app copies.
+
+Exit criterion (proposed): each app's identity, update settings and packaging metadata come from the hub; the app
+repos lose their copies; doctor checks the rest for consistency.
+
+## Steps (proposed order: cheap and independent first)
+1. **SDK-generated identity** (S–M): `Sdk.targets` generates `CheeseApp.{Name, Id, Repository, Version}` from
+   `CheeseAppName` and a new `CheeseAppId` (one property instead of CheeseFM's `CheeseFMAppId`, CheeseCAD's
+   `Program.AppId`, CheeseGit's `AppIdentity`). `UpdaterOptions.For(CheeseApp…)` as the default. Apps: delete
+   `AppIdentity.cs` / `AppInfo.cs` / the three CheeseCAD constants; the template loses its `AppInfo.cs`.
+2. **Embedded app icon** (S): `Sdk.targets` embeds IconGen's `obj/<Asm>.png` as `avares://<Asm>/Assets/icon.png`;
+   an `AppIcon.Png()` helper. Apps delete the committed `icon.png` (3 different places today).
+3. **Updater settings** (S): `CheeseSolutions.Updater` ships `UpdateSettings` (implements `IUpdateState`, saved with
+   the app's settings) and `CannedUpdateService` (snapshots, tests). Apps delete `SettingsUpdateState` ×2,
+   `HostUpdateState`, the canned services ×2.
+4. **Desktop startup** (S): `CheeseSolutions.Avalonia` `UseCheeseDesktop(appId)`: X11 WmClass, Wayland AppId,
+   Wayland-with-fallback behind the app's setting/env var.
+5. **AppImage "add to applications menu"** (M): a `DesktopEntryViewModel` in `CheeseSolutions.Avalonia` from
+   CheeseGit's and CheeseFM's copies; CheeseCAD gains the feature.
+6. **One source for packaging metadata** (M): summary, description, keywords and categories once (Q3), and
+   `cheese manifests`/`package` fill winget, PKGBUILD, nfpm and the desktop entry from it; doctor checks the rest.
+7. **Workflow inputs** (S–M): `app-ci` gets `test-suites:` (replaces the copied test loop in CheeseFM and CheeseCAD)
+   and owns the label filter; `app-release` defaults `winget-id` to `CheeseSolutions.<repo>`.
+8. **`cheese.json` defaults** (S): `distroProperties.CheeseUpdater=false` and the apt/flatpak channel ids by default.
+9. Later, low priority: the snapshot capture core (CheeseGit, CheeseFM) and a hub screenshot job option.
+
+Not moving (keep in the apps): `cheese-native` actions, legacy data migrations, converters and theme keys,
+CheeseGit's problem reports, single-platform extras (Android, webOS, `native.yml`), each app's updater host.
+
+## Questions for the user
+- **Q1 Scope:** (A) steps 1–8 as one phase, a hub release every 1–2 steps (recommended) or (B) only 1–4 now.
+- **Q2 API changes in hub packages:** the hub is below 1.0, so a breaking change is a minor bump. (A) Break freely
+  and migrate every app in the same op (recommended: three apps, all ours) or (B) keep old APIs `[Obsolete]` one
+  release.
+- **Q3 Metadata source (step 6):** (A) the AppStream metainfo the apps already have (richest; the other formats
+  derive from it) or (B) new fields in `cheese.json`.
+- **Q4 CheeseCAD gets the AppImage menu entry (step 5):** a user-visible feature for CheeseCAD. (A) yes or (B) only
+  move the code for CheeseGit and CheeseFM.
+- **Q5 CheeseGit's settings file (step 3):** its update fields have their own names (`PendingChangelog`). (A) A
+  one-time migration on load (recommended) or (B) keep CheeseGit's adapter.
