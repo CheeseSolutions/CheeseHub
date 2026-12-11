@@ -76,9 +76,9 @@ Optional before step 7 (🔐): a test release to prove an installed 0.8.2 update
    - Not existing: `CheeseSolutions/homebrew-tap`, `CheeseSolutions/packages`, a suite GPG key (ADR 0008
      consequence), any Flathub submission or AUR package, a dashboard site. Signing: D5 (macOS ad-hoc, no
      notarization) and D6 (Windows unsigned; revisit SignPath Foundation or Certum) still stand.
-   First step: write `work/p6-plan.md` (order of channels, per-channel steps and the user's decisions/accounts each
-   needs: WINGET_TOKEN owner, AUR account, Flathub submission, GPG key custody, site technology and hosting), then
-   ask the user to choose the first channel.
+   ✅ Plan drafted (2026-12-11): **`work/p6-plan.md`**. Waiting on the user: approve the order and answer Q1–Q7
+   (winget token, Flathub source vs. binary, GPG key, Homebrew, site, D6 signing). Proposed first step: winget
+   (CheeseCAD templates + first manual submission), SignPath application in parallel.
 2. **P5 history** (closed 2026-12-11; ADR 0019, `work/decisions.md`): hub `v0.10.0` shipped `CheeseSolutions.Templates`
    (`dotnet new cheese-app --ui custom|avalonia`, guide `docs/guides/template.md`, `scaffold-app` on it) and
    `cheese repo create|protect|check`, proven in hub CI on every OS, from nuget.org alone and on a real org repo
