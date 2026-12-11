@@ -7,3 +7,8 @@ TestResults/
 *.user
 .DS_Store
 .claude/settings.local.json
+
+# Key material must never be committed (2026-12-11 incident: work/decisions.md)
+*.secret.asc
+*.gpg
+*.key
