@@ -24,8 +24,9 @@ Nothing else is needed: no callback URL, no user authorization, no events.
 CheeseCAD). Add more as they need it (P6: `homebrew-tap`, `packages`). The hub does not need it.
 
 ## Secrets
-1. On the App's page (**General**): note the **Client ID** (starts with `Iv`; not the numeric App ID: `create-github-app-token`
-   v3 deprecated `app-id`); **Generate a private key** (a `.pem` file downloads).
+1. On the App's **General** tab: note the **Client ID** (starts with `Iv`; not the numeric App ID: `create-github-app-token`
+   v3 deprecated `app-id`). On its **Credentials** tab: **Private keys → Generate a private key** (a `.pem` file
+   downloads, only once).
 2. Org **Settings → Secrets and variables → Actions**:
    - Variable `RELEASE_APP_CLIENT_ID` = the Client ID.
    - Secret `RELEASE_APP_PRIVATE_KEY` = the whole `.pem` file.
