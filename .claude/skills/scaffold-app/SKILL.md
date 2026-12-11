@@ -46,6 +46,8 @@ Then check the result:
 ## 5. Protect (the user runs it)
 Once the repo is public and the first CI on `main` is green (a private repo may get no macOS runners), the user runs
 `dotnet cheese repo protect` then `dotnet cheese repo check`. Compare with an existing app if anything looks off.
+The user also adds the repo to the CheeseSolutions Renovate App's installation (`docs/guides/renovate.md`); the
+template already has `renovate.json`.
 
 ## 6. Icon
 Start the `design-icon` skill when the user is ready; the placeholder icon must be replaced before the first public

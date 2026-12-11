@@ -32,7 +32,7 @@ Create it under **CheeseSolutions → Settings → Developer settings → GitHub
 | Name | `CheeseSolutions Renovate` |
 | Homepage URL | `https://github.com/CheeseSolutions/CheeseHub` |
 | Webhook | **Active: off** |
-| Repository permissions | **Contents**, **Pull requests**, **Issues**, **Workflows**: Read and write; **Checks**, **Commit statuses**: Read-only; Metadata: Read (automatic) |
+| Repository permissions | **Contents**, **Pull requests**, **Issues**, **Workflows**: Read and write; **Checks**, **Commit statuses**, **Dependabot alerts**: Read-only; Metadata: Read (automatic) |
 | Organization / account permissions | none |
 | Where can it be installed | Only on this account |
 

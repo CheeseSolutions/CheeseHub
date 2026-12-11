@@ -39,6 +39,7 @@ A failed post-action prints the command to run by hand; the files are complete e
 - Every pin at the template's hub version: `CheeseSolutions.Sdk` in `global.json`, the `cheese` tool in
   `dotnet-tools.json`, the reusable workflows in `.github/workflows/{ci,nightly,release}.yml`.
 - The managed and community files from the hub's `templates/`, so `cheese sync --check` is clean.
+- `renovate.json` extending the app preset ([renovate.md](renovate.md)); add the repo to the Renovate App's installation.
 - `src/<App>.Core` (+ tests), `src/<App>.App` (+ tests) for `custom` and `avalonia`, `src/<App>.Cli` with `--cli`.
   The App starts with an empty window (or main loop) that already uses settings, logs, the updater and the theme.
 - `cheese.json`, the README in the standard structure, `CLAUDE.md`, `docs/architecture.md`, `CHANGELOG.md`,
@@ -58,6 +59,7 @@ AOT, as generated (hub CI proves this on Linux, Windows and macOS: `tools/templa
 4. When the repo is public and CI on `main` is green: `dotnet cheese repo protect` (private vulnerability reporting,
    branch protection with the jobs of that run plus `dco` as required checks), then `dotnet cheese repo check`.
    Both are safe to run again from hub `0.10.0`. See [cheese-tool.md](cheese-tool.md#repo-from-0100).
+5. Ask an org owner to add the repo to the **CheeseSolutions Renovate** App's installation ([renovate.md](renovate.md)).
 5. The icon: the `design-icon` skill, before the first public release.
 
 Avalonia apps: Avalonia's build telemetry is off in the suite's CI; to turn it off on your machine as well, set
