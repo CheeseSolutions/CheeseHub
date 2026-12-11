@@ -4,7 +4,7 @@ name: renovate
 
 on:
   schedule:
-    - cron: "37 * * * *" # hourly, off the hour (GitHub delays top-of-the-hour schedules)
+    - cron: "41 * * * *" # hourly, off the hour (GitHub delays top-of-the-hour schedules)
   workflow_dispatch:
     inputs:
       log_level:
