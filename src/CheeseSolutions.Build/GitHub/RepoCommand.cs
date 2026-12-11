@@ -77,6 +77,16 @@ internal sealed class RepoCommand(string root, TextWriter output, IProcessRunner
         {
             GhApi("-X", "PUT", $"repos/{slug}/private-vulnerability-reporting");
         }
+        var repo = Api($"repos/{slug}");
+        if (SecretScanningProblems(repo).Any())
+        {
+            GhApi("-X", "PATCH", $"repos/{slug}", "-f", "security_and_analysis[secret_scanning][status]=enabled",
+                "-f", "security_and_analysis[secret_scanning_push_protection][status]=enabled");
+        }
+        if (!Exists($"repos/{slug}/vulnerability-alerts"))
+        {
+            GhApi("-X", "PUT", $"repos/{slug}/vulnerability-alerts");
+        }
         var file = Path.Combine(Path.GetTempPath(), $"cheese-protection-{Guid.NewGuid():N}.json");
         try
         {
@@ -117,6 +127,11 @@ internal sealed class RepoCommand(string root, TextWriter output, IProcessRunner
             if (Api($"repos/{slug}/private-vulnerability-reporting")?["enabled"]?.GetValue<bool>() != true)
             {
                 problems.Add("private vulnerability reporting is off");
+            }
+            problems.AddRange(SecretScanningProblems(repo));
+            if (!Exists($"repos/{slug}/vulnerability-alerts"))
+            {
+                problems.Add("Dependabot alerts are off");
             }
             problems.AddRange(Api($"repos/{slug}/branches/main/protection") is { } protection
                 ? ProtectionProblems(protection)
@@ -206,6 +221,21 @@ internal sealed class RepoCommand(string root, TextWriter output, IProcessRunner
             throw new CommandException("the GitHub CLI (gh) is not on PATH: install it (https://cli.github.com), run gh auth login as an org admin, then run this again.");
         }
     }
+
+    /// <summary>Secret scanning and push protection: free on public repos, both on (repo-settings.md).</summary>
+    private static IEnumerable<string> SecretScanningProblems(JsonNode? repo)
+    {
+        foreach (var (key, name) in new[] { ("secret_scanning", "secret scanning"), ("secret_scanning_push_protection", "secret scanning push protection") })
+        {
+            if (repo?["security_and_analysis"]?[key]?["status"]?.GetValue<string>() != "enabled")
+            {
+                yield return $"{name} is off";
+            }
+        }
+    }
+
+    /// <summary>True when gh api answers the path with success (204-style endpoints have no body).</summary>
+    private bool Exists(string path) => runner.Capture(new ProcessSpec("gh", ["api", path], root)).Exit == 0;
 
     private JsonNode? Api(string path)
     {

@@ -44,8 +44,10 @@ public sealed class RepoTests : IDisposable
 
     private int Cheese(params string[] args) => Cli.Run(["repo", .. args], new(_repo.Root, _output, _error, _runner, TimeProvider.System));
 
-    private static string Repo(bool isPrivate = false, bool squashOnly = true) =>
-        $$"""{ "private": {{(isPrivate ? "true" : "false")}}, "allow_squash_merge": true, "allow_merge_commit": {{(squashOnly ? "false" : "true")}}, "allow_rebase_merge": false, "delete_branch_on_merge": true }""";
+    private static string Repo(bool isPrivate = false, bool squashOnly = true, bool scanning = true) =>
+        $$"""{ "private": {{(isPrivate ? "true" : "false")}}, "allow_squash_merge": true, "allow_merge_commit": {{(squashOnly ? "false" : "true")}}, "allow_rebase_merge": false, "delete_branch_on_merge": true, "security_and_analysis": { "secret_scanning": { "status": "{{(scanning ? "enabled" : "disabled")}}" }, "secret_scanning_push_protection": { "status": "{{(scanning ? "enabled" : "disabled")}}" } } }""";
+
+    private const string AlertsPath = $"repos/{Slug}/vulnerability-alerts";
 
     private const string RunsPath = $"repos/{Slug}/actions/workflows/ci.yml/runs?branch=main&per_page=10";
 
@@ -135,6 +137,7 @@ public sealed class RepoTests : IDisposable
         Assert.Equal(0, Cheese("protect", "--exclude", "macos"));
 
         Assert.Contains($"gh api -X PUT repos/{Slug}/private-vulnerability-reporting", _runner.Commands);
+        Assert.Contains($"gh api -X PUT {AlertsPath}", _runner.Commands);
         var checks = _sentProtection!["required_status_checks"]!["checks"]!.AsArray();
         Assert.Equal(
             ["ci / checks", "ci / size (ubuntu-22.04, linux-x64)", "ci / test (ubuntu-22.04)", "dco"],
@@ -159,6 +162,21 @@ public sealed class RepoTests : IDisposable
 
         Assert.DoesNotContain($"gh api -X PUT repos/{Slug}/private-vulnerability-reporting", _runner.Commands);
         Assert.NotNull(_sentProtection);
+    }
+
+    [Fact]
+    public void Protect_turns_on_secret_scanning_and_Dependabot_alerts_only_when_off()
+    {
+        _api[$"repos/{Slug}"] = Repo(scanning: false);
+        GreenRun(("ci / checks", "success"));
+        Assert.Equal(0, Cheese("protect"));
+        Assert.Contains(_runner.Commands, c => c.StartsWith($"gh api -X PATCH repos/{Slug} -f security_and_analysis[secret_scanning][status]=enabled", StringComparison.Ordinal));
+
+        _runner.Calls.Clear();
+        _api[$"repos/{Slug}"] = Repo();
+        _api[AlertsPath] = "";
+        Assert.Equal(0, Cheese("protect"));
+        Assert.DoesNotContain(_runner.Commands, c => c.Contains("-X PATCH", StringComparison.Ordinal) || c.Contains($"-X PUT {AlertsPath}", StringComparison.Ordinal));
     }
 
     [Fact]
@@ -192,6 +210,7 @@ public sealed class RepoTests : IDisposable
     {
         _api[$"repos/{Slug}"] = Repo();
         _api[$"repos/{Slug}/private-vulnerability-reporting"] = """{ "enabled": true }""";
+        _api[AlertsPath] = "";
         Protected("ci / checks,dco");
         Assert.Equal(0, Cheese("check"));
         Assert.Contains("settings match", _output.ToString(), StringComparison.Ordinal);
@@ -200,13 +219,16 @@ public sealed class RepoTests : IDisposable
     [Fact]
     public void Check_reports_every_difference()
     {
-        _api[$"repos/{Slug}"] = Repo(squashOnly: false);
+        _api[$"repos/{Slug}"] = Repo(squashOnly: false, scanning: false);
         _api[$"repos/{Slug}/private-vulnerability-reporting"] = """{ "enabled": false }""";
         Protected("ci / checks", appId: 1);
         Assert.Equal(1, Cheese("check"));
         var output = _output.ToString();
         Assert.Contains("allow_merge_commit should be false", output, StringComparison.Ordinal);
         Assert.Contains("private vulnerability reporting is off", output, StringComparison.Ordinal);
+        Assert.Contains("secret scanning is off", output, StringComparison.Ordinal);
+        Assert.Contains("secret scanning push protection is off", output, StringComparison.Ordinal);
+        Assert.Contains("Dependabot alerts are off", output, StringComparison.Ordinal);
         Assert.Contains("does not require the dco check", output, StringComparison.Ordinal);
         Assert.Contains("'ci / checks' is not pinned to GitHub Actions", output, StringComparison.Ordinal);
     }

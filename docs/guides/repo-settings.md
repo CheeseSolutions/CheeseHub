@@ -16,6 +16,11 @@ gh api -X PATCH repos/$R -F allow_squash_merge=true -F allow_merge_commit=false 
   -F delete_branch_on_merge=true
 # GitHub private vulnerability reporting, which SECURITY.md points to (R29).
 gh api -X PUT repos/$R/private-vulnerability-reporting
+# Secret scanning + push protection (free on public repos; blocks a pushed key), Dependabot alerts (Renovate's
+# vulnerability PRs read them, ADR 0023). MUST on every public org repo; `cheese repo protect` sets them from 0.15.0.
+gh api -X PATCH repos/$R -f 'security_and_analysis[secret_scanning][status]=enabled' \
+  -f 'security_and_analysis[secret_scanning_push_protection][status]=enabled'
+gh api -X PUT repos/$R/vulnerability-alerts
 ```
 - The default branch is `main` from the start. Renaming later works (`gh api -X POST repos/$R/branches/master/rename
   -f new_name=main`), but the rename dropped the checks' app pinning: re-apply the protection below afterwards.
