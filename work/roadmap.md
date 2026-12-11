@@ -78,11 +78,12 @@ Optional before step 7 (🔐): a test release to prove an installed 0.8.2 update
      notarization) and D6 (Windows unsigned; revisit SignPath Foundation or Certum) still stand.
    ✅ Plan (2026-12-11): **`work/p6-plan.md`**, order approved. Open: Q3–Q7 (Flathub source vs. binary, GPG key,
    Homebrew, site, D6 signing), asked when their step comes.
-   **Step 1 winget in progress:** org secret `WINGET_TOKEN` (user's classic PAT, no expiry) and the fork
-   `CheeseSolutions/winget-pkgs` exist. CheeseGit 0.10.0 submitted by hand: **microsoft/winget-pkgs#503349** (the user
-   signs the Microsoft CLA when the bot asks). Next: CheeseGit template fixes (1.28.0, Publisher,
-   `AppsAndFeaturesEntries`), CheeseFM the same (+ its first submission), CheeseCAD templates + `winget-id` (+ its
-   first submission); `channels.winget` + `cheese readme` once each PR to winget-pkgs is merged.
+   **Step 1 winget in progress:** org secret `WINGET_TOKEN` (user's classic PAT, no expiry), fork
+   `CheeseSolutions/winget-pkgs`, CLA signed. First versions submitted by hand to microsoft/winget-pkgs: CheeseGit
+   0.10.0 **#503349**, CheeseFM 0.4.0 **#503361**, CheeseCAD 0.2.0 **#503362** (moderator review, days). App PRs
+   (merge needs the user's OK): CheeseGit #53 and CheeseFM #36 (template fixes, `no-changelog`), CheeseCAD #31
+   (templates, `winget-id`, `distroProperties` + fragment). When each winget PR merges: `channels.winget` in
+   `cheese.json` + `cheese readme`, and a `winget install` test on Windows (exit criterion). Then step 2 (AUR).
 2. **P5 history** (closed 2026-12-11; ADR 0019, `work/decisions.md`): hub `v0.10.0` shipped `CheeseSolutions.Templates`
    (`dotnet new cheese-app --ui custom|avalonia`, guide `docs/guides/template.md`, `scaffold-app` on it) and
    `cheese repo create|protect|check`, proven in hub CI on every OS, from nuget.org alone and on a real org repo
