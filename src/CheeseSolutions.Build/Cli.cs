@@ -60,6 +60,7 @@ internal static class Cli
         root.Subcommands.Add(RepoCommands(c));
         root.Subcommands.Add(PackagesCommands(c));
         root.Subcommands.Add(FlatpakCommands(c));
+        root.Subcommands.Add(SiteCommands(c));
         return root;
     }
 
@@ -240,6 +241,15 @@ internal static class Cli
             Command().Build(r.GetValue(buildFleet), r.GetValue(buildSite)!, r.GetValue(key)!, r.GetValue(output)!)));
 
         return new Command("packages", "The signed apt/dnf repository of CheeseSolutions/packages (ADR 0020).") { check, build };
+    }
+
+    private static Command SiteCommands(CliContext c)
+    {
+        var fleet = new Option<string?>("--fleet") { Description = $"A local fleet.json (default: {PackagesCommand.DefaultFleet}'s, through gh).", HelpName = "file" };
+        var output = new Option<string>("--output", "-o") { Description = "The folder for the site; must be new or empty.", Required = true, HelpName = "dir" };
+        var build = new Command("build", "Writes the download page: every app's newest stable release and its install options, the visitor's platform first.") { fleet, output };
+        build.SetAction(r => Handle(c, "site build", () => new CheeseSolutions.Build.Site.SiteCommand(c.Root, c.Output, c.Runner).Build(r.GetValue(fleet), r.GetValue(output)!)));
+        return new Command("site", "The suite's download page, cheesesolutions.github.io.") { build };
     }
 
     private static Command FlatpakCommands(CliContext c)

@@ -1,0 +1,442 @@
+using System.Globalization;
+using System.Net;
+using System.Text;
+using System.Text.Json.Nodes;
+using System.Text.RegularExpressions;
+using CheeseSolutions.Build.Packages;
+
+namespace CheeseSolutions.Build.Site;
+
+/// <summary>
+/// <c>cheese site build</c>: the suite's download page (cheesesolutions.github.io). One static page: every app of
+/// fleet.json that is not on hold, with its newest stable release and the install options of each platform, best
+/// first. A small script picks the visitor's platform and architecture; without it every platform shows.
+/// </summary>
+internal sealed partial class SiteCommand(string root, TextWriter output, IProcessRunner runner)
+{
+    public const string DefaultUrl = "https://cheesesolutions.github.io";
+
+    public sealed record Download(string Label, string Arch, string Url);
+
+    /// <summary>One install option: a command to copy, downloads per architecture, or a link.</summary>
+    public sealed record Option(string Title, string? Note, string? Command, IReadOnlyList<Download> Downloads, string? Link = null, string? LinkText = null);
+
+    public sealed record App(string Name, string Repo, string Summary, string Accent, string Tag, string Date, string? Icon,
+        IReadOnlyDictionary<string, IReadOnlyList<Option>> Platforms);
+
+    public static readonly string[] PlatformOrder = ["windows", "macos", "linux"];
+
+    public void Build(string? fleet, string outDir)
+    {
+        var outPath = Path.GetFullPath(outDir, root);
+        if (Directory.Exists(outPath) && Directory.EnumerateFileSystemEntries(outPath).Any())
+        {
+            throw new CommandException($"{outPath} is not empty.");
+        }
+        Directory.CreateDirectory(outPath);
+        var json = fleet is null
+            ? Capture("api", $"repos/{PackagesCommand.DefaultFleet}/contents/fleet.json", "-H", "Accept: application/vnd.github.raw")
+            : File.ReadAllText(Path.GetFullPath(fleet, root));
+
+        var apps = new List<App>();
+        foreach (var entry in JsonNode.Parse(json)?["apps"]?.AsArray() ?? throw new CommandException("fleet.json has no apps."))
+        {
+            if (entry?["status"]?.GetValue<string>() == "on-hold")
+            {
+                continue;
+            }
+            var app = Gather(entry!);
+            if (app is not null)
+            {
+                apps.Add(app);
+                output.WriteLine($"{app.Name} {app.Tag}: {string.Join(", ", app.Platforms.Keys)}");
+            }
+        }
+        if (apps.Count == 0)
+        {
+            throw new CommandException("no app has a stable release.");
+        }
+        File.WriteAllText(Path.Combine(outPath, "index.html"), Page(apps, DateTimeOffset.UtcNow));
+        File.WriteAllText(Path.Combine(outPath, ".nojekyll"), "");
+        output.WriteLine($"Site written to {outPath}: {apps.Count} app(s).");
+    }
+
+    private App? Gather(JsonNode entry)
+    {
+        var name = entry["name"]?.GetValue<string>() ?? throw new CommandException("an app in fleet.json has no name.");
+        var repo = new Uri(entry["repo"]?.GetValue<string>() ?? throw new CommandException($"{name} has no repo.")).AbsolutePath.Trim('/');
+        var (exit, text) = runner.Capture(new ProcessSpec("gh", ["api", $"repos/{repo}/releases/latest"], root));
+        if (exit != 0)
+        {
+            output.WriteLine($"{name}: no stable release, skipped");
+            return null;
+        }
+        var release = JsonNode.Parse(text)!;
+        var tag = release["tag_name"]!.GetValue<string>();
+        var date = release["published_at"]?.GetValue<string>() ?? "";
+        var assets = (release["assets"]?.AsArray() ?? [])
+            .Select(a => (Name: a?["name"]?.GetValue<string>() ?? "", Url: a?["browser_download_url"]?.GetValue<string>() ?? ""))
+            .Where(a => a.Name.Length > 0)
+            .ToList();
+        // The live channels are the default branch's: a channel goes live after the release it ships.
+        var channels = Channels(Raw(repo, null, "cheese.json"));
+        var icon = IconPath(Raw(repo, tag, "README.md")) is { } path ? $"https://raw.githubusercontent.com/{repo}/{tag}/{path}" : null;
+        return new App(name, repo, entry["summary"]?.GetValue<string>() ?? "", entry["accent"]?.GetValue<string>() ?? "amber",
+            tag, date.Length >= 10 ? date[..10] : date, icon, Options(name, repo, channels, assets));
+    }
+
+    /// <summary>The install options per platform, best first, from the release's assets and the app's live channels.</summary>
+    public static IReadOnlyDictionary<string, IReadOnlyList<Option>> Options(string app, string repo,
+        IReadOnlyDictionary<string, string> channels, IReadOnlyList<(string Name, string Url)> assets)
+    {
+        List<Download> Find(params (string Arch, string Suffix)[] wanted) =>
+            [.. wanted.SelectMany(w => assets.Where(a => a.Name.EndsWith(w.Suffix, StringComparison.OrdinalIgnoreCase))
+                .Take(1).Select(a => new Download(ArchLabel(w.Arch, w.Suffix.Contains("-osx-", StringComparison.Ordinal)), w.Arch, a.Url)))];
+
+        var result = new Dictionary<string, IReadOnlyList<Option>>(StringComparer.Ordinal);
+
+        var windows = new List<Option>();
+        var setup = Find(("x64", "-win-x64-Setup.exe"), ("arm64", "-win-arm64-Setup.exe"));
+        if (channels.TryGetValue("winget", out var winget))
+        {
+            windows.Add(new Option("winget", "Updates with winget upgrade, and from inside the app.", $"winget install {winget}", []));
+        }
+        if (setup.Count > 0)
+        {
+            windows.Add(new Option("Installer", "Per user, no admin. Updates itself.", null, setup));
+        }
+        if (Find(("x64", "-win-x64-Portable.zip"), ("arm64", "-win-arm64-Portable.zip")) is { Count: > 0 } winZip)
+        {
+            windows.Add(new Option("Portable zip", "Unpack and run. Updates itself.", null, winZip));
+        }
+
+        var mac = new List<Option>();
+        if (channels.TryGetValue("homebrew", out var cask))
+        {
+            mac.Add(new Option("Homebrew", null, $"brew install --cask {cask}", []));
+        }
+        if (Find(("arm64", "-osx-arm64.dmg"), ("x64", "-osx-x64.dmg")) is { Count: > 0 } dmg)
+        {
+            mac.Add(new Option("Disk image", "Not notarized yet: the first launch needs System Settings → Privacy & Security → Open Anyway.", null, dmg));
+        }
+        if (Find(("arm64", "-osx-arm64-Setup.pkg"), ("x64", "-osx-x64-Setup.pkg")) is { Count: > 0 } pkg)
+        {
+            mac.Add(new Option("Installer package", null, null, pkg));
+        }
+        if (Find(("arm64", "-osx-arm64-Portable.zip"), ("x64", "-osx-x64-Portable.zip")) is { Count: > 0 } macZip)
+        {
+            mac.Add(new Option("Portable zip", null, null, macZip));
+        }
+
+        var linux = new List<Option>();
+        if (channels.TryGetValue("flatpak", out var flatpak))
+        {
+            linux.Add(new Option("Flatpak", "Works on every distribution. Updates with flatpak update.",
+                $"flatpak install --user {FlatpakCommand.DefaultSite}/{flatpak}.flatpakref", [],
+                $"{FlatpakCommand.DefaultSite}/{flatpak}.flatpakref", "Open in your software centre"));
+        }
+        else if (channels.TryGetValue("flathub", out var flathub))
+        {
+            linux.Add(new Option("Flathub", null, $"flatpak install flathub {flathub}", []));
+        }
+        if (Find(("x64", "-linux-x64.AppImage"), ("arm64", "-linux-arm64.AppImage")) is { Count: > 0 } appImage)
+        {
+            linux.Add(new Option("AppImage", "Make it executable and run it. Updates itself.", null, appImage));
+        }
+        if (channels.ContainsKey("apt"))
+        {
+            linux.Add(new Option("apt / dnf repository", "Debian, Ubuntu, Fedora and friends. Your package manager updates it.", null, [],
+                PackagesCommand.DefaultSite + "/", "Set up the repository"));
+        }
+        if (channels.TryGetValue("aur", out var aur))
+        {
+            linux.Add(new Option("AUR", "Arch Linux.", $"yay -S {aur}", []));
+        }
+        var packages = Find(("x64", "_amd64.deb"), ("arm64", "_arm64.deb"))
+            .Select(d => d with { Label = ".deb " + d.Label })
+            .Concat(Find(("x64", ".x86_64.rpm"), ("arm64", ".aarch64.rpm")).Select(d => d with { Label = ".rpm " + d.Label }))
+            .Concat(Find(("x64", "-linux-x64.tar.gz"), ("arm64", "-linux-arm64.tar.gz")).Select(d => d with { Label = ".tar.gz " + d.Label }))
+            .ToList();
+        if (packages.Count > 0)
+        {
+            linux.Add(new Option("Packages and archives", "Tell you when a new version is out.", null, packages));
+        }
+
+        foreach (var (platform, list) in new[] { ("windows", windows), ("macos", mac), ("linux", linux) })
+        {
+            if (list.Count > 0)
+            {
+                result[platform] = list;
+            }
+        }
+        return result;
+    }
+
+    /// <summary>What a visitor calls the architecture: Apple silicon and Intel on macOS.</summary>
+    public static string ArchLabel(string arch, bool mac = false) => (arch, mac) switch
+    {
+        ("arm64", true) => "Apple silicon",
+        ("x64", true) => "Intel",
+        ("arm64", false) => "ARM64",
+        _ => arch,
+    };
+
+    /// <summary>The live channels of a cheese.json (empty when it has none or cannot be read).</summary>
+    public static IReadOnlyDictionary<string, string> Channels(string? cheeseJson)
+    {
+        var result = new Dictionary<string, string>(StringComparer.Ordinal);
+        if (cheeseJson is null)
+        {
+            return result;
+        }
+        try
+        {
+            foreach (var (key, value) in JsonNode.Parse(cheeseJson)?["channels"]?.AsObject() ?? [])
+            {
+                if (value?.GetValue<string>() is { Length: > 0 } id)
+                {
+                    result[key] = id;
+                }
+            }
+        }
+        catch (System.Text.Json.JsonException)
+        {
+        }
+        return result;
+    }
+
+    /// <summary>The repo-relative path of the README's first image (the app icon, docs/standards/readme.md).</summary>
+    public static string? IconPath(string? readme) =>
+        readme is not null && ImageSource().Match(readme) is { Success: true } m && !m.Groups[1].Value.Contains("://", StringComparison.Ordinal)
+            ? m.Groups[1].Value.TrimStart('.', '/')
+            : null;
+
+    [GeneratedRegex("<img[^>]*\\ssrc=\"([^\"]+)\"")]
+    private static partial Regex ImageSource();
+
+    private string? Raw(string repo, string? tag, string path)
+    {
+        var (exit, text) = runner.Capture(new ProcessSpec("gh", ["api", $"repos/{repo}/contents/{path}" + (tag is null ? "" : $"?ref={tag}"), "-H", "Accept: application/vnd.github.raw"], root));
+        return exit == 0 ? text : null;
+    }
+
+    private string Capture(params string[] args)
+    {
+        var spec = new ProcessSpec("gh", args, root);
+        var (exit, text) = runner.Capture(spec);
+        if (exit != 0)
+        {
+            throw new CommandException($"{spec} failed.");
+        }
+        return text;
+    }
+
+    private static string H(string s) => WebUtility.HtmlEncode(s);
+
+    private static string Accent(string accent) => accent switch
+    {
+        "blue" => "#3b82f6",
+        "rose" => "#f43f5e",
+        "green" => "#22c55e",
+        "violet" => "#8b5cf6",
+        _ => "#e88a01",
+    };
+
+    public static string Page(IReadOnlyList<App> apps, DateTimeOffset generated)
+    {
+        var cards = new StringBuilder();
+        foreach (var app in apps)
+        {
+            cards.Append(Card(app));
+        }
+        var tabs = string.Concat(PlatformOrder.Select(p =>
+            $"<button type=\"button\" role=\"tab\" data-os=\"{p}\" aria-selected=\"false\">{PlatformName(p)}</button>"));
+        return Template
+            .Replace("{{TABS}}", tabs, StringComparison.Ordinal)
+            .Replace("{{CARDS}}", cards.ToString(), StringComparison.Ordinal)
+            .Replace("{{GENERATED}}", generated.ToString("yyyy-MM-dd HH:mm 'UTC'", CultureInfo.InvariantCulture), StringComparison.Ordinal);
+    }
+
+    public static string PlatformName(string platform) => platform switch
+    {
+        "windows" => "Windows",
+        "macos" => "macOS",
+        _ => "Linux",
+    };
+
+    private static string Card(App app)
+    {
+        var sb = new StringBuilder();
+        var url = $"https://github.com/{app.Repo}";
+        sb.Append(CultureInfo.InvariantCulture, $"<article class=\"app\" style=\"--accent:{Accent(app.Accent)}\">\n<header>");
+        if (app.Icon is not null)
+        {
+            sb.Append(CultureInfo.InvariantCulture, $"<img class=\"icon\" src=\"{H(app.Icon)}\" alt=\"\" width=\"72\" height=\"72\">");
+        }
+        sb.Append(CultureInfo.InvariantCulture, $"<div><h2>{H(app.Name)}</h2><p class=\"summary\">{H(app.Summary)}</p>");
+        sb.Append(CultureInfo.InvariantCulture, $"<p class=\"meta\"><a href=\"{H(url)}/releases/tag/{H(app.Tag)}\">{H(app.Tag)}</a> · {H(app.Date)} · <a href=\"{H(url)}\">Source</a></p></div></header>\n");
+        foreach (var platform in PlatformOrder)
+        {
+            sb.Append(CultureInfo.InvariantCulture, $"<section class=\"platform\" data-os=\"{platform}\"><h3>{PlatformName(platform)}</h3>");
+            if (!app.Platforms.TryGetValue(platform, out var options))
+            {
+                sb.Append(CultureInfo.InvariantCulture, $"<p class=\"none\">Not available for {PlatformName(platform)} yet.</p></section>\n");
+                continue;
+            }
+            sb.Append("<ol>");
+            for (var i = 0; i < options.Count; i++)
+            {
+                sb.Append(OptionHtml(options[i], i == 0));
+            }
+            sb.Append("</ol></section>\n");
+        }
+        sb.Append("</article>\n");
+        return sb.ToString();
+    }
+
+    private static string OptionHtml(Option o, bool best)
+    {
+        var sb = new StringBuilder();
+        sb.Append(best ? "<li class=\"best\">" : "<li>");
+        sb.Append(CultureInfo.InvariantCulture, $"<div class=\"title\">{H(o.Title)}{(best ? "<span class=\"badge\">Recommended</span>" : "")}</div>");
+        if (o.Note is not null)
+        {
+            sb.Append(CultureInfo.InvariantCulture, $"<p class=\"note\">{H(o.Note)}</p>");
+        }
+        if (o.Command is not null)
+        {
+            sb.Append(CultureInfo.InvariantCulture, $"<div class=\"cmd\"><code>{H(o.Command)}</code><button type=\"button\" class=\"copy\" data-copy=\"{H(o.Command)}\">Copy</button></div>");
+        }
+        if (o.Downloads.Count > 0)
+        {
+            sb.Append("<div class=\"downloads\">");
+            foreach (var d in o.Downloads)
+            {
+                sb.Append(CultureInfo.InvariantCulture, $"<a class=\"dl\" data-arch=\"{d.Arch}\" href=\"{H(d.Url)}\">{H(d.Label)}</a>");
+            }
+            sb.Append("</div>");
+        }
+        if (o.Link is not null)
+        {
+            sb.Append(CultureInfo.InvariantCulture, $"<a class=\"link\" href=\"{H(o.Link)}\">{H(o.LinkText ?? o.Link)} →</a>");
+        }
+        sb.Append("</li>");
+        return sb.ToString();
+    }
+
+    private const string Template = """
+        <!DOCTYPE html>
+        <html lang="en">
+        <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>CheeseSolutions: free desktop apps</title>
+        <meta name="description" content="Free, open-source desktop apps for Windows, macOS and Linux.">
+        <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M3 22 L29 10 L29 26 L3 26Z' fill='%23fccc41' stroke='%23e88a01' stroke-width='2' stroke-linejoin='round'/%3E%3Ccircle cx='20' cy='19' r='2.6' fill='%23f69d04'/%3E%3Ccircle cx='12' cy='23' r='1.6' fill='%23f69d04'/%3E%3C/svg%3E">
+        <style>
+        :root { --bg: #fbfaf7; --fg: #1c1917; --muted: #6b645c; --card: #ffffff; --line: #ebe6dd; --soft: #f5f2ec; --brand: #e88a01; color-scheme: light dark; }
+        @media (prefers-color-scheme: dark) { :root { --bg: #141210; --fg: #ece8e1; --muted: #a39b90; --card: #1d1a17; --line: #2f2a25; --soft: #262220; } }
+        * { box-sizing: border-box; }
+        body { margin: 0; font: 16px/1.55 system-ui, -apple-system, "Segoe UI", sans-serif; background: var(--bg); color: var(--fg); }
+        a { color: inherit; }
+        main, .top, footer { max-width: 60rem; margin: 0 auto; padding: 0 1.25rem; }
+        .top { display: flex; align-items: center; gap: .6rem; padding-top: 2.5rem; }
+        .top svg { width: 2.2rem; height: 2.2rem; }
+        .top strong { font-size: 1.25rem; letter-spacing: -.01em; }
+        .hero { padding: 2rem 0 1.5rem; }
+        .hero h1 { font-size: clamp(1.8rem, 4vw, 2.6rem); line-height: 1.15; letter-spacing: -.02em; margin: 0 0 .5rem; }
+        .hero p { color: var(--muted); margin: 0; max-width: 40rem; }
+        .picker { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem; margin: 1.5rem 0 2rem; }
+        .picker span { color: var(--muted); font-size: .95rem; }
+        [role=tablist] { display: inline-flex; background: var(--soft); border: 1px solid var(--line); border-radius: 999px; padding: 3px; }
+        [role=tab] { font: inherit; font-size: .95rem; border: 0; background: none; color: var(--muted); padding: .35rem 1rem; border-radius: 999px; cursor: pointer; }
+        [role=tab][aria-selected=true] { background: var(--card); color: var(--fg); box-shadow: 0 1px 3px rgb(0 0 0 / .12); }
+        .apps { display: grid; gap: 1.25rem; padding-bottom: 3rem; }
+        .app { background: var(--card); border: 1px solid var(--line); border-top: 4px solid var(--accent); border-radius: 14px; padding: 1.4rem 1.5rem; }
+        .app header { display: flex; gap: 1.1rem; align-items: center; margin-bottom: 1rem; }
+        .icon { width: 72px; height: 72px; flex: none; }
+        h2 { margin: 0; font-size: 1.4rem; letter-spacing: -.01em; }
+        .summary { margin: .1rem 0 .2rem; }
+        .meta { margin: 0; font-size: .875rem; color: var(--muted); }
+        .meta a { color: var(--muted); }
+        h3 { font-size: .8rem; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); margin: 1rem 0 .5rem; }
+        .js h3 { display: none; }
+        .js .platform { display: none; }
+        .js .platform.shown { display: block; }
+        ol { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: .75rem; }
+        li { border: 1px solid var(--line); border-radius: 10px; padding: .85rem 1rem; display: flex; flex-direction: column; gap: .45rem; }
+        li.best { grid-column: 1 / -1; border-color: color-mix(in srgb, var(--accent) 55%, var(--line)); background: color-mix(in srgb, var(--accent) 7%, var(--card)); }
+        .title { font-weight: 600; display: flex; align-items: center; gap: .5rem; }
+        .badge { font-size: .72rem; font-weight: 600; color: #fff; background: var(--accent); border-radius: 999px; padding: .05rem .55rem; }
+        .note { margin: 0; font-size: .875rem; color: var(--muted); }
+        .cmd { display: flex; align-items: center; gap: .5rem; background: var(--soft); border: 1px solid var(--line); border-radius: 8px; padding: .35rem .4rem .35rem .7rem; }
+        .cmd code { flex: 1; font: .85rem/1.4 ui-monospace, "Cascadia Mono", Menlo, monospace; overflow-x: auto; white-space: nowrap; }
+        .copy { font: inherit; font-size: .8rem; border: 1px solid var(--line); background: var(--card); color: var(--fg); border-radius: 6px; padding: .2rem .6rem; cursor: pointer; }
+        .downloads { display: flex; flex-wrap: wrap; gap: .45rem; }
+        .dl { text-decoration: none; font-size: .9rem; border: 1px solid var(--line); border-radius: 8px; padding: .35rem .8rem; }
+        .dl:hover, .copy:hover { border-color: var(--accent); }
+        li.best .dl.match { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 600; }
+        .link { font-size: .9rem; color: var(--accent); text-decoration: none; font-weight: 600; }
+        .none { color: var(--muted); margin: 0; }
+        footer { color: var(--muted); font-size: .85rem; padding-bottom: 3rem; }
+        footer a { color: var(--muted); }
+        </style>
+        </head>
+        <body>
+        <div class="top">
+        <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 22 L29 10 L29 26 L3 26Z" fill="#fccc41" stroke="#e88a01" stroke-width="2" stroke-linejoin="round"/><path d="M3 22 L29 10" stroke="#bd6b01" stroke-width="2"/><circle cx="20" cy="19" r="2.6" fill="#f69d04"/><circle cx="12" cy="23" r="1.6" fill="#f69d04"/><circle cx="25" cy="23.5" r="1.3" fill="#f69d04"/></svg>
+        <strong>CheeseSolutions</strong>
+        </div>
+        <main>
+        <section class="hero">
+        <h1>Free desktop apps that stay out of your way.</h1>
+        <p>Open source, native on Windows, macOS and Linux, and kept up to date.</p>
+        </section>
+        <div class="picker" hidden><span id="detected">Showing installs for</span><div role="tablist" aria-label="Platform">{{TABS}}</div></div>
+        <div class="apps">
+        {{CARDS}}</div>
+        </main>
+        <footer>
+        <p>Every app is free software on <a href="https://github.com/CheeseSolutions">GitHub</a>. Linux repositories: <a href="https://cheesesolutions.github.io/flatpak/">Flatpak</a>, <a href="https://cheesesolutions.github.io/packages/">apt/dnf</a>. Updated {{GENERATED}}.</p>
+        </footer>
+        <script>
+        (async () => {
+          const doc = document.documentElement;
+          doc.classList.add('js');
+          const ua = navigator.userAgent;
+          const uad = navigator.userAgentData;
+          const plat = (uad && uad.platform) || navigator.platform || '';
+          let os = /win/i.test(plat) || /Windows/.test(ua) ? 'windows'
+                 : /mac/i.test(plat) || /Mac OS X/.test(ua) ? 'macos'
+                 : /linux|x11|cros/i.test(plat + ua) ? 'linux' : null;
+          if (/iPhone|iPad|Android/.test(ua)) os = null;
+          let arch = null;
+          try {
+            if (uad && uad.getHighEntropyValues) {
+              const v = await uad.getHighEntropyValues(['architecture', 'bitness']);
+              arch = v.architecture === 'arm' ? 'arm64' : v.architecture === 'x86' ? 'x64' : null;
+            }
+          } catch { }
+          if (!arch) arch = /aarch64|arm64/i.test(ua) ? 'arm64' : os === 'macos' ? 'arm64' : 'x64';
+          const picker = document.querySelector('.picker');
+          const label = document.getElementById('detected');
+          const tabs = [...document.querySelectorAll('[role=tab]')];
+          const show = (which, detected) => {
+            tabs.forEach(t => t.setAttribute('aria-selected', String(t.dataset.os === which)));
+            document.querySelectorAll('.platform').forEach(p => p.classList.toggle('shown', p.dataset.os === which));
+            label.textContent = detected ? 'Showing installs for your system:' : 'Showing installs for';
+            document.querySelectorAll('.dl').forEach(a => a.classList.toggle('match', a.dataset.arch === arch && which === os));
+          };
+          tabs.forEach(t => t.addEventListener('click', () => show(t.dataset.os, t.dataset.os === os)));
+          picker.hidden = false;
+          show(os || 'windows', !!os);
+          document.querySelectorAll('.copy').forEach(b => b.addEventListener('click', async () => {
+            try { await navigator.clipboard.writeText(b.dataset.copy); b.textContent = 'Copied'; setTimeout(() => b.textContent = 'Copy', 1500); } catch { }
+          }));
+        })();
+        </script>
+        </body>
+        </html>
+
+        """;
+}

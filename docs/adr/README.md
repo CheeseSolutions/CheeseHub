@@ -26,3 +26,4 @@ App-specific decisions go in the app repo's own `docs/adr/`.
 | 0019 | [App template `dotnet new cheese-app`, UI toolkit as a choice, `cheese repo`](0019-app-template.md) | Accepted |
 | 0020 | [Signed apt/dnf repository `CheeseSolutions/packages`](0020-apt-dnf-repository.md) | Accepted |
 | 0021 | [Self-hosted Flatpak repository instead of Flathub](0021-flatpak-repository.md) | Accepted |
+| 0022 | [Download site: cheesesolutions.github.io](0022-download-site.md) | Proposed |

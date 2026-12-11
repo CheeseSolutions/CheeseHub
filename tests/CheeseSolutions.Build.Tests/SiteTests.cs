@@ -1,0 +1,110 @@
+using CheeseSolutions.Build.Site;
+
+namespace CheeseSolutions.Build.Tests;
+
+/// <summary>cheese site build: the install options per platform and the page.</summary>
+public sealed class SiteTests : IDisposable
+{
+    private static readonly (string Name, string Url)[] Assets =
+    [.. new[]
+    {
+        "CheeseTest-win-x64-Setup.exe", "CheeseTest-win-arm64-Setup.exe", "CheeseTest-win-x64-Portable.zip",
+        "CheeseTest-1.2.0-osx-arm64.dmg", "CheeseTest-1.2.0-osx-x64.dmg", "CheeseTest-1.2.0-osx-arm64-delta.nupkg",
+        "CheeseTest-linux-x64.AppImage", "cheesetest_1.2.0_amd64.deb", "cheesetest-1.2.0-1.aarch64.rpm", "cheesetest-1.2.0-linux-x64.tar.gz",
+    }.Select(n => (n, "https://example.test/" + n))];
+
+    private readonly string _root = Directory.CreateTempSubdirectory("cheese-site-").FullName;
+    private readonly StringWriter _output = new();
+    private readonly StringWriter _error = new();
+
+    public void Dispose()
+    {
+        _output.Dispose();
+        _error.Dispose();
+        Directory.Delete(_root, recursive: true);
+    }
+
+    [Fact]
+    public void Live_channels_come_first_on_their_platform()
+    {
+        var options = SiteCommand.Options("CheeseTest", "CheeseSolutions/CheeseTest",
+            new Dictionary<string, string> { ["winget"] = "CheeseSolutions.CheeseTest", ["flatpak"] = "io.github.CheeseSolutions.CheeseTest", ["apt"] = "cheesetest" }, Assets);
+
+        Assert.Equal(["winget", "Installer", "Portable zip"], options["windows"].Select(o => o.Title));
+        Assert.Equal("winget install CheeseSolutions.CheeseTest", options["windows"][0].Command);
+        Assert.Equal(["Flatpak", "AppImage", "apt / dnf repository", "Packages and archives"], options["linux"].Select(o => o.Title));
+        Assert.Equal("flatpak install --user https://cheesesolutions.github.io/flatpak/io.github.CheeseSolutions.CheeseTest.flatpakref", options["linux"][0].Command);
+    }
+
+    [Fact]
+    public void Without_channels_the_release_files_are_the_options()
+    {
+        var options = SiteCommand.Options("CheeseTest", "CheeseSolutions/CheeseTest", new Dictionary<string, string>(), Assets);
+
+        Assert.Equal("Installer", options["windows"][0].Title);
+        Assert.Equal(["x64", "ARM64"], options["windows"][0].Downloads.Select(d => d.Label));
+        Assert.Equal(["Apple silicon", "Intel"], options["macos"][0].Downloads.Select(d => d.Label));
+        Assert.Equal("AppImage", options["linux"][0].Title);
+        Assert.Equal([".deb x64", ".rpm ARM64", ".tar.gz x64"], options["linux"][^1].Downloads.Select(d => d.Label));
+    }
+
+    [Fact]
+    public void A_platform_without_files_is_left_out()
+    {
+        var options = SiteCommand.Options("CheeseTest", "r", new Dictionary<string, string>(), [("CheeseTest-linux-x64.AppImage", "u")]);
+
+        Assert.Equal(["linux"], options.Keys);
+    }
+
+    [Theory]
+    [InlineData("<div align=\"center\">\n  <img src=\"packaging/icon/icon.svg\" width=\"128\" alt=\"x\">", "packaging/icon/icon.svg")]
+    [InlineData("<img width=\"128\" src=\"./src/App/Assets/icon.png\">", "src/App/Assets/icon.png")]
+    [InlineData("<img src=\"https://img.shields.io/x\">", null)]
+    [InlineData("no image", null)]
+    public void The_icon_is_the_readme_s_first_image(string readme, string? path) => Assert.Equal(path, SiteCommand.IconPath(readme));
+
+    [Fact]
+    public void Channels_reads_cheese_json_and_tolerates_bad_json()
+    {
+        Assert.Equal("cheesetest", SiteCommand.Channels("""{ "channels": { "apt": "cheesetest" } }""")["apt"]);
+        Assert.Empty(SiteCommand.Channels("{ not json"));
+        Assert.Empty(SiteCommand.Channels(null));
+    }
+
+    [Fact]
+    public void Build_writes_a_page_with_every_platform_and_skips_on_hold_apps()
+    {
+        File.WriteAllText(Path.Combine(_root, "fleet.json"), """
+            { "apps": [
+              { "name": "CheeseTest", "repo": "https://github.com/CheeseSolutions/CheeseTest", "summary": "A <test> app", "accent": "blue", "status": "migrating" },
+              { "name": "Held", "repo": "https://github.com/CheeseSolutions/Held", "status": "on-hold" }
+            ] }
+            """);
+        var runner = new FakeRunner(_root)
+        {
+            OnCapture = spec => spec.Args[1] switch
+            {
+                var a when a.EndsWith("/releases/latest", StringComparison.Ordinal) => (0, $$"""
+                    { "tag_name": "v1.2.0", "published_at": "2026-12-10T11:00:00Z", "assets": [
+                    {{string.Join(",\n", Assets.Select(x => $"{{ \"name\": \"{x.Name}\", \"browser_download_url\": \"{x.Url}\" }}"))}} ] }
+                    """),
+                var a when a.EndsWith("/cheese.json", StringComparison.Ordinal) => (0, """{ "channels": { "flatpak": "io.github.CheeseSolutions.CheeseTest" } }"""),
+                var a when a.Contains("/README.md?ref=v1.2.0", StringComparison.Ordinal) => (0, "<img src=\"packaging/icon/icon.svg\">"),
+                _ => (1, ""),
+            },
+        };
+
+        Assert.Equal(0, Cli.Run(["site", "build", "--fleet", "fleet.json", "-o", "site"], new(_root, _output, _error, runner, TimeProvider.System, Environment: _ => null)));
+
+        var html = File.ReadAllText(Path.Combine(_root, "site", "index.html"));
+        Assert.Contains("A &lt;test&gt; app", html, StringComparison.Ordinal);
+        Assert.Contains("https://raw.githubusercontent.com/CheeseSolutions/CheeseTest/v1.2.0/packaging/icon/icon.svg", html, StringComparison.Ordinal);
+        Assert.Contains("--accent:#3b82f6", html, StringComparison.Ordinal);
+        Assert.Contains("data-os=\"windows\"", html, StringComparison.Ordinal);
+        Assert.Contains("data-os=\"macos\"", html, StringComparison.Ordinal);
+        Assert.Contains("io.github.CheeseSolutions.CheeseTest.flatpakref", html, StringComparison.Ordinal);
+        Assert.DoesNotContain("Held", html, StringComparison.Ordinal);
+        Assert.DoesNotContain("delta.nupkg", html, StringComparison.Ordinal);
+        Assert.True(File.Exists(Path.Combine(_root, "site", ".nojekyll")));
+    }
+}

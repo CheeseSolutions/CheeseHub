@@ -220,6 +220,16 @@ an `appId` in `fleet.json` and a `packaging/flatpak/<app-id>.yml.in` on their de
   refs only, no `.Debug`), signs every commit and the summary, and writes `repo/`, `cheesesolutions.flatpakrepo`, one
   `<app-id>.flatpakref` per app (with `RuntimeRepo` = Flathub), `cheesesolutions.asc`, `state.json` and `index.html`.
 
+## site (from 0.13.0)
+```sh
+dotnet cheese site build -o <dir> [--fleet <file>]
+```
+The download page of `cheesesolutions.github.io` (ADR 0022). For every app in `fleet.json` that is not on hold and has
+a stable release: name, summary and accent from `fleet.json`, the release's tag, date and files, the live channels
+from `cheese.json` on the app's default branch, and the icon (the README's first image). It writes `index.html` and
+`.nojekyll` into an empty `<dir>`. The page shows the visitor's platform first and highlights the download for their
+architecture; tabs switch platform.
+
 ### All `cheese.json` fields
 | Field | Used by | Default |
 |---|---|---|
