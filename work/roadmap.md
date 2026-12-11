@@ -196,7 +196,6 @@ Optional before step 7 (🔐): a test release to prove an installed 0.8.2 update
 - git ≥ 2.52 built in a Flatpak needs `NO_RUST=1`. Ubuntu 24.04 runners need
   `sysctl kernel.apparmor_restrict_unprivileged_userns=0` for flatpak-builder.
 - A new `<org>.github.io` repo gets branch-mode Pages automatically: switch with `gh api -X PUT …/pages -f build_type=workflow`.
-- CheeseGit's and CheeseFM's local clones name their remote `github`, not `origin`.
 
 ### Setup notes for a new machine
 - Clone the app repos as siblings of the hub. Folder names are in `fleet.json` → `localPath` (CheeseFM's folder is
