@@ -81,7 +81,7 @@ Optional before step 7 (🔐): a test release to prove an installed 0.8.2 update
    **Step 1 winget in progress:** org secret `WINGET_TOKEN` (user's classic PAT, no expiry), fork
    `CheeseSolutions/winget-pkgs`, CLA signed. First versions submitted by hand to microsoft/winget-pkgs: CheeseGit
    0.10.0 **#503349**, CheeseFM 0.4.0 **#503361**, CheeseCAD 0.2.0 **#503362** (moderator review, days). App PRs
-   (merge needs the user's OK): CheeseGit #53 and CheeseFM #36 (template fixes, `no-changelog`), CheeseCAD #31
+   merged 2026-12-11: CheeseGit #53 `6e68d7b`, CheeseFM #36 `dfe3505` (template fixes), CheeseCAD #31 `4f94cf5`
    (templates, `winget-id`, `distroProperties` + fragment). When each winget PR merges: `channels.winget` in
    `cheese.json` + `cheese readme`, and a `winget install` test on Windows (exit criterion). **Step 2 AUR deferred**
    (AUR registration closed for now; check again later). **Step 3 apt/dnf started:** repo `CheeseSolutions/packages` (public, Pages via Actions);
