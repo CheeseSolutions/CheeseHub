@@ -84,7 +84,9 @@ Optional before step 7 (🔐): a test release to prove an installed 0.8.2 update
    (merge needs the user's OK): CheeseGit #53 and CheeseFM #36 (template fixes, `no-changelog`), CheeseCAD #31
    (templates, `winget-id`, `distroProperties` + fragment). When each winget PR merges: `channels.winget` in
    `cheese.json` + `cheese readme`, and a `winget install` test on Windows (exit criterion). **Step 2 AUR deferred**
-   (AUR registration closed for now; check again later). Next: step 3 apt/dnf (needs Q4, the GPG key).
+   (AUR registration closed for now; check again later). **Step 3 apt/dnf started:** repo `CheeseSolutions/packages` (public, Pages via Actions);
+   ADR 0020 (Proposed) waits for the user's acceptance; the user generates the key and sets the two repo secrets
+   (commands given 2026-12-11). Then: `cheese packages build` in the hub, the `packages` workflow, container tests.
 2. **P5 history** (closed 2026-12-11; ADR 0019, `work/decisions.md`): hub `v0.10.0` shipped `CheeseSolutions.Templates`
    (`dotnet new cheese-app --ui custom|avalonia`, guide `docs/guides/template.md`, `scaffold-app` on it) and
    `cheese repo create|protect|check`, proven in hub CI on every OS, from nuget.org alone and on a real org repo
