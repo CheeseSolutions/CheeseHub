@@ -1,7 +1,7 @@
 # P7 plan: global ops (draft, for the user's approval)
 
-Status: **approved** (2026-12-11): Q1 A, Q2 A, Q3 A, Q5 A; Q4 asked at step 3. Step 1 (ADR 0023) proposed. Earlier text: nothing is built until the user approves the order and answers the questions at the
-end. Lasting design goes into an ADR (next free number: 0023) and `docs/guides/global-ops.md`; this file is then pruned.
+Status: **approved** (2026-12-11): Q1 A, Q2 A, Q3 A, Q5 A; Q4 is asked at step 3. Step 1: ADR 0023 proposed.
+Lasting design goes into ADR 0023 and `docs/guides/global-ops.md`; this file is then pruned.
 
 ## Goal and exit criterion (roadmap)
 Renovate on all repos, `cheese fleet`, the playbooks exercised once. **Exit:** one real suite-wide change shipped
