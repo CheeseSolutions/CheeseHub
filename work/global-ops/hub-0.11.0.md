@@ -10,8 +10,9 @@ get:
 - `global.json` `CheeseSolutions.Sdk`, `dotnet-tools.json` `cheesesolutions.build`, the workflow refs: 0.10.2 → 0.11.0.
 - `cheese.json`: `"channels": { "apt": "<lowercase app name>" }` (the deb/rpm package name).
 - `cheese readme`: the install block gains the apt/dnf repo; `cheese sync`: expected unchanged.
-- No fragment: README only (the README is not part of the release notes).
-- `CheeseSolutions/packages`: `dotnet-tools.json` 0.11.0-preview.1 → 0.11.0 (direct commit, then a manual run).
+- No fragment (label `no-changelog`): README and pins only. Hand-edited README **Updating**: the apt/dnf repo updates
+  through the package manager.
+- `CheeseSolutions/packages`: `dotnet-tools.json` 0.11.0-preview.1 → 0.11.0 (PR, `main` is protected; then a manual run).
 
 ## Verification per app
 `dotnet build -c Release`, `dotnet test`, `cheese doctor --strict`, `sync/readme --check`; the PR's CI.
@@ -19,8 +20,8 @@ get:
 ## Status
 | App | Branch | Build | Tests | PR | Notes |
 |---|---|---|---|---|---|
-| CheeseGit | hub-0.11.0 | | | | pilot |
-| CheeseFM | hub-0.11.0 | | | | |
-| CheeseCAD | hub-0.11.0 | | | | |
+| CheeseGit | hub-0.11.0 | ✅ 0 warnings | ✅ 848 (3 skipped) | [#54](https://github.com/CheeseSolutions/CheeseGit/pull/54) | pilot |
+| CheeseFM | hub-0.11.0 | ✅ 0 warnings | ✅ 265 | [#38](https://github.com/CheeseSolutions/CheeseFM/pull/38) | |
+| CheeseCAD | hub-0.11.0 | ✅ 0 warnings | ✅ 191 | [#33](https://github.com/CheeseSolutions/CheeseCAD/pull/33) | |
 | RiffRind | | | | | on hold |
-| packages | main | | | | |
+| packages | hub-0.11.0 | n/a | n/a | [#1](https://github.com/CheeseSolutions/packages/pull/1) | then a manual run |
