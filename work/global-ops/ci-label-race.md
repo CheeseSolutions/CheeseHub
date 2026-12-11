@@ -8,10 +8,10 @@
   opened the PRs (one command, all three). Template: hub commit, ships in 0.14.0.
 - **Verification:** PR CI green; the next Renovate PR (labels on open) shows the label runs skipped and is mergeable
   without a re-run.
-- **Rollout:** all three apps at once (a CI-only edit, same in each).
+- **Rollout:** all three apps at once (a CI-only edit, same in each). **Done 2026-12-11**; still to see: the next labelled Renovate PR merges without a re-run.
 
 | App | Branch | PR | Notes |
 |---|---|---|---|
-| CheeseGit | `hub/ci-label-race` | CheeseGit#60 | CI pending |
-| CheeseFM | `hub/ci-label-race` | CheeseFM#46 | CI pending |
-| CheeseCAD | `hub/ci-label-race` | CheeseCAD#41 | CI pending |
+| CheeseGit | `hub/ci-label-race` | CheeseGit#60 | merged `d5a04cd` |
+| CheeseFM | `hub/ci-label-race` | CheeseFM#46 | merged `550d882` |
+| CheeseCAD | `hub/ci-label-race` | CheeseCAD#41 | merged `d27ca9d` |
