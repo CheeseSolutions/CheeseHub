@@ -86,7 +86,9 @@ Optional before step 7 (🔐): a test release to prove an installed 0.8.2 update
    `cheese.json` + `cheese readme`, and a `winget install` test on Windows (exit criterion). **Step 2 AUR deferred**
    (AUR registration closed for now; check again later). **Step 3 apt/dnf started:** repo `CheeseSolutions/packages` (public, Pages via Actions);
    ADR 0020 accepted; key created and secrets set (fingerprint `CC65…265C`, after the first key's leak; expires
-   2028-12-10). Then: `cheese packages build` in the hub, the `packages` workflow, container tests.
+   2028-12-10). `cheese packages` in hub **`v0.11.0-preview.1`**. Next: push the `packages` workflow, a
+   first manual run, protect its `main`. Ubuntu 26.04 `.deb` fix PRs CheeseFM #37, CheeseCAD #32 (merge = user's OK;
+   the workflow skips those two on `ubuntu:latest` until their next releases).
 2. **P5 history** (closed 2026-12-11; ADR 0019, `work/decisions.md`): hub `v0.10.0` shipped `CheeseSolutions.Templates`
    (`dotnet new cheese-app --ui custom|avalonia`, guide `docs/guides/template.md`, `scaffold-app` on it) and
    `cheese repo create|protect|check`, proven in hub CI on every OS, from nuget.org alone and on a real org repo
