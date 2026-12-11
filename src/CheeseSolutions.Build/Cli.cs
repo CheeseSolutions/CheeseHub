@@ -59,6 +59,7 @@ internal static class Cli
         root.Subcommands.Add(ReadmeBlocksCommand(c));
         root.Subcommands.Add(RepoCommands(c));
         root.Subcommands.Add(PackagesCommands(c));
+        root.Subcommands.Add(FlatpakCommands(c));
         return root;
     }
 
@@ -239,6 +240,35 @@ internal static class Cli
             Command().Build(r.GetValue(buildFleet), r.GetValue(buildSite)!, r.GetValue(key)!, r.GetValue(output)!)));
 
         return new Command("packages", "The signed apt/dnf repository of CheeseSolutions/packages (ADR 0020).") { check, build };
+    }
+
+    private static Command FlatpakCommands(CliContext c)
+    {
+        Option<string?> Fleet() => new("--fleet") { Description = $"A local fleet.json (default: {PackagesCommand.DefaultFleet}'s, through gh).", HelpName = "file" };
+        Option<string> Site() => new("--site") { Description = "The site's public URL.", DefaultValueFactory = _ => FlatpakCommand.DefaultSite, HelpName = "url" };
+        FlatpakCommand Command() => new(c.Root, c.Output, c.Runner, c.Environment ?? System.Environment.GetEnvironmentVariable);
+
+        var fleet = Fleet();
+        var site = Site();
+        var check = new Command("check", "Prints changed=true|false: the newest stable releases of the apps with a Flatpak template against the live state.json.") { fleet, site };
+        check.SetAction(r => Handle(c, "flatpak check", () => Command().Check(r.GetValue(fleet), r.GetValue(site)!)));
+
+        var buildFleet = Fleet();
+        var arch = new Option<string>("--arch") { Description = "x86_64 or aarch64 (the machine's own).", Required = true, HelpName = "arch" };
+        var repo = new Option<string>("--repo") { Description = "The OSTree repo to export into (created if missing).", Required = true, HelpName = "dir" };
+        var build = new Command("build", "Builds every app's packaging/flatpak/<app-id>.yml.in, filled for its newest release, with flatpak-builder.") { buildFleet, arch, repo };
+        build.SetAction(r => Handle(c, "flatpak build", () => Command().Build(r.GetValue(buildFleet), r.GetValue(arch)!, r.GetValue(repo)!)));
+
+        var publishFleet = Fleet();
+        var publishSite = Site();
+        var key = new Option<string>("--key") { Description = "The signing key's fingerprint (gpg-agent must have its passphrase).", Required = true, HelpName = "fingerprint" };
+        var repos = new Option<string[]>("--repo") { Description = "A per-architecture repo from build (repeatable).", Required = true, HelpName = "dir", AllowMultipleArgumentsPerToken = false };
+        var output = new Option<string>("--output", "-o") { Description = "The folder for the site; must be new or empty.", Required = true, HelpName = "dir" };
+        var publish = new Command("publish", "Merges the repos, signs commits and summary, and writes the site (.flatpakrepo, .flatpakref files, key, index).") { publishFleet, publishSite, key, repos, output };
+        publish.SetAction(r => Handle(c, "flatpak publish", () =>
+            Command().Publish(r.GetValue(publishFleet), r.GetValue(publishSite)!, r.GetValue(key)!, r.GetValue(repos)!, r.GetValue(output)!)));
+
+        return new Command("flatpak", "The signed Flatpak repository of CheeseSolutions/flatpak (ADR 0021).") { check, build, publish };
     }
 
     private static Command ReadmeBlocksCommand(CliContext c) =>

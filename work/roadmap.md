@@ -90,8 +90,10 @@ Optional before step 7 (🔐): a test release to prove an installed 0.8.2 update
    releases, drop `KNOWN_BROKEN` in `packages`. To do: `channels.apt` in each app's `cheese.json` + `cheese readme`
    (app PRs); hub `v0.11.0` stable + re-pin `packages`. Step 4 Flathub: offline AOT source build proven (spike), then **paused**: Flathub's Generative AI policy bans
    AI-written manifests and AI-opened/-described submission PRs, and requires disclosure of AI-generated app code
-   (`work/spikes/flathub-source-build.md`). Open decision for the user: hand-written submission by the user,
-   a self-hosted Flatpak repo instead, or skip Flathub.
+   (`work/spikes/flathub-source-build.md`). User chose B: **ADR 0021 accepted**, our own signed Flatpak repo
+   `CheeseSolutions/flatpak` (created, Pages on). `cheese flatpak check|build|publish` written and tested (hub, for
+   0.12.0); local rehearsal installed CheeseFM from a signed repo. Next: workflow, org secrets (user), hub 0.12.0,
+   CheeseGit template `NO_RUST=1` and a CheeseCAD tarball template (app PRs), `channels.flatpak`.
 2. **P5 history** (closed 2026-12-11; ADR 0019, `work/decisions.md`): hub `v0.10.0` shipped `CheeseSolutions.Templates`
    (`dotnet new cheese-app --ui custom|avalonia`, guide `docs/guides/template.md`, `scaffold-app` on it) and
    `cheese repo create|protect|check`, proven in hub CI on every OS, from nuget.org alone and on a real org repo

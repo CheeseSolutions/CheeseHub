@@ -96,7 +96,7 @@ public sealed class PackagesTests : IDisposable
     {
         var apps = PackagesCommand.FleetApps(Fleet).ToList();
 
-        Assert.Equal([("CheeseGit", "CheeseSolutions/CheeseGit"), ("CheeseFM", "CheeseSolutions/CheeseFM"), ("NewApp", "CheeseSolutions/NewApp")], apps);
+        Assert.Equal([("CheeseGit", "CheeseSolutions/CheeseGit", (string?)null), ("CheeseFM", "CheeseSolutions/CheeseFM", null), ("NewApp", "CheeseSolutions/NewApp", null)], apps);
     }
 
     [Theory]

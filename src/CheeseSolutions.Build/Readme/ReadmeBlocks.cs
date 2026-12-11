@@ -55,7 +55,7 @@ internal static class ReadmeBlocks
     public static readonly string[] Sections = ["Features", "Screenshots", "Install", "Updating", "Development", "Contributing", "License"];
 
     /// <summary>Install channels cheese.json → channels may name, with how the README shows them.</summary>
-    public static readonly string[] ChannelNames = ["winget", "homebrew", "flathub", "aur", "apt"];
+    public static readonly string[] ChannelNames = ["winget", "homebrew", "flatpak", "flathub", "aur", "apt"];
 
     private const string Hub = "https://github.com/CheeseSolutions/CheeseHub";
 
@@ -163,9 +163,9 @@ internal static class ReadmeBlocks
                     [".pkg", "zip"],
                     c.ContainsKey("homebrew") ? [] : ["Homebrew"]),
                 _ => Row("Linux",
-                    c.TryGetValue("flathub", out var flathub) ? $"Flathub `{flathub}` or AppImage" : "AppImage",
+                    LinuxRecommended(c),
                     [.. Linux(c), ".deb", ".rpm", "tar.gz"],
-                    [.. new[] { ("flathub", "Flathub"), ("aur", "AUR"), ("apt", "the apt/dnf repo") }.Where(x => !c.ContainsKey(x.Item1)).Select(x => x.Item2)]),
+                    [.. new[] { ("flatpak", "Flatpak"), ("aur", "AUR"), ("apt", "the apt/dnf repo") }.Where(x => !c.ContainsKey(x.Item1)).Select(x => x.Item2)]),
             };
         }
         if (app.Nightly)
@@ -173,6 +173,14 @@ internal static class ReadmeBlocks
             yield return "";
             yield return nightly;
         }
+    }
+
+    /// <summary>Our Flatpak repo (ADR 0021) first, then a Flathub listing, then the AppImage.</summary>
+    private static string LinuxRecommended(IReadOnlyDictionary<string, string> c)
+    {
+        var flatpak = c.TryGetValue("flatpak", out var id) ? $"[Flatpak]({Packages.FlatpakCommand.DefaultSite}/{id}.flatpakref) (`{id}`)" : null;
+        var flathub = c.TryGetValue("flathub", out var hub) ? $"Flathub `{hub}`" : null;
+        return string.Join(" or ", new[] { flatpak, flathub, "AppImage" }.OfType<string>());
     }
 
     private static IEnumerable<string> Linux(IReadOnlyDictionary<string, string> channels)

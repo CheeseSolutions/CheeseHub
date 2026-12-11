@@ -34,7 +34,7 @@ internal sealed class PackagesCommand(string root, TextWriter output, IProcessRu
     };
 
     /// <summary>An app with its newest stable release.</summary>
-    public sealed record Release(string App, string Repo, string Tag);
+    public sealed record Release(string App, string Repo, string Tag, string? AppId = null);
 
     /// <summary>Prints changed=, and the tags; true when the site must be rebuilt.</summary>
     public bool Check(string? fleet, string site)
@@ -125,7 +125,7 @@ internal sealed class PackagesCommand(string root, TextWriter output, IProcessRu
             ? Capture("gh", "api", $"repos/{DefaultFleet}/contents/fleet.json", "-H", "Accept: application/vnd.github.raw")
             : File.ReadAllText(Path.GetFullPath(fleet, root));
         var releases = new List<Release>();
-        foreach (var (app, repo) in FleetApps(json))
+        foreach (var (app, repo, appId) in FleetApps(json))
         {
             var (exit, answer) = runner.Capture(new ProcessSpec("gh", ["api", $"repos/{repo}/releases/latest"], root));
             var tag = exit == 0 ? JsonNode.Parse(answer)?["tag_name"]?.GetValue<string>() : null;
@@ -134,13 +134,13 @@ internal sealed class PackagesCommand(string root, TextWriter output, IProcessRu
                 output.WriteLine($"{app}: no stable release, skipped");
                 continue;
             }
-            releases.Add(new Release(app, repo, tag));
+            releases.Add(new Release(app, repo, tag, appId));
         }
         return releases;
     }
 
-    /// <summary>(name, owner/repo) of every app in fleet.json whose status is not on-hold.</summary>
-    public static IEnumerable<(string App, string Repo)> FleetApps(string fleetJson)
+    /// <summary>(name, owner/repo, app id) of every app in fleet.json whose status is not on-hold.</summary>
+    public static IEnumerable<(string App, string Repo, string? AppId)> FleetApps(string fleetJson)
     {
         var apps = JsonNode.Parse(fleetJson)?["apps"]?.AsArray() ?? throw new CommandException("fleet.json has no apps.");
         foreach (var app in apps)
@@ -151,7 +151,7 @@ internal sealed class PackagesCommand(string root, TextWriter output, IProcessRu
             }
             var name = app?["name"]?.GetValue<string>() ?? throw new CommandException("an app in fleet.json has no name.");
             var url = app["repo"]?.GetValue<string>() ?? throw new CommandException($"{name} has no repo in fleet.json.");
-            yield return (name, new Uri(url).AbsolutePath.Trim('/'));
+            yield return (name, new Uri(url).AbsolutePath.Trim('/'), app["appId"]?.GetValue<string>());
         }
     }
 
@@ -268,7 +268,7 @@ internal sealed class PackagesCommand(string root, TextWriter output, IProcessRu
         return string.IsNullOrEmpty(fpr) ? key : fpr;
     }
 
-    private JsonNode? LiveState(string site)
+    internal JsonNode? LiveState(string site)
     {
         var (exit, json) = runner.Capture(new ProcessSpec("curl", ["-fsSL", $"{site.TrimEnd('/')}/{StateFile}"], root));
         if (exit != 0)

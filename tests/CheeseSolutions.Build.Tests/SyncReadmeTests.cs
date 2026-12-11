@@ -139,7 +139,7 @@ public sealed class SyncReadmeTests : IDisposable
         Assert.Contains("""
             | Windows | Setup.exe (per user, no admin) | Portable zip. winget: not yet |
             | macOS | .dmg | .pkg, zip. Homebrew: not yet |
-            | Linux | AppImage | .deb, .rpm, tar.gz. Flathub, AUR and the apt/dnf repo: not yet |
+            | Linux | AppImage | .deb, .rpm, tar.gz. Flatpak, AUR and the apt/dnf repo: not yet |
             """, text, StringComparison.Ordinal);
         Assert.Contains("platforms-Linux%20%7C%20Windows%20%7C%20macOS", text, StringComparison.Ordinal);
     }
@@ -150,7 +150,7 @@ public sealed class SyncReadmeTests : IDisposable
         var text = Render(Inputs(rids: ["win-x64", "linux-x64"], channels: new() { ["winget"] = "CheeseSolutions.CheeseTest", ["aur"] = "cheesetest-bin" }));
 
         Assert.Contains("| Windows | `winget install CheeseSolutions.CheeseTest` or Setup.exe (per user, no admin) | Portable zip |", text, StringComparison.Ordinal);
-        Assert.Contains("| Linux | AppImage | AUR `cheesetest-bin`, .deb, .rpm, tar.gz. Flathub and the apt/dnf repo: not yet |", text, StringComparison.Ordinal);
+        Assert.Contains("| Linux | AppImage | AUR `cheesetest-bin`, .deb, .rpm, tar.gz. Flatpak and the apt/dnf repo: not yet |", text, StringComparison.Ordinal);
         Assert.DoesNotContain("| macOS |", text, StringComparison.Ordinal);
         Assert.Contains("![Platforms: Linux | Windows]", text, StringComparison.Ordinal);
     }
@@ -160,7 +160,15 @@ public sealed class SyncReadmeTests : IDisposable
     {
         var text = Render(Inputs(rids: ["linux-x64"], channels: new() { ["apt"] = "cheesetest" }));
 
-        Assert.Contains("| Linux | AppImage | [apt/dnf repo](https://cheesesolutions.github.io/packages/) (`cheesetest`), .deb, .rpm, tar.gz. Flathub and AUR: not yet |", text, StringComparison.Ordinal);
+        Assert.Contains("| Linux | AppImage | [apt/dnf repo](https://cheesesolutions.github.io/packages/) (`cheesetest`), .deb, .rpm, tar.gz. Flatpak and AUR: not yet |", text, StringComparison.Ordinal);
+    }
+
+    [Fact]
+    public void The_flatpak_channel_links_its_flatpakref()
+    {
+        var text = Render(Inputs(rids: ["linux-x64"], channels: new() { ["flatpak"] = "io.github.CheeseSolutions.CheeseTest" }));
+
+        Assert.Contains("| Linux | [Flatpak](https://cheesesolutions.github.io/flatpak/io.github.CheeseSolutions.CheeseTest.flatpakref) (`io.github.CheeseSolutions.CheeseTest`) or AppImage | .deb, .rpm, tar.gz. AUR and the apt/dnf repo: not yet |", text, StringComparison.Ordinal);
     }
 
     [Fact]

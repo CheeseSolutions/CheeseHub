@@ -204,6 +204,22 @@ Not an app command: it runs in that repo's workflow. The apps come from `fleet.j
   passphrase comes from `PACKAGES_GPG_PASSPHRASE`. It writes the whole site into an empty `<dir>`. The site URL
   (default `https://cheesesolutions.github.io/packages`) goes into `cheesesolutions.repo` and `index.html`.
 
+## flatpak (from 0.12.0)
+```sh
+dotnet cheese flatpak check [--fleet <file>] [--site <url>]          # prints changed=, tags=, reason=
+dotnet cheese flatpak build --arch x86_64|aarch64 --repo <dir> [--fleet <file>]
+dotnet cheese flatpak publish --key <fingerprint> --repo <dir> [--repo <dir>…] -o <dir> [--fleet <file>] [--site <url>]
+```
+The signed Flatpak repository of `CheeseSolutions/flatpak` (ADR 0021). Runs in that repo's workflow. Only apps with
+an `appId` in `fleet.json` and a `packaging/flatpak/<app-id>.yml.in` on their default branch count.
+- `check`: as `packages check`, against `<site>/state.json` (default site `https://cheesesolutions.github.io/flatpak`).
+- `build`: fills each template (`@VERSION@`, `@DATE@`, `@SHA256_LINUX_X64@`, `@SHA256_LINUX_ARM64@` from the
+  release's asset digests; any other token is an error) and runs `flatpak-builder --repo` for one architecture, on a
+  machine of that architecture. Needs `gh`, `flatpak-builder` and a user `flathub` remote for the runtime.
+- `publish`: needs `flatpak`, `ostree` and `gpg`, with gpg-agent holding the key's passphrase. Merges the repos (app
+  refs only, no `.Debug`), signs every commit and the summary, and writes `repo/`, `cheesesolutions.flatpakrepo`, one
+  `<app-id>.flatpakref` per app (with `RuntimeRepo` = Flathub), `cheesesolutions.asc`, `state.json` and `index.html`.
+
 ### All `cheese.json` fields
 | Field | Used by | Default |
 |---|---|---|
@@ -217,7 +233,7 @@ Not an app command: it runs in that repo's workflow. The apps come from `fleet.j
 | `sizeBudgetMB` | publish, package | none (measured only) |
 | `distroProperties` | publish `--distro`, package (Linux) | none |
 | `app.repo` | readme, doctor | `CheeseSolutions/<CheeseAppName>` |
-| `channels` | readme, doctor | none: the live install channels and their ids, any of `winget`, `homebrew`, `flathub`, `aur`, `apt` (e.g. `{"winget": "CheeseSolutions.CheeseGit"}`) |
+| `channels` | readme, doctor | none: the live install channels and their ids, any of `winget`, `homebrew`, `flatpak`, `flathub`, `aur`, `apt` (e.g. `{"winget": "CheeseSolutions.CheeseGit"}`) |
 
 ## Developing
 ```sh
