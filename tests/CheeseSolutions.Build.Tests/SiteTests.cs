@@ -72,6 +72,20 @@ public sealed class SiteTests : IDisposable
     }
 
     [Fact]
+    public void The_theme_comes_from_the_suite_tokens()
+    {
+        var css = SiteCommand.ThemeCss();
+
+        Assert.Contains($"--bg:{CheeseSolutions.Theme.Tokens.Dark.Background.ToHex()}", css, StringComparison.Ordinal);
+        Assert.Contains("@media (prefers-color-scheme: light){:root:not([data-theme]){--bg:#ffffff", css, StringComparison.Ordinal);
+        Assert.Contains("@media (prefers-contrast: more){:root:not([data-theme]){--bg:#000000", css, StringComparison.Ordinal);
+        Assert.Contains(":root[data-theme=high-contrast]{", css, StringComparison.Ordinal);
+        Assert.Contains("--rose:#be185d", css, StringComparison.Ordinal);
+        Assert.Contains(".accent-blue{--accent:var(--blue)", css, StringComparison.Ordinal);
+        Assert.Equal(CheeseSolutions.Theme.SuiteAccent.Amber, SiteCommand.AccentOf("unknown"));
+    }
+
+    [Fact]
     public void Build_writes_a_page_with_every_platform_and_skips_on_hold_apps()
     {
         File.WriteAllText(Path.Combine(_root, "fleet.json"), """
@@ -99,7 +113,8 @@ public sealed class SiteTests : IDisposable
         var html = File.ReadAllText(Path.Combine(_root, "site", "index.html"));
         Assert.Contains("A &lt;test&gt; app", html, StringComparison.Ordinal);
         Assert.Contains("https://raw.githubusercontent.com/CheeseSolutions/CheeseTest/v1.2.0/packaging/icon/icon.svg", html, StringComparison.Ordinal);
-        Assert.Contains("--accent:#3b82f6", html, StringComparison.Ordinal);
+        Assert.Contains("class=\"app accent-blue\"", html, StringComparison.Ordinal);
+        Assert.Contains("<select id=\"theme\"", html, StringComparison.Ordinal);
         Assert.Contains("data-os=\"windows\"", html, StringComparison.Ordinal);
         Assert.Contains("data-os=\"macos\"", html, StringComparison.Ordinal);
         Assert.Contains("io.github.CheeseSolutions.CheeseTest.flatpakref", html, StringComparison.Ordinal);

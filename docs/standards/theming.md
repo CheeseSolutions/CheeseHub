@@ -12,7 +12,8 @@
     application resources (`{DynamicResource Surface}`; keys in `ThemeKeys`, named after `tokens.json`), switches
     System / Light / Dark / High contrast with a cross-fade, points Fluent's keys at the same brushes, and takes the
     app's accent, an accent override and app colours. Apps MUST use these keys, not their own copies of the palette.
-  - CSS for the website.
+  - CSS for the website: `cheese site build` writes the variants as custom properties from `CheeseSolutions.Theme`
+    (ADR 0022).
 - **MUST NOT**: apps hard-code colours. Every colour comes from a token or from a documented app-specific token.
 
 ## Palette (ADR 0017; values in `theme/tokens.json`)

@@ -19,6 +19,10 @@ its install options first.
     apt/dnf repo → AUR → `.deb`/`.rpm`/`.tar.gz`.
   - A small inline script detects the OS (and the CPU architecture where the browser says) and shows that platform,
     with its matching download highlighted. Tabs switch platform. Without the script every platform shows.
+- **Theme:** the suite tokens (`CheeseSolutions.Theme`, `docs/standards/theming.md`): Dark, Light and High contrast
+  as CSS custom properties, each app's card in its fleet.json accent. The visitor's system preference picks the
+  variant (`prefers-color-scheme`, `prefers-contrast: more`); a theme menu overrides it and is remembered in
+  `localStorage`.
 - **Rebuild:** a workflow in the site repo, every 6 hours and on manual runs. It rebuilds and deploys every time; the
   page is about 20 KB.
 - **Scope:** downloads only. CI and nightly status stay on the app READMEs; the site may grow later.

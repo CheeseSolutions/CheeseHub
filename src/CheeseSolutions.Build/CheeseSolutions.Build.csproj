@@ -19,6 +19,10 @@
   <ItemGroup>
     <PackageReference Include="System.CommandLine" />
   </ItemGroup>
+  <!-- The site's colours (cheese site build) come from the suite tokens, as the apps' do. -->
+  <ItemGroup>
+    <ProjectReference Include="../CheeseSolutions.Theme/CheeseSolutions.Theme.csproj" />
+  </ItemGroup>
   <!-- What doctor compares an app against comes from the hub itself, so it cannot drift: the managed files, the
        community-file templates and the SDK's own settings. -->
   <ItemGroup>

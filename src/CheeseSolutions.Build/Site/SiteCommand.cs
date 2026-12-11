@@ -4,6 +4,7 @@ using System.Text;
 using System.Text.Json.Nodes;
 using System.Text.RegularExpressions;
 using CheeseSolutions.Build.Packages;
+using CheeseSolutions.Theme;
 
 namespace CheeseSolutions.Build.Site;
 
@@ -233,14 +234,46 @@ internal sealed partial class SiteCommand(string root, TextWriter output, IProce
 
     private static string H(string s) => WebUtility.HtmlEncode(s);
 
-    private static string Accent(string accent) => accent switch
+    /// <summary>The fleet.json accent as a suite accent (amber, the brand, when unknown).</summary>
+    public static SuiteAccent AccentOf(string accent) =>
+        Enum.TryParse<SuiteAccent>(accent, ignoreCase: true, out var a) && Enum.IsDefined(a) ? a : SuiteAccent.Amber;
+
+    /// <summary>
+    /// The theme as CSS (docs/standards/theming.md: "CSS for the website"): one block of custom properties per variant,
+    /// from CheeseSolutions.Theme. Without a choice (no script, or "system") the media queries pick the variant; a
+    /// choice sets <c>data-theme</c> on the root.
+    /// </summary>
+    public static string ThemeCss()
     {
-        "blue" => "#3b82f6",
-        "rose" => "#f43f5e",
-        "green" => "#22c55e",
-        "violet" => "#8b5cf6",
-        _ => "#e88a01",
-    };
+        static string Vars(PaletteVariant v)
+        {
+            var p = Tokens.For(v);
+            var sb = new StringBuilder();
+            sb.Append(CultureInfo.InvariantCulture, $"--bg:{p.Background.ToHex()};--surface:{p.Surface.ToHex()};--raised:{p.Raised.ToHex()};--hover:{p.Hover.ToHex()};");
+            sb.Append(CultureInfo.InvariantCulture, $"--line:{p.Border.ToHex()};--line-strong:{p.BorderStrong.ToHex()};--fg:{p.Text.ToHex()};--muted:{p.TextMuted.ToHex()};--faint:{p.TextFaint.ToHex()};");
+            sb.Append(CultureInfo.InvariantCulture, $"--on-accent:{p.AccentForeground.ToHex()};--brand:{Tokens.Accent(SuiteAccent.Amber, v).ToHex()};color-scheme:{(v == PaletteVariant.Light ? "light" : "dark")};");
+            foreach (var a in Enum.GetValues<SuiteAccent>())
+            {
+                var name = a.ToString().ToLowerInvariant();
+                sb.Append(CultureInfo.InvariantCulture, $"--{name}:{Tokens.Accent(a, v).ToHex()};--{name}-soft:{Tokens.AccentSoft(a, v).ToHex()};--{name}-medium:{Tokens.AccentMedium(a, v).ToHex()};");
+            }
+            return sb.ToString();
+        }
+        var css = new StringBuilder();
+        css.Append(CultureInfo.InvariantCulture, $":root{{{Vars(PaletteVariant.Dark)}}}\n");
+        css.Append(CultureInfo.InvariantCulture, $"@media (prefers-color-scheme: light){{:root:not([data-theme]){{{Vars(PaletteVariant.Light)}}}}}\n");
+        css.Append(CultureInfo.InvariantCulture, $"@media (prefers-contrast: more){{:root:not([data-theme]){{{Vars(PaletteVariant.HighContrast)}}}}}\n");
+        foreach (var (v, name) in new[] { (PaletteVariant.Dark, "dark"), (PaletteVariant.Light, "light"), (PaletteVariant.HighContrast, "high-contrast") })
+        {
+            css.Append(CultureInfo.InvariantCulture, $":root[data-theme={name}]{{{Vars(v)}}}\n");
+        }
+        foreach (var a in Enum.GetValues<SuiteAccent>())
+        {
+            var name = a.ToString().ToLowerInvariant();
+            css.Append(CultureInfo.InvariantCulture, $".accent-{name}{{--accent:var(--{name});--accent-soft:var(--{name}-soft);--accent-medium:var(--{name}-medium)}}\n");
+        }
+        return css.ToString();
+    }
 
     public static string Page(IReadOnlyList<App> apps, DateTimeOffset generated)
     {
@@ -254,6 +287,7 @@ internal sealed partial class SiteCommand(string root, TextWriter output, IProce
         return Template
             .Replace("{{TABS}}", tabs, StringComparison.Ordinal)
             .Replace("{{CARDS}}", cards.ToString(), StringComparison.Ordinal)
+            .Replace("{{THEME}}", ThemeCss(), StringComparison.Ordinal)
             .Replace("{{GENERATED}}", generated.ToString("yyyy-MM-dd HH:mm 'UTC'", CultureInfo.InvariantCulture), StringComparison.Ordinal);
     }
 
@@ -268,7 +302,7 @@ internal sealed partial class SiteCommand(string root, TextWriter output, IProce
     {
         var sb = new StringBuilder();
         var url = $"https://github.com/{app.Repo}";
-        sb.Append(CultureInfo.InvariantCulture, $"<article class=\"app\" style=\"--accent:{Accent(app.Accent)}\">\n<header>");
+        sb.Append(CultureInfo.InvariantCulture, $"<article class=\"app accent-{AccentOf(app.Accent).ToString().ToLowerInvariant()}\">\n<header>");
         if (app.Icon is not null)
         {
             sb.Append(CultureInfo.InvariantCulture, $"<img class=\"icon\" src=\"{H(app.Icon)}\" alt=\"\" width=\"72\" height=\"72\">");
@@ -334,13 +368,14 @@ internal sealed partial class SiteCommand(string root, TextWriter output, IProce
         <meta name="description" content="Free, open-source desktop apps for Windows, macOS and Linux.">
         <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M3 22 L29 10 L29 26 L3 26Z' fill='%23fccc41' stroke='%23e88a01' stroke-width='2' stroke-linejoin='round'/%3E%3Ccircle cx='20' cy='19' r='2.6' fill='%23f69d04'/%3E%3Ccircle cx='12' cy='23' r='1.6' fill='%23f69d04'/%3E%3C/svg%3E">
         <style>
-        :root { --bg: #fbfaf7; --fg: #1c1917; --muted: #6b645c; --card: #ffffff; --line: #ebe6dd; --soft: #f5f2ec; --brand: #e88a01; color-scheme: light dark; }
-        @media (prefers-color-scheme: dark) { :root { --bg: #141210; --fg: #ece8e1; --muted: #a39b90; --card: #1d1a17; --line: #2f2a25; --soft: #262220; } }
+        {{THEME}}
         * { box-sizing: border-box; }
-        body { margin: 0; font: 16px/1.55 system-ui, -apple-system, "Segoe UI", sans-serif; background: var(--bg); color: var(--fg); }
+        body { margin: 0; font: 16px/1.55 Inter, system-ui, -apple-system, "Segoe UI", sans-serif; background: var(--bg); color: var(--fg); }
         a { color: inherit; }
         main, .top, footer { max-width: 60rem; margin: 0 auto; padding: 0 1.25rem; }
         .top { display: flex; align-items: center; gap: .6rem; padding-top: 2.5rem; }
+        .top .theme { margin-left: auto; }
+        select { font: inherit; font-size: .875rem; color: var(--fg); background: var(--surface); border: 1px solid var(--line-strong); border-radius: 8px; padding: .3rem .5rem; }
         .top svg { width: 2.2rem; height: 2.2rem; }
         .top strong { font-size: 1.25rem; letter-spacing: -.01em; }
         .hero { padding: 2rem 0 1.5rem; }
@@ -348,11 +383,13 @@ internal sealed partial class SiteCommand(string root, TextWriter output, IProce
         .hero p { color: var(--muted); margin: 0; max-width: 40rem; }
         .picker { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem; margin: 1.5rem 0 2rem; }
         .picker span { color: var(--muted); font-size: .95rem; }
-        [role=tablist] { display: inline-flex; background: var(--soft); border: 1px solid var(--line); border-radius: 999px; padding: 3px; }
+        [role=tablist] { display: inline-flex; background: var(--surface); border: 1px solid var(--line); border-radius: 999px; padding: 3px; }
         [role=tab] { font: inherit; font-size: .95rem; border: 0; background: none; color: var(--muted); padding: .35rem 1rem; border-radius: 999px; cursor: pointer; }
-        [role=tab][aria-selected=true] { background: var(--card); color: var(--fg); box-shadow: 0 1px 3px rgb(0 0 0 / .12); }
+        [role=tab][aria-selected=true] { background: var(--raised); color: var(--fg); box-shadow: 0 0 0 1px var(--line-strong); }
+        [role=tab]:hover { color: var(--fg); }
+        :focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
         .apps { display: grid; gap: 1.25rem; padding-bottom: 3rem; }
-        .app { background: var(--card); border: 1px solid var(--line); border-top: 4px solid var(--accent); border-radius: 14px; padding: 1.4rem 1.5rem; }
+        .app { background: var(--surface); border: 1px solid var(--line); border-top: 4px solid var(--accent); border-radius: 14px; padding: 1.4rem 1.5rem; }
         .app header { display: flex; gap: 1.1rem; align-items: center; margin-bottom: 1rem; }
         .icon { width: 72px; height: 72px; flex: none; }
         h2 { margin: 0; font-size: 1.4rem; letter-spacing: -.01em; }
@@ -364,28 +401,31 @@ internal sealed partial class SiteCommand(string root, TextWriter output, IProce
         .js .platform { display: none; }
         .js .platform.shown { display: block; }
         ol { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: .75rem; }
-        li { border: 1px solid var(--line); border-radius: 10px; padding: .85rem 1rem; display: flex; flex-direction: column; gap: .45rem; }
-        li.best { grid-column: 1 / -1; border-color: color-mix(in srgb, var(--accent) 55%, var(--line)); background: color-mix(in srgb, var(--accent) 7%, var(--card)); }
+        li { background: var(--raised); border: 1px solid var(--line); border-radius: 10px; padding: .85rem 1rem; display: flex; flex-direction: column; gap: .45rem; }
+        li.best { grid-column: 1 / -1; border-color: var(--accent); background: linear-gradient(var(--accent-soft), var(--accent-soft)), var(--raised); }
         .title { font-weight: 600; display: flex; align-items: center; gap: .5rem; }
-        .badge { font-size: .72rem; font-weight: 600; color: #fff; background: var(--accent); border-radius: 999px; padding: .05rem .55rem; }
+        .badge { font-size: .72rem; font-weight: 600; color: var(--on-accent); background: var(--accent); border-radius: 999px; padding: .05rem .55rem; }
         .note { margin: 0; font-size: .875rem; color: var(--muted); }
-        .cmd { display: flex; align-items: center; gap: .5rem; background: var(--soft); border: 1px solid var(--line); border-radius: 8px; padding: .35rem .4rem .35rem .7rem; }
-        .cmd code { flex: 1; font: .85rem/1.4 ui-monospace, "Cascadia Mono", Menlo, monospace; overflow-x: auto; white-space: nowrap; }
-        .copy { font: inherit; font-size: .8rem; border: 1px solid var(--line); background: var(--card); color: var(--fg); border-radius: 6px; padding: .2rem .6rem; cursor: pointer; }
+        .cmd { display: flex; align-items: center; gap: .5rem; background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: .35rem .4rem .35rem .7rem; }
+        .cmd code { flex: 1; font: .85rem/1.4 "Cascadia Mono", "JetBrains Mono", Consolas, Menlo, "DejaVu Sans Mono", ui-monospace, monospace; overflow-x: auto; white-space: nowrap; }
+        .copy { font: inherit; font-size: .8rem; border: 1px solid var(--line-strong); background: var(--raised); color: var(--fg); border-radius: 6px; padding: .2rem .6rem; cursor: pointer; }
         .downloads { display: flex; flex-wrap: wrap; gap: .45rem; }
-        .dl { text-decoration: none; font-size: .9rem; border: 1px solid var(--line); border-radius: 8px; padding: .35rem .8rem; }
-        .dl:hover, .copy:hover { border-color: var(--accent); }
-        li.best .dl.match { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 600; }
+        .dl { text-decoration: none; font-size: .9rem; border: 1px solid var(--line-strong); border-radius: 8px; padding: .35rem .8rem; }
+        .dl:hover, .copy:hover { border-color: var(--accent); background: var(--hover); }
+        li.best .dl.match { background: var(--accent); border-color: var(--accent); color: var(--on-accent); font-weight: 600; }
         .link { font-size: .9rem; color: var(--accent); text-decoration: none; font-weight: 600; }
         .none { color: var(--muted); margin: 0; }
+        .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
         footer { color: var(--muted); font-size: .85rem; padding-bottom: 3rem; }
         footer a { color: var(--muted); }
         </style>
+        <script>try { const t = localStorage.getItem('theme'); if (t && t !== 'system') document.documentElement.dataset.theme = t; } catch { }</script>
         </head>
         <body>
         <div class="top">
         <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 22 L29 10 L29 26 L3 26Z" fill="#fccc41" stroke="#e88a01" stroke-width="2" stroke-linejoin="round"/><path d="M3 22 L29 10" stroke="#bd6b01" stroke-width="2"/><circle cx="20" cy="19" r="2.6" fill="#f69d04"/><circle cx="12" cy="23" r="1.6" fill="#f69d04"/><circle cx="25" cy="23.5" r="1.3" fill="#f69d04"/></svg>
         <strong>CheeseSolutions</strong>
+        <label class="theme" hidden><span class="sr">Theme</span><select id="theme" aria-label="Theme"><option value="system">System theme</option><option value="light">Light</option><option value="dark">Dark</option><option value="high-contrast">High contrast</option></select></label>
         </div>
         <main>
         <section class="hero">
@@ -429,6 +469,13 @@ internal sealed partial class SiteCommand(string root, TextWriter output, IProce
           };
           tabs.forEach(t => t.addEventListener('click', () => show(t.dataset.os, t.dataset.os === os)));
           picker.hidden = false;
+          const theme = document.getElementById('theme');
+          try { theme.value = localStorage.getItem('theme') || 'system'; } catch { }
+          theme.addEventListener('change', () => {
+            if (theme.value === 'system') delete doc.dataset.theme; else doc.dataset.theme = theme.value;
+            try { localStorage.setItem('theme', theme.value); } catch { }
+          });
+          theme.parentElement.hidden = false;
           show(os || 'windows', !!os);
           document.querySelectorAll('.copy').forEach(b => b.addEventListener('click', async () => {
             try { await navigator.clipboard.writeText(b.dataset.copy); b.textContent = 'Copied'; setTimeout(() => b.textContent = 'Copy', 1500); } catch { }
