@@ -27,7 +27,7 @@ Unsigned installers trigger SmartScreen's "Windows protected your PC" warning. w
 
 ## Linux
 - Packages are not code-signed. Trust comes from the **repo signing key** (apt `InRelease`, dnf `repomd.xml.asc`, optionally `rpmsign`). See [linux-distribution.md](linux-distribution.md).
-- Flathub signs its own repo, and AUR has no signing. AppImage signatures (`--sign`) are optional, and we skip them.
+- The Flatpak repo is signed with the same suite key (ADR 0021); AUR has no signing. AppImage signatures (`--sign`) are optional, and we skip them.
 
 ## Org-level secrets (`github.com/CheeseSolutions` → Settings → Secrets)
 | Secret | Used for |

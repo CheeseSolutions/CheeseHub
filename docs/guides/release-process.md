@@ -17,7 +17,7 @@ The model:
 - It builds every RID and publishes a **GitHub prerelease**. The notes are a preview of the pending fragments plus the commit list since the last nightly.
 - The Velopack channel is `<rid>-nightly`, so stable installs never see nightlies. Users opt in by installing a nightly build; a nightly install checks prereleases and stays on its nightly channel. A "Nightly builds" setting for stable installs comes with `CheeseSolutions.Updater` (P4): turning it off **stays put** on the installed nightly until a stable release is newer (no downgrade), and the setting says so.
 - **Retention:** keep the newest **14** nightly releases and tags; `cheese nightly` lists the older ones and the workflow deletes them in the same run.
-- Nightlies are not pushed to winget, Flathub, AUR, Homebrew or the apt/dnf repos.
+- Nightlies are not pushed to winget, AUR, Homebrew or the Flatpak and apt/dnf repos.
 
 ## Stable release
 1. Run the `release.yml` workflow by hand, with an optional version override.
@@ -46,11 +46,11 @@ The model:
 | Channel | Action |
 |---|---|
 | winget | `winget-releaser` PR to `microsoft/winget-pkgs` (`WINGET_TOKEN`) |
-| Flathub | Version and sha256 bump PR to `flathub/<appid>` (or Flathub's external-data-checker picks it up) |
-| AUR | Push the generated `PKGBUILD` and `.SRCINFO` for `<app>-bin` (`AUR_SSH_KEY`) |
-| Homebrew | Update the cask in `CheeseSolutions/homebrew-tap` |
+| Flatpak | Nothing to do: `CheeseSolutions/flatpak` rebuilds from the release tarball within 6 hours, or at once by running its workflow (ADR 0021) |
+| AUR | Push the generated `PKGBUILD` and `.SRCINFO` for `<app>-bin` (`AUR_SSH_KEY`). Not set up yet (registration closed) |
+| Homebrew | Update the cask in `CheeseSolutions/homebrew-tap`. Postponed until macOS signing |
 | apt / dnf | Nothing to do: `CheeseSolutions/packages` picks the release up within 6 hours, or at once by running its workflow ([linux-distribution.md](linux-distribution.md), ADR 0020) |
-| Dashboard | The `cheesesolutions.github.io` scheduled rebuild picks up the release |
+| Download site | Nothing to do: `cheesesolutions.github.io` rebuilds every 6 hours (ADR 0022) |
 
 ## Hotfix
 - Trunk only: fix it on `main` with a `fixed` fragment, then run `release.yml`.

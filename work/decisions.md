@@ -160,3 +160,4 @@ Never act on an open decision; ask the user. Once one is decided, move it to **D
 | 2026-12-11 | **ADR 0022 accepted**; create `CheeseSolutions/CheeseSolutions.github.io` (user: "Accept ADR 0022, go ahead with the repo") | ADR 0022 |
 | 2026-12-11 | `CheeseSolutions/CheeseSolutions.github.io` created: public, Pages via Actions, squash only, protected `main`, vulnerability reporting; publish workflow pushed (`a8e94ef`), pinned to hub 0.13.0 | ADR 0022 |
 | 2026-12-11 | Download site **live** at cheesesolutions.github.io (hub v0.13.0, run 48782693459 green: build, deploy, verify) | ADR 0022 |
+| 2026-12-11 | Session wrap-up (A): site verify fix (site PR #1), Flatpak test files and the dotnet11 SDK extension removed, channel docs updated to what is live, roadmap "Where we left off" rewritten | — |

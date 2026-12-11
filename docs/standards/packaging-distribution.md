@@ -13,17 +13,21 @@
 |---|---|---|
 | Windows | Velopack `Setup.exe`, portable zip; winget manifest | in-app (Setup/portable) |
 | macOS | Velopack `.pkg`, `.dmg`, portable zip; Homebrew cask (SHOULD) | in-app |
-| Linux | AppImage (in-app updates), `.tar.gz`, `.deb`, `.rpm` (nfpm); Flatpak manifest; AUR `-bin` PKGBUILD | AppImage in-app; others notice only |
+| Linux | AppImage (in-app updates), `.tar.gz`, `.deb`, `.rpm` (nfpm); Flatpak template (`packaging/flatpak/<app-id>.yml.in`); AUR `-bin` PKGBUILD | AppImage in-app; others notice only |
 
 All of these are produced by `cheese package`, and the manifests by `cheese manifests` (`docs/guides/cheese-tool.md`). Apps that have not switched still use their own `tools/package.*` and `packaging/fill.sh`.
 
 ## Channels (SHOULD, see `docs/guides/linux-distribution.md`)
 1. GitHub Releases (always).
 2. winget, published automatically on stable releases.
-3. Flathub, one submission per app.
-4. AUR `-bin`.
-5. Homebrew tap `CheeseSolutions/homebrew-tap`.
-6. The CheeseHub signed apt/dnf repo (`CheeseSolutions/packages`).
+3. The CheeseSolutions Flatpak repo (`CheeseSolutions/flatpak`, ADR 0021). Flathub only as a listing the maintainer
+   writes and submits by hand (Flathub bans AI-written manifests and AI-opened PRs).
+4. AUR `-bin` (deferred while AUR registration is closed).
+5. Homebrew tap `CheeseSolutions/homebrew-tap` (postponed until macOS signing, D5).
+6. The CheeseHub signed apt/dnf repo (`CheeseSolutions/packages`, ADR 0020).
+
+The download site `cheesesolutions.github.io` (ADR 0022) lists every app with the live channels of its `cheese.json`.
+An app MUST record each live channel in `cheese.json` → `channels`, so the README and the site recommend it.
 
 ## Signing (SHOULD, open decision)
 - Windows: Authenticode through SignPath Foundation or Azure Trusted Signing.

@@ -1,6 +1,6 @@
 # Roadmap
 
-Current phase: **P6 Distribution & site, not started** (P5 closed 2026-12-11). P1–P5 done for CheeseGit, CheeseFM and CheeseCAD (RiffRind on hold, the only open P4 exit criterion). Hub `v0.10.2`, pinned by all three apps. Start at **Where we left off** below.
+Current phase: **P6 Distribution & site, mostly done** (2026-12-11): apt/dnf repo, Flatpak repo and download site live; winget waiting on moderators; AUR, Homebrew and signing open. P1–P5 done for CheeseGit, CheeseFM and CheeseCAD (RiffRind on hold). Hub `v0.13.0`, apps pin `0.12.0`. Start at **Where we left off** below.
 
 | Phase | Goal | Exit criteria |
 |---|---|---|
@@ -10,7 +10,7 @@ Current phase: **P6 Distribution & site, not started** (P5 closed 2026-12-11). P
 | **P3 Build tool & CI** ✅ | `cheese` publish/package/changes/release/nightly/sync/readme; reusable workflows at the hub release tag (`@vX.Y.Z`) | CheeseGit nightly and stable via the tool; the per-repo scripts are deleted |
 | **P4 Runtime packages** ✅ | Theme tokens + Avalonia theme + icons, Platform (paths, settings, logging), Updater, Avalonia controls | CheeseGit and LocalFM consume them; CheeseCAD's colours are tokenized; RiffRind uses the C# tokens |
 | **P5 Template** ✅ | `dotnet new cheese-app` | Hub CI smoke test passes on 3 OSes; doctor is clean |
-| **P6 Distribution & site** | Flathub, AUR, winget, Homebrew tap, signed apt/dnf repo, signing (D5/D6), dashboard site | Install of every app tested on each channel |
+| **P6 Distribution & site** (mostly done) | winget, own Flatpak repo (ADR 0021, instead of Flathub), AUR, Homebrew tap, signed apt/dnf repo, signing (D5/D6), download site | Install of every app tested on each channel |
 | **P7 Global ops** | Renovate on all repos, `cheese fleet`, playbooks exercised once (e.g. Avalonia bump) | One real suite-wide change shipped through the mechanism |
 
 Side quest: a TUnit spike on `CheeseGit.Core.Tests` (results go in `work/spikes/tunit.md`).
@@ -47,84 +47,90 @@ Optional before step 7 (🔐): a test release to prove an installed 0.8.2 update
 
 **RiffRind is on hold** (see `work/decisions.md`). Nothing happens in that repo until the user resumes it.
 
-## Where we left off (2026-12-11)
+## Where we left off (2026-12-11, end of session)
 
 ### ▶ Start here
-- **P1–P5 are done** for CheeseGit, CheeseFM and CheeseCAD (RiffRind on hold). Each app builds, tests, releases and
-  publishes nightlies through the hub's `cheese` tool and reusable workflows, and uses the runtime packages
-  (ADR 0016): Platform, Updater (+ Velopack), Theme, Avalonia (theme, Lucide icons, window chrome, update banner and
-  What's new, `MarkdownView`, `WindowPlacement`). Hub stable **`v0.10.2`** (0.10.0 added the app template and `cheese repo`;
-  0.10.1 no `.pdb` in publishes; 0.10.2 CI opts out of Avalonia telemetry), pinned by every `main` (SDK, tool and
-  workflows alike; global op `work/global-ops/hub-0.10.2.md`, done 2026-12-11).
-- ✅ **Stable releases with all of P4** (2026-12-10): CheeseGit v0.10.0, CheeseFM v0.4.0, CheeseCAD v0.2.0 (its
-  0.1.0 → new update tested on Linux first). A stable update on Windows/macOS (e.g. CheeseGit 0.9.0 → 0.10.0) would
-  test the shared code's stable path there.
-- Verified: Linux update paths (CheeseGit; CheeseCAD old bar → banner and Restart now), CheeseGit's Windows update,
-  Windows 11 snap layouts (user). Not yet: macOS on a real Mac, Windows/macOS update through the shared banner.
-- Per-app history and follow-ups: `work/migrations/<app>.md`; every decision: `work/decisions.md`.
+- **P1–P5 done**, **P6 mostly done** for CheeseGit, CheeseFM and CheeseCAD (RiffRind on hold). Hub stable
+  **`v0.13.0`** (0.11.0 `cheese packages`, 0.12.0 `cheese flatpak` + README Flatpak channel, 0.13.0 `cheese site`).
+  Every app `main` pins **0.12.0** (global op `work/global-ops/hub-0.12.0.md`, done); 0.13.0 only added the site
+  generator, so no app re-pin is needed for it.
+- **P6 state per channel** (plan `work/p6-plan.md`, results `work/p6-install-tests.md`):
+
+  | Channel | State | Where |
+  |---|---|---|
+  | GitHub Releases | ✅ all apps | app releases |
+  | winget | ⏳ first versions submitted by hand, validation passed, **awaiting moderators**: CheeseGit #503349, CheeseFM #503361, CheeseCAD #503362 (microsoft/winget-pkgs) | later versions automatic (`WINGET_TOKEN` org secret, fork `CheeseSolutions/winget-pkgs`) |
+  | apt/dnf repo | ✅ live, every 6 h | https://cheesesolutions.github.io/packages/ (`CheeseSolutions/packages`, ADR 0020) |
+  | Flatpak repo | ✅ live, x86_64 + aarch64, every 6 h | https://cheesesolutions.github.io/flatpak/ (`CheeseSolutions/flatpak`, ADR 0021) |
+  | Download site | ✅ live, every 6 h, platform detection, suite themes | https://cheesesolutions.github.io/ (`CheeseSolutions/CheeseSolutions.github.io`, ADR 0022) |
+  | AUR | ⏸ deferred: AUR account registration closed (bot attacks) | check again later |
+  | Homebrew | ⏸ postponed: no Mac, apps unsigned (Q5) | revisit with macOS signing |
+  | Flathub | ✗ not ours to do: Flathub bans AI-written manifests and AI-opened PRs | only if the user writes and submits it by hand |
+  | Signing (Q7, D5/D6) | open | `docs/guides/signing.md` |
+
+- Signing key for apt/dnf and Flatpak: `CC65 8973 533D 3CE2 1527 2E79 A91F C809 7C2D 265C` (expires 2028-12-10), org
+  secrets `PACKAGES_GPG_KEY` / `PACKAGES_GPG_PASSPHRASE` limited to `packages` and `flatpak`. The user keeps the
+  only backup. The first key (`33AC…DA29`) leaked on 2026-12-11 and was replaced; its commit may still be fetchable
+  by SHA on GitHub until GitHub Support purges it (`work/decisions.md`).
 
 ### Next, in order
-1. **▶ P6 Distribution & site: plan it first** (fresh session). Goal and exit criterion are in the phase table; the
-   channel order is ADR 0008 (GitHub Releases → winget → Flathub → AUR `-bin` → Homebrew tap → signed apt/dnf repo
-   `CheeseSolutions/packages` → optional COPR); details in `docs/standards/packaging-distribution.md`,
-   `docs/guides/linux-distribution.md`, `docs/guides/signing.md`. What exists today:
-   - GitHub Releases: done for all three apps (Velopack Setup/pkg/dmg/portable, AppImage, tar.gz, deb, rpm).
-   - `cheese manifests` fills `packaging/**/*.in` with the version and SHA-256s; `app-release.yml` attaches the
-     results to the release and has a winget step (`winget-id` input) that is skipped without the `WINGET_TOKEN` secret.
-   - Templates: CheeseGit and CheeseFM have `packaging/{aur,flatpak,winget}/*.in`; **CheeseCAD has none**; the app
-     template (`dotnet new cheese-app`) ships its own.
-   - Not existing: `CheeseSolutions/homebrew-tap`, `CheeseSolutions/packages`, a suite GPG key (ADR 0008
-     consequence), any Flathub submission or AUR package, a dashboard site. Signing: D5 (macOS ad-hoc, no
-     notarization) and D6 (Windows unsigned; revisit SignPath Foundation or Certum) still stand.
-   ✅ Plan (2026-12-11): **`work/p6-plan.md`**, order approved. Open: Q3–Q7 (Flathub source vs. binary, GPG key,
-   Homebrew, site, D6 signing), asked when their step comes.
-   **Step 1 winget in progress:** org secret `WINGET_TOKEN` (user's classic PAT, no expiry), fork
-   `CheeseSolutions/winget-pkgs`, CLA signed. First versions submitted by hand to microsoft/winget-pkgs: CheeseGit
-   0.10.0 **#503349**, CheeseFM 0.4.0 **#503361**, CheeseCAD 0.2.0 **#503362** (moderator review, days). App PRs
-   merged 2026-12-11: CheeseGit #53 `6e68d7b`, CheeseFM #36 `dfe3505` (template fixes), CheeseCAD #31 `4f94cf5`
-   (templates, `winget-id`, `distroProperties` + fragment). When each winget PR merges: `channels.winget` in
-   `cheese.json` + `cheese readme`, and a `winget install` test on Windows (exit criterion). **Step 2 AUR deferred**
-   (AUR registration closed for now; check again later). **Step 3 apt/dnf live (2026-12-11):** https://cheesesolutions.github.io/packages/ from
-   `CheeseSolutions/packages` (hub `v0.11.0-preview.1`, key `CC65…265C`, expires 2028-12-10). Results in
-   `work/p6-install-tests.md`. Ubuntu 26.04 `.deb` fix merged (CheeseFM #37, CheeseCAD #32); after their next
-   releases, drop `KNOWN_BROKEN` in `packages`. To do: `channels.apt` in each app's `cheese.json` + `cheese readme`
-   (app PRs); hub `v0.11.0` stable + re-pin `packages`. Step 4 Flathub: offline AOT source build proven (spike), then **paused**: Flathub's Generative AI policy bans
-   AI-written manifests and AI-opened/-described submission PRs, and requires disclosure of AI-generated app code
-   (`work/spikes/flathub-source-build.md`). User chose B: **ADR 0021 accepted**, our own signed Flatpak repo
-   `CheeseSolutions/flatpak` (created, Pages on). `cheese flatpak check|build|publish` written and tested (hub, for
-   0.12.0); hub **v0.12.0** released; key as org secrets; app template PRs merged (CheeseGit #55, CheeseFM #39,
-   CheeseCAD #34). **Live 2026-12-11**: https://cheesesolutions.github.io/flatpak/, all three apps on x86_64 and
-   aarch64, Fedora install verified (run 48769207755). Global op hub-0.12.0 done: every app pins 0.12.0 and its README recommends the Flatpak. Step 5 Homebrew **postponed** (no Mac; unsigned apps).
-   Step 6 site: user chose a C# generator with platform detection; `cheese site build` written (hub, for 0.13.0),
-   ADR 0022 **accepted**; repo `CheeseSolutions.github.io` created (Pages via Actions,
-   protected) with its workflow, hub **v0.13.0** released. **Live 2026-12-11**: https://cheesesolutions.github.io/ (run
-   48782693459; the first attempt hit nuget's registration lag, the rerun passed). AUR waits for registration; winget PRs await moderators.
-2. **P5 history** (closed 2026-12-11; ADR 0019, `work/decisions.md`): hub `v0.10.0` shipped `CheeseSolutions.Templates`
-   (`dotnet new cheese-app --ui custom|avalonia`, guide `docs/guides/template.md`, `scaffold-app` on it) and
-   `cheese repo create|protect|check`, proven in hub CI on every OS, from nuget.org alone and on a real org repo
-   (CheeseTest, since deleted). `v0.10.1` keeps `.pdb` out of every publish; `v0.10.2` opts CI out of Avalonia's
-   build telemetry. Apps re-pinned: global ops `hub-0.10.0` and `hub-0.10.2` (CheeseGit win-x64 164.6 → 59.7 MB).
-   `--ui none` deferred until an app needs it (backlog below).
-   Template gotchas: the placeholder name is `CheeseTemplateApp` (`CheeseApp` would also rewrite the SDK's
-   `CheeseAppName`); IconGen allows only `<style>`/`<path>`; README `cheese:*` blocks are copied from a `cheese readme`
-   run; `#if` in yml goes inside block scalars, indented; `dotnet new` needs `--allow-scripts` when not interactive;
-   nuget.org can take ~1 h to list a new version after the push.
-3. **P4 history** (done 2026-12-10, details in `work/decisions.md` and `work/migrations/<app>.md`): step 1 hub 0.7.0,
-   step 2 hub 0.8.0, step 3 hub 0.9.0 (pilot CheeseFM #30, then CheeseGit #47 and CheeseCAD #25) and 0.9.1 (snap
-   layouts). Update tests: CheeseCAD 0.1.0 → new and nightly → nightly (When I quit, Restart now with the save prompt)
-   on Linux; snap layouts confirmed on Windows 11 by the user. Stable releases: CheeseGit 0.10.0, CheeseFM 0.4.0,
-   CheeseCAD 0.2.0. Still unchecked: macOS on a real Mac (traffic lights, updates); a stable update through the
-   shared banner on Windows/macOS.
-4. **Nightlies** run at 02:17 UTC (often hours late) and only when `main` changed; CheeseCAD's were dispatched by
-   hand twice on 2026-12-10 (user's OK each time).
+1. **When each winget PR merges:** add `"winget": "CheeseSolutions.<App>"` to `channels` in the app's `cheese.json`,
+   run `dotnet cheese readme` (app PR), and have the user run `winget install CheeseSolutions.<App>` on Windows
+   (P6 exit criterion). Check with `gh api repos/microsoft/winget-pkgs/pulls/<n> -q .state`.
+2. **Next CheeseFM and CheeseCAD releases** (user's call): they carry the Ubuntu 26.04 `libicu78` fix. Afterwards
+   remove `KNOWN_BROKEN` from `CheeseSolutions/packages` `.github/workflows/publish.yml` (PR) and re-run it.
+3. **P6 exit:** install tests still missing are listed in `work/p6-install-tests.md` (winget on Windows; a real
+   Flatpak install on the user's desktop is optional, CI verifies Fedora).
+4. **Open P6 questions for the user:** Q7 signing (Windows: SignPath Foundation / Certum / Azure Trusted Signing;
+   macOS: Apple Developer Program, which would also unblock Homebrew). AUR when registration reopens (needs an AUR
+   account + `AUR_SSH_KEY` org secret; PKGBUILD templates exist).
+5. **Then P7 Global ops** (phase table): Renovate on all repos, `cheese fleet` (clone/status/pr across the fleet),
+   one suite-wide change shipped through the mechanism (several global ops already ran by hand:
+   hub-0.10.x/0.11.0/0.12.0). At the end of P7, restore the required macOS checks (Working mode).
+6. Later: RiffRind (on hold), TUnit side quest.
+
+### P6 history (2026-12-11)
+- Plan `work/p6-plan.md` (Q1 order, Q2 PAT, Q3 Flathub → own repo, Q4 key, Q5 Homebrew postponed, Q6 C# site).
+- winget: templates fixed to schema 1.28.0 (CheeseGit #53, CheeseFM #36, CheeseCAD #31 with `distroProperties`),
+  manual first submissions. Guide `docs/guides/winget.md`.
+- apt/dnf: ADR 0020, `cheese packages check|build`, `CheeseSolutions/packages`; global op hub-0.11.0 (`channels.apt`;
+  CheeseGit #54, CheeseFM #38, CheeseCAD #33); Ubuntu 26.04 `.deb` fix (CheeseFM #37, CheeseCAD #32).
+- Flathub spike worked (`work/spikes/flathub-source-build.md`) but its AI policy rules us out; ADR 0021 own repo,
+  `cheese flatpak check|build|publish`, templates from the release tarball (CheeseGit #55 `NO_RUST=1`, CheeseFM #39,
+  CheeseCAD #34 replaced its source manifest); global op hub-0.12.0 (`channels.flatpak`; #56, #40, #35).
+- Site: ADR 0022, `cheese site build` (fleet.json + releases + cheese.json channels; suite theme tokens as CSS,
+  dark/light/high contrast auto-detected with a menu; OS/arch detection), verify fixed to expect only released apps
+  (site PR #1).
+- Repos created this phase: `packages`, `flatpak`, `CheeseSolutions.github.io` (all public, squash only, protected
+  `main` with the same rules as the app repos minus required checks, vulnerability reporting, Pages via Actions).
+
+### Earlier phases
+- **P5 history** (closed 2026-12-11; ADR 0019, `work/decisions.md`): hub `v0.10.0` shipped `CheeseSolutions.Templates`
+  (`dotnet new cheese-app --ui custom|avalonia`, guide `docs/guides/template.md`, `scaffold-app` on it) and
+  `cheese repo create|protect|check`, proven in hub CI on every OS, from nuget.org alone and on a real org repo
+  (CheeseTest, since deleted). `v0.10.1` keeps `.pdb` out of every publish; `v0.10.2` opts CI out of Avalonia's
+  build telemetry. Apps re-pinned: global ops `hub-0.10.0` and `hub-0.10.2` (CheeseGit win-x64 164.6 → 59.7 MB).
+  `--ui none` deferred until an app needs it (backlog below).
+  Template gotchas: the placeholder name is `CheeseTemplateApp` (`CheeseApp` would also rewrite the SDK's
+  `CheeseAppName`); IconGen allows only `<style>`/`<path>`; README `cheese:*` blocks are copied from a `cheese readme`
+  run; `#if` in yml goes inside block scalars, indented; `dotnet new` needs `--allow-scripts` when not interactive;
+  nuget.org can take ~1 h to list a new version after the push.
+- **P4 history** (done 2026-12-10, details in `work/decisions.md` and `work/migrations/<app>.md`): step 1 hub 0.7.0,
+  step 2 hub 0.8.0, step 3 hub 0.9.0 (pilot CheeseFM #30, then CheeseGit #47 and CheeseCAD #25) and 0.9.1 (snap
+  layouts). Update tests: CheeseCAD 0.1.0 → new and nightly → nightly (When I quit, Restart now with the save prompt)
+  on Linux; snap layouts confirmed on Windows 11 by the user. Stable releases: CheeseGit 0.10.0, CheeseFM 0.4.0,
+  CheeseCAD 0.2.0. Still unchecked: macOS on a real Mac (traffic lights, updates); a stable update through the
+  shared banner on Windows/macOS.
+- **Nightlies** run at 02:17 UTC (often hours late) and only when `main` changed; CheeseCAD's were dispatched by
+  hand twice on 2026-12-10 (user's OK each time).
 
 ### Working mode
 - One step at a time with options and a recommendation (CLAUDE.md). **P4 (2026-12-09):** Claude may push app branches
   and open PRs, but **every merge needs the user's explicit OK**; always give the PR link for review.
 - Always asked first: releases (🔐), renames/relicensing/app-id changes, repo settings, new ADRs, hub tags.
 - **Hub tags: the user pushes them** with `!` (Claude gives the exact command). **Branch protection changes** are also
-  run by the user (Claude writes the JSON to the scratchpad and gives the `gh api -X PATCH` command); the tool
-  classifier blocks both for Claude.
+  normally run by the user; with the user's explicit OK in the same turn Claude may apply them (done for the three
+  P6 repos). Repo settings, secrets and merges always need that explicit OK.
 - Hub commits go straight to `main` without asking (CLAUDE.md). App repos: one branch per item, PR, DCO sign-off.
 - **macOS checks are not required on any app** until the migrations are done (decision 2026-12-08; free-plan runner
   capacity). **Restore them at the end of P7** with the lists in `docs/guides/repo-settings.md`. A red macOS job is
@@ -182,6 +188,15 @@ Optional before step 7 (🔐): a test release to prove an installed 0.8.2 update
 - An update test against a real library: isolate it (CheeseFM: `XDG_DATA_HOME=<scratch>`), use **When I quit**, then
   start the new version yourself with the same environment.
 - Pushing a non-`main` hub branch needs the user's OK each time.
+- **Never `git add -A`** in any repo: stage named paths and check `git status --porcelain` first (a private key was
+  committed and pushed this way on 2026-12-11). Commands that write keys or secrets run outside any repo (`cd ~`).
+- A pasted `gh secret set` reading stdin can store an empty value; use `read -rsp 'Passphrase: ' P && printf '%s' "$P" | gh secret set …`.
+- `rpmsign` on Ubuntu runners needs `--define "__gpg /usr/bin/gpg"`; flatpak signs through gpg-agent (gpgme), so CI
+  presets the passphrase (`allow-preset-passphrase`, `gpg-preset-passphrase`).
+- git ≥ 2.52 built in a Flatpak needs `NO_RUST=1`. Ubuntu 24.04 runners need
+  `sysctl kernel.apparmor_restrict_unprivileged_userns=0` for flatpak-builder.
+- A new `<org>.github.io` repo gets branch-mode Pages automatically: switch with `gh api -X PUT …/pages -f build_type=workflow`.
+- CheeseGit's and CheeseFM's local clones name their remote `github`, not `origin`.
 
 ### Setup notes for a new machine
 - Clone the app repos as siblings of the hub. Folder names are in `fleet.json` → `localPath` (CheeseFM's folder is

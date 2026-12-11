@@ -38,7 +38,7 @@ Whether a rule applies is decided per app. Every exception needs a written reaso
 | R25 | Standard repo layout | SHOULD | [repo-layout](repo-layout.md) |
 | R26 | SemVer, changelog fragments, nightly and stable channels | MUST | [versioning-changelog](versioning-changelog.md) |
 | R27 | App-specific file extensions, URL schemes, env vars and identifiers use the app's name | MUST | [naming-branding](naming-branding.md) |
-| R28 | Distribution: GitHub Releases + winget + Flathub + AUR + Homebrew + CheeseHub apt/dnf repo | SHOULD | [packaging-distribution](packaging-distribution.md) |
+| R28 | Distribution: GitHub Releases + winget + CheeseSolutions Flatpak repo + AUR + Homebrew + CheeseHub apt/dnf repo | SHOULD | [packaging-distribution](packaging-distribution.md) |
 | R29 | Community files `CONTRIBUTING.md` (DCO, squash merge), `SECURITY.md` (GitHub private vulnerability reporting, turned on) and `CODE_OF_CONDUCT.md` (Contributor Covenant 2.1), from the hub's `templates/` | MUST | [repo-layout](repo-layout.md) |
 
 ## Migrating an existing app
