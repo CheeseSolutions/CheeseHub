@@ -1,6 +1,6 @@
 # P7 plan: global ops
 
-Status: **approved** (2026-12-11): Q1 A, Q2 A, Q3 A, Q5 A; Q4 is asked at step 3. Steps 1–3 done (Renovate on all seven repos; first hub bump PRs open). Steps 1–4 done. Step 5: hub 0.14.0 tagged and rolled out by Renovate; merged everywhere except CheeseFM #47 (blocked by GitHub, all checks green).
+Status: **approved** (2026-12-11): Q1 A, Q2 A, Q3 A, Q5 A; Q4 is asked at step 3. Steps 1–3 done (Renovate on all seven repos; first hub bump PRs open). Steps 1–4 done. Step 5: hub 0.14.0 tagged and rolled out by Renovate; merged in all five repos; every repo pins 0.14.0. Next: step 6.
 Lasting design goes into ADR 0023 and `docs/guides/global-ops.md`; this file is then pruned.
 
 ## Goal and exit criterion (roadmap)
