@@ -94,7 +94,8 @@ Optional before step 7 (🔐): a test release to prove an installed 0.8.2 update
    `CheeseSolutions/flatpak` (created, Pages on). `cheese flatpak check|build|publish` written and tested (hub, for
    0.12.0); hub **v0.12.0** released; key as org secrets; app template PRs merged (CheeseGit #55, CheeseFM #39,
    CheeseCAD #34). **Live 2026-12-11**: https://cheesesolutions.github.io/flatpak/, all three apps on x86_64 and
-   aarch64, Fedora install verified (run 48769207755). Next: `channels.flatpak` in each app's `cheese.json` + README.
+   aarch64, Fedora install verified (run 48769207755). Global op hub-0.12.0 done: every app pins 0.12.0 and its README recommends the Flatpak. Next: Homebrew (step 5,
+   needs Q5) or the site (step 6, needs Q6); AUR waits for registration; winget PRs await moderators.
 2. **P5 history** (closed 2026-12-11; ADR 0019, `work/decisions.md`): hub `v0.10.0` shipped `CheeseSolutions.Templates`
    (`dotnet new cheese-app --ui custom|avalonia`, guide `docs/guides/template.md`, `scaffold-app` on it) and
    `cheese repo create|protect|check`, proven in hub CI on every OS, from nuget.org alone and on a real org repo
