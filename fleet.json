@@ -20,7 +20,7 @@
       "status": "reference-migrating",
       "icon": "permanent",
       "accent": "amber",
-      "phase": "P6 mostly done (P1-P5 done)"
+      "phase": "P7 global ops (P1-P5 done, P6 mostly done)"
     },
     {
       "name": "CheeseCAD",
@@ -40,7 +40,7 @@
       "status": "migrating",
       "icon": "permanent",
       "accent": "blue",
-      "phase": "P6 mostly done (P1-P5 done)"
+      "phase": "P7 global ops (P1-P5 done, P6 mostly done)"
     },
     {
       "name": "CheeseFM",
@@ -62,7 +62,7 @@
       "status": "migrating",
       "icon": "permanent",
       "accent": "rose",
-      "phase": "P6 mostly done (P1-P5 done)",
+      "phase": "P7 global ops (P1-P5 done, P6 mostly done)",
       "velopackPackId": "LocalFM"
     },
     {
