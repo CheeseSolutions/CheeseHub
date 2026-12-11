@@ -7,15 +7,22 @@ GitHub release, so winget installs the same per-user build as a manual download 
 
 ## Files
 - App repo: `packaging/winget/<WingetId>.yaml.in`, `.installer.yaml.in`, `.locale.en-US.yaml.in` (MUST for apps
-  that ship on Windows). `cheese manifests` fills `@VERSION@`, `@DATE@`, `@SHA256_WIN_X64@`, `@SHA256_WIN_ARM64@`.
+  that ship on Windows), `ManifestVersion` 1.28.0 (what `winget-pkgs` asks for). `cheese manifests` fills
+  `@VERSION@`, `@DATE@`, `@SHA256_WIN_X64@`, `@SHA256_WIN_ARM64@`. They are only used for the first submission:
+  later versions are copied from the newest version in `winget-pkgs`, so a manifest fix goes into both.
+- **Publisher** (MUST match Apps & Features, or winget's install test flags it): Velopack registers the app with
+  DisplayName = the app name, Publisher = MSBuild `Authors` (`CheeseSolutions contributors` from the SDK) and the
+  uninstall key = the Velopack pack id (CheeseFM: `LocalFM`). The locale manifest uses that Publisher and
+  `PublisherUrl: https://github.com/CheeseSolutions`; the installer manifest has `AppsAndFeaturesEntries`
+  (`DisplayName`, `Publisher`, `ProductCode` = pack id) so `winget upgrade` recognises a non-winget install.
 - App `release.yml`: `winget-id: <WingetId>` (the package identifier, `CheeseSolutions.<App>`).
 - Hub `app-release.yml`: after a stable release, `winget-releaser` opens the update PR. Skipped without
   `WINGET_TOKEN` or `winget-id`, and never for nightlies.
 
 ## One-time setup (org, done once)
 1. **Token.** As the maintainer: GitHub → Settings → Developer settings → Personal access tokens → **Tokens
-   (classic)** → Generate. Scopes `public_repo` and `workflow`. Expiry 1 year; note the renewal date in
-   `work/roadmap.md`. Fine-grained tokens and GitHub App tokens are not supported by `winget-releaser`
+   (classic)** → Generate. Note `CheeseSolutions winget-releaser`, scopes `public_repo` and `workflow`. The current token (2026-12-11) has
+   **no expiration** (user's choice); if it is ever revoked or leaks, regenerate it and replace the secret. Fine-grained tokens and GitHub App tokens are not supported by `winget-releaser`
    (exception to ADR 0014).
 2. **Secret.** `CheeseSolutions` → Settings → Secrets and variables → Actions → New organization secret
    `WINGET_TOKEN`, repository access limited to the app repos.
@@ -26,7 +33,8 @@ GitHub release, so winget installs the same per-user build as a manual download 
 `winget-releaser` only updates a package that is already in `winget-pkgs`; it copies the newest version's manifests.
 So the first version is submitted by hand:
 1. Fill the templates for the current stable release (the `manifests-v<version>` artifact of its release run, or
-   `dotnet cheese manifests --version <v> <dir>` over the downloaded `Setup.exe` files).
+   `dotnet cheese manifests --version <v> <dir>` over the downloaded `Setup.exe` files). Check the SHA-256s against
+   the release assets' digests (`gh api repos/<org>/<app>/releases/tags/v<v>`).
 2. Copy them to `manifests/c/CheeseSolutions/<App>/<version>/` in a branch of the fork and open a PR to
    `microsoft/winget-pkgs` (or use `wingetcreate submit`/`komac`). Optional local check on Windows:
    `winget validate <folder>` and `winget install --manifest <folder>`.

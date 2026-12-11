@@ -76,9 +76,13 @@ Optional before step 7 (🔐): a test release to prove an installed 0.8.2 update
    - Not existing: `CheeseSolutions/homebrew-tap`, `CheeseSolutions/packages`, a suite GPG key (ADR 0008
      consequence), any Flathub submission or AUR package, a dashboard site. Signing: D5 (macOS ad-hoc, no
      notarization) and D6 (Windows unsigned; revisit SignPath Foundation or Certum) still stand.
-   ✅ Plan drafted (2026-12-11): **`work/p6-plan.md`**. Waiting on the user: approve the order and answer Q1–Q7
-   (winget token, Flathub source vs. binary, GPG key, Homebrew, site, D6 signing). Proposed first step: winget
-   (CheeseCAD templates + first manual submission), SignPath application in parallel.
+   ✅ Plan (2026-12-11): **`work/p6-plan.md`**, order approved. Open: Q3–Q7 (Flathub source vs. binary, GPG key,
+   Homebrew, site, D6 signing), asked when their step comes.
+   **Step 1 winget in progress:** org secret `WINGET_TOKEN` (user's classic PAT, no expiry) and the fork
+   `CheeseSolutions/winget-pkgs` exist. CheeseGit 0.10.0 submitted by hand: **microsoft/winget-pkgs#503349** (the user
+   signs the Microsoft CLA when the bot asks). Next: CheeseGit template fixes (1.28.0, Publisher,
+   `AppsAndFeaturesEntries`), CheeseFM the same (+ its first submission), CheeseCAD templates + `winget-id` (+ its
+   first submission); `channels.winget` + `cheese readme` once each PR to winget-pkgs is merged.
 2. **P5 history** (closed 2026-12-11; ADR 0019, `work/decisions.md`): hub `v0.10.0` shipped `CheeseSolutions.Templates`
    (`dotnet new cheese-app --ui custom|avalonia`, guide `docs/guides/template.md`, `scaffold-app` on it) and
    `cheese repo create|protect|check`, proven in hub CI on every OS, from nuget.org alone and on a real org repo
