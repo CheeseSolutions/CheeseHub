@@ -89,7 +89,7 @@ Optional before step 7 (🔐): a test release to prove an installed 0.8.2 update
 4. **Open P6 questions for the user:** Q7 signing (Windows: SignPath Foundation / Certum / Azure Trusted Signing;
    macOS: Apple Developer Program, which would also unblock Homebrew). AUR when registration reopens (needs an AUR
    account + `AUR_SSH_KEY` org secret; PKGBUILD templates exist).
-5. **P7 Global ops — started 2026-12-11:** plan `work/p7-plan.md` approved (Q4 open until step 3); ADR 0023 accepted; step 2 hub side built, waiting for the user to create the Renovate App (`docs/guides/renovate.md`). (phase table): Renovate on all repos, `cheese fleet` (clone/status/pr across the fleet),
+5. **P7 Global ops — started 2026-12-11:** plan `work/p7-plan.md` approved (Q4 open until step 3); ADR 0023 accepted; step 2 done (Renovate live on the hub, Dependency Dashboard #1); next step 3 = `renovate.json` PRs in the other repos (Q4 first). (phase table): Renovate on all repos, `cheese fleet` (clone/status/pr across the fleet),
    one suite-wide change shipped through the mechanism (several global ops already ran by hand:
    hub-0.10.x/0.11.0/0.12.0). At the end of P7, restore the required macOS checks (Working mode).
 6. Later: RiffRind (on hold), TUnit side quest.

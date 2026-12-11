@@ -1,6 +1,6 @@
 # P7 plan: global ops
 
-Status: **approved** (2026-12-11): Q1 A, Q2 A, Q3 A, Q5 A; Q4 is asked at step 3. Step 1 done (ADR 0023 accepted); step 2 waits for the App.
+Status: **approved** (2026-12-11): Q1 A, Q2 A, Q3 A, Q5 A; Q4 is asked at step 3. Steps 1–2 done (ADR 0023 accepted; Renovate live on the hub). Next: step 3.
 Lasting design goes into ADR 0023 and `docs/guides/global-ops.md`; this file is then pruned.
 
 ## Goal and exit criterion (roadmap)
