@@ -22,6 +22,8 @@ bandwidth limit of 100 GB a month.
 - The user generates it and keeps the offline backup. In GitHub it exists **only** as the repo secrets
   `PACKAGES_GPG_KEY` and `PACKAGES_GPG_PASSPHRASE` of `CheeseSolutions/packages`. No app repo and no org secret holds
   it.
+- Created 2026-12-11: fingerprint **`33AC 3308 2CC2 B5C1 EFDA  E1D1 03D1 04ED 2534 DA29`**, expires 2028-12-10
+  (extend before then).
 
 ### Pull, not push
 - The `packages` workflow runs **every 6 hours** and by hand (`workflow_dispatch`). It reads the app list from the

@@ -55,6 +55,8 @@ How it is generated (one `cheese` command, run by the release workflow after a s
 5. Commit to an **orphan `gh-pages` branch that is force-pushed each time**. This keeps git history from growing, as Pages sites have a soft limit of about 1 GB and each file is capped at 100 MB. Our packages are about 20–30 MB, so they fit comfortably.
 
 ## Key management
+- **Current key:** `CheeseSolutions Packages`, RSA 4096, fingerprint `33AC33082CC2B5C1EFDAE1D103D104ED2534DA29`,
+  created 2026-12-11, expires **2028-12-10** (ADR 0020).
 - Use one repo signing key (ed25519 or RSA 4096) with a 2-year expiry, identity `CheeseSolutions Packages <...>`.
 - The private key (armored) and its passphrase live in org secrets `PACKAGES_GPG_KEY` and `PACKAGES_GPG_PASSPHRASE`. An offline backup is kept by the owner.
 - **Rotation:**
