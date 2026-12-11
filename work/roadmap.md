@@ -92,8 +92,9 @@ Optional before step 7 (🔐): a test release to prove an installed 0.8.2 update
    AI-written manifests and AI-opened/-described submission PRs, and requires disclosure of AI-generated app code
    (`work/spikes/flathub-source-build.md`). User chose B: **ADR 0021 accepted**, our own signed Flatpak repo
    `CheeseSolutions/flatpak` (created, Pages on). `cheese flatpak check|build|publish` written and tested (hub, for
-   0.12.0); local rehearsal installed CheeseFM from a signed repo. Next: workflow, org secrets (user), hub 0.12.0,
-   CheeseGit template `NO_RUST=1` and a CheeseCAD tarball template (app PRs), `channels.flatpak`.
+   0.12.0); hub **v0.12.0** released; key as org secrets; app template PRs merged (CheeseGit #55, CheeseFM #39,
+   CheeseCAD #34). **Live 2026-12-11**: https://cheesesolutions.github.io/flatpak/, all three apps on x86_64 and
+   aarch64, Fedora install verified (run 48769207755). Next: `channels.flatpak` in each app's `cheese.json` + README.
 2. **P5 history** (closed 2026-12-11; ADR 0019, `work/decisions.md`): hub `v0.10.0` shipped `CheeseSolutions.Templates`
    (`dotnet new cheese-app --ui custom|avalonia`, guide `docs/guides/template.md`, `scaffold-app` on it) and
    `cheese repo create|protect|check`, proven in hub CI on every OS, from nuget.org alone and on a real org repo

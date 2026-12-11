@@ -10,5 +10,5 @@ Temporary: kept until P6 closes, then summarised in the roadmap and pruned.
 | apt: Ubuntu 26.04 | ✅ 0.10.0 | ❌ → fixed in main | ❌ → fixed in main | `.deb` needed `libicu76` or older; fixed by CheeseFM #37 and CheeseCAD #32, ships with their next releases. Until then `KNOWN_BROKEN` in `packages` skips them |
 | dnf: Fedora | ✅ 0.10.0 | ✅ 0.4.0 | ✅ 0.2.0 | Same run; `rpm -K` "digests signatures OK" for each |
 | AUR | — | — | — | Deferred (AUR registration closed) |
-| Flathub | — | — | — | Step 4 |
+| Flatpak repo (Fedora, CI verify) | ✅ 0.10.0 | ✅ 0.4.0 | ✅ 0.2.0 | x86_64 + aarch64 built; run 48769207755 |
 | Homebrew | — | — | — | Step 5 |
