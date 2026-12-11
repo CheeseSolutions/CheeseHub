@@ -10,7 +10,7 @@ priority: optional
 maintainer: Peter Lenkefi <lenkefi.peti@gmail.com>
 description: |
   TODO: one line on what CheeseTemplateApp does.
-vendor: CheeseSolutions
+vendor: CheeseSolutions contributors
 homepage: https://github.com/CheeseSolutions/CheeseTemplateApp
 license: GPL-3.0-or-later
 contents:
@@ -44,6 +44,15 @@ overrides:
   deb:
     depends:
       - libc6 (>= 2.35)
+      # Avalonia on X11 (and XWayland): fonts and the X libraries it loads at run time.
+      - libfontconfig1
+      - libx11-6
+      - libice6
+      - libsm6
   rpm:
     depends:
       - glibc >= 2.35
+      - fontconfig
+      - libX11
+      - libICE
+      - libSM

@@ -1,6 +1,9 @@
-# Flatpak manifest template; dotnet cheese manifests fills in @VERSION@ and the sha256 of each architecture's distro
-# tarball. Flathub builds from the filled-in manifest. The app is the release tarball built with
-# -p:CheeseUpdater=false: Flatpak updates it, so the app only says when a new version exists.
+# Flatpak manifest template for the CheeseSolutions Flatpak repository (CheeseHub ADR 0021). CheeseSolutions/flatpak
+# fills it for each stable release (@VERSION@ and the sha256 of each architecture's distro tarball) and builds it.
+# Not for Flathub.
+#
+# The app is the release tarball built with -p:CheeseUpdater=false: Flatpak updates it, so the app only says when a
+# new version exists.
 id: io.github.CheeseSolutions.CheeseTemplateApp
 runtime: org.freedesktop.Platform
 runtime-version: '26.08'

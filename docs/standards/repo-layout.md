@@ -10,7 +10,7 @@
   Directory.Packages.props    # CPM; imports CheeseSolutions.Packages.props
   dotnet-tools.json           # vpk, later the cheese tool
   cheese.json                 # app manifest for the cheese tool (ids, RIDs, size budget, exceptions)
-  .editorconfig .gitattributes .gitignore   # managed by cheese sync
+  .editorconfig .gitattributes             # managed by cheese sync (.gitignore is the app's own)
   LICENSE  README.md  CLAUDE.md  CHANGELOG.md  THIRD-PARTY-NOTICES
   CONTRIBUTING.md  SECURITY.md  CODE_OF_CONDUCT.md   # from the hub's templates/ ({{App}} replaced)
   src/        <Name>.Core, <Name>.App, <Name>.Cli, other libraries
@@ -36,4 +36,4 @@ Put nothing else at the root. One-off scripts go in `tools/`, and the per-repo p
 - Central Package Management. No `Version=` on a `PackageReference`.
 - Shared settings come from `CheeseSolutions.Sdk` ([guide](../guides/sdk.md)), imported in `Directory.Build.props`; app-wide settings follow the import there, not in each csproj.
 - `global.json` pins the SDK with `rollForward: latestFeature`.
-- `Version` is set only by the release tool (`-p:Version=`). The csproj keeps `0.0.0-dev`.
+- `Version` is set only by the release tool (`-p:Version=`): no csproj or props file sets it (a local build is the .NET default, 1.0.0).

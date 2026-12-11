@@ -229,7 +229,7 @@ internal sealed partial class FlatpakCommand(string root, TextWriter output, IPr
         {
             rows.Append(CultureInfo.InvariantCulture, $"<tr><td><a href=\"https://github.com/{H(r.Repo)}\">{H(r.App)}</a></td><td>{H(r.Tag)}</td><td><code>flatpak install --user {H(site)}/{H(r.AppId!)}.flatpakref</code></td></tr>\n");
         }
-        var first = releases.Count > 0 ? releases[0].AppId! : "io.github.CheeseSolutions.CheeseGit";
+        var first = releases.Count > 0 ? releases[0].AppId! : "io.github.CheeseSolutions.<App>";
         return $$"""
             <!DOCTYPE html>
             <html lang="en">
