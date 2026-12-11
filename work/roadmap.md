@@ -91,7 +91,7 @@ Optional before step 7 (🔐): a test release to prove an installed 0.8.2 update
    account + `AUR_SSH_KEY` org secret; PKGBUILD templates exist).
 5. **P7 Global ops — started 2026-12-11:** plan `work/p7-plan.md` approved (Q4 open until step 3); ADR 0023 accepted; steps 2–3 done (Renovate on all seven repos); all repos on hub 0.13.0 via the first Renovate PRs; step 4 done (`cheese fleet`; first op `ci-label-race` merged); step 5 = hub 0.14.0 ready (CI green), waiting for the user to push tag `v0.14.0`; Renovate then opens "Update CheeseHub" in every repo (~2 h after the tag). (phase table): Renovate on all repos, `cheese fleet` (clone/status/pr across the fleet),
    one suite-wide change shipped through the mechanism (several global ops already ran by hand:
-   hub-0.10.x/0.11.0/0.12.0). At the end of P7, restore the required macOS checks (Working mode).
+   hub-0.10.x/0.11.0/0.12.0). macOS checks stay not required (Working mode).
 6. Later: RiffRind (on hold), TUnit side quest.
 
 ### P6 history (2026-12-11)
@@ -137,9 +137,9 @@ Optional before step 7 (🔐): a test release to prove an installed 0.8.2 update
   normally run by the user; with the user's explicit OK in the same turn Claude may apply them (done for the three
   P6 repos). Repo settings, secrets and merges always need that explicit OK.
 - Hub commits go straight to `main` without asking (CLAUDE.md). App repos: one branch per item, PR, DCO sign-off.
-- **macOS checks are not required on any app** until the migrations are done (decision 2026-12-08; free-plan runner
-  capacity). **Restore them at the end of P7** with the lists in `docs/guides/repo-settings.md`. A red macOS job is
-  still looked at before merging; releases still need the macOS builds (re-run if a runner never comes).
+- **macOS checks are not required on any app** (2026-12-08; kept for good 2026-12-11: GitHub's hosted macOS arm64
+  capacity cancels jobs, `docs/guides/repo-settings.md`). A red macOS job is still looked at before merging; releases
+  still need the macOS builds (re-run if a runner never comes).
 
 ### Open follow-ups (not blocking)
 - Backlog: template `--ui none` (Core + Cli as the shipped program; ADR 0019), when an app needs it.

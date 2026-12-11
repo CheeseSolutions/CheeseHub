@@ -5,13 +5,13 @@ namespace CheeseSolutions.Build.Tests;
 /// <summary>cheese site build: the install options per platform and the page.</summary>
 public sealed class SiteTests : IDisposable
 {
-    private static readonly (string Name, string Url)[] Assets =
+    private static readonly (string Name, string Url, long Size)[] Assets =
     [.. new[]
     {
         "CheeseTest-win-x64-Setup.exe", "CheeseTest-win-arm64-Setup.exe", "CheeseTest-win-x64-Portable.zip",
         "CheeseTest-1.2.0-osx-arm64.dmg", "CheeseTest-1.2.0-osx-x64.dmg", "CheeseTest-1.2.0-osx-arm64-delta.nupkg",
         "CheeseTest-linux-x64.AppImage", "cheesetest_1.2.0_amd64.deb", "cheesetest-1.2.0-1.aarch64.rpm", "cheesetest-1.2.0-linux-x64.tar.gz",
-    }.Select(n => (n, "https://example.test/" + n))];
+    }.Select((n, i) => (n, "https://example.test/" + n, 40_000_000L + i))];
 
     private readonly string _root = Directory.CreateTempSubdirectory("cheese-site-").FullName;
     private readonly StringWriter _output = new();
@@ -45,16 +45,25 @@ public sealed class SiteTests : IDisposable
         Assert.Equal(["x64", "ARM64"], options["windows"][0].Downloads.Select(d => d.Label));
         Assert.Equal(["Apple silicon", "Intel"], options["macos"][0].Downloads.Select(d => d.Label));
         Assert.Equal("AppImage", options["linux"][0].Title);
-        Assert.Equal([".deb x64", ".rpm ARM64", ".tar.gz x64"], options["linux"][^1].Downloads.Select(d => d.Label));
+        Assert.Equal([".deb x64", ".rpm ARM64", ".tar.gz x64"], options["linux"][^1].Downloads.Select(d => $"{d.Format} {d.Label}"));
     }
 
     [Fact]
     public void A_platform_without_files_is_left_out()
     {
-        var options = SiteCommand.Options("CheeseTest", "r", new Dictionary<string, string>(), [("CheeseTest-linux-x64.AppImage", "u")]);
+        var options = SiteCommand.Options("CheeseTest", "r", new Dictionary<string, string>(), [("CheeseTest-linux-x64.AppImage", "u", 0L)]);
 
         Assert.Equal(["linux"], options.Keys);
     }
+
+    [Theory]
+    [InlineData(0, null)]
+    [InlineData(1_234, "1 kB")]
+    [InlineData(999_499, "999 kB")]
+    [InlineData(3_456_789, "3.5 MB")]
+    [InlineData(41_300_000, "41 MB")]
+    [InlineData(1_250_000_000, "1.3 GB")]
+    public void Sizes_read_like_a_download_page(long bytes, string? text) => Assert.Equal(text, SiteCommand.SizeText(bytes));
 
     [Theory]
     [InlineData("<div align=\"center\">\n  <img src=\"packaging/icon/icon.svg\" width=\"128\" alt=\"x\">", "packaging/icon/icon.svg")]
@@ -100,7 +109,7 @@ public sealed class SiteTests : IDisposable
             {
                 var a when a.EndsWith("/releases/latest", StringComparison.Ordinal) => (0, $$"""
                     { "tag_name": "v1.2.0", "published_at": "2026-12-10T11:00:00Z", "assets": [
-                    {{string.Join(",\n", Assets.Select(x => $"{{ \"name\": \"{x.Name}\", \"browser_download_url\": \"{x.Url}\" }}"))}} ] }
+                    {{string.Join(",\n", Assets.Select(x => $"{{ \"name\": \"{x.Name}\", \"browser_download_url\": \"{x.Url}\", \"size\": {x.Size} }}"))}} ] }
                     """),
                 var a when a.EndsWith("/cheese.json", StringComparison.Ordinal) => (0, """{ "channels": { "flatpak": "io.github.CheeseSolutions.CheeseTest" } }"""),
                 var a when a.Contains("/README.md?ref=v1.2.0", StringComparison.Ordinal) => (0, "<img src=\"packaging/icon/icon.svg\">"),
@@ -118,6 +127,8 @@ public sealed class SiteTests : IDisposable
         Assert.Contains("data-os=\"windows\"", html, StringComparison.Ordinal);
         Assert.Contains("data-os=\"macos\"", html, StringComparison.Ordinal);
         Assert.Contains("io.github.CheeseSolutions.CheeseTest.flatpakref", html, StringComparison.Ordinal);
+        Assert.Contains("x64<span class=\"size\">40 MB</span></a>", html, StringComparison.Ordinal);
+        Assert.Contains("<tr><th scope=\"row\">.deb</th><td><a class=\"dl\" data-arch=\"x64\"", html, StringComparison.Ordinal);
         Assert.DoesNotContain("Held", html, StringComparison.Ordinal);
         Assert.DoesNotContain("delta.nupkg", html, StringComparison.Ordinal);
         Assert.True(File.Exists(Path.Combine(_root, "site", ".nojekyll")));

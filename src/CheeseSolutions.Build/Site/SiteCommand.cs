@@ -17,7 +17,8 @@ internal sealed partial class SiteCommand(string root, TextWriter output, IProce
 {
     public const string DefaultUrl = "https://cheesesolutions.github.io";
 
-    public sealed record Download(string Label, string Arch, string Url);
+    /// <summary>One file to download; <paramref name="Format"/> groups the files of one option into rows (.deb, .rpm).</summary>
+    public sealed record Download(string Label, string Arch, string Url, long Size = 0, string? Format = null);
 
     /// <summary>One install option: a command to copy, downloads per architecture, or a link.</summary>
     public sealed record Option(string Title, string? Note, string? Command, IReadOnlyList<Download> Downloads, string? Link = null, string? LinkText = null);
@@ -76,7 +77,8 @@ internal sealed partial class SiteCommand(string root, TextWriter output, IProce
         var tag = release["tag_name"]!.GetValue<string>();
         var date = release["published_at"]?.GetValue<string>() ?? "";
         var assets = (release["assets"]?.AsArray() ?? [])
-            .Select(a => (Name: a?["name"]?.GetValue<string>() ?? "", Url: a?["browser_download_url"]?.GetValue<string>() ?? ""))
+            .Select(a => (Name: a?["name"]?.GetValue<string>() ?? "", Url: a?["browser_download_url"]?.GetValue<string>() ?? "",
+                Size: a?["size"]?.GetValue<long>() ?? 0))
             .Where(a => a.Name.Length > 0)
             .ToList();
         // The live channels are the default branch's: a channel goes live after the release it ships.
@@ -88,11 +90,11 @@ internal sealed partial class SiteCommand(string root, TextWriter output, IProce
 
     /// <summary>The install options per platform, best first, from the release's assets and the app's live channels.</summary>
     public static IReadOnlyDictionary<string, IReadOnlyList<Option>> Options(string app, string repo,
-        IReadOnlyDictionary<string, string> channels, IReadOnlyList<(string Name, string Url)> assets)
+        IReadOnlyDictionary<string, string> channels, IReadOnlyList<(string Name, string Url, long Size)> assets)
     {
         List<Download> Find(params (string Arch, string Suffix)[] wanted) =>
             [.. wanted.SelectMany(w => assets.Where(a => a.Name.EndsWith(w.Suffix, StringComparison.OrdinalIgnoreCase))
-                .Take(1).Select(a => new Download(ArchLabel(w.Arch, w.Suffix.Contains("-osx-", StringComparison.Ordinal)), w.Arch, a.Url)))];
+                .Take(1).Select(a => new Download(ArchLabel(w.Arch, w.Suffix.Contains("-osx-", StringComparison.Ordinal)), w.Arch, a.Url, a.Size)))];
 
         var result = new Dictionary<string, IReadOnlyList<Option>>(StringComparer.Ordinal);
 
@@ -154,9 +156,9 @@ internal sealed partial class SiteCommand(string root, TextWriter output, IProce
             linux.Add(new Option("AUR", "Arch Linux.", $"yay -S {aur}", []));
         }
         var packages = Find(("x64", "_amd64.deb"), ("arm64", "_arm64.deb"))
-            .Select(d => d with { Label = ".deb " + d.Label })
-            .Concat(Find(("x64", ".x86_64.rpm"), ("arm64", ".aarch64.rpm")).Select(d => d with { Label = ".rpm " + d.Label }))
-            .Concat(Find(("x64", "-linux-x64.tar.gz"), ("arm64", "-linux-arm64.tar.gz")).Select(d => d with { Label = ".tar.gz " + d.Label }))
+            .Select(d => d with { Format = ".deb" })
+            .Concat(Find(("x64", ".x86_64.rpm"), ("arm64", ".aarch64.rpm")).Select(d => d with { Format = ".rpm" }))
+            .Concat(Find(("x64", "-linux-x64.tar.gz"), ("arm64", "-linux-arm64.tar.gz")).Select(d => d with { Format = ".tar.gz" }))
             .ToList();
         if (packages.Count > 0)
         {
@@ -180,6 +182,16 @@ internal sealed partial class SiteCommand(string root, TextWriter output, IProce
         ("x64", true) => "Intel",
         ("arm64", false) => "ARM64",
         _ => arch,
+    };
+
+    /// <summary>A download size as a visitor reads it: decimal units, one decimal below 10 MB (null when unknown).</summary>
+    public static string? SizeText(long bytes) => bytes switch
+    {
+        <= 0 => null,
+        < 999_500 => string.Create(CultureInfo.InvariantCulture, $"{Math.Max(1, Math.Round(bytes / 1e3))} kB"),
+        < 9_950_000 => string.Create(CultureInfo.InvariantCulture, $"{bytes / 1e6:0.0} MB"),
+        < 1_000_000_000 => string.Create(CultureInfo.InvariantCulture, $"{Math.Round(bytes / 1e6)} MB"),
+        _ => string.Create(CultureInfo.InvariantCulture, $"{bytes / 1e9:0.0} GB"),
     };
 
     /// <summary>The live channels of a cheese.json (empty when it has none or cannot be read).</summary>
@@ -341,14 +353,13 @@ internal sealed partial class SiteCommand(string root, TextWriter output, IProce
         {
             sb.Append(CultureInfo.InvariantCulture, $"<div class=\"cmd\"><code>{H(o.Command)}</code><button type=\"button\" class=\"copy\" data-copy=\"{H(o.Command)}\">Copy</button></div>");
         }
-        if (o.Downloads.Count > 0)
+        if (o.Downloads.Any(d => d.Format is not null))
         {
-            sb.Append("<div class=\"downloads\">");
-            foreach (var d in o.Downloads)
-            {
-                sb.Append(CultureInfo.InvariantCulture, $"<a class=\"dl\" data-arch=\"{d.Arch}\" href=\"{H(d.Url)}\">{H(d.Label)}</a>");
-            }
-            sb.Append("</div>");
+            MatrixHtml(sb, o.Downloads);
+        }
+        else if (o.Downloads.Count > 0)
+        {
+            DownloadsHtml(sb, o.Downloads);
         }
         if (o.Link is not null)
         {
@@ -356,6 +367,51 @@ internal sealed partial class SiteCommand(string root, TextWriter output, IProce
         }
         sb.Append("</li>");
         return sb.ToString();
+    }
+
+    /// <summary>Files in several formats: a row per format, a column per architecture, the size as the link.</summary>
+    private static void MatrixHtml(StringBuilder sb, IReadOnlyList<Download> downloads)
+    {
+        var arches = downloads.Select(d => (d.Arch, d.Label)).Distinct().ToList();
+        sb.Append("<table class=\"matrix\"><thead><tr><td></td>");
+        foreach (var (_, label) in arches)
+        {
+            sb.Append(CultureInfo.InvariantCulture, $"<th scope=\"col\">{H(label)}</th>");
+        }
+        sb.Append("</tr></thead><tbody>");
+        foreach (var group in downloads.GroupBy(d => d.Format ?? ""))
+        {
+            sb.Append(CultureInfo.InvariantCulture, $"<tr><th scope=\"row\">{H(group.Key)}</th>");
+            foreach (var (arch, label) in arches)
+            {
+                if (group.FirstOrDefault(d => d.Arch == arch) is { } d)
+                {
+                    var name = $"{d.Format} {label}";
+                    var size = SizeText(d.Size);
+                    sb.Append(CultureInfo.InvariantCulture, $"<td><a class=\"dl\" data-arch=\"{d.Arch}\" href=\"{H(d.Url)}\" aria-label=\"{H(name)}{(size is null ? "" : ", " + size)}\"");
+                    sb.Append(size is null ? $">Download</a></td>" : string.Create(CultureInfo.InvariantCulture, $" title=\"{H(name)}: {d.Size:N0} bytes\">{size}</a></td>"));
+                }
+                else
+                {
+                    sb.Append("<td class=\"none\">–</td>");
+                }
+            }
+            sb.Append("</tr>");
+        }
+        sb.Append("</tbody></table>");
+    }
+
+    private static void DownloadsHtml(StringBuilder sb, IReadOnlyList<Download> downloads)
+    {
+        sb.Append("<div class=\"downloads\">");
+        foreach (var d in downloads)
+        {
+            var size = SizeText(d.Size);
+            var title = size is null ? "" : string.Create(CultureInfo.InvariantCulture, $" title=\"{H(d.Label)}: {d.Size:N0} bytes\"");
+            sb.Append(CultureInfo.InvariantCulture, $"<a class=\"dl\" data-arch=\"{d.Arch}\" href=\"{H(d.Url)}\"{title}>{H(d.Label)}");
+            sb.Append(size is null ? "</a>" : $"<span class=\"size\">{size}</span></a>");
+        }
+        sb.Append("</div>");
     }
 
     private const string Template = """
@@ -410,9 +466,19 @@ internal sealed partial class SiteCommand(string root, TextWriter output, IProce
         .cmd code { flex: 1; font: .85rem/1.4 "Cascadia Mono", "JetBrains Mono", Consolas, Menlo, "DejaVu Sans Mono", ui-monospace, monospace; overflow-x: auto; white-space: nowrap; }
         .copy { font: inherit; font-size: .8rem; border: 1px solid var(--line-strong); background: var(--raised); color: var(--fg); border-radius: 6px; padding: .2rem .6rem; cursor: pointer; }
         .downloads { display: flex; flex-wrap: wrap; gap: .45rem; }
-        .dl { text-decoration: none; font-size: .9rem; border: 1px solid var(--line-strong); border-radius: 8px; padding: .35rem .8rem; }
+        .matrix { border-collapse: separate; border-spacing: .45rem .4rem; margin: -.4rem -.45rem; }
+        .matrix th { font-size: .78rem; font-weight: 600; color: var(--muted); text-align: left; }
+        .matrix thead th { padding: 0 .1rem; }
+        .matrix tbody th { font: .82rem/1 "Cascadia Mono", "JetBrains Mono", Consolas, Menlo, "DejaVu Sans Mono", ui-monospace, monospace; padding-right: .3rem; white-space: nowrap; }
+        .matrix .dl { display: block; padding: .3rem .7rem; font-size: .85rem; font-variant-numeric: tabular-nums; text-align: left; white-space: nowrap; }
+        .matrix .dl::before { content: "↓ "; color: var(--muted); }
+        .dl { display: inline-flex; align-items: baseline; gap: .55rem; text-decoration: none; font-size: .9rem; border: 1px solid var(--line-strong); border-radius: 8px; padding: .35rem .8rem; }
+        .size { font-size: .78rem; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+        .size::before { content: ""; display: inline-block; width: 1px; height: .8em; margin-right: .55rem; background: var(--line-strong); vertical-align: -.05em; }
         .dl:hover, .copy:hover { border-color: var(--accent); background: var(--hover); }
         li.best .dl.match { background: var(--accent); border-color: var(--accent); color: var(--on-accent); font-weight: 600; }
+        li.best .dl.match .size { color: inherit; opacity: .8; font-weight: 500; }
+        li.best .dl.match .size::before { background: currentColor; opacity: .5; }
         .link { font-size: .9rem; color: var(--accent); text-decoration: none; font-weight: 600; }
         .none { color: var(--muted); margin: 0; }
         .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }

@@ -36,10 +36,8 @@ runs. 15368 is the GitHub Actions app, so no other app can report these checks.
       {"context": "ci / checks", "app_id": 15368},
       {"context": "ci / test (ubuntu-22.04)", "app_id": 15368},
       {"context": "ci / test (windows-latest)", "app_id": 15368},
-      {"context": "ci / test (macos-latest)", "app_id": 15368},
       {"context": "ci / size (ubuntu-22.04, linux-x64)", "app_id": 15368},
       {"context": "ci / size (windows-latest, win-x64)", "app_id": 15368},
-      {"context": "ci / size (macos-latest, osx-arm64)", "app_id": 15368},
       {"context": "dco", "app_id": 15368}
     ]
   },
@@ -79,9 +77,9 @@ Current sets:
 - CheeseGit: `ci / checks`, the 3 `ci / test (…)` jobs, the 3 `ci / size (…)` jobs and `dco` (since PR #30, 2026-12-07).
 - CheeseCAD: `ci / checks`, `ci / test (ubuntu-22.04)`, `ci / test (windows-latest)`, `ci / size (ubuntu-22.04, linux-x64)`,
   `ci / size (windows-latest, win-x64)` and `dco` (since PR #15, 2026-12-08); `native (…)` jobs are not required.
-- CheeseFM: `ci / checks`, the 3 `ci / test (…)` jobs, the 3 `ci / size (…)` jobs, `android / apk` and `dco` (since PR #21,
-  2026-12-08; the `screenshot (…)` jobs in `extra.yml` are not required).
-- **Temporary (2026-12-08, until the migrations are done):** `ci / test (macos-latest)` and
-  `ci / size (macos-latest, osx-arm64)` are not required on CheeseGit, CheeseFM and CheeseCAD (CheeseCAD never had them). Hosted macOS runners were often not
-  acquired (Free plan); the jobs still run and a red one is still looked at before merging. Restore them with the
-  lists above when the migrations are complete (roadmap).
+- CheeseFM: `ci / checks`, the Ubuntu and Windows `ci / test (…)` and `ci / size (…)` jobs, `android / apk` and `dco`
+  (since PR #21, 2026-12-08; the `screenshot (…)` jobs in `extra.yml` are not required).
+- macOS jobs are **not required** (SHOULD stay so; decided 2026-12-11, P7): GitHub's hosted macOS arm64 runners often
+  cancel jobs with "not acquired by Runner of type hosted even after multiple attempts" (a capacity notice), which would
+  block merges for reasons outside the repo. The jobs still run on every PR; a red macOS job is looked at before merging,
+  and a cancelled one is re-run when it matters (packaging or platform code).

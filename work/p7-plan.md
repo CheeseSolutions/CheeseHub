@@ -6,7 +6,7 @@ Lasting design goes into ADR 0023 and `docs/guides/global-ops.md`; this file is 
 ## Goal and exit criterion (roadmap)
 Renovate on all repos, `cheese fleet`, the playbooks exercised once. **Exit:** one real suite-wide change shipped
 through the mechanism (hub change → hub release → bump PR in every app → merged, green).
-At the end of P7, also restore the required macOS checks (`docs/guides/repo-settings.md`, roadmap "Working mode").
+macOS checks stay not required (decided 2026-12-11; `docs/guides/repo-settings.md`).
 
 ## Where we start (2026-12-11)
 | Piece | State |
@@ -46,7 +46,7 @@ At the end of P7, also restore the required macOS checks (`docs/guides/repo-sett
    (candidate: `xunit.v3` 3 → 4, or whatever Renovate proposes in the hub), and the winget step no longer failing a
    release when the package is not in winget-pkgs yet. Renovate opens the bump PRs with `cheese sync` applied;
    CheeseGit first, then the rest.
-6. **Close P7:** restore the required macOS checks, update `global-ops.md`, `fleet.json` phases, prune this file.
+6. **Close P7:** (macOS checks: kept not required) update `global-ops.md`, `fleet.json` phases, prune this file.
 
 ## Questions for the user
 - **Q1 Renovate hosting:** (A) **self-hosted** in a hub workflow (recommended: runs `cheese sync` in the PR, config
