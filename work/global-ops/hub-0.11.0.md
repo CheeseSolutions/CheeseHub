@@ -20,8 +20,8 @@ get:
 ## Status
 | App | Branch | Build | Tests | PR | Notes |
 |---|---|---|---|---|---|
-| CheeseGit | hub-0.11.0 | ✅ 0 warnings | ✅ 848 (3 skipped) | [#54](https://github.com/CheeseSolutions/CheeseGit/pull/54) | mergedpilot |
-| CheeseFM | hub-0.11.0 | ✅ 0 warnings | ✅ 265 | [#38](https://github.com/CheeseSolutions/CheeseFM/pull/38) | |
-| CheeseCAD | hub-0.11.0 | ✅ 0 warnings | ✅ 191 | [#33](https://github.com/CheeseSolutions/CheeseCAD/pull/33) | |
+| CheeseGit | hub-0.11.0 | ✅ 0 warnings | ✅ 848 (3 skipped) | [#54](https://github.com/CheeseSolutions/CheeseGit/pull/54) | pilot; merged `bf32cd1` |
+| CheeseFM | hub-0.11.0 | ✅ 0 warnings | ✅ 265 | [#38](https://github.com/CheeseSolutions/CheeseFM/pull/38) | merged `84ebda8` |
+| CheeseCAD | hub-0.11.0 | ✅ 0 warnings | ✅ 191 | [#33](https://github.com/CheeseSolutions/CheeseCAD/pull/33) | merged `e215d83` |
 | RiffRind | | | | | on hold |
-| packages | hub-0.11.0 | n/a | n/a | [#1](https://github.com/CheeseSolutions/packages/pull/1) | then a manual run |
+| packages | hub-0.11.0 | n/a | n/a | [#1](https://github.com/CheeseSolutions/packages/pull/1) | merged; forced run green |
