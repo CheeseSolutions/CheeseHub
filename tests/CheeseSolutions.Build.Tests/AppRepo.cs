@@ -37,14 +37,14 @@ internal sealed class AppRepo : IDisposable
             """);
         foreach (var file in SyncedFiles.Managed)
         {
-            Write(file, Templates.Read("templates/" + file));
+            Write(file, Templates.Read("templates/" + file).Replace(SyncedFiles.VersionToken, "0.1.0", StringComparison.Ordinal));
         }
         foreach (var file in SyncedFiles.Community)
         {
             Write(file, Templates.Read("templates/" + file).Replace("{{App}}", "CheeseTest", StringComparison.Ordinal));
         }
         Write("LICENSE", "                    GNU GENERAL PUBLIC LICENSE\n                       Version 3, 29 June 2007\n");
-        Write("README.md", ReadmeBlocks.Render(StandardReadme, new("CheeseTest", "CheeseSolutions/CheeseTest", CheeseJson.DefaultRids, new Dictionary<string, string>(), false, false)).Text);
+        Write("README.md", ReadmeBlocks.Render(StandardReadme, new("CheeseTest", "CheeseSolutions/CheeseTest", CheeseJson.DefaultRids, new Dictionary<string, string>(), false, true)).Text);
         Write("CLAUDE.md", "# CheeseTest\n");
         Write("changes/unreleased/.gitkeep", "");
         Write("CheeseTest.slnx", "<Solution />\n");

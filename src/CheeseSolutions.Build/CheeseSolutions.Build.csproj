@@ -29,6 +29,7 @@
     <EmbeddedResource Include="$(MSBuildThisFileDirectory)../../templates/.editorconfig" LogicalName="templates/.editorconfig" />
     <EmbeddedResource Include="$(MSBuildThisFileDirectory)../../templates/.gitattributes" LogicalName="templates/.gitattributes" />
     <EmbeddedResource Include="$(MSBuildThisFileDirectory)../../templates/.github/workflows/dco.yml" LogicalName="templates/.github/workflows/dco.yml" />
+    <EmbeddedResource Include="$(MSBuildThisFileDirectory)../../templates/.github/workflows/nightly.yml" LogicalName="templates/.github/workflows/nightly.yml" />
     <EmbeddedResource Include="$(MSBuildThisFileDirectory)../../templates/changes/unreleased/.gitkeep" LogicalName="templates/changes/unreleased/.gitkeep" />
     <EmbeddedResource Include="$(MSBuildThisFileDirectory)../../templates/CONTRIBUTING.md" LogicalName="templates/CONTRIBUTING.md" />
     <EmbeddedResource Include="$(MSBuildThisFileDirectory)../../templates/SECURITY.md" LogicalName="templates/SECURITY.md" />

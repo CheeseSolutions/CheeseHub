@@ -135,7 +135,7 @@ internal static partial class Checks
     private static IEnumerable<Finding> Files(Repo repo)
     {
         var app = AppName(repo);
-        foreach (var file in SyncedFiles.For(app))
+        foreach (var file in SyncedFiles.For(app, HubVersion(repo)))
         {
             var text = repo.Read(file.Path);
             if (text is null)
@@ -210,6 +210,15 @@ internal static partial class Checks
             var list = string.Join(", ", pins.GroupBy(p => p.Version, StringComparer.Ordinal).Select(g => $"{g.Key} ({string.Join(", ", g.Select(p => p.Where).Distinct(StringComparer.Ordinal))})"));
             yield return new("hub-lockstep", "R11", $"The hub pins differ: {list}. The SDK, the cheese tool and the hub workflow refs move together in one bump.");
         }
+    }
+
+    /// <summary>The repo's hub version: its cheese tool pin, else the SDK pin, else this tool's own version.</summary>
+    public static string HubVersion(Repo repo)
+    {
+        var pins = HubPins(repo);
+        return pins.FirstOrDefault(p => p.Where.StartsWith("dotnet-tools.json", StringComparison.Ordinal)).Version
+            ?? pins.FirstOrDefault(p => p.Where.StartsWith("global.json", StringComparison.Ordinal)).Version
+            ?? (System.Reflection.CustomAttributeExtensions.GetCustomAttribute<System.Reflection.AssemblyInformationalVersionAttribute>(typeof(Checks).Assembly)?.InformationalVersion ?? "0.0.0").Split('+')[0];
     }
 
     /// <summary>Every hub pin in the repo: (where, version) for the SDK, the cheese tool and each hub workflow ref.</summary>

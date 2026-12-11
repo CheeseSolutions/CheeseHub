@@ -42,7 +42,7 @@ dotnet cheese changes add --type added --summary "…" # a changelog fragment (o
 <!--#endif -->
 - Settings, data, cache and logs go through `AppPaths` (`CHEESETEMPLATEAPP_HOME` moves them all); never hard-code a folder.
 - Every user-visible change gets a changelog fragment in `changes/unreleased/`.
-- Managed files (`.editorconfig`, `.gitattributes`, `dco.yml`, community files) come from the hub: change them there and
+- Managed files (`.editorconfig`, `.gitattributes`, `dco.yml`, `nightly.yml`, community files) come from the hub: change them there and
   run `dotnet cheese sync`.
 
 ## Docs

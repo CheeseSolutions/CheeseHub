@@ -12,18 +12,22 @@ internal sealed record SyncedFile(string Id, string Requirement, string Path, st
 /// </summary>
 internal static class SyncedFiles
 {
-    /// <summary>Copied unchanged from the hub's templates/.</summary>
+    /// <summary>Copied from the hub's templates/; <c>CHEESEHUB_VERSION</c> becomes the repo's hub version (the tool pin).</summary>
     /// <remarks><c>changes/unreleased/.gitkeep</c> keeps the fragment folder in git when a release consumes every fragment.</remarks>
-    public static readonly string[] Managed = [".editorconfig", ".gitattributes", ".github/workflows/dco.yml", Changes.Fragment.Keep];
+    public static readonly string[] Managed = [".editorconfig", ".gitattributes", ".github/workflows/dco.yml", ".github/workflows/nightly.yml", Changes.Fragment.Keep];
+
+    /// <summary>The token in a managed file that stands for the hub version.</summary>
+    public const string VersionToken = "CHEESEHUB_VERSION";
 
     /// <summary>Copied from the hub's templates/ with {{App}} replaced by the app's name.</summary>
     public static readonly string[] Community = ["CONTRIBUTING.md", "SECURITY.md", "CODE_OF_CONDUCT.md"];
 
-    public static IEnumerable<SyncedFile> For(string? app)
+    /// <param name="hubVersion">The repo's hub version (its cheese tool pin): the version in hub workflow refs.</param>
+    public static IEnumerable<SyncedFile> For(string? app, string hubVersion)
     {
         foreach (var file in Managed)
         {
-            yield return new($"managed-file:{file}", "R24", file, Templates.Read("templates/" + file));
+            yield return new($"managed-file:{file}", "R24", file, Templates.Read("templates/" + file).Replace(VersionToken, hubVersion, StringComparison.Ordinal));
         }
         foreach (var file in Community)
         {

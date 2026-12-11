@@ -16,7 +16,7 @@ internal sealed class SyncCommand(string root, TextWriter output)
         var manifest = CheeseJson.LoadOrThrow(root);
         var app = Checks.AppName(repo);
         var differs = false;
-        foreach (var file in SyncedFiles.For(app))
+        foreach (var file in SyncedFiles.For(app, Checks.HubVersion(repo)))
         {
             if (manifest.Exceptions.TryGetValue(file.Id, out var reason))
             {
