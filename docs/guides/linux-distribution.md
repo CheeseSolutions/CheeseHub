@@ -44,18 +44,27 @@ https://cheesesolutions.github.io/packages/
   cheesesolutions.repo                # dnf repo file
 ```
 
-How it is generated (one `cheese` command, run by the release workflow after a stable release):
-1. Download the new `.deb` and `.rpm` assets from the GitHub release and add them to the pool.
-2. Remove versions beyond the newest **N = 3** per app and architecture.
-3. **apt:** run `apt-ftparchive packages pool > …/Packages` (or `dpkg-scanpackages`), `gzip -k`, then `apt-ftparchive release dists/stable > Release`. Sign with `gpg --clearsign -o InRelease Release` and `gpg -abs -o Release.gpg Release`.
-4. **rpm:**
-   - Sign each package with `rpmsign --addsign`, or rely on repo metadata signing alone.
-   - Run `createrepo_c --update rpm/`.
-   - Sign the metadata with `gpg --detach-sign --armor repodata/repomd.xml`.
-5. Commit to an **orphan `gh-pages` branch that is force-pushed each time**. This keeps git history from growing, as Pages sites have a soft limit of about 1 GB and each file is capped at 100 MB. Our packages are about 20–30 MB, so they fit comfortably.
+How it is generated (ADR 0020): `CheeseSolutions/packages` runs `dotnet cheese packages check` every 6 hours (and by
+hand). When an app's newest stable release differs from the live site's `state.json`, `dotnet cheese packages build`
+rebuilds the whole site:
+1. Read the apps from the hub's `fleet.json` (not `on-hold`) and download the `.deb` and `.rpm` assets of each app's
+   newest stable release. Only that version is kept, because Pages allows at most 1 GB and the three apps already take
+   about 500 MB. Older versions remain on GitHub Releases.
+2. **apt:** pool under `apt/pool/main/<letter>/<name>/`. Run `apt-ftparchive --arch <arch> packages pool` for amd64
+   and arm64, gzip the results, then `apt-ftparchive release` (suite and codename `stable`, component `main`). Sign
+   with `gpg --clearsign` (`InRelease`) and `gpg --detach-sign` (`Release.gpg`).
+3. **rpm:** per architecture, `rpmsign --addsign` each package (with `%__gpg` set: Ubuntu's rpm macros name a
+   missing gpg), then `createrepo_c`, and a detached signature `repodata/repomd.xml.asc`.
+4. Write the public key `cheesesolutions.asc`, `cheesesolutions.repo`, `state.json` and `index.html` (the install
+   snippets).
+5. Deploy with `actions/deploy-pages`. Nothing is committed, so there is no history to grow.
+
+Tools: `apt-utils`, `createrepo-c`, `rpm`, `gnupg` and `gh` on an Ubuntu runner. The key is imported from
+`PACKAGES_GPG_KEY`, and its passphrase is passed to gpg and rpmsign through `PACKAGES_GPG_PASSPHRASE` and a
+temporary 0600 file.
 
 ## Key management
-- **Current key:** `CheeseSolutions Packages`, RSA 4096, fingerprint `33AC33082CC2B5C1EFDAE1D103D104ED2534DA29`,
+- **Current key:** `CheeseSolutions Packages`, RSA 4096, fingerprint `CC658973533D3CE215272E79A91FC8097C2D265C`,
   created 2026-12-11, expires **2028-12-10** (ADR 0020).
 - Use one repo signing key (ed25519 or RSA 4096) with a 2-year expiry, identity `CheeseSolutions Packages <...>`.
 - The private key (armored) and its passphrase live in org secrets `PACKAGES_GPG_KEY` and `PACKAGES_GPG_PASSPHRASE`. An offline backup is kept by the owner.
@@ -97,5 +106,8 @@ gpgkey=https://cheesesolutions.github.io/packages/cheesesolutions.asc
 Flathub: `flatpak install flathub io.github.CheeseSolutions.<App>`. AUR: `yay -S <app>-bin`.
 
 ## Verification
-- Run the snippets above in `debian:stable`, `ubuntu:latest` and `fedora:latest` containers in hub CI after each repo publish. Installation must succeed with signature checks on.
+- After each deploy, the `packages` workflow runs the snippets above in `debian:stable`, `ubuntu:latest` and
+  `fedora:latest` containers and installs every app with signature checks on. `rpm -K` must say OK. Rehearsed
+  locally on 2026-12-11 with a throwaway key: Debian and Fedora installed all three apps. Ubuntu 26.04 found that
+  CheeseFM's and CheeseCAD's `.deb` need `libicu78`.
 - Build the Flatpak manifest locally with `flatpak-builder --force-clean build <manifest>` before opening the Flathub PR.

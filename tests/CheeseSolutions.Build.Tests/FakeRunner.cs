@@ -23,6 +23,9 @@ internal sealed class FakeRunner(string root) : IProcessRunner
     /// <summary>Answers a captured call (gh api …) instead of the default msbuild properties; null falls through.</summary>
     public Func<ProcessSpec, (int Exit, string Output)?>? OnCapture { get; set; }
 
+    /// <summary>Handles a run call (and leaves its files behind) instead of the default; null falls through.</summary>
+    public Func<ProcessSpec, int?>? OnRun { get; set; }
+
     public IEnumerable<string> Commands => Calls.Select(c => c.ToString());
 
     public int Run(ProcessSpec spec)
@@ -32,6 +35,10 @@ internal sealed class FakeRunner(string root) : IProcessRunner
         if (Fail is var (program, arg, exit) && spec.File.EndsWith(program, StringComparison.Ordinal) && args.Count > 0 && args[0] == arg)
         {
             return exit;
+        }
+        if (OnRun?.Invoke(spec) is { } handled)
+        {
+            return handled;
         }
         switch (spec.File, args.Count > 0 ? args[0] : null)
         {

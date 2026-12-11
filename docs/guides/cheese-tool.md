@@ -190,6 +190,20 @@ post-action (`--repo false`: `create --local`).
 - `check`: exit 1 when a merge setting, vulnerability reporting or the protection differs; private repos are only
   checked for the merge settings.
 
+## packages (from 0.11.0)
+```sh
+dotnet cheese packages check [--fleet <file>] [--site <url>]                  # prints changed=, tags=, reason=
+dotnet cheese packages build --key <fingerprint> -o <dir> [--fleet <file>] [--site <url>]
+```
+The signed apt/dnf repository of `CheeseSolutions/packages` (ADR 0020, [linux-distribution.md](linux-distribution.md)).
+Not an app command: it runs in that repo's workflow. The apps come from `fleet.json` (default: the hub's, through
+`gh`), skipping `on-hold`, each with its newest stable GitHub release (`gh api …/releases/latest`).
+- `check`: compares those tags with `<site>/state.json` (through `curl`). `changed=true` when they differ or there is
+  no state yet.
+- `build`: needs `gh`, `apt-ftparchive`, `createrepo_c`, `rpmsign` and `gpg`, and the key in the gpg keyring. The
+  passphrase comes from `PACKAGES_GPG_PASSPHRASE`. It writes the whole site into an empty `<dir>`. The site URL
+  (default `https://cheesesolutions.github.io/packages`) goes into `cheesesolutions.repo` and `index.html`.
+
 ### All `cheese.json` fields
 | Field | Used by | Default |
 |---|---|---|

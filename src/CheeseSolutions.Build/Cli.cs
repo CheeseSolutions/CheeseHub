@@ -4,6 +4,7 @@ using CheeseSolutions.Build.Changes;
 using CheeseSolutions.Build.Doctor;
 using CheeseSolutions.Build.GitHub;
 using CheeseSolutions.Build.Package;
+using CheeseSolutions.Build.Packages;
 using CheeseSolutions.Build.Publish;
 using CheeseSolutions.Build.Readme;
 using CheeseSolutions.Build.Sync;
@@ -57,6 +58,7 @@ internal static class Cli
         root.Subcommands.Add(Sync(c));
         root.Subcommands.Add(ReadmeBlocksCommand(c));
         root.Subcommands.Add(RepoCommands(c));
+        root.Subcommands.Add(PackagesCommands(c));
         return root;
     }
 
@@ -215,6 +217,28 @@ internal static class Cli
         });
 
         return new Command("repo", "The app's GitHub repo and its settings, through the GitHub CLI (docs/guides/repo-settings.md).") { create, protect, check };
+    }
+
+    private static Command PackagesCommands(CliContext c)
+    {
+        Option<string?> Fleet() => new("--fleet") { Description = $"A local fleet.json (default: {PackagesCommand.DefaultFleet}'s, through gh).", HelpName = "file" };
+        Option<string> Site() => new("--site") { Description = "The site's public URL.", DefaultValueFactory = _ => PackagesCommand.DefaultSite, HelpName = "url" };
+        PackagesCommand Command() => new(c.Root, c.Output, c.Runner, c.Environment ?? System.Environment.GetEnvironmentVariable);
+
+        var fleet = Fleet();
+        var site = Site();
+        var check = new Command("check", "Prints changed=true|false: the apps' newest stable releases against the live site's state.json.") { fleet, site };
+        check.SetAction(r => Handle(c, "packages check", () => Command().Check(r.GetValue(fleet), r.GetValue(site)!)));
+
+        var buildFleet = Fleet();
+        var buildSite = Site();
+        var key = new Option<string>("--key") { Description = $"The signing key's fingerprint (in the gpg keyring; passphrase from {PackagesCommand.PassphraseVariable}).", Required = true, HelpName = "fingerprint" };
+        var output = new Option<string>("--output", "-o") { Description = "The folder for the site; must be new or empty.", Required = true, HelpName = "dir" };
+        var build = new Command("build", "Downloads the apps' newest stable .deb/.rpm files and writes the signed apt/dnf site (ADR 0020).") { buildFleet, buildSite, key, output };
+        build.SetAction(r => Handle(c, "packages build", () =>
+            Command().Build(r.GetValue(buildFleet), r.GetValue(buildSite)!, r.GetValue(key)!, r.GetValue(output)!)));
+
+        return new Command("packages", "The signed apt/dnf repository of CheeseSolutions/packages (ADR 0020).") { check, build };
     }
 
     private static Command ReadmeBlocksCommand(CliContext c) =>

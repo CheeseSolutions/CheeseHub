@@ -49,7 +49,7 @@ The model:
 | Flathub | Version and sha256 bump PR to `flathub/<appid>` (or Flathub's external-data-checker picks it up) |
 | AUR | Push the generated `PKGBUILD` and `.SRCINFO` for `<app>-bin` (`AUR_SSH_KEY`) |
 | Homebrew | Update the cask in `CheeseSolutions/homebrew-tap` |
-| apt / dnf | Regenerate and sign the `CheeseSolutions/packages` site ([linux-distribution.md](linux-distribution.md)) |
+| apt / dnf | Nothing to do: `CheeseSolutions/packages` picks the release up within 6 hours, or at once by running its workflow ([linux-distribution.md](linux-distribution.md), ADR 0020) |
 | Dashboard | The `cheesesolutions.github.io` scheduled rebuild picks up the release |
 
 ## Hotfix
