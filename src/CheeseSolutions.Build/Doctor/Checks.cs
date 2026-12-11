@@ -203,6 +203,18 @@ internal static partial class Checks
     /// </summary>
     private static IEnumerable<Finding> Lockstep(Repo repo)
     {
+        var pins = HubPins(repo);
+        var versions = pins.Select(p => p.Version).Distinct(StringComparer.Ordinal).ToList();
+        if (versions.Count > 1)
+        {
+            var list = string.Join(", ", pins.GroupBy(p => p.Version, StringComparer.Ordinal).Select(g => $"{g.Key} ({string.Join(", ", g.Select(p => p.Where).Distinct(StringComparer.Ordinal))})"));
+            yield return new("hub-lockstep", "R11", $"The hub pins differ: {list}. The SDK, the cheese tool and the hub workflow refs move together in one bump.");
+        }
+    }
+
+    /// <summary>Every hub pin in the repo: (where, version) for the SDK, the cheese tool and each hub workflow ref.</summary>
+    public static IReadOnlyList<(string Where, string Version)> HubPins(Repo repo)
+    {
         var pins = new List<(string Where, string Version)>();
         if (Text(repo.Json("global.json")?["msbuild-sdks"]?[SdkName]) is { } sdk)
         {
@@ -222,12 +234,7 @@ internal static partial class Checks
                 pins.Add((file, m.Groups[1].Value));
             }
         }
-        var versions = pins.Select(p => p.Version).Distinct(StringComparer.Ordinal).ToList();
-        if (versions.Count > 1)
-        {
-            var list = string.Join(", ", pins.GroupBy(p => p.Version, StringComparer.Ordinal).Select(g => $"{g.Key} ({string.Join(", ", g.Select(p => p.Where).Distinct(StringComparer.Ordinal))})"));
-            yield return new("hub-lockstep", "R11", $"The hub pins differ: {list}. The SDK, the cheese tool and the hub workflow refs move together in one bump.");
-        }
+        return pins;
     }
 
     [System.Text.RegularExpressions.GeneratedRegex(@"CheeseSolutions/CheeseHub/\.github/workflows/[^@\s]+@v([0-9][^\s""']*)")]

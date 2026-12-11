@@ -2,6 +2,7 @@ using System.CommandLine;
 using System.Globalization;
 using CheeseSolutions.Build.Changes;
 using CheeseSolutions.Build.Doctor;
+using CheeseSolutions.Build.Fleet;
 using CheeseSolutions.Build.GitHub;
 using CheeseSolutions.Build.Package;
 using CheeseSolutions.Build.Packages;
@@ -61,6 +62,7 @@ internal static class Cli
         root.Subcommands.Add(PackagesCommands(c));
         root.Subcommands.Add(FlatpakCommands(c));
         root.Subcommands.Add(SiteCommands(c));
+        root.Subcommands.Add(FleetCommands(c));
         return root;
     }
 
@@ -250,6 +252,52 @@ internal static class Cli
         var build = new Command("build", "Writes the download page: every app's newest stable release and its install options, the visitor's platform first.") { fleet, output };
         build.SetAction(r => Handle(c, "site build", () => new CheeseSolutions.Build.Site.SiteCommand(c.Root, c.Output, c.Runner).Build(r.GetValue(fleet), r.GetValue(output)!)));
         return new Command("site", "The suite's download page, cheesesolutions.github.io.") { build };
+    }
+
+    private static Command FleetCommands(CliContext c)
+    {
+        Option<string?> FleetFile() => new("--fleet") { Description = "The fleet.json (default: the one in the current folder, the hub).", HelpName = "file" };
+        Option<string[]> Only() => new("--app") { Description = "Only this app (repeatable; also reaches an on-hold app).", HelpName = "name", DefaultValueFactory = _ => [] };
+        FleetCommand Make() => new(c.Root, c.Output, c.Runner);
+        IReadOnlyList<FleetApp> Apps(ParseResult r, Option<string?> fleet, Option<string[]> only) => FleetCommand.Apps(c.Root, r.GetValue(fleet), r.GetValue(only)!);
+
+        int Checked(string name, Func<bool> action)
+        {
+            var ok = true;
+            var code = Handle(c, name, () => ok = action());
+            return code == 0 && !ok ? 1 : code;
+        }
+
+        var cloneFleet = FleetFile();
+        var cloneOnly = Only();
+        var clone = new Command("clone", "Clones every app that has no folder at its fleet.json localPath (gh repo clone).") { cloneFleet, cloneOnly };
+        clone.SetAction(r => Checked("fleet clone", () => Make().Clone(Apps(r, cloneFleet, cloneOnly))));
+
+        var statusFleet = FleetFile();
+        var statusOnly = Only();
+        var fetch = new Option<bool>("--fetch") { Description = "git fetch origin first, so ahead/behind is current." };
+        var noPrs = new Option<bool>("--no-prs") { Description = "Skip the open PRs (no GitHub calls)." };
+        var status = new Command("status", "One line per app: branch, uncommitted changes, ahead/behind, hub pins (MIXED when out of lockstep), open PRs.") { statusFleet, statusOnly, fetch, noPrs };
+        status.SetAction(r => Handle(c, "fleet status", () => Make().Status(Apps(r, statusFleet, statusOnly), r.GetValue(fetch), !r.GetValue(noPrs))));
+
+        var runFleet = FleetFile();
+        var runOnly = Only();
+        var command = new Argument<string[]>("command") { Description = "The program and its arguments; put them after --.", Arity = ArgumentArity.OneOrMore };
+        var run = new Command("run", "Runs a command in each app's folder, e.g. cheese fleet run -- dotnet cheese doctor. Exit 1 when it failed anywhere.") { runFleet, runOnly, command };
+        run.SetAction(r => Checked("fleet run", () => Make().Run(Apps(r, runFleet, runOnly), r.GetValue(command)!)));
+
+        var prFleet = FleetFile();
+        var prOnly = Only();
+        var branch = new Option<string>("--branch") { Description = "The branch to create in each app.", Required = true, HelpName = "name" };
+        var title = new Option<string>("--title") { Description = "The PR title, also the commit subject.", Required = true, HelpName = "text" };
+        var body = new Option<string?>("--body-file") { Description = "The PR body (Markdown), also the commit body.", HelpName = "file" };
+        var baseBranch = new Option<string>("--base") { Description = "The branch the changes sit on and the PR targets.", DefaultValueFactory = _ => "main", HelpName = "branch" };
+        var trailer = new Option<string[]>("--trailer") { Description = "A commit trailer (repeatable), e.g. \"Co-Authored-By: …\". The sign-off is always added.", HelpName = "text", DefaultValueFactory = _ => [] };
+        var pr = new Command("pr", "In each app with uncommitted changes on --base: a branch, one signed-off commit, push to origin, gh pr create. Never merges.") { prFleet, prOnly, branch, title, body, baseBranch, trailer };
+        pr.SetAction(r => Checked("fleet pr", () =>
+            Make().Pr(Apps(r, prFleet, prOnly), r.GetValue(branch)!, r.GetValue(title)!, r.GetValue(body), r.GetValue(baseBranch)!, r.GetValue(trailer)!)));
+
+        return new Command("fleet", "One action across every app of the hub's fleet.json (on-hold apps left out), run from the hub (ADR 0023).") { clone, status, run, pr };
     }
 
     private static Command FlatpakCommands(CliContext c)

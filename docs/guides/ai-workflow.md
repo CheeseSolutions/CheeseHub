@@ -35,7 +35,7 @@ Use this for cross-repo work: assessments, migrations, global ops, scaffolding, 
   <workspace>/CheeseCAD
   <workspace>/...        # names from fleet.json
   ```
-  `dotnet cheese fleet clone` creates them. **Fallback:** `gh repo clone CheeseSolutions/<repo> ../<repo>` for each `fleet.json` entry.
+  `dotnet run --project src/CheeseSolutions.Build -- fleet clone`, run in the hub, creates them. **Fallback:** `gh repo clone CheeseSolutions/<repo> ../<repo>` for each `fleet.json` entry.
 - `fleet.json` is the source of truth for which apps exist, their repo names, app ids and status.
 - Skills live in `.claude/skills/`: `assess-app`, `migrate-app`, `scaffold-app`, `global-op`, `design-icon`, `write-changelog-fragment`.
 - The hub never edits an app's `main` directly. Every change goes on a `hub/<slug>` branch and becomes a PR after the user agrees.

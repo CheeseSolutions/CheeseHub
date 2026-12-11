@@ -19,7 +19,8 @@ Run this from a **hub session** (the CheeseHub repo open, apps as siblings).
 
 ## 2. Get the fleet
 - Read `fleet.json` and take the apps whose `status` is not `archived`.
-- `dotnet cheese fleet clone && dotnet cheese fleet status`. **Fallback**, for each app:
+- In the hub: `dotnet run --project src/CheeseSolutions.Build -- fleet clone`, then `… fleet status --fetch`
+  (`docs/guides/cheese-tool.md` → fleet). Every app must be on `main`, clean, not behind. **Fallback**, for each app:
   ```
   test -d ../<repo> || gh repo clone CheeseSolutions/<repo> ../<repo>
   git -C ../<repo> switch main && git -C ../<repo> pull --ff-only
@@ -40,10 +41,14 @@ For each app:
 5. Commit with the message `<Op title> (CheeseHub global op <slug>)` and a DCO sign-off.
 6. Update that app's row in the status table.
 
-## 4. Publish (approval gate)
-After the user agrees: `git push -u origin hub/<slug>` and `gh pr create --title "<Op title>" --body "Global op: <link to work/global-ops/<slug>.md>"` for each app. Record the PR URLs.
+For a change that is the same in every app, skip the per-app branch and commit: make the edit on `main` in each
+clone (by hand or with `… fleet run -- <command>`), verify, and let `fleet pr` (step 4) branch, commit and push.
 
-When `dotnet cheese fleet pr` exists, use it.
+## 4. Publish (approval gate)
+After the user agrees, from the hub:
+`dotnet run --project src/CheeseSolutions.Build -- fleet pr --branch hub/<slug> --title "<Op title>" --body-file <md>`
+(the body links `work/global-ops/<slug>.md`; add `--trailer` lines for attribution). It opens one PR per app with
+changes and never merges. Record the PR URLs. **Fallback:** `git push -u origin hub/<slug>` and `gh pr create` per app.
 
 ## 5. Close out
 - Once every PR is merged, mark the op done.

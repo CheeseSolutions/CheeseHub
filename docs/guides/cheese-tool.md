@@ -231,6 +231,25 @@ from `cheese.json` on the app's default branch, and the icon (the README's first
 `.nojekyll` into an empty `<dir>`. The page shows the visitor's platform first and highlights the download for their
 architecture; tabs switch platform.
 
+## fleet (from 0.14.0)
+Run in the hub (it reads `fleet.json` there), from source so it is always the hub's own version:
+```sh
+alias cheese-fleet='dotnet run --project src/CheeseSolutions.Build -- fleet'   # in the hub
+cheese-fleet clone                      # gh repo clone each app missing at its localPath
+cheese-fleet status [--fetch] [--no-prs]
+cheese-fleet run -- dotnet cheese doctor --strict
+cheese-fleet pr --branch hub/<slug> --title "<title>" [--body-file <md>] [--trailer "<Key: value>"] [--base main]
+```
+- Every command takes `--app <name>` (repeatable) to narrow the set; apps `on-hold` are left out unless named, and
+  `--fleet <file>` uses another `fleet.json` (ADR 0023).
+- `status`: one line per app: branch, uncommitted changes, ahead/behind its upstream, the hub pins (`hub 0.13.0`, or
+  `hub MIXED …` when out of lockstep, as doctor's `hub-lockstep`), open PRs (`gh pr list`).
+- `run`: the command in each app's folder; exit 1 when it failed in any app (all apps still run).
+- `pr`: in each app with uncommitted changes on `--base`: a new branch, one commit of everything (`-s`, plus the
+  trailers; the body file becomes the commit body too), push to `origin`, `gh pr create`; the clone goes back to
+  `--base`. Apps without changes are skipped; an app on another branch, or with the branch already there, is
+  reported and left alone. It **never merges**. Git and `gh` run as the caller.
+
 ### All `cheese.json` fields
 | Field | Used by | Default |
 |---|---|---|

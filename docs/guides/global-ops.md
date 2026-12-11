@@ -16,7 +16,7 @@ Everything shared reaches an app as a **pinned version**, and an app changes onl
 
 - All hub packages release in **lockstep** (one version number).
 - **Renovate** (self-hosted in the hub, [guide](renovate.md)) runs on every org repo that has a `renovate.json`: app repos extend `renovate/app.json` (which also runs `cheese sync` and `cheese readme` in each hub bump PR), other repos `renovate/default.json`.
-- **`dotnet cheese fleet`** reads `fleet.json` and runs a command, a branch and a PR across all apps, for changes that are not a simple version bump.
+- **`cheese fleet`** ([cheese-tool.md](cheese-tool.md#fleet-from-0140), run in the hub) reads `fleet.json`: `clone`, `status` (branch, changes, hub pins, open PRs), `run -- <command>` in every app, and `pr` (branch, signed-off commit, push, PR per app; never merges), for changes that are not a simple version bump.
 - **AI:** the `global-op` skill is the playbook, and `work/global-ops/<slug>.md` tracks progress. Fallback commands are in the skill.
 
 Rollout order is always **CheeseGit pilot first**, then the rest. A failure in one app does not block the others: it is recorded as `blocked`.
