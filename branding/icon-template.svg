@@ -1,18 +1,19 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- CheeseHub icon template / placeholder. 1024x1024 canvas, 80px safe margin (dashed).
+<!-- CheeseHub icon template / placeholder. 1024x1024 canvas, no margin: the artwork fills the canvas edge to edge
+     along its longer side and is centred along the other (dashed: canvas edge and centre lines).
      Replace the placeholder wedge with the app's concept; delete the guide layer before finalizing.
      See docs/standards/icons-branding.md. -->
 <svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
   <g id="guides" fill="none" stroke="#a1a1aa" stroke-width="2" stroke-dasharray="12 12" opacity="0.6">
-    <rect x="80" y="80" width="864" height="864" rx="160"/>
-    <line x1="512" y1="80" x2="512" y2="944"/>
-    <line x1="80" y1="512" x2="944" y2="512"/>
+    <rect x="1" y="1" width="1022" height="1022"/>
+    <line x1="512" y1="0" x2="512" y2="1024"/>
+    <line x1="0" y1="512" x2="1024" y2="512"/>
   </g>
   <g id="placeholder">
-    <path d="M200 700 L824 700 L824 520 L200 380 Z" fill="#f59e0b"/>
-    <path d="M200 380 L824 520 L700 340 Z" fill="#f7d774"/>
-    <circle cx="380" cy="560" r="44" fill="#c9952a"/>
-    <circle cx="620" cy="620" r="30" fill="#c9952a"/>
-    <circle cx="700" cy="580" r="18" fill="#c9952a"/>
+    <path d="M0 807 L1024 807 L1024 512 L0 282 Z" fill="#f59e0b"/>
+    <path d="M0 282 L1024 512 L821 217 Z" fill="#f7d774"/>
+    <circle cx="295" cy="578" r="72" fill="#c9952a"/>
+    <circle cx="689" cy="676" r="49" fill="#c9952a"/>
+    <circle cx="821" cy="610" r="30" fill="#c9952a"/>
   </g>
 </svg>

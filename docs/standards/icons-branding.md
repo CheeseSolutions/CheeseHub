@@ -15,7 +15,7 @@
   | `highlight` | `#f9e5ba` | the lit edge of holes and bites |
 
   The domain glyph is a **cut-out** (transparent), so it shows the background in both light and dark themes.
-- **Shape**: a 1024×1024 canvas with an 80 px safe margin. A cheese silhouette with a rim, a bite on the left, two or three holes, and the glyph cut out. Flat fills, no gradients, no photorealism, no drop shadows.
+- **Shape**: a 1024×1024 canvas, **no margin**: the artwork (rim and shadow included) fills the canvas edge to edge along its longer side, centred along the other, so every app's icon looks the same size side by side (CheeseGit, CheeseFM and CheeseCAD all do; decided 2026-12-11). A cheese silhouette with a rim, a bite on the left, two or three holes, and the glyph cut out. Flat fills, no gradients, no photorealism, no drop shadows.
 - **Legibility**: the icon must be recognizable at **32 px** (SHOULD at 16 px) and must read on both light and dark backgrounds. Check it at 16/32/64/256 before sign-off.
 - **Consistency**: the same rim weight, hole style and palette roles, so the icons look like one family side by side.
 - **Don't**: no emoji as an icon (CheeseCAD's 🧀 title-bar logo goes), no third-party logos (Git logo, Rocksmith, guitar brands), no stock art.
@@ -26,7 +26,7 @@
   - `sources/<app>.png`: the artist's raster originals, cleaned (opaque body, stray pixels removed) and fitted to 1024 px; `cheesegit.png` is CheeseGit's original 512 px icon upscaled. Keep them: they are what a re-trace starts from.
   - `trace-icon.py`: traces a source into the master SVG with the role palette and prints how far the result is from the source.
   - `riffrind/`: RiffRind's icons until its repo is migrated.
-  - `cheesegit-reference.png` (copied from CheeseGit) and `icon-template.svg` (grid, safe area, placeholder).
+  - `cheesegit-reference.png` (copied from CheeseGit) and `icon-template.svg` (canvas edge, centre lines, placeholder).
 - In-app: the window icon and About dialog use the app icon. The title bar may use a monochrome version.
 
 ## Process

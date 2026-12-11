@@ -14,7 +14,7 @@ Read `docs/standards/icons-branding.md` first; it is the style guide. Use Cheese
 - Pick one domain glyph (e.g. CAD → caliper or cube, music player → note or vinyl, guitar → pick or fret).
 - Combine it with the cheese motif: wedge silhouette, holes, rind.
 - Constraints:
-  - Start from the shared template `branding/icon-template.svg` (1024 canvas, safe area, corner radius).
+  - Start from the shared template `branding/icon-template.svg` (1024 canvas; the artwork fills it edge to edge along its longer side, no margin).
   - Use the amber palette from `theme/tokens.json` plus at most one secondary colour.
   - It must read at 16 px. Avoid text, fine detail and thin strokes below 1/32 of the canvas.
 
