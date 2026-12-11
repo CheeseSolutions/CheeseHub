@@ -85,7 +85,7 @@ Optional before step 7 (🔐): a test release to prove an installed 0.8.2 update
    (templates, `winget-id`, `distroProperties` + fragment). When each winget PR merges: `channels.winget` in
    `cheese.json` + `cheese readme`, and a `winget install` test on Windows (exit criterion). **Step 2 AUR deferred**
    (AUR registration closed for now; check again later). **Step 3 apt/dnf started:** repo `CheeseSolutions/packages` (public, Pages via Actions);
-   ADR 0020 accepted; key created and secrets set (fingerprint `33AC…DA29`, expires
+   ADR 0020 accepted; key created and secrets set (fingerprint `CC65…265C`, after the first key's leak; expires
    2028-12-10). Then: `cheese packages build` in the hub, the `packages` workflow, container tests.
 2. **P5 history** (closed 2026-12-11; ADR 0019, `work/decisions.md`): hub `v0.10.0` shipped `CheeseSolutions.Templates`
    (`dotnet new cheese-app --ui custom|avalonia`, guide `docs/guides/template.md`, `scaffold-app` on it) and
