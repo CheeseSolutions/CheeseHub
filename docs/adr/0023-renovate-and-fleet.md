@@ -30,8 +30,11 @@ Renovate PR merged only with the user's OK (Q3).
   - **Post-upgrade tasks**, app preset only (sync would write app files into `packages`, `flatpak` or the site), for
     the `CheeseHub` group: `dotnet tool restore`, `dotnet cheese sync`, `dotnet cheese readme`; their changes are
     committed into the same PR. The global config (`renovate/config.js`) allows exactly these commands.
-  - **Lockstep guard:** `minimumReleaseAge` of 2 hours for the `CheeseHub` group, because the hub tag exists at once
-    and nuget.org lists the packages up to about an hour later.
+  - **Rollout trigger** (changed 2026-12-11, hub 0.15.0; was a 2-hour `minimumReleaseAge`): `publish.yml` waits until
+    nuget.org lists the SDK and the tool, then starts the Renovate workflow. Scheduled runs start hours late in this
+    org (an hourly schedule did not fire for a day), so the rollout does not depend on them. A run that lands between
+    the tag and the listing can open the group PR with only the workflow refs (doctor's `hub-lockstep` fails it); the
+    dispatched run adds the package pins to the same branch.
   - Dependency Dashboard on; no automerge.
 - **Merging:** Renovate PRs follow the app-repo rule: CI green, then the user's explicit OK per merge. Automerge of
   patch-level updates may be revisited later as a new decision.

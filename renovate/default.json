@@ -15,7 +15,7 @@
   "prConcurrentLimit": 5,
   "packageRules": [
     {
-      "description": "CheeseHub shared artifacts (SDK, tool, libraries) move in lockstep and land first. The 2-hour wait covers nuget.org listing the packages up to an hour after the hub tag (ADR 0023).",
+      "description": "CheeseHub shared artifacts (SDK, tool, libraries) move in lockstep and land first. No wait: the hub's publish workflow starts Renovate once nuget.org lists the release (ADR 0023).",
       "matchPackageNames": [
         "CheeseSolutions.**"
       ],
@@ -23,8 +23,7 @@
       "schedule": [
         "at any time"
       ],
-      "prPriority": 10,
-      "minimumReleaseAge": "2 hours"
+      "prPriority": 10
     },
     {
       "description": "CheeseHub reusable workflows.",
@@ -37,8 +36,7 @@
       "groupName": "CheeseHub",
       "schedule": [
         "at any time"
-      ],
-      "minimumReleaseAge": "2 hours"
+      ]
     },
     {
       "matchPackageNames": [
