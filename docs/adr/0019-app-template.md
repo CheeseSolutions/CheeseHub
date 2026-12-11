@@ -31,7 +31,7 @@ delete head branches, private vulnerability reporting, branch protection with ch
 
 | `--ui` | Projects | Runtime packages wired up |
 |---|---|---|
-| `none` | Core, Cli (the shipped program), Core.Tests | Platform (paths, log), the update notice |
+| `none` (not built yet; deferred 2026-12-11 until an app needs it) | Core, Cli (the shipped program), Core.Tests | Platform (paths, log), the update notice |
 | `custom` | Core, App, optional Cli, Core.Tests, App.Tests | Platform, Updater + Updater.Velopack, Theme tokens. The App is a plain executable with a marked spot for the toolkit's main loop; the app draws its own update banner from `IUpdateService` |
 | `avalonia` | as `custom`, App.Tests on Avalonia.Headless | the `custom` set + CheeseSolutions.Avalonia: theme, icons, window chrome, update banner, What's new, `WindowPlacement` |
 

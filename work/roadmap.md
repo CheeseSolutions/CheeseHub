@@ -1,6 +1,6 @@
 # Roadmap
 
-Current phase: **P4 done** (2026-12-10: steps 1–3 of ADR 0016 shipped in all three apps; hub `v0.9.1`, which all `main` branches pin; RiffRind, on hold, is the only P4 exit criterion left). P1–P4 done for CheeseGit, CheeseFM and CheeseCAD. Stable releases of all three shipped the same day (CheeseGit v0.10.0, CheeseFM v0.4.0, CheeseCAD v0.2.0). **P5 (template) done except `--ui none`** (ADR 0019; hub `v0.10.2`, pinned by all three apps). Start at **Where we left off** below.
+Current phase: **P6 Distribution & site, not started** (P5 closed 2026-12-11). P1–P5 done for CheeseGit, CheeseFM and CheeseCAD (RiffRind on hold, the only open P4 exit criterion). Hub `v0.10.2`, pinned by all three apps. Start at **Where we left off** below.
 
 | Phase | Goal | Exit criteria |
 |---|---|---|
@@ -8,8 +8,8 @@ Current phase: **P4 done** (2026-12-10: steps 1–3 of ADR 0016 shipped in all t
 | **P1 Identity** ✅ | Org repos (transfer CheeseGit; push the others), rename LocalFM → CheeseFM, app ids, GPL relicense, DCO, branch protection, standard READMEs (placeholder icons OK), icon concepts; hub published as a plugin marketplace | Every app lives under CheeseSolutions with its final name, id and license |
 | **P2 SDK & conventions** ✅ | `CheeseSolutions.Sdk` (props/targets, package baseline, IconGen), managed `.editorconfig`, net11 / C# 15, xUnit v3 / MTP, `cheese doctor` (warn mode) | CheeseGit pilot green on net11, then the other apps |
 | **P3 Build tool & CI** ✅ | `cheese` publish/package/changes/release/nightly/sync/readme; reusable workflows at the hub release tag (`@vX.Y.Z`) | CheeseGit nightly and stable via the tool; the per-repo scripts are deleted |
-| **P4 Runtime packages** | Theme tokens + Avalonia theme + icons, Platform (paths, settings, logging), Updater, Avalonia controls | CheeseGit and LocalFM consume them; CheeseCAD's colours are tokenized; RiffRind uses the C# tokens |
-| **P5 Template** | `dotnet new cheese-app` | Hub CI smoke test passes on 3 OSes; doctor is clean |
+| **P4 Runtime packages** ✅ | Theme tokens + Avalonia theme + icons, Platform (paths, settings, logging), Updater, Avalonia controls | CheeseGit and LocalFM consume them; CheeseCAD's colours are tokenized; RiffRind uses the C# tokens |
+| **P5 Template** ✅ | `dotnet new cheese-app` | Hub CI smoke test passes on 3 OSes; doctor is clean |
 | **P6 Distribution & site** | Flathub, AUR, winget, Homebrew tap, signed apt/dnf repo, signing (D5/D6), dashboard site | Install of every app tested on each channel |
 | **P7 Global ops** | Renovate on all repos, `cheese fleet`, playbooks exercised once (e.g. Avalonia bump) | One real suite-wide change shipped through the mechanism |
 
@@ -50,7 +50,7 @@ Optional before step 7 (🔐): a test release to prove an installed 0.8.2 update
 ## Where we left off (2026-12-11)
 
 ### ▶ Start here
-- **P1–P4 are done** for CheeseGit, CheeseFM and CheeseCAD (RiffRind on hold). Each app builds, tests, releases and
+- **P1–P5 are done** for CheeseGit, CheeseFM and CheeseCAD (RiffRind on hold). Each app builds, tests, releases and
   publishes nightlies through the hub's `cheese` tool and reusable workflows, and uses the runtime packages
   (ADR 0016): Platform, Updater (+ Velopack), Theme, Avalonia (theme, Lucide icons, window chrome, update banner and
   What's new, `MarkdownView`, `WindowPlacement`). Hub stable **`v0.10.2`** (0.10.0 added the app template and `cheese repo`;
@@ -64,28 +64,38 @@ Optional before step 7 (🔐): a test release to prove an installed 0.8.2 update
 - Per-app history and follow-ups: `work/migrations/<app>.md`; every decision: `work/decisions.md`.
 
 ### Next, in order
-1. **P5 template: done except `--ui none`** (ADR 0019; details in `work/decisions.md`, `work/global-ops/hub-0.10.0.md`).
-   Hub **`v0.10.0`** (2026-12-10): `CheeseSolutions.Templates` (`dotnet new cheese-app --ui custom|avalonia`, guide
-   `docs/guides/template.md`, `scaffold-app` on it) and `cheese repo create|protect|check`, proven in hub CI on every
-   OS, from nuget.org alone, and on a real org repo (CheeseTest, since deleted). All three apps pin 0.10.0 everywhere
-   (CheeseGit #51, CheeseFM #34, CheeseCAD #29). Left in P5, to choose from:
-   - `--ui none` (Core + Cli as the shipped program; no app needs it yet).
-   - ✅ `.pdb` out of every publish (hub 0.10.1) and Avalonia build telemetry off in CI (hub 0.10.2, decision
-     2026-12-10). Re-pinned 2026-12-11 (CheeseGit #52, CheeseFM #35, CheeseCAD #30): CheeseGit win-x64 164.6 → 59.7 MB
-     (budgets win-x64 66, osx-arm64 64 added); CheeseFM dropped its own `.pdb` target; CheeseCAD win-x64 190.9 MB
-     (budget 325 → 210). Follow-up: CheeseCAD's win-arm64 budget (340) is unmeasured since; lower it after the next
-     release or nightly reports it.
+1. **▶ P6 Distribution & site: plan it first** (fresh session). Goal and exit criterion are in the phase table; the
+   channel order is ADR 0008 (GitHub Releases → winget → Flathub → AUR `-bin` → Homebrew tap → signed apt/dnf repo
+   `CheeseSolutions/packages` → optional COPR); details in `docs/standards/packaging-distribution.md`,
+   `docs/guides/linux-distribution.md`, `docs/guides/signing.md`. What exists today:
+   - GitHub Releases: done for all three apps (Velopack Setup/pkg/dmg/portable, AppImage, tar.gz, deb, rpm).
+   - `cheese manifests` fills `packaging/**/*.in` with the version and SHA-256s; `app-release.yml` attaches the
+     results to the release and has a winget step (`winget-id` input) that is skipped without the `WINGET_TOKEN` secret.
+   - Templates: CheeseGit and CheeseFM have `packaging/{aur,flatpak,winget}/*.in`; **CheeseCAD has none**; the app
+     template (`dotnet new cheese-app`) ships its own.
+   - Not existing: `CheeseSolutions/homebrew-tap`, `CheeseSolutions/packages`, a suite GPG key (ADR 0008
+     consequence), any Flathub submission or AUR package, a dashboard site. Signing: D5 (macOS ad-hoc, no
+     notarization) and D6 (Windows unsigned; revisit SignPath Foundation or Certum) still stand.
+   First step: write `work/p6-plan.md` (order of channels, per-channel steps and the user's decisions/accounts each
+   needs: WINGET_TOKEN owner, AUR account, Flathub submission, GPG key custody, site technology and hosting), then
+   ask the user to choose the first channel.
+2. **P5 history** (closed 2026-12-11; ADR 0019, `work/decisions.md`): hub `v0.10.0` shipped `CheeseSolutions.Templates`
+   (`dotnet new cheese-app --ui custom|avalonia`, guide `docs/guides/template.md`, `scaffold-app` on it) and
+   `cheese repo create|protect|check`, proven in hub CI on every OS, from nuget.org alone and on a real org repo
+   (CheeseTest, since deleted). `v0.10.1` keeps `.pdb` out of every publish; `v0.10.2` opts CI out of Avalonia's
+   build telemetry. Apps re-pinned: global ops `hub-0.10.0` and `hub-0.10.2` (CheeseGit win-x64 164.6 → 59.7 MB).
+   `--ui none` deferred until an app needs it (backlog below).
    Template gotchas: the placeholder name is `CheeseTemplateApp` (`CheeseApp` would also rewrite the SDK's
    `CheeseAppName`); IconGen allows only `<style>`/`<path>`; README `cheese:*` blocks are copied from a `cheese readme`
-   run; `#if` in yml goes inside run blocks; `dotnet new` needs `--allow-scripts` when not interactive; nuget.org can
-   take ~1 h to list a new version after the push. `pkill -f <pattern>` in the Bash tool matches its own shell: don't.
-2. **P4 history** (done 2026-12-10, details in `work/decisions.md` and `work/migrations/<app>.md`): step 1 hub 0.7.0,
+   run; `#if` in yml goes inside block scalars, indented; `dotnet new` needs `--allow-scripts` when not interactive;
+   nuget.org can take ~1 h to list a new version after the push.
+3. **P4 history** (done 2026-12-10, details in `work/decisions.md` and `work/migrations/<app>.md`): step 1 hub 0.7.0,
    step 2 hub 0.8.0, step 3 hub 0.9.0 (pilot CheeseFM #30, then CheeseGit #47 and CheeseCAD #25) and 0.9.1 (snap
    layouts). Update tests: CheeseCAD 0.1.0 → new and nightly → nightly (When I quit, Restart now with the save prompt)
    on Linux; snap layouts confirmed on Windows 11 by the user. Stable releases: CheeseGit 0.10.0, CheeseFM 0.4.0,
    CheeseCAD 0.2.0. Still unchecked: macOS on a real Mac (traffic lights, updates); a stable update through the
    shared banner on Windows/macOS.
-3. **Nightlies** run at 02:17 UTC (often hours late) and only when `main` changed; CheeseCAD's were dispatched by
+4. **Nightlies** run at 02:17 UTC (often hours late) and only when `main` changed; CheeseCAD's were dispatched by
    hand twice on 2026-12-10 (user's OK each time).
 
 ### Working mode
@@ -101,8 +111,9 @@ Optional before step 7 (🔐): a test release to prove an installed 0.8.2 update
   still looked at before merging; releases still need the macOS builds (re-run if a runner never comes).
 
 ### Open follow-ups (not blocking)
-- CheeseCAD: ~100 MB of the Windows publish never reaches the packages (vpk drops `*.pdb`, most likely vcpkg's OCCT
-  PDBs): leave them out of the publish so the size budget measures what ships. File associations on Windows/macOS.
+- Backlog: template `--ui none` (Core + Cli as the shipped program; ADR 0019), when an app needs it.
+- CheeseCAD: the win-arm64 size budget (340) predates hub 0.10.1's `.pdb` removal (win-x64 went 325 → 210 after
+  measuring 190.9 MB): lower it once a release or nightly reports win-arm64. File associations on Windows/macOS.
   macOS never tried on a real Mac.
 - CheeseFM: no APK until the user creates the `ANDROID_KEYSTORE_*` secrets (`docs/android.md` in CheeseFM).
   `ilammy/msvc-dev-cmd@v1` is still Node 20 (no newer release). A harmless MSVC `strncpy` warning in `ffmpeg.c`.

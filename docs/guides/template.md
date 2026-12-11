@@ -21,7 +21,7 @@ dotnet new cheese-app -n CheeseThing --ui avalonia
 | Option | Default | |
 |---|---|---|
 | `-n` | required | PascalCase name. Derives the binary `cheesething`, the env prefix `CHEESETHING_` and the app id `io.github.CheeseSolutions.CheeseThing` |
-| `--ui` | required | `avalonia`: the suite theme, window chrome, update banner, What's new, window placement. `custom`: a plain executable with the suite startup wired up; bring your own toolkit (SDL, Silk.NET, ...). `none` (no UI, the Cli is the program) is planned |
+| `--ui` | required | `avalonia`: the suite theme, window chrome, update banner, What's new, window placement. `custom`: a plain executable with the suite startup wired up; bring your own toolkit (SDL, Silk.NET, ...). `none` (no UI, the Cli is the program) is deferred until an app needs it |
 | `--cli` | `true` | adds `src/<App>.Cli`, a Native AOT command line over the Core |
 | `--accent` | `Amber` | the suite accent (ADR 0017): Amber, Rose, Blue, Violet, Teal |
 | `--categories` | `Utility` | the freedesktop main category |
