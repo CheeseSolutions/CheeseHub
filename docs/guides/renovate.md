@@ -1,0 +1,52 @@
+# Renovate
+
+Renovate opens the bump PRs for everything a repo pins ([ADR 0010](../adr/0010-consistency-mechanism.md),
+[ADR 0023](../adr/0023-renovate-and-fleet.md)). It is **self-hosted**: the hub workflow
+`.github/workflows/renovate.yml` runs it every hour (and on demand) as the GitHub App **CheeseSolutions Renovate**.
+
+## Files
+| File | What it is |
+|---|---|
+| `renovate/default.json` | Shared preset: groups (`CheeseHub` lockstep at any time after a 2-hour wait, Avalonia, test stack, Velopack), Mondays before 6 am for the rest, labels `dependencies` + `no-changelog`, Dependency Dashboard, .NET SDK majors off |
+| `renovate/app.json` | App preset: the shared preset plus `dotnet tool restore`, `dotnet cheese sync`, `dotnet cheese readme` in every hub bump PR |
+| `renovate/config.js` | Global (self-hosted) settings: autodiscover `CheeseSolutions/*` with a `renovate.json` only, no onboarding, commits through the API, the allowed commands |
+| `renovate.json` (hub) | The hub's own config; also bumps the Renovate version the workflow runs |
+
+## Opting a repo in (MUST: by a PR)
+- App repo: `renovate.json` = `{ "extends": ["github>CheeseSolutions/CheeseHub//renovate/app.json"] }`
+- Any other org repo: `{ "extends": ["github>CheeseSolutions/CheeseHub//renovate/default.json"] }`
+- Add the repo to the App's installation (below). The next hourly run picks it up; the Dependency Dashboard issue
+  appears in the repo.
+- RiffRind stays out while on hold; the `winget-pkgs` fork never opts in.
+
+## Merging (MUST)
+Renovate PRs are ordinary PRs: CI green, then the user's explicit OK per merge. Nothing automerges (decision
+2026-12-11). A hub bump comes as one PR named "Update CheeseHub" with the SDK, the tool, the workflow refs and the
+synced files; `cheese doctor` (`hub-lockstep`) warns if they ever disagree.
+
+## The GitHub App (one-time, by an org owner 🔐)
+Create it under **CheeseSolutions → Settings → Developer settings → GitHub Apps → New GitHub App**:
+
+| Field | Value |
+|---|---|
+| Name | `CheeseSolutions Renovate` |
+| Homepage URL | `https://github.com/CheeseSolutions/CheeseHub` |
+| Webhook | **Active: off** |
+| Repository permissions | **Contents**, **Pull requests**, **Issues**, **Workflows**: Read and write; **Checks**, **Commit statuses**: Read-only; Metadata: Read (automatic) |
+| Organization / account permissions | none |
+| Where can it be installed | Only on this account |
+
+Then:
+1. **Install App** → CheeseSolutions → **Only select repositories**: the repos that opt in (start with CheeseHub).
+2. On the App's **General** page: copy the **Client ID** (starts with `Iv`), **Generate a private key** (`.pem`).
+3. **CheeseHub** → Settings → Secrets and variables → Actions (repository level, not org):
+   - Variable `RENOVATE_APP_CLIENT_ID` = the Client ID.
+   - Secret `RENOVATE_APP_PRIVATE_KEY` = the whole `.pem` file.
+4. Delete the downloaded `.pem`.
+
+Until both exist the workflow only logs a warning.
+
+## Running it
+- `gh workflow run renovate.yml -R CheeseSolutions/CheeseHub` (inputs: `log_level`, `dry_run`).
+- The Dependency Dashboard issue in each repo lists pending, waiting and rate-limited updates; ticking a box there
+  asks for that PR on the next run.

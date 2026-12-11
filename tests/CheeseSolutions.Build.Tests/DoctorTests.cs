@@ -18,6 +18,19 @@ public sealed class DoctorTests : IDisposable
     }
 
     [Fact]
+    public void Hub_pins_out_of_lockstep_are_reported()
+    {
+        _repo.Write(".github/workflows/ci.yml", "jobs:\n  ci:\n    uses: CheeseSolutions/CheeseHub/.github/workflows/app-ci.yml@v0.1.0\n");
+        Assert.Empty(_repo.WarningIds());
+
+        _repo.Write(".github/workflows/release.yml", "jobs:\n  release:\n    uses: CheeseSolutions/CheeseHub/.github/workflows/app-release.yml@v0.2.0\n");
+        var warning = Assert.Single(_repo.Doctor().Warnings);
+
+        Assert.Equal("hub-lockstep", warning.Id);
+        Assert.Contains("0.2.0 (.github/workflows/release.yml)", warning.Message, StringComparison.Ordinal);
+    }
+
+    [Fact]
     public void Missing_sdk_imports_are_reported()
     {
         _repo.Write("Directory.Build.targets", "<Project />");

@@ -1,0 +1,20 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": [
+    "local>CheeseSolutions/CheeseHub//renovate/default.json"
+  ],
+  "customManagers": [
+    {
+      "customType": "regex",
+      "description": "The Renovate CLI version the hub's Renovate workflow runs.",
+      "managerFilePatterns": [
+        "/^\\.github/workflows/renovate\\.yml$/"
+      ],
+      "matchStrings": [
+        "RENOVATE_VERSION: \"?(?<currentValue>[0-9][^\"\\s]*)\"?"
+      ],
+      "depNameTemplate": "renovate",
+      "datasourceTemplate": "npm"
+    }
+  ]
+}

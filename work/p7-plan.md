@@ -1,6 +1,6 @@
 # P7 plan: global ops
 
-Status: **approved** (2026-12-11): Q1 A, Q2 A, Q3 A, Q5 A; Q4 is asked at step 3. Step 1: ADR 0023 proposed.
+Status: **approved** (2026-12-11): Q1 A, Q2 A, Q3 A, Q5 A; Q4 is asked at step 3. Step 1 done (ADR 0023 accepted); step 2 waits for the App.
 Lasting design goes into ADR 0023 and `docs/guides/global-ops.md`; this file is then pruned.
 
 ## Goal and exit criterion (roadmap)
@@ -57,3 +57,7 @@ At the end of P7, also restore the required macOS checks (`docs/guides/repo-sett
   patch-level bumps after a few weeks) or (B) automerge low-risk updates once CI is green.
 - **Q4 Repos:** (A) **all seven org repos except the `winget-pkgs` fork** (recommended) or (B) only the three apps.
 - **Q5 The exit change:** (A) **hub 0.14.0 as above** (recommended) or (B) a different change you have in mind.
+
+## Notes for later steps
+- Step 5 candidate: the baseline pins `xunit.v3` 3.2.2 because `Avalonia.Headless.XUnit` needs it (CheeseCAD
+  overrides it to 4.x, excepted in its `cheese.json`). Check that before choosing xunit 4 as the baseline bump.

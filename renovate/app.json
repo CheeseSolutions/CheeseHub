@@ -1,0 +1,27 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "description": "CheeseHub Renovate preset for app repos (ADR 0023): the shared preset, plus cheese sync and cheese readme in every hub bump PR. Use: { \"extends\": [\"github>CheeseSolutions/CheeseHub//renovate/app.json\"] }",
+  "extends": [
+    "github>CheeseSolutions/CheeseHub//renovate/default.json"
+  ],
+  "packageRules": [
+    {
+      "description": "A hub bump also refreshes the managed files and the README blocks from the new tool, in the same PR. The hub's Renovate workflow allows exactly these commands.",
+      "matchPackageNames": [
+        "CheeseSolutions.**",
+        "CheeseSolutions/CheeseHub"
+      ],
+      "postUpgradeTasks": {
+        "commands": [
+          "dotnet tool restore",
+          "dotnet cheese sync",
+          "dotnet cheese readme"
+        ],
+        "fileFilters": [
+          "**/*"
+        ],
+        "executionMode": "branch"
+      }
+    }
+  ]
+}

@@ -48,7 +48,7 @@ internal sealed class AppRepo : IDisposable
         Write("CLAUDE.md", "# CheeseTest\n");
         Write("changes/unreleased/.gitkeep", "");
         Write("CheeseTest.slnx", "<Solution />\n");
-        Write("dotnet-tools.json", """{ "version": 1, "tools": { "cheesesolutions.build": { "version": "0.2.0", "commands": ["cheese"] } } }""");
+        Write("dotnet-tools.json", """{ "version": 1, "tools": { "cheesesolutions.build": { "version": "0.1.0", "commands": ["cheese"] } } }""");
     }
 
     /// <summary>The README standard's skeleton with empty blocks; the constructor fills the blocks as cheese readme does.</summary>

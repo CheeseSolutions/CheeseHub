@@ -54,6 +54,12 @@ internal sealed class Repo(string root)
     public IEnumerable<string> RootFiles(string pattern) =>
         Directory.EnumerateFiles(Root, pattern).Select(Path.GetFileName).OfType<string>().Order(StringComparer.Ordinal);
 
+    /// <summary>Files directly in <paramref name="folder"/> whose name matches <paramref name="pattern"/>, as relative paths.</summary>
+    public IEnumerable<string> FilesIn(string folder, string pattern) =>
+        DirectoryExists(folder)
+            ? Directory.EnumerateFiles(Full(folder), pattern).Select(p => Path.GetRelativePath(Root, p).Replace('\\', '/')).Order(StringComparer.Ordinal)
+            : [];
+
     /// <summary>Every .csproj under src/, tests/ and tools/ (not bin/ or obj/).</summary>
     public IEnumerable<string> Projects() =>
         ProjectFolders.Where(DirectoryExists)

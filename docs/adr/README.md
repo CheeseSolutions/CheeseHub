@@ -27,4 +27,4 @@ App-specific decisions go in the app repo's own `docs/adr/`.
 | 0020 | [Signed apt/dnf repository `CheeseSolutions/packages`](0020-apt-dnf-repository.md) | Accepted |
 | 0021 | [Self-hosted Flatpak repository instead of Flathub](0021-flatpak-repository.md) | Accepted |
 | 0022 | [Download site: cheesesolutions.github.io](0022-download-site.md) | Accepted |
-| 0023 | [Self-hosted Renovate and `cheese fleet`](0023-renovate-and-fleet.md) | Proposed |
+| 0023 | [Self-hosted Renovate and `cheese fleet`](0023-renovate-and-fleet.md) | Accepted |

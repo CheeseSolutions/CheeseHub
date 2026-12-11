@@ -15,7 +15,7 @@ Everything shared reaches an app as a **pinned version**, and an app changes onl
 | .NET SDK | `global.json` `sdk.version` | global op |
 
 - All hub packages release in **lockstep** (one version number).
-- **Renovate** runs on every org repo with the hub's shared preset (`github>CheeseSolutions/CheeseHub//renovate/default.json`).
+- **Renovate** (self-hosted in the hub, [guide](renovate.md)) runs on every org repo that has a `renovate.json`: app repos extend `renovate/app.json` (which also runs `cheese sync` and `cheese readme` in each hub bump PR), other repos `renovate/default.json`.
 - **`dotnet cheese fleet`** reads `fleet.json` and runs a command, a branch and a PR across all apps, for changes that are not a simple version bump.
 - **AI:** the `global-op` skill is the playbook, and `work/global-ops/<slug>.md` tracks progress. Fallback commands are in the skill.
 

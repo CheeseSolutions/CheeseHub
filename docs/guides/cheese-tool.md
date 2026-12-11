@@ -47,6 +47,7 @@ then fails the build until it is fixed or excepted with a reason in `cheese.json
 | `layout` | R25 | no `src/` or no `.slnx` in the root |
 | `layout-root-scripts` | R25 | `*.sh` or `*.ps1` in the root (they go in `tools/`) |
 | `cheese-tool` | R11 | `dotnet-tools.json` doesn't pin `cheesesolutions.build` |
+| `hub-lockstep` | R11 | the `CheeseSolutions.Sdk` pin, the `cheesesolutions.build` pin and the `CheeseSolutions/CheeseHub/...@vX.Y.Z` workflow refs name different versions (ADR 0023) |
 | `cheese-json` | R25 | `cheese.json` can't be used (not JSON, an exception without a reason) |
 | `unused-exception:<id>` | R25 | `cheese.json` excepts something doctor no longer finds |
 

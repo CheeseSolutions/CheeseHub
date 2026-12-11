@@ -1,5 +1,5 @@
 # 0023 — Self-hosted Renovate and `cheese fleet`
-**Status:** Proposed (2026-12-11)
+**Status:** Accepted (2026-12-11)
 
 ## Context
 ADR 0010 makes Renovate open the bump PRs for everything an app pins (SDK, `cheese` tool, hub workflows), and the
@@ -17,16 +17,18 @@ Renovate PR merged only with the user's OK (Q3).
   runs). It runs a pinned Renovate CLI on the runner, next to the .NET SDK from the hub's `global.json`
   (`binarySource: global`), so post-upgrade tasks can run `dotnet`.
 - **Token:** a GitHub App **CheeseSolutions Renovate**, installed on the repos Renovate serves, with: contents,
-  pull requests, issues (Dependency Dashboard) and workflows read/write; checks, statuses and metadata read. Its id
-  and private key are hub repository secrets (`RENOVATE_APP_ID`, `RENOVATE_APP_PRIVATE_KEY`); the workflow mints a
-  one-hour installation token per run. The release App (ADR 0014) is unchanged.
+  pull requests, issues (Dependency Dashboard) and workflows read/write; checks, statuses and metadata read. Its
+  Client ID and private key are a hub repository variable and secret (`RENOVATE_APP_CLIENT_ID`,
+  `RENOVATE_APP_PRIVATE_KEY`); the workflow mints a one-hour installation token per run. The release App (ADR 0014)
+  is unchanged.
 - **Repos:** autodiscovery limited to `CheeseSolutions/*` **with a `renovate.json`** (`requireConfig`, no onboarding
   PRs). A repo opts in by a PR adding `{ "extends": ["github>CheeseSolutions/CheeseHub//renovate/default.json"] }`.
   The `winget-pkgs` fork never does.
-- **Preset** (`renovate/default.json`), in addition to what it has:
-  - **Post-upgrade tasks** for the `CheeseHub` group: `dotnet tool restore`, `dotnet cheese sync`,
-    `dotnet cheese readme`; their changes are committed into the same PR. The workflow's `allowedCommands` permits
-    exactly these.
+- **Presets:** `renovate/default.json` for every repo, and `renovate/app.json` (extends it) for app repos. In
+  addition to what the shared preset had:
+  - **Post-upgrade tasks**, app preset only (sync would write app files into `packages`, `flatpak` or the site), for
+    the `CheeseHub` group: `dotnet tool restore`, `dotnet cheese sync`, `dotnet cheese readme`; their changes are
+    committed into the same PR. The global config (`renovate/config.js`) allows exactly these commands.
   - **Lockstep guard:** `minimumReleaseAge` of 2 hours for the `CheeseHub` group, because the hub tag exists at once
     and nuget.org lists the packages up to about an hour later.
   - Dependency Dashboard on; no automerge.

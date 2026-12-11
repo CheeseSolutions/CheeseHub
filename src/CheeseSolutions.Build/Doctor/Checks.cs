@@ -9,7 +9,7 @@ namespace CheeseSolutions.Build.Doctor;
 /// The checks, each tied to a row of CheeseHub docs/standards/requirements.md. Only what can be read from the files
 /// is checked; the rest of the standards still needs a human (or the assess-app skill).
 /// </summary>
-internal static class Checks
+internal static partial class Checks
 {
     public const string SdkName = "CheeseSolutions.Sdk";
     public const string TfmPrefix = "net11.0";
@@ -35,7 +35,8 @@ internal static class Checks
             .Concat(Overrides(repo))
             .Concat(Tests(repo))
             .Concat(Files(repo))
-            .Concat(Layout(repo));
+            .Concat(Layout(repo))
+            .Concat(Lockstep(repo));
 
     private static IEnumerable<Finding> Sdk(Repo repo)
     {
@@ -195,6 +196,42 @@ internal static class Checks
             yield return new("cheese-tool", "R11", $"dotnet-tools.json does not pin {ToolPackage} (the cheese tool).");
         }
     }
+
+    /// <summary>
+    /// The hub pins move together (ADR 0014, ADR 0023): the SDK in global.json, the cheese tool and every reusable hub
+    /// workflow ref name one version. A mix means a bump PR landed half (e.g. before nuget.org listed the packages).
+    /// </summary>
+    private static IEnumerable<Finding> Lockstep(Repo repo)
+    {
+        var pins = new List<(string Where, string Version)>();
+        if (Text(repo.Json("global.json")?["msbuild-sdks"]?[SdkName]) is { } sdk)
+        {
+            pins.Add(("global.json " + SdkName, sdk));
+        }
+        var tools = repo.Json("dotnet-tools.json") ?? repo.Json(".config/dotnet-tools.json");
+        if (tools?["tools"] is JsonObject pinned
+            && pinned.FirstOrDefault(t => string.Equals(t.Key, ToolPackage, StringComparison.OrdinalIgnoreCase)).Value is { } tool
+            && Text(tool["version"]) is { } toolVersion)
+        {
+            pins.Add(("dotnet-tools.json " + ToolPackage, toolVersion));
+        }
+        foreach (var file in repo.FilesIn(".github/workflows", "*.yml").Concat(repo.FilesIn(".github/workflows", "*.yaml")))
+        {
+            foreach (System.Text.RegularExpressions.Match m in HubWorkflowRef().Matches(repo.Read(file) ?? ""))
+            {
+                pins.Add((file, m.Groups[1].Value));
+            }
+        }
+        var versions = pins.Select(p => p.Version).Distinct(StringComparer.Ordinal).ToList();
+        if (versions.Count > 1)
+        {
+            var list = string.Join(", ", pins.GroupBy(p => p.Version, StringComparer.Ordinal).Select(g => $"{g.Key} ({string.Join(", ", g.Select(p => p.Where).Distinct(StringComparer.Ordinal))})"));
+            yield return new("hub-lockstep", "R11", $"The hub pins differ: {list}. The SDK, the cheese tool and the hub workflow refs move together in one bump.");
+        }
+    }
+
+    [System.Text.RegularExpressions.GeneratedRegex(@"CheeseSolutions/CheeseHub/\.github/workflows/[^@\s]+@v([0-9][^\s""']*)")]
+    private static partial System.Text.RegularExpressions.Regex HubWorkflowRef();
 
     /// <summary>The standard headings, and the generated blocks against what cheese readme would write.</summary>
     private static IEnumerable<Finding> Readme(Repo repo, string readme)

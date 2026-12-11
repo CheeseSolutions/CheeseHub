@@ -1,0 +1,79 @@
+# Self-hosted Renovate for the CheeseSolutions org (ADR 0023, docs/guides/renovate.md). Opens the bump PRs in every
+# org repo that has a renovate.json. Runs as the "CheeseSolutions Renovate" GitHub App; skipped until it exists.
+name: renovate
+
+on:
+  schedule:
+    - cron: "37 * * * *" # hourly, off the hour (GitHub delays top-of-the-hour schedules)
+  workflow_dispatch:
+    inputs:
+      log_level:
+        description: "Renovate log level"
+        type: choice
+        options: [info, debug]
+        default: info
+      dry_run:
+        description: "Dry run: log what would change, open nothing"
+        type: boolean
+        default: false
+
+concurrency:
+  group: renovate
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+env:
+  RENOVATE_VERSION: "45.28.5"
+  DOTNET_CLI_TELEMETRY_OPTOUT: "1"
+  DOTNET_NOLOGO: "1"
+
+jobs:
+  renovate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: App configured?
+        id: gate
+        env:
+          CLIENT_ID: ${{ vars.RENOVATE_APP_CLIENT_ID }}
+          KEY: ${{ secrets.RENOVATE_APP_PRIVATE_KEY }}
+        run: |
+          if [ -n "$CLIENT_ID" ] && [ -n "$KEY" ]; then echo "ok=true" >> "$GITHUB_OUTPUT"
+          else echo "::warning::RENOVATE_APP_CLIENT_ID / RENOVATE_APP_PRIVATE_KEY not set (docs/guides/renovate.md); nothing to do."; fi
+      - uses: actions/create-github-app-token@v3
+        if: steps.gate.outputs.ok == 'true'
+        id: app
+        with:
+          client-id: ${{ vars.RENOVATE_APP_CLIENT_ID }}
+          private-key: ${{ secrets.RENOVATE_APP_PRIVATE_KEY }}
+          owner: CheeseSolutions
+      - uses: actions/checkout@v7
+        if: steps.gate.outputs.ok == 'true'
+      # Post-upgrade tasks (renovate/app.json) run dotnet in the app's clone; the apps build on the hub's SDK band.
+      - uses: actions/setup-dotnet@v6
+        if: steps.gate.outputs.ok == 'true'
+        with:
+          global-json-file: global.json
+      - uses: actions/setup-node@v7
+        if: steps.gate.outputs.ok == 'true'
+        with:
+          node-version: 24
+      - name: Renovate
+        if: steps.gate.outputs.ok == 'true'
+        env:
+          RENOVATE_TOKEN: ${{ steps.app.outputs.token }}
+          RENOVATE_CONFIG_FILE: renovate/config.js
+          LOG_LEVEL: ${{ inputs.log_level || 'info' }}
+          RENOVATE_DRY_RUN: ${{ inputs.dry_run && 'full' || '' }}
+          APP_SLUG: ${{ steps.app.outputs.app-slug }}
+          GH_TOKEN: ${{ steps.app.outputs.token }}
+        run: |
+          set -euo pipefail
+          bot="${APP_SLUG}[bot]"
+          id=$(gh api "/users/${bot}" -q .id)
+          export RENOVATE_USERNAME="$bot"
+          export RENOVATE_GIT_AUTHOR="${bot} <${id}+${bot}@users.noreply.github.com>"
+          [ -n "$RENOVATE_DRY_RUN" ] || unset RENOVATE_DRY_RUN
+          npx --yes "renovate@${RENOVATE_VERSION}"
