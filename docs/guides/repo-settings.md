@@ -83,3 +83,11 @@ Current sets:
   cancel jobs with "not acquired by Runner of type hosted even after multiple attempts" (a capacity notice), which would
   block merges for reasons outside the repo. The jobs still run on every PR; a red macOS job is looked at before merging,
   and a cancelled one is re-run when it matters (packaging or platform code).
+
+## The organization
+- Profile: description "Free, open-source desktop apps for Windows, macOS and Linux.", website
+  `https://cheesesolutions.github.io` (`gh api -X PATCH orgs/CheeseSolutions -f description=… -f blog=…`).
+- Profile README: `CheeseSolutions/.github` → `profile/README.md` (public; squash only). It lists every app that is
+  not on hold with its icon and README tagline. **MUST** be updated when an app is added, renamed or put on hold.
+- Each app repo's description is its README tagline and its homepage the download site (SHOULD).
+- Pinned repos (web UI only, org page → Customize pins): the apps, then CheeseHub and the download site (SHOULD).
