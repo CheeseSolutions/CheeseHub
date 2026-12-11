@@ -1,5 +1,5 @@
 # Global op: hub-0.11.0
-**Status:** in progress (2026-12-11).
+**Status:** done (2026-12-11): all PRs merged (CheeseGit `bf32cd1`, CheeseFM `84ebda8`, CheeseCAD `e215d83`, packages #1; forced packages run 48760871237 green).
 
 **Goal:** every app pins hub `0.11.0` (from 0.10.2) and lists the live apt/dnf repo as an install channel. What the apps
 get:
@@ -20,7 +20,7 @@ get:
 ## Status
 | App | Branch | Build | Tests | PR | Notes |
 |---|---|---|---|---|---|
-| CheeseGit | hub-0.11.0 | ✅ 0 warnings | ✅ 848 (3 skipped) | [#54](https://github.com/CheeseSolutions/CheeseGit/pull/54) | pilot |
+| CheeseGit | hub-0.11.0 | ✅ 0 warnings | ✅ 848 (3 skipped) | [#54](https://github.com/CheeseSolutions/CheeseGit/pull/54) | mergedpilot |
 | CheeseFM | hub-0.11.0 | ✅ 0 warnings | ✅ 265 | [#38](https://github.com/CheeseSolutions/CheeseFM/pull/38) | |
 | CheeseCAD | hub-0.11.0 | ✅ 0 warnings | ✅ 191 | [#33](https://github.com/CheeseSolutions/CheeseCAD/pull/33) | |
 | RiffRind | | | | | on hold |
