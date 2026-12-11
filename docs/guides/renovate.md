@@ -32,7 +32,7 @@ Create it under **CheeseSolutions → Settings → Developer settings → GitHub
 | Name | `CheeseSolutions Renovate` |
 | Homepage URL | `https://github.com/CheeseSolutions/CheeseHub` |
 | Webhook | **Active: off** |
-| Repository permissions | **Contents**, **Pull requests**, **Issues**, **Workflows**: Read and write; **Checks**, **Commit statuses**, **Dependabot alerts**: Read-only; Metadata: Read (automatic) |
+| Repository permissions | **Contents**, **Pull requests**, **Issues**, **Workflows**, **Commit statuses**: Read and write; **Checks**, **Dependabot alerts**: Read-only; Metadata: Read (automatic) |
 | Organization / account permissions | none |
 | Where can it be installed | Only on this account |
 
@@ -48,6 +48,10 @@ Then:
 4. Delete the downloaded `.pem`.
 
 Until both exist the workflow only logs a warning.
+
+Renovate writes commit statuses on its branches (e.g. `renovate/stability-days` while the 2-hour wait runs). With
+statuses read-only, GitHub answers 403 `integration-unauthorized` and Renovate aborts the repo with the misleading
+"Repository has changed during renovation".
 
 ## Running it
 - `gh workflow run renovate.yml -R CheeseSolutions/CheeseHub` (inputs: `log_level`, `dry_run`).

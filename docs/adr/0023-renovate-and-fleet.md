@@ -17,8 +17,8 @@ Renovate PR merged only with the user's OK (Q3).
   runs). It runs a pinned Renovate CLI on the runner, next to the .NET SDK from the hub's `global.json`
   (`binarySource: global`), so post-upgrade tasks can run `dotnet`.
 - **Token:** a GitHub App **CheeseSolutions Renovate**, installed on the repos Renovate serves, with: contents,
-  pull requests, issues (Dependency Dashboard) and workflows read/write; checks, statuses, Dependabot alerts (security
-  PRs outside the schedule; added 2026-12-11) and metadata read. Its
+  pull requests, issues (Dependency Dashboard), workflows and commit statuses read/write; checks, Dependabot alerts
+  (security PRs outside the schedule) and metadata read (statuses write and Dependabot alerts added 2026-12-11). Its
   Client ID and private key are a hub repository variable and secret (`RENOVATE_APP_CLIENT_ID`,
   `RENOVATE_APP_PRIVATE_KEY`); the workflow mints a one-hour installation token per run. The release App (ADR 0014)
   is unchanged.
