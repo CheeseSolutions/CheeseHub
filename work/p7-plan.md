@@ -1,4 +1,4 @@
-# P7 plan: global ops (draft, for the user's approval)
+# P7 plan: global ops
 
 Status: **approved** (2026-12-11): Q1 A, Q2 A, Q3 A, Q5 A; Q4 is asked at step 3. Step 1: ADR 0023 proposed.
 Lasting design goes into ADR 0023 and `docs/guides/global-ops.md`; this file is then pruned.
