@@ -88,7 +88,10 @@ Optional before step 7 (🔐): a test release to prove an installed 0.8.2 update
    `CheeseSolutions/packages` (hub `v0.11.0-preview.1`, key `CC65…265C`, expires 2028-12-10). Results in
    `work/p6-install-tests.md`. Ubuntu 26.04 `.deb` fix merged (CheeseFM #37, CheeseCAD #32); after their next
    releases, drop `KNOWN_BROKEN` in `packages`. To do: `channels.apt` in each app's `cheese.json` + `cheese readme`
-   (app PRs); hub `v0.11.0` stable + re-pin `packages`. Next step: 4 Flathub (spike first; needs Q3).
+   (app PRs); hub `v0.11.0` stable + re-pin `packages`. Step 4 Flathub: offline AOT source build proven (spike), then **paused**: Flathub's Generative AI policy bans
+   AI-written manifests and AI-opened/-described submission PRs, and requires disclosure of AI-generated app code
+   (`work/spikes/flathub-source-build.md`). Open decision for the user: hand-written submission by the user,
+   a self-hosted Flatpak repo instead, or skip Flathub.
 2. **P5 history** (closed 2026-12-11; ADR 0019, `work/decisions.md`): hub `v0.10.0` shipped `CheeseSolutions.Templates`
    (`dotnet new cheese-app --ui custom|avalonia`, guide `docs/guides/template.md`, `scaffold-app` on it) and
    `cheese repo create|protect|check`, proven in hub CI on every OS, from nuget.org alone and on a real org repo

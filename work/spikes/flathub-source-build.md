@@ -34,3 +34,16 @@ binary-repackaging manifests?
 - aarch64 build (Flathub's builder does it; or a local qemu run).
 - Metainfo for Flathub: screenshots, OARS (`content_rating`), `developer`, release notes; `flatpak-builder-lint`.
 - CheeseFM (FFmpeg native) and CheeseCAD (C++/vcpkg/Boost natives) need their native parts as Flatpak modules too.
+
+## Blocker: Flathub's Generative AI policy (read 2026-12-11)
+`docs.flathub.org/docs/for-app-authors/requirements` → "Generative AI policy" (summarised; check the page itself):
+- "Flathub manifests must not contain AI-generated or AI-assisted content." Disclosure does not exempt manifests.
+- "AI tools or agents must not open or automate Flathub submission pull requests, or generate their commit messages,
+  descriptions, review comments, or replies."
+- AI-generated code, docs or packaging in the app itself must be disclosed (which parts, approximate extent) and is
+  judged at the reviewers' discretion; undisclosed use can mean rejection, repeated violations a ban.
+
+Consequences for us: the trial manifest above was written by Claude and must not be submitted or used as a base.
+Claude does not write the Flathub manifest, nor open, describe or reply on Flathub PRs. The apps themselves are
+largely AI-assisted, which the submitter must disclose. Flathub step is **paused for the user's decision**
+(`work/roadmap.md`).
