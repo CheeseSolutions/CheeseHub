@@ -97,7 +97,8 @@ Optional before step 7 (🔐): a test release to prove an installed 0.8.2 update
    aarch64, Fedora install verified (run 48769207755). Global op hub-0.12.0 done: every app pins 0.12.0 and its README recommends the Flatpak. Step 5 Homebrew **postponed** (no Mac; unsigned apps).
    Step 6 site: user chose a C# generator with platform detection; `cheese site build` written (hub, for 0.13.0),
    ADR 0022 **accepted**; repo `CheeseSolutions.github.io` created (Pages via Actions,
-   protected) with its workflow, pinned to hub 0.13.0 (user tags). Then the first run. AUR waits for registration; winget PRs await moderators.
+   protected) with its workflow, hub **v0.13.0** released. **Live 2026-12-11**: https://cheesesolutions.github.io/ (run
+   48782693459; the first attempt hit nuget's registration lag, the rerun passed). AUR waits for registration; winget PRs await moderators.
 2. **P5 history** (closed 2026-12-11; ADR 0019, `work/decisions.md`): hub `v0.10.0` shipped `CheeseSolutions.Templates`
    (`dotnet new cheese-app --ui custom|avalonia`, guide `docs/guides/template.md`, `scaffold-app` on it) and
    `cheese repo create|protect|check`, proven in hub CI on every OS, from nuget.org alone and on a real org repo
