@@ -1,6 +1,6 @@
 # Roadmap
 
-Current phase: **P6 Distribution & site, mostly done** (2026-12-11): apt/dnf repo, Flatpak repo and download site live; winget waiting on moderators; AUR, Homebrew and signing open. P1–P5 done for CheeseGit, CheeseFM and CheeseCAD (RiffRind on hold). Hub `v0.13.0`, apps pin `0.12.0`. Start at **Where we left off** below.
+Current phase: **P6 Distribution & site, mostly done** (2026-12-11): apt/dnf repo (all apps incl. Ubuntu 26.04), Flatpak repo and download site live; winget waiting on moderators; AUR, Homebrew and signing open. P1–P5 done for CheeseGit, CheeseFM and CheeseCAD (RiffRind on hold). Hub `v0.13.0`, apps pin `0.12.0`. Start at **Where we left off** below.
 
 | Phase | Goal | Exit criteria |
 |---|---|---|
@@ -77,8 +77,13 @@ Optional before step 7 (🔐): a test release to prove an installed 0.8.2 update
 1. **When each winget PR merges:** add `"winget": "CheeseSolutions.<App>"` to `channels` in the app's `cheese.json`,
    run `dotnet cheese readme` (app PR), and have the user run `winget install CheeseSolutions.<App>` on Windows
    (P6 exit criterion). Check with `gh api repos/microsoft/winget-pkgs/pulls/<n> -q .state`.
-2. **Next CheeseFM and CheeseCAD releases** (user's call): they carry the Ubuntu 26.04 `libicu78` fix. Afterwards
-   remove `KNOWN_BROKEN` from `CheeseSolutions/packages` `.github/workflows/publish.yml` (PR) and re-run it.
+   **Then submit the versions released meanwhile:** CheeseFM **0.5.0** and CheeseCAD **0.3.0** (2026-12-11) were
+   not sent to winget: their release runs failed in the winget step only, because winget-releaser needs the package
+   to exist in `microsoft/winget-pkgs` first. Submit them by hand (as the first versions, `docs/guides/winget.md`);
+   every release after that goes out automatically. Any release before the merges fails the same way (harmless:
+   winget is the last step).
+2. ✅ (2026-12-11) CheeseFM 0.5.0 and CheeseCAD 0.3.0 released (larger icons, Ubuntu 26.04 `libicu78` fix);
+   `packages` #2 removed `KNOWN_BROKEN`; the apt verify installs all three apps on Ubuntu 26.04.
 3. **P6 exit:** install tests still missing are listed in `work/p6-install-tests.md` (winget on Windows; a real
    Flatpak install on the user's desktop is optional, CI verifies Fedora).
 4. **Open P6 questions for the user:** Q7 signing (Windows: SignPath Foundation / Certum / Azure Trusted Signing;
