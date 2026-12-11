@@ -98,6 +98,11 @@ checks would never run. The App has contents and pull-request write access and i
 pushes (Homebrew tap, `packages`) use the same App. Rejected: a personal access token (tied to one account, expires) and
 dispatching CI on the release branch from the workflow (the required `dco` check only runs on PRs).
 
+**Exception (2026-12-11):** winget. `winget-releaser` opens its PR to `microsoft/winget-pkgs` from a fork and only
+accepts a classic PAT (fine-grained PATs and App tokens are not supported). `WINGET_TOKEN` is therefore a classic PAT
+(`public_repo`, `workflow`) of the maintainer's account, an org secret limited to the app repos; the fork lives in the
+`CheeseSolutions` org (the action's default `fork-user`). Setup: `docs/guides/winget.md`.
+
 No token bypasses branch protection. The rejected alternative was a direct push through a GitHub App allowed to
 bypass protection: one step, but an org App, its key as a secret and a bypass actor in every repo.
 
