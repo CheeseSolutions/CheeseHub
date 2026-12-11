@@ -89,7 +89,7 @@ Optional before step 7 (🔐): a test release to prove an installed 0.8.2 update
 4. **Open P6 questions for the user:** Q7 signing (Windows: SignPath Foundation / Certum / Azure Trusted Signing;
    macOS: Apple Developer Program, which would also unblock Homebrew). AUR when registration reopens (needs an AUR
    account + `AUR_SSH_KEY` org secret; PKGBUILD templates exist).
-5. **P7 Global ops — started 2026-12-11:** plan `work/p7-plan.md` approved (Q4 open until step 3); ADR 0023 accepted; steps 2–3 done (Renovate on all seven repos); all repos on hub 0.13.0 via the first Renovate PRs; next step 4 `cheese fleet` (first job: the ci.yml label-race fix, `work/p7-plan.md`). (phase table): Renovate on all repos, `cheese fleet` (clone/status/pr across the fleet),
+5. **P7 Global ops — started 2026-12-11:** plan `work/p7-plan.md` approved (Q4 open until step 3); ADR 0023 accepted; steps 2–3 done (Renovate on all seven repos); all repos on hub 0.13.0 via the first Renovate PRs; step 4 `cheese fleet` built; first op `ci-label-race` edited in the three apps, PRs via `fleet pr` next. (phase table): Renovate on all repos, `cheese fleet` (clone/status/pr across the fleet),
    one suite-wide change shipped through the mechanism (several global ops already ran by hand:
    hub-0.10.x/0.11.0/0.12.0). At the end of P7, restore the required macOS checks (Working mode).
 6. Later: RiffRind (on hold), TUnit side quest.

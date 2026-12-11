@@ -1,6 +1,6 @@
 # P7 plan: global ops
 
-Status: **approved** (2026-12-11): Q1 A, Q2 A, Q3 A, Q5 A; Q4 is asked at step 3. Steps 1–3 done (Renovate on all seven repos; first hub bump PRs open). Next: step 4 (`cheese fleet`).
+Status: **approved** (2026-12-11): Q1 A, Q2 A, Q3 A, Q5 A; Q4 is asked at step 3. Steps 1–3 done (Renovate on all seven repos; first hub bump PRs open). Step 4 built (`cheese fleet`); its first op `ci-label-race` is being rolled out. Next: step 5 (hub 0.14.0).
 Lasting design goes into ADR 0023 and `docs/guides/global-ops.md`; this file is then pruned.
 
 ## Goal and exit criterion (roadmap)
