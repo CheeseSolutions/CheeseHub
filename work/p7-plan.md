@@ -61,3 +61,9 @@ At the end of P7, also restore the required macOS checks (`docs/guides/repo-sett
 ## Notes for later steps
 - Step 5 candidate: the baseline pins `xunit.v3` 3.2.2 because `Avalonia.Headless.XUnit` needs it (CheeseCAD
   overrides it to 4.x, excepted in its `cheese.json`). Check that before choosing xunit 4 as the baseline bump.
+- **CI wrapper fix (first `cheese fleet pr` job):** Renovate labels its PRs in the second it opens them; the
+  `labeled` runs in the `cancel-in-progress` group get cancelled, and GitHub may count a cancelled run on the head
+  commit, blocking the merge (CheeseGit #58). In each app's `ci.yml` and the template: label events only run for
+  `no-changelog`, in their own concurrency group (never cancelling or cancelled), e.g.
+  `group: ci-${{ github.ref }}${{ contains(fromJSON('["labeled","unlabeled"]'), github.event.action) && format('-{0}', github.run_id) || '' }}`
+  plus a job `if:` that skips other labels.
