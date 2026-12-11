@@ -41,7 +41,9 @@ So the first version is submitted by hand:
 3. Wait for the checks and the moderator (usually days). Fix what the bot reports in the same PR.
 4. Once merged, add `"winget": "<WingetId>"` to `cheese.json` → `channels` and run `cheese readme`.
 
-From then on every stable release opens the next PR automatically.
+From then on every stable release opens the next PR automatically. A release made before the first version is merged
+skips the winget step with a warning (hub 0.14.0 and later; before that it failed the release run, after the GitHub
+release was out). Submit those versions by hand too, once the first one is in.
 
 ## Updating behaviour
 winget installs with Velopack's `Setup.exe` (per user, no admin), so the in-app updater stays on; `winget upgrade`

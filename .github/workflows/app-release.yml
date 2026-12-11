@@ -318,8 +318,24 @@ jobs:
           for tag in $PRUNE; do
             gh release delete "$tag" --repo "$GITHUB_REPOSITORY" --cleanup-tag --yes || echo "::warning::could not delete $tag"
           done
-      - name: winget
+      # winget-releaser only updates a package: until the first version is merged into microsoft/winget-pkgs (by hand,
+      # docs/guides/winget.md), the step would fail the release. Skip it with a warning instead.
+      - name: winget package listed?
+        id: winget
         if: env.MODE == 'release' && inputs.winget-id != '' && env.HAS_WINGET_TOKEN == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ID: ${{ inputs.winget-id }}
+          VERSION: ${{ needs.plan.outputs.version }}
+        run: |
+          path="manifests/$(printf '%s' "${ID:0:1}" | tr '[:upper:]' '[:lower:]')/${ID//.//}"
+          if gh api "repos/microsoft/winget-pkgs/contents/$path" --silent 2>/dev/null; then
+            echo "listed=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "::warning::$ID is not in microsoft/winget-pkgs yet ($path): submit $VERSION by hand (docs/guides/winget.md); later releases update it automatically."
+          fi
+      - name: winget
+        if: steps.winget.outputs.listed == 'true'
         uses: vedantmgoyal9/winget-releaser@v2
         with:
           identifier: ${{ inputs.winget-id }}

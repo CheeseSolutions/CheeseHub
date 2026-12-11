@@ -45,7 +45,7 @@ The model:
 ## Post-release (in the release workflow, stable only)
 | Channel | Action |
 |---|---|
-| winget | `winget-releaser` PR to `microsoft/winget-pkgs` (`WINGET_TOKEN`) |
+| winget | `winget-releaser` PR to `microsoft/winget-pkgs` (`WINGET_TOKEN`). Skipped with a warning while the package is not in `winget-pkgs` yet (the first version goes by hand, [winget.md](winget.md)); from hub 0.14.0 |
 | Flatpak | Nothing to do: `CheeseSolutions/flatpak` rebuilds from the release tarball within 6 hours, or at once by running its workflow (ADR 0021) |
 | AUR | Push the generated `PKGBUILD` and `.SRCINFO` for `<app>-bin` (`AUR_SSH_KEY`). Not set up yet (registration closed) |
 | Homebrew | Update the cask in `CheeseSolutions/homebrew-tap`. Postponed until macOS signing |

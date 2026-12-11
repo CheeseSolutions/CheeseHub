@@ -7,7 +7,7 @@ Renovate opens the bump PRs for everything a repo pins ([ADR 0010](../adr/0010-c
 ## Files
 | File | What it is |
 |---|---|
-| `renovate/default.json` | Shared preset: groups (`CheeseHub` lockstep at any time after a 2-hour wait, Avalonia, test stack, Velopack), Mondays before 6 am for the rest, labels `dependencies` + `no-changelog`, Dependency Dashboard, .NET SDK majors off |
+| `renovate/default.json` | Shared preset: groups (`CheeseHub` lockstep at any time after a 2-hour wait, Avalonia, test stack, Velopack), Mondays before 6 am for the rest, labels `dependencies` + `no-changelog`, Dependency Dashboard, .NET SDK majors off, xunit.v3 majors off until Avalonia.Headless.XUnit moves |
 | `renovate/app.json` | App preset: the shared preset plus `dotnet tool restore`, `dotnet cheese sync`, `dotnet cheese readme` in every hub bump PR |
 | `renovate/config.js` | Global (self-hosted) settings: autodiscover `CheeseSolutions/*` with a `renovate.json` only, no onboarding, commits through the API, the allowed commands |
 | `renovate.json` (hub) | The hub's own config; also bumps the Renovate version the workflow runs |

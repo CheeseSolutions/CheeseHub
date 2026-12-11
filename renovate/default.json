@@ -74,6 +74,17 @@
         "major"
       ],
       "enabled": false
+    },
+    {
+      "description": "Not xunit.v3 4.x yet: Avalonia.Headless.XUnit 12.2 needs 3.x (CheeseSolutions.Packages.props). Remove this rule when Avalonia moves.",
+      "matchPackageNames": [
+        "xunit.v3",
+        "xunit.v3.**"
+      ],
+      "matchUpdateTypes": [
+        "major"
+      ],
+      "enabled": false
     }
   ],
   "dependencyDashboard": {
