@@ -25,7 +25,7 @@ CheeseCAD). Add more as they need it (P6: `homebrew-tap`, `packages`). The hub d
 
 ## Secrets
 1. On the App's **General** tab: note the **Client ID** (starts with `Iv`; not the numeric App ID: `create-github-app-token`
-   v3 deprecated `app-id`). On its **Credentials** tab: **Private keys → Generate a private key** (a `.pem` file
+   v3 deprecated `app-id`). On its **Credentials** tab: **Key pairs** (not "Client secrets") → generate a key pair (a `.pem` file
    downloads, only once).
 2. Org **Settings → Secrets and variables → Actions**:
    - Variable `RELEASE_APP_CLIENT_ID` = the Client ID.

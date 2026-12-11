@@ -38,8 +38,8 @@ Create it under **CheeseSolutions → Settings → Developer settings → GitHub
 
 Then:
 1. **Install App** → CheeseSolutions → **Only select repositories**: the repos that opt in (start with CheeseHub).
-2. On the App's **General** tab: copy the **Client ID** (starts with `Iv`). On its **Credentials** tab: **Private keys →
-   Generate a private key** (a `.pem` downloads; GitHub shows it only once).
+2. On the App's **General** tab: copy the **Client ID** (starts with `Iv`). On its **Credentials** tab: **Key pairs** (not "Client secrets") →
+   generate a key pair (a `.pem` downloads; GitHub shows it only once).
 3. **CheeseHub** → Settings → Secrets and variables → Actions (repository level, not org):
    - Variable `RENOVATE_APP_CLIENT_ID` = the Client ID.
    - Secret `RENOVATE_APP_PRIVATE_KEY` = the whole `.pem` file. Set it from the file, not by pasting (a paste that
