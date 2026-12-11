@@ -23,6 +23,12 @@
     <!-- Native AOT on macOS links with Apple's current linker. With Xcode 15/16, .NET otherwise picks the deprecated
          ld_classic, which fails osx-x64 on .NET 11 (unaligned pointer in libSystem.Net.Security.Native.a). -->
     <UseLdClassicXCodeLinker Condition="'$(UseLdClassicXCodeLinker)' == ''">false</UseLdClassicXCodeLinker>
+    <!-- Avalonia, the suite's UI: compiled bindings (checked at build time, AOT-safe) and no built-in COM interop
+         (Native AOT). Without Avalonia these do nothing. -->
+    <AvaloniaUseCompiledBindingsByDefault>true</AvaloniaUseCompiledBindingsByDefault>
+    <!-- Native AOT binaries without their symbol table (smaller); line numbers stay (DebugType embedded). -->
+    <StripSymbols>true</StripSymbols>
+    <BuiltInComInteropSupport>false</BuiltInComInteropSupport>
 
     <!-- Metadata (R18). Product, Copyright and RepositoryUrl follow CheeseAppName in Sdk.targets. -->
     <Company>CheeseSolutions</Company>

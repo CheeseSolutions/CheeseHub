@@ -10,13 +10,8 @@
     <OutputType>WinExe</OutputType>
     <AssemblyName>CheeseTemplateApp</AssemblyName>
     <PublishAot>true</PublishAot>
-    <StripSymbols>true</StripSymbols>
-    <!-- Keep .dbg/.pdb out of the publish folder, which is packaged as is. -->
-    <CopyOutputSymbolsToPublishDirectory>false</CopyOutputSymbolsToPublishDirectory>
-<!--#if (avalonia) -->
-    <AvaloniaUseCompiledBindingsByDefault>true</AvaloniaUseCompiledBindingsByDefault>
-    <BuiltInComInteropSupport>false</BuiltInComInteropSupport>
-<!--#endif -->
+    <!-- CheeseSolutions.Sdk sets the rest: symbols stripped and kept out of the publish folder, compiled bindings, no
+         built-in COM interop, and LICENSE + THIRD-PARTY-NOTICES.md next to the app. -->
   </PropertyGroup>
   <!-- Distro packages (deb, rpm, AUR, Flatpak) are updated by the system: -p:CheeseUpdater=false (cheese.json) makes the
        suite updater show a "new version available" notice instead of Velopack. -->
@@ -35,10 +30,6 @@
   <ItemGroup>
     <Using Include="CheeseSolutions.Platform" />
     <Using Include="CheeseSolutions.Updater" />
-  </ItemGroup>
-  <!-- Licences travel with every build (Velopack, AppImage, macOS bundle, distro tarball). -->
-  <ItemGroup>
-    <None Include="$(MSBuildThisFileDirectory)../../LICENSE;$(MSBuildThisFileDirectory)../../THIRD-PARTY-NOTICES.md" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" Visible="false" />
   </ItemGroup>
   <ItemGroup>
     <InternalsVisibleTo Include="CheeseTemplateApp.App.Tests" />

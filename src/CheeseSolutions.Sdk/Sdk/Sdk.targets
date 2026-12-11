@@ -44,6 +44,19 @@
     </ItemGroup>
   </Target>
 
+  <!-- The licence and the third-party notices ship next to the app (R3): the repo root's LICENSE and
+       THIRD-PARTY-NOTICES.md go to the output and publish folders of the app (WinExe) project. A copy the project
+       still lists itself is replaced, not doubled. CheeseShipLicenses=false turns this off. -->
+  <PropertyGroup>
+    <CheeseRepoRoot Condition="'$(CheeseRepoRoot)' == ''">$([MSBuild]::GetDirectoryNameOfFileAbove('$(MSBuildProjectDirectory)', 'global.json'))</CheeseRepoRoot>
+    <CheeseShipLicenses Condition="'$(CheeseShipLicenses)' == '' And '$(OutputType)' == 'WinExe' And '$(IsTestProject)' != 'true'">true</CheeseShipLicenses>
+  </PropertyGroup>
+  <ItemGroup Condition="'$(CheeseShipLicenses)' == 'true' And '$(CheeseRepoRoot)' != ''">
+    <None Remove="$(CheeseRepoRoot)/LICENSE;$(CheeseRepoRoot)/THIRD-PARTY-NOTICES.md" />
+    <None Include="$(CheeseRepoRoot)/LICENSE" Condition="Exists('$(CheeseRepoRoot)/LICENSE')" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" Visible="false" />
+    <None Include="$(CheeseRepoRoot)/THIRD-PARTY-NOTICES.md" Condition="Exists('$(CheeseRepoRoot)/THIRD-PARTY-NOTICES.md')" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" Visible="false" />
+  </ItemGroup>
+
   <!-- No .pdb files in the publish folder: it is packaged as is (and Velopack drops them anyway), so the size budget
        measures what ships. NuGet's native assets bring their own symbols on Windows (libSkiaSharp.pdb alone is 82 MB)
        and Native AOT copies the program's native symbols. Managed code embeds its own (DebugType embedded). -->

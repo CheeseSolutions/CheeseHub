@@ -2,7 +2,7 @@
 
 The suite's MSBuild SDK ([ADR 0012](../adr/0012-sdk-package.md)). One NuGet package holds:
 - `Sdk/Sdk.props`: the build settings of [coding.md](../standards/coding.md) and the metadata of [naming-branding.md](../standards/naming-branding.md);
-- `Sdk/Sdk.targets`: metadata derived from `CheeseAppName`, and IconGen;
+- `Sdk/Sdk.targets`: metadata derived from `CheeseAppName`, the licence files of the app, symbols out of the publish, and IconGen;
 - `Sdk/CheeseSolutions.Packages.props`: the package baseline (CPM);
 - `tools/icongen/`: IconGen, run by the build.
 
@@ -61,6 +61,9 @@ Source: `src/CheeseSolutions.Sdk/` and `src/CheeseSolutions.IconGen/` in the hub
 | `ManagePackageVersionsCentrally` | `true` |
 | `CopyOutputSymbolsToPublishDirectory` | `false`, and no `.pdb` in the publish (from 0.10.1): the folder is packaged as is, so the size budget measures what ships. On Windows, NuGet's native assets (`libSkiaSharp.pdb`, 82 MB) and Native AOT's program `.pdb` added ~100 MB |
 | `UseLdClassicXCodeLinker` | `false`: Native AOT on macOS uses Apple's current linker; `ld_classic` fails osx-x64 on .NET 11 |
+| `StripSymbols` | `true` (from 0.15.0): Native AOT binaries without their symbol table |
+| `AvaloniaUseCompiledBindingsByDefault`, `BuiltInComInteropSupport` | `true`, `false` (from 0.15.0): compiled bindings, no built-in COM interop (Native AOT); nothing without Avalonia |
+| Licence files | from 0.15.0, the app (`WinExe`, not a test project) gets the repo root's `LICENSE` and `THIRD-PARTY-NOTICES.md` in its output and publish folders (R3). A copy the csproj still lists is replaced, not doubled; `CheeseShipLicenses=false` turns it off. The repo root is the folder of `global.json` (`CheeseRepoRoot`) |
 | `Company`, `Authors`, `PackageLicenseExpression` | `CheeseSolutions`, `CheeseSolutions contributors`, `GPL-3.0-or-later` |
 | `Product`, `Copyright`, `RepositoryUrl` | from `CheeseAppName`, unless the project sets them |
 

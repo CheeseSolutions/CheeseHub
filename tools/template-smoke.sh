@@ -97,6 +97,10 @@ for ui in "${uis[@]}"; do
     # The SDK keeps symbol files out of the publish (Windows: the program's native .pdb, libSkiaSharp.pdb, ...).
     symbols=$(find "$work/publish-$lower" -name '*.pdb' -o -name '*.dbg' -o -name '*.dSYM')
     [ -z "$symbols" ] || fail "symbol files in the publish: $symbols"
+    # The SDK ships the licence and the third-party notices next to the app.
+    for f in LICENSE THIRD-PARTY-NOTICES.md; do
+      [ -f "$work/publish-$lower/$f" ] || fail "$f is not in the publish"
+    done
     (cd "$work/publish-$lower" && find . -type f -size +1M -exec ls -l {} + | awk '{printf "  %6.1f MB %s\n", $5/1048576, $9}')
     echo "OK: $app (--ui $ui)"
 done
