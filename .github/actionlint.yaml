@@ -2,7 +2,7 @@
 # required and does not know `client-id`, which v3's action.yml has (and which replaces the deprecated `app-id`).
 # Drop these two ignores once actionlint knows v3's inputs.
 paths:
-  .github/workflows/app-release.yml:
+  .github/workflows/{app-release,renovate}.yml:
     ignore:
       - 'missing input "app-id" which is required by action "actions/create-github-app-token@v3"'
       - 'input "client-id" is not defined in action "actions/create-github-app-token@v3"'
