@@ -1,6 +1,6 @@
 # P8 plan: shared app core
 
-Status: **approved 2026-12-11** (Q1 A, Q2 A, Q4 A, Q5 A); Q3 recommended A, waiting for the user's OK (step 6 only).
+Status: **approved 2026-12-11** (Q1 A, Q2 A, Q3 A: the AppStream metainfo is the metadata source, Q4 A, Q5 A).
 
 Goal: move what the three apps still write three times into the hub (audit `work/audit-2026-12-11.md` §3), so a new
 app needs less glue and the apps cannot drift. Each step ships in a hub release and reaches the apps through Renovate
