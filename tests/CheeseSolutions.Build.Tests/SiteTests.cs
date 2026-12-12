@@ -75,9 +75,12 @@ public sealed class SiteTests : IDisposable
     [Fact]
     public void Channels_reads_cheese_json_and_tolerates_bad_json()
     {
-        Assert.Equal("cheesetest", SiteCommand.Channels("""{ "channels": { "apt": "cheesetest" } }""")["apt"]);
-        Assert.Empty(SiteCommand.Channels("{ not json"));
-        Assert.Empty(SiteCommand.Channels(null));
+        Assert.Equal("cheese-test", SiteCommand.Channels("""{ "channels": { "apt": "cheese-test" } }""", "CheeseTest", _ => false)["apt"]);
+        Assert.Equal("cheesetest", SiteCommand.Channels("{}", "CheeseTest", _ => false)["apt"]);
+        Assert.Equal("io.x.CheeseTest", SiteCommand.Channels("""{ "app": { "id": "io.x.CheeseTest" } }""", "CheeseTest",
+            p => p == "packaging/flatpak/io.x.CheeseTest.yml.in")["flatpak"]);
+        Assert.Empty(SiteCommand.Channels("{ not json", "CheeseTest", _ => true));
+        Assert.Empty(SiteCommand.Channels(null, "CheeseTest", _ => true));
     }
 
     [Fact]

@@ -8,7 +8,18 @@
 #     ci:
 #       uses: CheeseSolutions/CheeseHub/.github/workflows/app-ci.yml@v0.3.0
 #       with:
-#         test-command: dotnet test --project tests/<App>.Tests --minimum-expected-tests 100
+#         test-suites: |
+#           <App>.Core.Tests 100
+#           <App>.App.Tests 40 --timeout 20m
+#
+# test-suites runs one test project of tests/ per line, with its minimum test count: dotnet test ignores
+# --minimum-expected-tests for a whole solution, and a suite whose tests fail to start still exits 0. Every suite runs
+# with --long-running 300 --xunit-diagnostics on (names a test still running after 5 minutes) and --timeout 10m unless
+# the line's own options set one. test-command runs after the suites (e.g. examples end to end); with neither, the
+# tests are `dotnet test`.
+#
+# The caller keeps the label filter (`if:` on its job, see CheeseGit's ci.yml): a job skipped here would report
+# "skipped", which branch protection counts as passed.
 #
 # Jobs (branch protection names them "ci / <job>"): checks (style, doctor --strict, changelog fragment on PRs; Linux),
 # test (every OS), size (an AOT publish per RID against cheese.json's size budget). Everything runs through the app's
@@ -19,10 +30,18 @@ name: app-ci
 on:
   workflow_call:
     inputs:
-      test-command:
-        description: "Bash, run on every OS in the repo root: the app's test suites"
+      test-suites:
+        description: "One test project of tests/ per line: <project> <minimum test count> [more dotnet test options]"
         type: string
-        default: dotnet test
+        default: ""
+      test-command:
+        description: "Bash, run on every OS in the repo root after test-suites; with neither: dotnet test"
+        type: string
+        default: ""
+      xvfb:
+        description: "Run the tests under xvfb-run on Linux (UI tests that need a display)"
+        type: boolean
+        default: false
       setup-command:
         description: "Bash, run on every test runner before the tests (e.g. a git identity)"
         type: string
@@ -103,8 +122,33 @@ jobs:
       - name: Setup
         if: inputs.setup-command != ''
         run: ${{ inputs.setup-command }}
+      - name: xvfb
+        if: inputs.xvfb && runner.os == 'Linux'
+        run: command -v xvfb-run >/dev/null || { sudo apt-get update && sudo apt-get install -y xvfb; }
       - name: Tests
-        run: ${{ inputs.test-command }}
+        env:
+          SUITES: ${{ inputs.test-suites }}
+          COMMAND: ${{ inputs.test-command }}
+          RUN: ${{ inputs.xvfb && runner.os == 'Linux' && 'xvfb-run -a' || '' }}
+        run: |
+          status=0
+          while read -r suite minimum extra; do
+            [ -n "$suite" ] || continue
+            [ -n "$minimum" ] || { echo "::error::test-suites: $suite has no minimum test count"; status=1; continue; }
+            case " $extra " in *" --timeout "*) timeout="" ;; *) timeout="--timeout 10m" ;; esac
+            echo "::group::$suite"
+            # shellcheck disable=SC2086 # RUN, timeout and extra are word lists
+            $RUN dotnet test --project "tests/$suite" --minimum-expected-tests "$minimum" \
+              --long-running 300 --xunit-diagnostics on $timeout $extra < /dev/null || status=1
+            echo "::endgroup::"
+          done <<< "$SUITES"
+          [ -n "$SUITES" ] || [ -n "$COMMAND" ] || $RUN dotnet test || status=1
+          if [ -n "$COMMAND" ]; then
+            echo "::group::test-command"
+            bash -eo pipefail -c "$COMMAND" || status=1
+            echo "::endgroup::"
+          fi
+          exit $status
 
   size:
     strategy:

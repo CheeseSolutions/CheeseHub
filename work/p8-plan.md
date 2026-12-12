@@ -82,6 +82,13 @@ repos lose their copies; doctor checks the rest for consistency.
 7. **Workflow inputs** (S–M): `app-ci` gets `test-suites:` (replaces the copied test loop in CheeseFM and CheeseCAD)
    and owns the label filter; `app-release` defaults `winget-id` to `CheeseSolutions.<repo>`.
 8. **`cheese.json` defaults** (S): `distroProperties.CheeseUpdater=false` and the apt/flatpak channel ids by default.
+   - Steps 7–8 done in the hub (for 0.20.0): `app-ci` `test-suites:` (one project per line with its minimum;
+     `--long-running 300 --xunit-diagnostics on`, `--timeout 10m` unless the line sets one), `xvfb:`, `test-command`
+     after the suites; `app-release` winget id `CheeseSolutions.<repo>` (`none` opts out); cheese.json
+     `distroProperties` defaults to `CheeseUpdater=false`, `channels` to apt (Linux name) and flatpak (app id, when
+     `packaging/flatpak/<id>.yml.in` exists), `""` opts out; README and site both. **Not moved:** the label filter
+     stays in each app's `ci.yml`: a job skipped inside app-ci reports "skipped", which branch protection counts as
+     passed, so a label event would unblock a PR whose CI failed.
 9. Later, low priority: the snapshot capture core (CheeseGit, CheeseFM) and a hub screenshot job option.
 
 Not moving (keep in the apps): `cheese-native` actions, legacy data migrations, converters and theme keys,

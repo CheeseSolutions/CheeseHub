@@ -15,15 +15,21 @@ namespace CheeseSolutions.Build;
 /// <item><c>app.categories</c>: the AppImage's desktop categories, e.g. <c>Development</c>.</item>
 /// <item><c>rids</c>: the RIDs the app ships (default: all six of packaging-distribution.md).</item>
 /// <item><c>sizeBudgetMB</c>: RID → the most the publish folder may weigh, in MB (10^6 bytes).</item>
-/// <item><c>distroProperties</c>: MSBuild properties for builds that a package manager updates.</item>
+/// <item><c>distroProperties</c>: MSBuild properties for builds that a package manager updates, over the defaults
+/// (<c>CheeseUpdater=false</c>: the package manager updates them, not the app).</item>
 /// <item><c>app.repo</c>: the GitHub repo <c>owner/name</c> the README links to (default: CheeseSolutions/CheeseAppName).</item>
-/// <item><c>channels</c>: the live install channels and their ids (winget, homebrew, flathub, aur, apt), for the README.</item>
+/// <item><c>channels</c>: the live install channels and their ids (winget, homebrew, flatpak, flathub, aur, apt), for the
+/// README. The suite's apt repo and Flatpak repo carry every app, so <c>apt</c> (the Linux name) and <c>flatpak</c> (the
+/// app id, when <c>packaging/flatpak/&lt;app-id&gt;.yml.in</c> exists) are there by default; an empty id leaves one out.</item>
 /// </list>
 /// Other keys are left for later commands.
 /// </summary>
 internal sealed class CheeseJson
 {
     public const string FileName = "cheese.json";
+
+    /// <summary>The distro build's properties unless cheese.json says otherwise.</summary>
+    public static readonly IReadOnlyDictionary<string, string> DefaultDistroProperties = new Dictionary<string, string> { ["CheeseUpdater"] = "false" };
 
     public static readonly IReadOnlyList<string> DefaultRids = ["linux-x64", "linux-arm64", "win-x64", "win-arm64", "osx-arm64", "osx-x64"];
 
@@ -43,11 +49,30 @@ internal sealed class CheeseJson
 
     public IReadOnlyDictionary<string, double> SizeBudgetMB { get; private init; } = new Dictionary<string, double>();
 
-    public IReadOnlyDictionary<string, string> DistroProperties { get; private init; } = new Dictionary<string, string>();
+    public IReadOnlyDictionary<string, string> DistroProperties { get; private init; } = DefaultDistroProperties;
 
     public string? AppRepo { get; private init; }
 
+    /// <summary>The channels cheese.json names; an empty id leaves out a default one. <see cref="LiveChannels"/> adds the defaults.</summary>
     public IReadOnlyDictionary<string, string> Channels { get; private init; } = new Dictionary<string, string>();
+
+    /// <summary>The live install channels: the suite's apt and Flatpak repos by default, then cheese.json's, minus the empty ones.</summary>
+    public IReadOnlyDictionary<string, string> LiveChannels(Repo repo, string appName) => LiveChannels(appName, repo.Exists);
+
+    /// <summary>As <see cref="LiveChannels(Repo, string)"/>, with the repo's files behind <paramref name="exists"/> (the site reads them from GitHub).</summary>
+    public IReadOnlyDictionary<string, string> LiveChannels(string appName, Func<string, bool> exists)
+    {
+        var result = new Dictionary<string, string>(StringComparer.Ordinal) { ["apt"] = LinuxName ?? appName.ToLowerInvariant() };
+        if (AppId is { } id && exists($"packaging/flatpak/{id}.yml.in"))
+        {
+            result["flatpak"] = id;
+        }
+        foreach (var (channel, value) in Channels)
+        {
+            result[channel] = value;
+        }
+        return result.Where(c => c.Value.Length > 0).ToDictionary(StringComparer.Ordinal);
+    }
 
     /// <summary>Null and a message when the file exists but cannot be used.</summary>
     public static (CheeseJson? Manifest, string? Problem) Load(Repo repo)
@@ -75,6 +100,19 @@ internal sealed class CheeseJson
     {
         var (manifest, problem) = Load(new Repo(root));
         return manifest ?? throw new CommandException(problem!);
+    }
+
+    /// <summary>A cheese.json's text, or null when it is not a usable manifest.</summary>
+    public static CheeseJson? Parse(string text)
+    {
+        try
+        {
+            return JsonNode.Parse(text) is JsonObject root ? Parse(root) : null;
+        }
+        catch (Exception e) when (e is JsonException or FormatException or InvalidOperationException)
+        {
+            return null;
+        }
     }
 
     private static CheeseJson Parse(JsonObject root)
@@ -113,7 +151,7 @@ internal sealed class CheeseJson
             {
                 throw new FormatException($"unknown channel \"{channel}\" in \"channels\" (known: {string.Join(", ", Readme.ReadmeBlocks.ChannelNames)}).");
             }
-            if (id.Length == 0)
+            if (id.Length == 0 && channel is not ("apt" or "flatpak"))
             {
                 throw new FormatException($"the channel \"{channel}\" needs its id.");
             }
@@ -156,7 +194,8 @@ internal sealed class CheeseJson
             Categories = AppString("categories"),
             Rids = rids,
             SizeBudgetMB = budgets,
-            DistroProperties = Strings(root["distroProperties"], "\"distroProperties\" must map MSBuild properties to values"),
+            DistroProperties = DefaultDistroProperties.Concat(Strings(root["distroProperties"], "\"distroProperties\" must map MSBuild properties to values"))
+                .GroupBy(p => p.Key, StringComparer.Ordinal).ToDictionary(g => g.Key, g => g.Last().Value, StringComparer.Ordinal),
             AppRepo = repo,
             Channels = channels,
         };

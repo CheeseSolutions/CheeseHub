@@ -15,7 +15,8 @@ GitHub release, so winget installs the same per-user build as a manual download 
   uninstall key = the Velopack pack id (CheeseFM: `LocalFM`). The locale manifest uses that Publisher and
   `PublisherUrl: https://github.com/CheeseSolutions`; the installer manifest has `AppsAndFeaturesEntries`
   (`DisplayName`, `Publisher`, `ProductCode` = pack id) so `winget upgrade` recognises a non-winget install.
-- App `release.yml`: `winget-id: <WingetId>` (the package identifier, `CheeseSolutions.<App>`).
+- App `release.yml`: nothing to add; app-release uses `CheeseSolutions.<repository name>` (from hub 0.20.0). Set
+  `winget-id: <WingetId>` only for another identifier, or `winget-id: none` to leave winget out.
 - Hub `app-release.yml`: after a stable release, `winget-releaser` opens the update PR. Skipped without
   `WINGET_TOKEN` or `winget-id`, and never for nightlies.
 

@@ -23,12 +23,10 @@ jobs:
     if: ${{ !contains(fromJSON('["labeled", "unlabeled"]'), github.event.action) || github.event.label.name == 'no-changelog' }}
     uses: CheeseSolutions/CheeseHub/.github/workflows/app-ci.yml@vCHEESEHUB_VERSION
     with:
-      # One suite per command: dotnet test ignores --minimum-expected-tests for a whole solution, and a suite whose
-      # tests fail to start still exits 0. Raise the minimums as the suites grow.
-      test-command: |
-        status=0
-        dotnet test --project tests/CheeseTemplateApp.Core.Tests --minimum-expected-tests 1 || status=1
+      # One test project of tests/ per line, with the fewest tests it may run (app-ci.yml): raise the minimums as the
+      # suites grow.
+      test-suites: |
+        CheeseTemplateApp.Core.Tests 1
         #if (hasApp)
-        dotnet test --project tests/CheeseTemplateApp.App.Tests --minimum-expected-tests 1 || status=1
+        CheeseTemplateApp.App.Tests 1
         #endif
-        exit $status

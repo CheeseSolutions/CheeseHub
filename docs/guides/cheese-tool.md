@@ -117,10 +117,11 @@ The `cheese.json` fields it reads (ADR 0014; `package` will add more):
 {
   "app": { "project": "src/CheeseGit.App" },
   "rids": ["linux-x64", "linux-arm64", "win-x64", "win-arm64", "osx-arm64", "osx-x64"],
-  "sizeBudgetMB": { "linux-x64": 60 },
-  "distroProperties": { "CheeseGitUpdater": "false" }
+  "sizeBudgetMB": { "linux-x64": 60 }
 }
 ```
+- `distroProperties` (MSBuild properties of `--distro`) defaults to `CheeseUpdater=false`; an app lists only more or
+  other values.
 - `rids` defaults to the six of `packaging-distribution.md`; `-r` must be one of them. A budget for a RID outside the
   list is an error.
 - Set a budget once a RID has been measured, with about 10% headroom.
@@ -273,9 +274,9 @@ cheese-fleet pr --branch hub/<slug> --title "<title>" [--body-file <md>] [--trai
 | `app.categories` | package (AppImage) | none |
 | `rids` | publish, package, readme | the six standard RIDs |
 | `sizeBudgetMB` | publish, package | none (measured only) |
-| `distroProperties` | publish `--distro`, package (Linux) | none |
+| `distroProperties` | publish `--distro`, package (Linux) | `{"CheeseUpdater": "false"}` (from 0.20.0); the file's entries are added or override |
 | `app.repo` | readme, doctor | `CheeseSolutions/<CheeseAppName>` |
-| `channels` | readme, doctor | none: the live install channels and their ids, any of `winget`, `homebrew`, `flatpak`, `flathub`, `aur`, `apt` (e.g. `{"winget": "CheeseSolutions.CheeseGit"}`) |
+| `channels` | readme, site, doctor | `apt` = the Linux name and `flatpak` = the app id when `packaging/flatpak/<id>.yml.in` exists (from 0.20.0; `""` leaves one out): the live install channels and their ids, any of `winget`, `homebrew`, `flatpak`, `flathub`, `aur`, `apt` (e.g. `{"winget": "CheeseSolutions.CheeseGit"}`) |
 
 ## Developing
 ```sh

@@ -206,6 +206,24 @@ public sealed class SyncReadmeTests : IDisposable
         Assert.True(after!.Released);
     }
 
+    [Fact]
+    public void The_apt_and_flatpak_repos_are_live_channels_by_default()
+    {
+        _repo.Write("cheese.json", """{ "app": { "id": "io.github.CheeseSolutions.CheeseTest" }, "channels": { "winget": "CheeseSolutions.CheeseTest" } }""");
+        var repo = new Repo(_repo.Root);
+
+        Assert.Equal(new Dictionary<string, string> { ["apt"] = "cheesetest", ["winget"] = "CheeseSolutions.CheeseTest" },
+            CheeseJson.LoadOrThrow(_repo.Root).LiveChannels(repo, "CheeseTest"));
+
+        _repo.Write("packaging/flatpak/io.github.CheeseSolutions.CheeseTest.yml.in", "app-id: x");
+        _repo.Write("cheese.json", """{ "app": { "id": "io.github.CheeseSolutions.CheeseTest", "linuxName": "cheese-test" } }""");
+        Assert.Equal(new Dictionary<string, string> { ["apt"] = "cheese-test", ["flatpak"] = "io.github.CheeseSolutions.CheeseTest" },
+            CheeseJson.LoadOrThrow(_repo.Root).LiveChannels(repo, "CheeseTest"));
+
+        _repo.Write("cheese.json", """{ "app": { "id": "io.github.CheeseSolutions.CheeseTest" }, "channels": { "apt": "", "flatpak": "" } }""");
+        Assert.Empty(CheeseJson.LoadOrThrow(_repo.Root).LiveChannels(repo, "CheeseTest"));
+    }
+
     [Theory]
     [InlineData("""{ "app": { "repo": "no-slash" } }""", "owner/name")]
     [InlineData("""{ "channels": { "snap": "cheesetest" } }""", "unknown channel \"snap\"")]

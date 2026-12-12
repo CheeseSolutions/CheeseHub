@@ -35,7 +35,9 @@ All of these are produced by `cheese package`, and the manifests by `cheese mani
 6. The CheeseHub signed apt/dnf repo (`CheeseSolutions/packages`, ADR 0020).
 
 The download site `cheesesolutions.github.io` (ADR 0022) lists every app with the live channels of its `cheese.json`.
-An app MUST record each live channel in `cheese.json` → `channels`, so the README and the site recommend it.
+An app MUST record each live channel in `cheese.json` → `channels`, so the README and the site recommend it. The suite's
+apt/dnf repo and Flatpak repo are live for every app by default (the Flatpak repo once `packaging/flatpak/<id>.yml.in`
+exists); `""` as the id leaves one out.
 
 ## Signing (SHOULD, open decision)
 - Windows: Authenticode through SignPath Foundation or Azure Trusted Signing.

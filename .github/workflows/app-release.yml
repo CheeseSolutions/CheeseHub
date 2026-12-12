@@ -41,7 +41,7 @@ on:
            { "os": "windows-latest", "rid": "win-x64" }, { "os": "windows-11-arm", "rid": "win-arm64" },
            { "os": "macos-latest", "rid": "osx-arm64" }, { "os": "macos-15-intel", "rid": "osx-x64" }]
       winget-id:
-        description: "The winget package id (e.g. CheeseSolutions.CheeseGit); empty: no winget update"
+        description: "The winget package id; empty: CheeseSolutions.<repository name>; none: no winget update"
         type: string
         default: ""
     # For an app's own follow-up jobs (e.g. CheeseFM's Android APK, uploaded to the release this workflow created).
@@ -262,6 +262,8 @@ jobs:
     env:
       # A step's own env is not visible to its `if`, so the secret's presence is decided here.
       HAS_WINGET_TOKEN: ${{ secrets.WINGET_TOKEN != '' }}
+      # The winget id: CheeseSolutions.<repository name> unless the app names another, or none.
+      WINGET_ID: ${{ inputs.winget-id != 'none' && (inputs.winget-id || format('CheeseSolutions.{0}', github.event.repository.name)) || '' }}
       MODE: ${{ needs.plan.outputs.mode }}
       VERSION: ${{ needs.plan.outputs.version }}
       GH_TOKEN: ${{ github.token }}
@@ -322,10 +324,10 @@ jobs:
       # docs/guides/winget.md), the step would fail the release. Skip it with a warning instead.
       - name: winget package listed?
         id: winget
-        if: env.MODE == 'release' && inputs.winget-id != '' && env.HAS_WINGET_TOKEN == 'true'
+        if: env.MODE == 'release' && env.WINGET_ID != '' && env.HAS_WINGET_TOKEN == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
-          ID: ${{ inputs.winget-id }}
+          ID: ${{ env.WINGET_ID }}
           VERSION: ${{ needs.plan.outputs.version }}
         run: |
           path="manifests/$(printf '%s' "${ID:0:1}" | tr '[:upper:]' '[:lower:]')/${ID//.//}"
@@ -338,7 +340,7 @@ jobs:
         if: steps.winget.outputs.listed == 'true'
         uses: vedantmgoyal9/winget-releaser@v2
         with:
-          identifier: ${{ inputs.winget-id }}
+          identifier: ${{ env.WINGET_ID }}
           version: ${{ needs.plan.outputs.version }}
           release-tag: v${{ needs.plan.outputs.version }}
           installers-regex: '-Setup\.exe$'

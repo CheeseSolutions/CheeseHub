@@ -82,7 +82,7 @@ internal sealed partial class SiteCommand(string root, TextWriter output, IProce
             .Where(a => a.Name.Length > 0)
             .ToList();
         // The live channels are the default branch's: a channel goes live after the release it ships.
-        var channels = Channels(Raw(repo, null, "cheese.json"));
+        var channels = Channels(Raw(repo, null, "cheese.json"), name, path => Raw(repo, null, path) is not null);
         var icon = IconPath(Raw(repo, tag, "README.md")) is { } path ? $"https://raw.githubusercontent.com/{repo}/{tag}/{path}" : null;
         return new App(name, repo, entry["summary"]?.GetValue<string>() ?? "", entry["accent"]?.GetValue<string>() ?? "amber",
             tag, date.Length >= 10 ? date[..10] : date, icon, Options(name, repo, channels, assets));
@@ -194,29 +194,11 @@ internal sealed partial class SiteCommand(string root, TextWriter output, IProce
         _ => string.Create(CultureInfo.InvariantCulture, $"{bytes / 1e9:0.0} GB"),
     };
 
-    /// <summary>The live channels of a cheese.json (empty when it has none or cannot be read).</summary>
-    public static IReadOnlyDictionary<string, string> Channels(string? cheeseJson)
-    {
-        var result = new Dictionary<string, string>(StringComparer.Ordinal);
-        if (cheeseJson is null)
-        {
-            return result;
-        }
-        try
-        {
-            foreach (var (key, value) in JsonNode.Parse(cheeseJson)?["channels"]?.AsObject() ?? [])
-            {
-                if (value?.GetValue<string>() is { Length: > 0 } id)
-                {
-                    result[key] = id;
-                }
-            }
-        }
-        catch (System.Text.Json.JsonException)
-        {
-        }
-        return result;
-    }
+    /// <summary>The live channels of an app's cheese.json, defaults included (empty when there is none or it cannot be read).</summary>
+    public static IReadOnlyDictionary<string, string> Channels(string? cheeseJson, string appName, Func<string, bool> exists) =>
+        cheeseJson is not null && CheeseJson.Parse(cheeseJson) is { } manifest
+            ? manifest.LiveChannels(appName, exists)
+            : new Dictionary<string, string>();
 
     /// <summary>The repo-relative path of the README's first image (the app icon, docs/standards/readme.md).</summary>
     public static string? IconPath(string? readme) =>

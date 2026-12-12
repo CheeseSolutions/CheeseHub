@@ -27,7 +27,14 @@ public sealed class CheeseJsonTests : IDisposable
         Assert.Equal("src/CheeseTest", m!.AppProject);
         Assert.Equal(CheeseJson.DefaultRids, m.Rids);
         Assert.Equal(42.5, m.SizeBudgetMB["win-x64"]);
-        Assert.Equal(new Dictionary<string, string> { ["CheeseTestUpdater"] = "false", ["Flavor"] = "distro" }, m.DistroProperties);
+        Assert.Equal(new Dictionary<string, string> { ["CheeseUpdater"] = "false", ["CheeseTestUpdater"] = "false", ["Flavor"] = "distro" }, m.DistroProperties);
+    }
+
+    [Fact]
+    public void The_distro_build_turns_the_updater_off_unless_cheese_json_says_otherwise()
+    {
+        Assert.Equal(CheeseJson.DefaultDistroProperties, Load("{}").Manifest!.DistroProperties);
+        Assert.Equal("true", Load("""{ "distroProperties": { "CheeseUpdater": true } }""").Manifest!.DistroProperties["CheeseUpdater"]);
     }
 
     [Theory]

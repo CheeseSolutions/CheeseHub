@@ -19,7 +19,7 @@ internal sealed record ReadmeInputs(string App, string Repo, IReadOnlyList<strin
             app,
             manifest.AppRepo ?? $"CheeseSolutions/{app}",
             manifest.Rids,
-            manifest.Channels,
+            manifest.LiveChannels(repo, app),
             HasStableTag(repo.Root),
             repo.Exists(".github/workflows/nightly.yml")), null);
     }
