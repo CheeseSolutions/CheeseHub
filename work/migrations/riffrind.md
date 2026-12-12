@@ -54,7 +54,7 @@ platform debt for P2/P3:
 - [x] PR #1 CI green (2026-12-12): checks, tests Linux + Windows, size linux-x64 + win-x64, dco. CI's first run also found a real one: a C# plugin's first block was counted as allocating (32 B of runtime one-time work on ubuntu-22.04); no longer counted
 - [x] PR #1 merged (3d3b1af). First nightly failed: `vpk pack` needs `VelopackApp.Build().Run()` in a JIT app's Main → PR #2 (5785041, also win-x64 budget 140 MB; `no-changelog` label created in the repo)
 - [x] Nightly v0.1.0-nightly.20261212 published (the release secrets do reach the private repo): AppImage, deb, rpm, tar.gz, Setup.exe, Portable.zip
-- [ ] The nightly's AppImage (and likely the Windows packages) ran the in-process engine: `PublishNativeEngine` restored and published in one MSBuild call, so on a fresh checkout the engine came out managed. Fix on branch `hub/engine-restore` (5683df7, local), awaiting approval to push/PR
+- [x] That nightly's AppImage and Windows packages had a managed engine (in-process fallback): `PublishNativeEngine` restored and published in one MSBuild call, so on a fresh checkout the engine came out managed. PR #3 (798dc59): separate calls, and the target fails on a managed engine. Nightly v0.1.0-nightly.20261212.2 checked: the AppImage runs "native (isolated runtime)"; the Windows zip has the 3.7 MB native engine
 - [ ] 🔐 First release (0.1.0)
 - [ ] Hub: `app-release.yml` derives the build matrix from `cheese.json` `rids` (then RiffRind's nightly is the managed file again)
 
