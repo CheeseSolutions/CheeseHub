@@ -159,6 +159,12 @@ internal static partial class Checks
                     + "; run cheese sync (a deliberate change goes into the hub's copy, or becomes an exception).");
             }
         }
+        if (repo.Read(".github/workflows/ci.yml") is { } ci && CiLabelEvents().IsMatch(ci))
+        {
+            yield return new("ci-label-events", "R24", ".github/workflows/ci.yml runs on labeled/unlabeled: a skipped run for any other "
+                + "label hides the required checks and blocks the merge. Drop them (and the label `if`); the managed "
+                + "changelog-label.yml reruns ci when no-changelog changes (docs/standards/ci.md).");
+        }
         var license = repo.Read("LICENSE");
         if (license is null || !license.Contains("GNU GENERAL PUBLIC LICENSE", StringComparison.Ordinal) || !license.Contains("Version 3", StringComparison.Ordinal))
         {
@@ -333,6 +339,9 @@ internal static partial class Checks
         }
         return pins;
     }
+
+    [System.Text.RegularExpressions.GeneratedRegex(@"^\s*types:\s*\[[^\]]*\b(un)?labeled\b", System.Text.RegularExpressions.RegexOptions.Multiline)]
+    private static partial System.Text.RegularExpressions.Regex CiLabelEvents();
 
     [System.Text.RegularExpressions.GeneratedRegex(@"CheeseSolutions/CheeseHub/\.github/workflows/[^@\s]+@v([0-9][^\s""']*)")]
     private static partial System.Text.RegularExpressions.Regex HubWorkflowRef();

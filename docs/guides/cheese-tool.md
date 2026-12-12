@@ -38,7 +38,8 @@ then fails the build until it is fixed or excepted with a reason in `cheese.json
 | `tests` | R14 | no test projects under `tests/` |
 | `test-runner` | R15 | `global.json` doesn't select `Microsoft.Testing.Platform` |
 | `test-framework` | R15 | a test project references xUnit v2, `Microsoft.NET.Test.Sdk`, the VSTest runner or coverlet |
-| `managed-file:<path>` | R24 | `.editorconfig`, `.gitattributes`, `.github/workflows/dco.yml`, `.github/workflows/nightly.yml` (from 0.15.0; `CHEESEHUB_VERSION` = the repo's tool pin) or `changes/unreleased/.gitkeep` is missing or differs from the hub's `templates/` (line endings ignored); `cheese sync` fixes it |
+| `managed-file:<path>` | R24 | `.editorconfig`, `.gitattributes`, `.github/workflows/dco.yml`, `.github/workflows/nightly.yml` (from 0.15.0; `CHEESEHUB_VERSION` = the repo's tool pin), `.github/workflows/changelog-label.yml` (from 0.22.0) or `changes/unreleased/.gitkeep` is missing or differs from the hub's `templates/` (line endings ignored); `cheese sync` fixes it |
+| `ci-label-events` | R24 | `.github/workflows/ci.yml` runs on `labeled`/`unlabeled` (from 0.22.0): a skipped run for another label hides the required checks (docs/standards/ci.md); remove the label events and the label `if` |
 | `community-file:<file>` | R29 | `CONTRIBUTING.md`, `SECURITY.md` or `CODE_OF_CONDUCT.md` is missing or differs from the template with `{{App}}` = `CheeseAppName`; `cheese sync` fixes it |
 | `license` | R3 | `LICENSE` is missing or not the GPL v3 text |
 | `app-icon` | R17 | no project sets `CheeseAppIcon` |
@@ -168,7 +169,7 @@ dotnet cheese readme [repo] [--check]    # README.md's cheese:* blocks
 Both write files and never commit: review the diff and commit it in a PR. `--check` writes nothing and exits 1 when
 something would change. They fix what doctor reports as `managed-file`, `community-file` and `readme-block`.
 
-- `sync` writes `.editorconfig`, `.gitattributes`, `.github/workflows/dco.yml`, `.github/workflows/nightly.yml` (from
+- `sync` writes `.editorconfig`, `.gitattributes`, `.github/workflows/dco.yml`, `.github/workflows/changelog-label.yml` (0.22.0), `.github/workflows/nightly.yml` (from
   0.15.0, its hub workflow ref at the repo's `cheesesolutions.build` pin) and `changes/unreleased/.gitkeep` exactly
   as in the hub's `templates/`,
   and `CONTRIBUTING.md`, `SECURITY.md` and `CODE_OF_CONDUCT.md` with `{{App}}` = `CheeseAppName`. A file excepted in

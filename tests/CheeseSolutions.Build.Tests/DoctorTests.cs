@@ -32,6 +32,16 @@ public sealed class DoctorTests : IDisposable
     }
 
     [Fact]
+    public void Ci_on_label_events_is_reported()
+    {
+        _repo.Write(".github/workflows/ci.yml", "on:\n  pull_request:\n    types: [opened, synchronize, reopened]\n");
+        Assert.Empty(_repo.WarningIds());
+
+        _repo.Write(".github/workflows/ci.yml", "on:\n  pull_request:\n    types: [opened, synchronize, reopened, labeled, unlabeled]\n");
+        Assert.Equal(["ci-label-events"], _repo.WarningIds());
+    }
+
+    [Fact]
     public void Old_sdk_and_missing_pin_are_reported()
     {
         _repo.Write("global.json", """{ "sdk": { "version": "10.0.100" } }""");

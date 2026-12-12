@@ -14,7 +14,7 @@ internal static class SyncedFiles
 {
     /// <summary>Copied from the hub's templates/; <c>CHEESEHUB_VERSION</c> becomes the repo's hub version (the tool pin).</summary>
     /// <remarks><c>changes/unreleased/.gitkeep</c> keeps the fragment folder in git when a release consumes every fragment.</remarks>
-    public static readonly string[] Managed = [".editorconfig", ".gitattributes", ".github/workflows/dco.yml", ".github/workflows/nightly.yml", Changes.Fragment.Keep];
+    public static readonly string[] Managed = [".editorconfig", ".gitattributes", ".github/workflows/dco.yml", ".github/workflows/nightly.yml", ".github/workflows/changelog-label.yml", Changes.Fragment.Keep];
 
     /// <summary>The token in a managed file that stands for the hub version.</summary>
     public const string VersionToken = "CHEESEHUB_VERSION";

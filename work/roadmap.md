@@ -61,10 +61,10 @@ Optional before step 7 (🔐): a test release to prove an installed 0.8.2 update
   `work/migrations/riffrind.md`.
 - **Hub `v0.21.0`** is the latest release (red accent, ADR 0024). RiffRind pins it; Renovate's "Update CheeseHub"
   PRs merged (CheeseGit#72, CheeseFM#57, packages#13, flatpak#11, site#10; CheeseCAD#53 after a CI rerun).
-- **Follow-up (hub CI):** a label event other than `no-changelog` starts a `ci` run whose job is skipped; when it is the
-  commit's newest `ci` run, GitHub hides the required checks of the earlier green run ("Expected — waiting") and the
-  merge is blocked (CheeseCAD#53, Renovate's `dependencies` label). Workaround: rerun the green run. Fix in
-  `app-ci`/`ci.yml` template (e.g. no `labeled` trigger for other labels, or a no-op job carrying the required names). Latest app releases: CheeseGit 0.10.0, CheeseFM 0.5.0, CheeseCAD 0.3.0, RiffRind 0.1.0.
+- **Hub CI label race (fixed on hub main, ships in 0.22.0):** `ci.yml` no longer listens to label events; the managed
+  `changelog-label.yml` reruns ci when `no-changelog` changes; app-ci reads the live labels; doctor `ci-label-events`
+  flags an old `ci.yml`. Rollout: each app's Renovate PR for 0.22.0 also needs its `ci.yml` edited (doctor fails it
+  until then): commit that on the Renovate branches.
 - **How a hub release reaches the apps now** (ADR 0023, `docs/guides/global-ops.md`): the user pushes the tag →
   `publish.yml` pushes to nuget.org, waits until it is listed, then starts `renovate.yml` → Renovate opens "Update
   CheeseHub" in each app (all pins, `cheese sync` + `cheese readme` applied) and a tool bump in the other repos →
