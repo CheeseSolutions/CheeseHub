@@ -1,9 +1,8 @@
 # P8 plan: shared app core
 
 Status: **approved 2026-12-11** (Q1 A, Q2 A, Q3 A: the AppStream metainfo is the metadata source, Q4 A, Q5 A).
-**In progress.** Step 1 hub side done on `main` (2026-12-12, unreleased; ships in hub 0.16.0): `CheeseApp` is
-generated, the template uses it, doctor checks `app-id`. Next: release 0.16.0, then the app op below. Every repo pins
-hub 0.15.0.
+**In progress.** Steps 1 and 2 hub side done on `main` (2026-12-12, unreleased; ship in hub 0.16.0). Next: release
+0.16.0, then one app op for both steps (below). Every repo pins hub 0.15.0.
 
 Goal: move what the three apps still write three times into the hub (audit `work/audit-2026-12-11.md` §3), so a new
 app needs less glue and the apps cannot drift. Each step ships in a hub release and reaches the apps through Renovate
@@ -27,6 +26,13 @@ repos lose their copies; doctor checks the rest for consistency.
      `AppFolders.AppName`, `AppUpdates.Version` and the repository string → `CheeseApp`.
 2. **Embedded app icon** (S): `Sdk.targets` embeds IconGen's `obj/<Asm>.png` as `avares://<Asm>/Assets/icon.png`;
    an `AppIcon.Png()` helper. Apps delete the committed `icon.png` (3 different places today).
+   - Done in the hub: target `CheeseEmbedAppIcon` (replaces a project's own `Assets/icon.png` resource, so the bump
+     builds before the app op), `AppIcon.Bitmap/Open/Uri` in `CheeseSolutions.Avalonia`, template's own target gone.
+     Checked on scratch clones: CheeseGit and CheeseCAD embed the SDK's PNG, not their copy.
+   - App op after 0.16.0: CheeseGit deletes `src/CheeseGit.App/Assets/icon.png`; CheeseCAD deletes
+     `packaging/icon/icon.png` and its `AvaloniaResource` (check packaging templates don't read it), `MainWindow.AppIcon`
+     → `AppIcon.Bitmap()`; CheeseFM deletes the `AvaloniaResource` line, keeps `Assets/icon.png` only if
+     `CheeseFM.Android` still needs a file (`AndroidResource`), `AssetLoader.Open(...)` ×3 → `AppIcon`.
 3. **Updater settings** (S): `CheeseSolutions.Updater` ships `UpdateSettings` (implements `IUpdateState`, saved with
    the app's settings) and `CannedUpdateService` (snapshots, tests). Apps delete `SettingsUpdateState` ×2,
    `HostUpdateState`, the canned services ×2.

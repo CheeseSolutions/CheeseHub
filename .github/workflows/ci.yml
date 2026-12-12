@@ -60,7 +60,7 @@ jobs:
       - run: dotnet test --project tests/CheeseSolutions.Platform.Tests -c Release --no-build --minimum-expected-tests 26
       - run: dotnet test --project tests/CheeseSolutions.Updater.Tests -c Release --no-build --minimum-expected-tests 32
       - run: dotnet test --project tests/CheeseSolutions.Theme.Tests -c Release --no-build --minimum-expected-tests 27
-      - run: dotnet test --project tests/CheeseSolutions.Avalonia.Tests -c Release --no-build --minimum-expected-tests 9
+      - run: dotnet test --project tests/CheeseSolutions.Avalonia.Tests -c Release --no-build --minimum-expected-tests 10
       - run: dotnet pack src/CheeseSolutions.Sdk -c Release
       - run: dotnet pack src/CheeseSolutions.Build -c Release
       - run: dotnet pack src/CheeseSolutions.Platform -c Release

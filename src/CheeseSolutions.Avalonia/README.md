@@ -50,6 +50,11 @@ public override void OnFrameworkInitializationCompleted()
 paragraphs, fenced code, bold, italic, inline code and links (their text, underlined); anything else stays plain text.
 Code blocks use `Surface` with a `Border` outline and the suite mono fonts.
 
+## AppIcon
+The app's own icon, which CheeseSolutions.Sdk renders from `CheeseAppIcon` and embeds as
+`avares://<AssemblyName>/Assets/icon.png`: `AppIcon.Bitmap()`, `AppIcon.Open()` (a PNG stream, e.g. for a desktop
+notification) or `AppIcon.Uri()`. The entry assembly is the default; pass the app's assembly name in tests.
+
 ## WindowPlacement
 ```csharp
 // In the window's constructor, before it is shown:

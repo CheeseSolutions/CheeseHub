@@ -37,15 +37,8 @@
   <ItemGroup>
     <ProjectReference Include="..\CheeseTemplateApp.Core\CheeseTemplateApp.Core.csproj" />
   </ItemGroup>
-<!--#if (avalonia) -->
-  <!-- The rendered icon (CheeseSolutions.Sdk, below) is also the brand mark in the title bar: avares://CheeseTemplateApp/Assets/icon.png. -->
-  <Target Name="IconResource" AfterTargets="CheeseGenerateIcons" BeforeTargets="GenerateAvaloniaResources">
-    <ItemGroup>
-      <AvaloniaResource Include="$(CheeseAppPng)" Link="Assets/icon.png" />
-    </ItemGroup>
-  </Target>
-<!--#endif -->
-  <!-- CheeseSolutions.Sdk renders the master icon into obj/ (.ico for the exe and Setup.exe, .icns, .png). -->
+  <!-- CheeseSolutions.Sdk renders the master icon into obj/ (.ico for the exe and Setup.exe, .icns, .png); an Avalonia
+       app also gets the .png as avares://CheeseTemplateApp/Assets/icon.png (CheeseSolutions.Avalonia AppIcon). -->
   <PropertyGroup>
     <CheeseAppIcon>$(MSBuildThisFileDirectory)../../packaging/icon/icon.svg</CheeseAppIcon>
   </PropertyGroup>

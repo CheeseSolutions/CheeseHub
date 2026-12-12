@@ -2,6 +2,7 @@ using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Headless.XUnit;
 using Avalonia.VisualTree;
+using CheeseSolutions.Avalonia;
 using CheeseSolutions.Avalonia.Updates;
 
 namespace CheeseTemplateApp.App.Tests;
@@ -47,6 +48,16 @@ public sealed class MainWindowTests : IDisposable
         using var again = AppMain.Start(Paths, new NoUpdateService());
         Assert.Equal("Light", again.Settings.Settings.Theme);
         Assert.NotNull(again.Settings.Settings.Window);
+    }
+
+    [AvaloniaFact]
+    public void The_sdk_embeds_the_app_icon()
+    {
+        // The PNG's IHDR (the headless platform does not decode images): 512 px wide.
+        using var icon = AppIcon.Open("CheeseTemplateApp");
+        var header = new byte[24];
+        icon.ReadExactly(header);
+        Assert.Equal(512, System.Buffers.Binary.BinaryPrimitives.ReadInt32BigEndian(header.AsSpan(16)));
     }
 
     public void Dispose() => Directory.Delete(_home, recursive: true);

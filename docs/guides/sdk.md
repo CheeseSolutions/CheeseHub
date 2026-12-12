@@ -94,6 +94,7 @@ Set `CheeseAppIcon` in the project that produces the app's executable:
 </PropertyGroup>
 ```
 Before `CoreCompile` (and Avalonia's resource step), the build writes `obj/<AssemblyName>.ico`, `.icns` and `.png` (512 px), and sets `ApplicationIcon` to the `.ico` unless the project sets one. The files are build outputs: do not commit them.
+- From 0.16.0 the `.png` is also an Avalonia resource, `avares://<AssemblyName>/Assets/icon.png` (`CheeseSolutions.Avalonia` `AppIcon.Bitmap()` / `Open()` / `Uri()`, or that URI in XAML). It replaces an `Assets/icon.png` the project lists itself; an app MUST NOT commit a rendered copy for its UI. `CheeseEmbedAppIcon=false` turns it off.
 - The source is the master `icon.svg` in the plain form of [icons-branding.md](../standards/icons-branding.md): a square `viewBox`, one `<style>` block of `.role { fill: #rrggbb; }` rules, and `<path d class>` elements. Anything else fails the build (`CHEESE0002`), so a master that strays from the standard is caught. A `.png` source also works (never upscaled), for apps without an SVG master yet.
 - IconGen runs on the `dotnet` that runs the build. The package carries Skia natives for linux-x64, linux-arm64, osx, win-x64 and win-arm64 build hosts.
 

@@ -87,6 +87,20 @@
     </ItemGroup>
   </Target>
 
+  <!-- The rendered .png is the app's own image in its UI (title bar, About, notifications): an Avalonia app gets it as
+       avares://<AssemblyName>/Assets/icon.png (CheeseSolutions.Avalonia AppIcon), so no app commits a copy. It
+       replaces an Assets/icon.png the project still lists itself. Without Avalonia the item does nothing.
+       CheeseEmbedAppIcon=false turns this off. -->
+  <Target Name="CheeseEmbedAppIcon" Condition="'$(CheeseAppIcon)' != '' And '$(CheeseEmbedAppIcon)' != 'false'"
+          AfterTargets="CheeseGenerateIcons" BeforeTargets="GenerateAvaloniaResources">
+    <ItemGroup>
+      <_CheeseOwnAppIcon Include="@(AvaloniaResource)"
+                         Condition="'%(AvaloniaResource.Link)' == 'Assets/icon.png' Or '%(AvaloniaResource.Link)' == 'Assets\icon.png' Or ('%(AvaloniaResource.Link)' == '' And '%(AvaloniaResource.FullPath)' == '$([System.IO.Path]::Combine($(MSBuildProjectDirectory), Assets, icon.png))')" />
+      <AvaloniaResource Remove="@(_CheeseOwnAppIcon)" />
+      <AvaloniaResource Include="$(CheeseAppPng)" Link="Assets/icon.png" />
+    </ItemGroup>
+  </Target>
+
   <!-- The licence and the third-party notices ship next to the app (R3): the repo root's LICENSE and
        THIRD-PARTY-NOTICES.md go to the output and publish folders of the app (WinExe) project. A copy the project
        still lists itself is replaced, not doubled. CheeseShipLicenses=false turns this off. -->
