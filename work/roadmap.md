@@ -51,10 +51,10 @@ Optional before step 7 (🔐): a test release to prove an installed 0.8.2 update
 ## Where we left off (2026-12-12, end of session)
 
 ### ▶ Start here
-- **P1–P5 and P7 done**, **P6 mostly done**, **P8 in progress** (plan `work/p8-plan.md`; steps 1–6 done in hubs 0.16.0–0.19.0,
-  step 7 next) for
+- **P1–P5 and P7 done**, **P6 mostly done**, **P8 in progress** (plan `work/p8-plan.md`; steps 1–8 done in hubs 0.16.0–0.20.0;
+  step 9 left, low priority) for
   CheeseGit, CheeseFM and CheeseCAD (RiffRind on hold).
-- **Hub `v0.19.0`** is the latest release, and **every repo pins it** (the three apps, `packages`, `flatpak`, the site).
+- **Hub `v0.20.0`** is the latest release, and **every repo pins it** (the three apps, `packages`, `flatpak`, the site).
   No open PRs in any org repo. Latest app releases: CheeseGit 0.10.0, CheeseFM 0.5.0, CheeseCAD 0.3.0.
 - **How a hub release reaches the apps now** (ADR 0023, `docs/guides/global-ops.md`): the user pushes the tag →
   `publish.yml` pushes to nuget.org, waits until it is listed, then starts `renovate.yml` → Renovate opens "Update
@@ -84,10 +84,8 @@ Optional before step 7 (🔐): a test release to prove an installed 0.8.2 update
   keys still in `~/Downloads` (release App, Renovate App; both are in repo secrets already).
 
 ### Next, in order
-1. **P8 steps 7–8: workflow inputs and cheese.json defaults** (`work/p8-plan.md`; steps 1–6 shipped in hubs
-   0.16.0–0.19.0): hub side on `main` (`7bb99fb`), app commits ready on scratch clones; next hub 0.20.0. App changes are
-   prepared on scratch clones against the dev packages before the release, then cherry-picked onto the Renovate
-   branches.
+1. **P8 is done except step 9** (`work/p8-plan.md`: the snapshot capture core and a hub screenshot job option, low
+   priority). Choose the next phase with the user.
 2. **When each winget PR merges:** add `"winget": "CheeseSolutions.<App>"` to `channels` in the app's `cheese.json`,
    run `dotnet cheese readme` (app PR), and have the user run `winget install CheeseSolutions.<App>` on Windows
    (P6 exit criterion). Check with `gh api repos/microsoft/winget-pkgs/pulls/<n> -q .state`.
