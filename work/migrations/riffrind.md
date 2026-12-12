@@ -59,8 +59,8 @@ platform debt for P2/P3:
   `RELEASE_APP_CLIENT_ID` / `RELEASE_APP_PRIVATE_KEY` needed it; App installed on RiffRind; `cheese repo protect` +
   secret scanning (`cheese repo check` clean)
 - [x] First release **0.1.0** (2026-12-12, RiffRind#5): linux-x64 + win-x64; AppImage checked (native engine), Windows zip has the native engine
-- [ ] arm64 RIDs (linux-arm64, win-arm64) now that the repo is public; nightly back to the managed file once
-  app-release derives the matrix from `rids`
+- [ ] arm64 RIDs (linux-arm64, win-arm64) and hub 0.22.0 (matrix from `rids`, managed nightly.yml again): RiffRind#6;
+  size budgets for the arm64 RIDs from its CI
 - [ ] Hub: `app-release.yml` derives the build matrix from `cheese.json` `rids` (then RiffRind's nightly is the managed file again)
 
 ## P4: Runtime packages (PR #4)
