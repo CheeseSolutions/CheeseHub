@@ -49,6 +49,11 @@ See `docs/guides/signing.md`.
 **Current state (2026-12-04):** releases ship **unsigned** on Windows and macOS. macOS binaries still get a free **ad-hoc signature** (`codesign -s -`), which Apple Silicon requires to run them at all. READMEs and release notes explain the one-time Gatekeeper ("Open Anyway") and SmartScreen ("More info → Run anyway") steps.
 
 ## Desktop integration (MUST)
+- The Flatpak display sockets MUST match how the app draws (decision 2026-12-12): an app on X11 (Avalonia's default,
+  XWayland on a Wayland desktop) declares `--socket=x11`; an app on native Wayland with an X11 fallback
+  (`UseCheeseDesktop(..., nativeWayland: true)`) declares `--socket=wayland` and `--socket=fallback-x11`; an app where
+  the user picks the backend declares both `x11` and `wayland`. Native Wayland everywhere with
+  `wayland` + `fallback-x11` is the goal once Avalonia calls its Wayland backend stable (12.2: experimental).
 - The app id is used consistently in the desktop file, metainfo, Flatpak, `StartupWMClass` / X11 WM_CLASS / Wayland app_id, the macOS bundle id and the Windows AUMID.
 - Custom file types are registered: the shared-mime-info XML on Linux, Info.plist `CFBundleDocumentTypes` on macOS, and the installer on Windows.
 - Distro packages install to `/usr/lib/<name>` with `/usr/bin/<name>` as a symlink.

@@ -11,8 +11,9 @@ sdk: org.freedesktop.Sdk
 command: cheesetemplateapp
 finish-args:
   - --share=ipc
+  # The app draws through X11 (XWayland on a Wayland desktop); with native Wayland it declares wayland and fallback-x11
+  # instead (CheeseHub packaging-distribution.md).
   - --socket=x11
-  - --socket=wayland
   - --device=dri
   # The update notice reads the latest release from GitHub.
   - --share=network
