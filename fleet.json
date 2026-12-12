@@ -85,7 +85,7 @@
       "status": "migrating",
       "icon": "permanent",
       "accent": "red",
-      "phase": "0.1.0 released, arm64 on main; next: P6 channels, Light/HC variants"
+      "phase": "0.2.0 released (arm64, Flatpak, apt/dnf); next: winget first submission, Light/HC variants"
     }
   ]
 }

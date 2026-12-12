@@ -74,10 +74,12 @@ platform debt for P2/P3:
 
 ## P6: Distribution
 - [ ] ~~Flathub~~: not ours to do (Flathub bans AI-written manifests); the own Flatpak repo instead (ADR 0021)
-- [ ] Flatpak repo: template in RiffRind#7 (Wayland + X11 for plugin editors, PipeWire socket, home + media; the 0.1.0
-  tarball run in the 26.08 runtime with these permissions draws and lists the host's PipeWire devices). Live with the
-  first release after #7 (the flatpak repo reads the template at the release tag)
+- [x] Flatpak repo: template in RiffRind#7 (Wayland + X11 for plugin editors, PipeWire socket, home + media; the 0.1.0
+  tarball run in the 26.08 runtime with these permissions draws and lists the host's PipeWire devices). Live with
+  0.2.0 (flatpak run 49039008984, install check passed)
 - [ ] AUR: `riffrind-bin` template in RiffRind#7; publishing waits for AUR registration (suite-wide)
-- [x] apt/dnf repo: `riffrind` 0.1.0 served since 2026-12-12 (packages run 49035290038; container installs passed)
-- [ ] winget: templates + `winget-id` on in RiffRind#7; the first version is submitted by hand (docs/guides/winget.md)
+- [x] apt/dnf repo: `riffrind` served since 2026-12-12 (0.1.0), 0.2.0 on 2026-12-13 (amd64 + arm64; container installs passed)
+- [x] Release **0.2.0** (2026-12-13, RiffRind#8): first with linux-arm64 and win-arm64 (native aarch64/ARM64 engines checked), 30 assets
+- [ ] winget: templates + `winget-id` on in RiffRind#7; **the user** submits the first version (0.2.0) by hand
+  (docs/guides/winget.md); later releases then update it automatically
 - [ ] macOS later (CoreAudio backend first)
