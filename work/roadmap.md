@@ -98,7 +98,7 @@ Optional before step 7 (🔐): a test release to prove an installed 0.8.2 update
 4. **Open P6 questions for the user:** Q7 signing (Windows: SignPath Foundation / Certum / Azure Trusted Signing;
    macOS: Apple Developer Program, which would also unblock Homebrew). AUR when registration reopens (needs an AUR
    account + `AUR_SSH_KEY` org secret).
-5. **Audit (`work/audit-2026-12-11.md`) closed out 2026-12-12** except: light README screenshots for CheeseGit and
+5. **New audit `work/audit-2026-12-12.md`** (docs, factoring, tools, app readiness): open, act on it item by item with the user. **Audit (`work/audit-2026-12-11.md`) closed out 2026-12-12** except: light README screenshots for CheeseGit and
    CheeseFM (README standard: Dark | Light). Neither app records how its screenshots were made (which repository,
    which library), so ask the user for the content, then do it with P8 step 9 (snapshot core, screenshot job).
    Done: nfpm vendor (`work/global-ops/nfpm-vendor.md`), Flatpak sockets policy (packaging-distribution.md), roadmaps
