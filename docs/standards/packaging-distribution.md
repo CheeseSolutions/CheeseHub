@@ -15,6 +15,9 @@
 | macOS | Velopack `.pkg`, `.dmg`, portable zip; Homebrew cask (SHOULD) | in-app |
 | Linux | AppImage (in-app updates), `.tar.gz`, `.deb`, `.rpm` (nfpm); Flatpak template (`packaging/flatpak/<app-id>.yml.in`); AUR `-bin` PKGBUILD | AppImage in-app; others notice only |
 
+An AppImage MUST offer to add itself to the applications menu (R30; it has no installer): CheeseSolutions.Avalonia
+`DesktopEntryViewModel`, with the same name, categories and keywords as the app's packaged `.desktop` file.
+
 All of these are produced by `cheese package`, and the manifests by `cheese manifests` (`docs/guides/cheese-tool.md`). Apps that have not switched still use their own `tools/package.*` and `packaging/fill.sh`.
 
 ## Channels (SHOULD, see `docs/guides/linux-distribution.md`)

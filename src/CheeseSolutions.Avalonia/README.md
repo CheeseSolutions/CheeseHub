@@ -55,7 +55,21 @@ Code blocks use `Surface` with a `Border` outline and the suite mono fonts.
 ## AppIcon
 The app's own icon, which CheeseSolutions.Sdk renders from `CheeseAppIcon` and embeds as
 `avares://<AssemblyName>/Assets/icon.png`: `AppIcon.Bitmap()`, `AppIcon.Open()` (a PNG stream, e.g. for a desktop
-notification) or `AppIcon.Uri()`. The entry assembly is the default; pass the app's assembly name in tests.
+notification), `AppIcon.Png()` (its bytes) or `AppIcon.Uri()`. Pass the app's assembly
+(`AppIcon.Bitmap(typeof(MainWindow).Assembly)`) or its name; without one the entry assembly is used, which in tests is
+the test host.
+
+## DesktopEntryViewModel
+"Add to applications menu" for an AppImage, which has no installer (CheeseSolutions.Platform `DesktopEntry` writes the
+`.desktop` file and icon under `$XDG_DATA_HOME`):
+```csharp
+var menuEntry = new DesktopEntryViewModel(info, typeof(MainWindow).Assembly, notify);   // info: DesktopEntryInfo
+if (menuEntry.Check() && !settings.DesktopEntryHinted) { /* say so once */ }
+```
+`Check()` on start rewrites an entry an older version wrote for this same file without asking, and returns true when
+there is something to offer. Bind a menu item or a settings line to `CanRegister`, `RegisterCommand`, `Prompt` and
+`ActionText`; the result goes to `notify`. Packages and other systems never see it (`Status` is `NotApplicable`).
+A library shared with Android passes the app's assembly name instead of the assembly.
 
 ## WindowPlacement
 ```csharp

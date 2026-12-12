@@ -2,10 +2,10 @@
 
 Status: **approved 2026-12-11** (Q1 A, Q2 A, Q3 A: the AppStream metainfo is the metadata source, Q4 A, Q5 A).
 **In progress.** Steps 1 and 2 **done** (hub 0.16.0, rolled out 2026-12-12: CheeseGit #64, CheeseFM #50, CheeseCAD
-#46). Steps 3 and 4 **done** (hub 0.17.0, rolled out 2026-12-12: CheeseGit #65, CheeseFM #51, CheeseCAD #47). Next: step 5
-(AppImage "add to applications menu"). Every repo pins hub 0.17.0.
-Follow-up for a later hub release: `AppIcon` without an argument reads the entry assembly, which is the test host in
-tests; the apps pass their assembly name. An `AppIcon.Open(Assembly)` overload (or `typeof(X)`) would be clearer.
+#46). Steps 3 and 4 **done** (hub 0.17.0, rolled out 2026-12-12: CheeseGit #65, CheeseFM #51, CheeseCAD #47). Step 5 (with the
+`AppIcon(Assembly)` follow-up) hub side done on `main` (unreleased, for hub 0.18.0); app commits ready on scratch
+clones. Every repo pins hub 0.17.0.
+Follow-up (done with step 5): `AppIcon.Uri/Open/Bitmap/Png(Assembly)` overloads, and `AppIcon.Png()` for the bytes.
 
 Goal: move what the three apps still write three times into the hub (audit `work/audit-2026-12-11.md` §3), so a new
 app needs less glue and the apps cannot drift. Each step ships in a hub release and reaches the apps through Renovate
@@ -55,6 +55,13 @@ repos lose their copies; doctor checks the rest for consistency.
      backend), ~59.2 of its 60 MB linux-x64 budget.
 5. **AppImage "add to applications menu"** (M): a `DesktopEntryViewModel` in `CheeseSolutions.Avalonia` from
    CheeseGit's and CheeseFM's copies; CheeseCAD gains the feature.
+   - Done in the hub: `DesktopEntryViewModel` in `CheeseSolutions.Avalonia` (which now depends on
+     `CheeseSolutions.Platform`): `Check()` (an older entry for this file is rewritten quietly), `CanRegister`,
+     `Prompt`, `ActionText`, `RegisterCommand`; asking on start, once, stays the app's choice. Packaging standard:
+     an AppImage MUST offer it.
+   - Apps (0.18.0): CheeseGit (info bar asked once until dismissed + options menu; 849 tests), CheeseFM (hint once +
+     Sources → Updates; the `AppMenuViewModel` is gone), CheeseCAD gains it (Help ▸ Add to applications menu, hint
+     once, changelog fragment; checked under Xvfb, entry passes `desktop-file-validate`).
 6. **One source for packaging metadata** (M): summary, description, keywords and categories once (Q3), and
    `cheese manifests`/`package` fill winget, PKGBUILD, nfpm and the desktop entry from it; doctor checks the rest.
 7. **Workflow inputs** (S–M): `app-ci` gets `test-suites:` (replaces the copied test loop in CheeseFM and CheeseCAD)

@@ -84,7 +84,8 @@ Optional before step 7 (🔐): a test release to prove an installed 0.8.2 update
   keys still in `~/Downloads` (release App, Renovate App; both are in repo secrets already).
 
 ### Next, in order
-1. **P8 step 5: AppImage "add to applications menu"** (`work/p8-plan.md`; steps 1–4 shipped in hubs 0.16.0, 0.17.0).
+1. **P8 step 5: AppImage "add to applications menu"** (`work/p8-plan.md`; steps 1–4 shipped in hubs 0.16.0, 0.17.0):
+   hub side on `main`, app commits ready on scratch clones; next hub 0.18.0.
    App changes are prepared on scratch clones against the dev packages before the release, then cherry-picked onto
    the Renovate branches. Each step: hub change + tests → hub release (user
    pushes the tag) → Renovate bump PRs → a commit on each bump branch (or a `cheese fleet pr` op) deleting the app
@@ -187,6 +188,10 @@ Optional before step 7 (🔐): a test release to prove an installed 0.8.2 update
   `<APP>_UPDATE_SOURCE=<folder>` holding a nightly's full `.nupkg` plus its `releases.<rid>-nightly.json` copied as
   `releases.<rid>.json`. Drive it under `Xvfb :9x` with `CHEESECAD_X11=1`, `env -u WAYLAND_DISPLAY`, `xdotool`
   (clicks, `ctrl+q`) and `import -window root` for screenshots.
+- **An `<APP>_HOME` run can move real folders:** CheeseGit's one-time move from `~/.config/CheeseGit` (≤ 0.9) only
+  checks `CHEESEGIT_CONFIG_DIR`, so a plain run with just `CHEESEGIT_HOME` moved the real folder into the scratchpad
+  (2026-12-12, moved back). For CheeseGit set `CHEESEGIT_CONFIG_DIR` too; CheeseFM ignores `CHEESEHUB_HOME` for its
+  LocalFM move, so use `CHEESEFM_HOME`. A hub fix is proposed (P8 step 5 report).
 - Never `pkill -f`/`pgrep -f` a pattern that also appears in your own command line: it matches the shell itself.
   Stop Xvfb by PID (`pgrep -x Xvfb -a`).
 - A release: dispatch `release.yml` → "Release vX.Y.Z" PR from the release App; fix wording by committing to its
