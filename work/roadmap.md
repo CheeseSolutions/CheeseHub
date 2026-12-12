@@ -57,7 +57,7 @@ Optional before step 7 (🔐): a test release to prove an installed 0.8.2 update
 - **RiffRind adoption started 2026-12-12** (user: larger steps). P1 identity is committed on the app's local `main`
   (rename, data folders, GPL + plugin exception, README, icon; `work/migrations/riffrind.md`). Repo
   `CheeseSolutions/RiffRind` created **private** and pushed; the user archives Codeberg. First CI: Linux green except
-  the AOT engine publish; Windows/macOS test debt listed in the checklist. **Next:** one step for P2+P3 (net11, SDK, xUnit v3,
+  the AOT engine publish; Windows/macOS test debt listed in the checklist. P2+P3 is **RiffRind#1** (green, awaiting the user's merge). **Then:** first nightly and release; earlier text: one step for P2+P3 (net11, SDK, xUnit v3,
   `.editorconfig`/`.gitattributes`, `cheese.json`, reusable CI, packaging, nightly).
 - **Hub `v0.20.0`** is the latest release, and **every repo pins it** (the three apps, `packages`, `flatpak`, the site).
   No open PRs in any org repo. Latest app releases: CheeseGit 0.10.0, CheeseFM 0.5.0, CheeseCAD 0.3.0.

@@ -36,19 +36,25 @@ platform debt for P2/P3:
 - **macOS** (13 tests): the VST3 host tests and one CLAP catalog test (test plugin bundles), Ctrl-based text editing and
   clipboard tests (macOS uses Cmd), `PluginBridgeTests.Futex_wakes_a_waiter_and_times_out` (timing).
 
-## P2: SDK and conventions
-- [ ] global.json 11.0.100, `CheeseSolutions.Sdk`, net11.0; keep the engine-specific targets local
-- [ ] xunit v2 → xunit.v3 MTP (`tests/Directory.Build.props`, 18 projects)
-- [ ] Contribute `.editorconfig` as the suite base; reconcile differences
-- [ ] Managed `.gitattributes` (hub `templates/.gitattributes`)
-- [ ] `cheese doctor` (warn while migrating, `--strict` once clean); exceptions: AOT (app JIT), UI framework, macOS
+## P2: SDK and conventions (PR #1, with P3)
+- [x] global.json 11.0.100 + MTP, `CheeseSolutions.Sdk` 0.20.0, net11.0; `CheeseAppName` RiffRind; the ILCompiler 10.0.15 pin removed (it broke the engine publish on CI)
+- [x] xunit v2 → xunit.v3 on MTP (`tests/Directory.Build.props`, 18 projects); `ITestOutputHelper` namespace, `GuitarSetFact` caller info, xUnit1051 tokens
+- [x] Managed `.editorconfig` (RiffRind's own was minimal, not the suite's base as the assessment thought) + `dotnet format` (339 files), `.gitattributes`, `dco.yml`, community files
+- [x] `cheese doctor --strict` clean; exceptions in `cheese.json`: `tfm` + `sdk-override:TargetFramework` (analyzer netstandard2.0), `sdk-override:PackageLicenseExpression` (MIT Sdk), `sdk-override:AnalysisLevel` (latest), `managed-file:nightly.yml` (build matrix)
+- [ ] Own PR: `AnalysisLevel latest-recommended` (~300 findings: CA1051 ×123 public fields in interop/audio structs, CA1806 ×43 unchecked native returns, CA1720 ×42, ...)
 
-## P3: Build tool and CI
-- [ ] `cheese.json` prebuild: `publish-engine.sh` (AOT engine per RID), gcc test plugins
-- [ ] Reusable CI on Linux/Windows (macOS build-only until CoreAudio exists)
-- [ ] Packaging: AppImage/deb/rpm/Flatpak (PipeWire + realtime permissions), Setup/zip; size budget
-- [ ] `changes/` + nightly
-- [ ] 🔐 First release
+## P3: Build tool and CI (PR #1)
+- [x] App: self-contained ReadyToRun, WinExe; the NativeAOT engine built per RID inside the publish (`PublishNativeEngine`); .NET 11 names it `libriffrind_engine.so` (loader fixed)
+- [x] Reusable CI: checks + tests on Linux and Windows (suite floors) + size; macOS out until CoreAudio
+- [x] `rids` linux-x64, win-x64 (arm64 once public: GitHub's arm64 runners are free for public repos only); size budget linux-x64 140 MB (measured 124.7); win-x64 from CI
+- [x] Packaging: `packaging/linux` (desktop, metainfo, nfpm); `cheese package -r linux-x64` checked locally (AppImage, deb, rpm, tar.gz, nupkg; AppImage runs the native engine)
+- [x] THIRD-PARTY-NOTICES.md; SDL app metadata (Wayland app id / WM_CLASS)
+- [x] `changes/` + fragments; nightly.yml + release.yml (winget-id none until P6)
+- [ ] Windows test debt, skipped there with their numbers: `EngineCoreTests.A_chain_switch_dips_to_silence_instead_of_jumping`, `Song_is_mixed_after_the_guitar_and_publishes_its_clock`, `UiTests.A_frame_does_not_allocate`; the C test plugins on Windows (mingw) and macOS
+- [x] PR #1 CI green (2026-12-12): checks, tests Linux + Windows, size linux-x64 + win-x64, dco. CI's first run also found a real one: a C# plugin's first block was counted as allocating (32 B of runtime one-time work on ubuntu-22.04); no longer counted
+- [ ] 🔐 Merge PR #1, then the first nightly (needs the release App's org secrets on this private repo), then 🔐 first release (0.1.0)
+- [ ] win-x64 size budget from the size job's number
+- [ ] Hub: `app-release.yml` derives the build matrix from `cheese.json` `rids` (then RiffRind's nightly is the managed file again)
 
 ## P4: Runtime packages
 - [ ] `Theme.cs` values → `CheeseSolutions.Theme` tokens (Vector4 adapter); game note/string colours stay app tokens
