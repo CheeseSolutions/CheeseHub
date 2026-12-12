@@ -29,7 +29,9 @@ Use them for those tasks rather than improvising.
 Use `tools/wait.sh` (run it in the background and wait for it to exit) instead of hand-written watch loops:
 `tools/wait.sh pr CheeseGit#64 packages#8`, `tools/wait.sh run CheeseHub <run-id>`,
 `tools/wait.sh workflow CheeseHub publish.yml v0.16.0`. It retries failed API calls, counts a PR without checks as
-done after a grace period, and exits 0 (all passed), 1 (failed/cancelled), 3 (timeout).
+done after a grace period, reports a failed check at once (not after the rest), follows a PR to a new head commit,
+and exits 0 (all passed), 1 (failed/cancelled), 3 (timeout). Before pushing app changes, also run the CI style check:
+`dotnet format --verify-no-changes --severity warn`.
 
 ## Working style with the user
 - Work **one step at a time**. After each step, report the result, then list the **options**, the **recommended next step** and **why**. Wait for the user's choice before starting the next step.
