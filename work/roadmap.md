@@ -48,7 +48,7 @@ Optional before step 7 (🔐): a test release to prove an installed 0.8.2 update
 
 **RiffRind resumed 2026-12-12** in larger steps (user): P1 done locally; next the GitHub repo, then P2+P3 together (`work/migrations/riffrind.md`).
 
-## Where we left off (2026-12-12, end of session)
+## Where we left off (2026-12-13)
 
 ### ▶ Start here
 - **P1–P5 and P7 done**, **P6 mostly done**, **P8 in progress** (plan `work/p8-plan.md`; steps 1–8 done in hubs 0.16.0–0.20.0;
@@ -56,12 +56,13 @@ Optional before step 7 (🔐): a test release to prove an installed 0.8.2 update
   CheeseGit, CheeseFM and CheeseCAD.
 - **RiffRind adopted up to P4 (2026-12-12)**: RiffRind#1–#4 merged (rename, GPL + plugin exception, net11 + SDK,
   xUnit v3, CI on Linux + Windows, packages, nightlies with the native engine, suite folders, update banner, suite
-  palette with the new red accent). Repo **public** and protected; **0.1.0 released**. Next: arm64 RIDs, P6 channels (apt/dnf,
-  Flatpak, AUR, winget); later Light/High-contrast variants (D10). Checklist:
+  palette with the new red accent). Repo **public** and protected; **0.1.0** then **0.2.0 released** (2026-12-13:
+  linux/win arm64, Flatpak repo, apt/dnf; RiffRind#6–#8). Next: the user submits winget's first version (0.2.0) by
+  hand; AUR waits like the others; later Light/High-contrast variants (D10). Checklist:
   `work/migrations/riffrind.md`.
-- **Hub `v0.21.0`** is the latest release (red accent, ADR 0024). RiffRind pins it; Renovate's "Update CheeseHub"
-  PRs merged (CheeseGit#72, CheeseFM#57, packages#13, flatpak#11, site#10; CheeseCAD#53 after a CI rerun).
-- **Hub CI label race (fixed on hub main, ships in 0.22.0):** `ci.yml` no longer listens to label events; the managed
+- **Hub `v0.22.0`** is the latest release (2026-12-12): the CI label-race fix below and `app-release.yml` building
+  `cheese.json` `rids`. RiffRind pins it; the other apps get Renovate's "Update CheeseHub" PRs.
+- **Hub CI label race (fixed in 0.22.0):** `ci.yml` no longer listens to label events; the managed
   `changelog-label.yml` reruns ci when `no-changelog` changes; app-ci reads the live labels; doctor `ci-label-events`
   flags an old `ci.yml`. Rollout: each app's Renovate PR for 0.22.0 also needs its `ci.yml` edited (doctor fails it
   until then): commit that on the Renovate branches.
