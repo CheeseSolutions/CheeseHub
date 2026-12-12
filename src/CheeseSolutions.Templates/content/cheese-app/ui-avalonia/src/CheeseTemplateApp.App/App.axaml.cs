@@ -2,6 +2,7 @@ using Avalonia;
 using Avalonia.Controls.ApplicationLifetimes;
 using Avalonia.Markup.Xaml;
 using CheeseSolutions.Avalonia;
+using CheeseSolutions.Theme;
 
 namespace CheeseTemplateApp.App;
 
@@ -13,10 +14,13 @@ public sealed partial class App : Application
     /// <summary>The suite theme: palette resources, the Dark / Light / High contrast switch, the app's accent.</summary>
     public CheeseTheme Themes { get; private set; } = null!;
 
+    /// <summary>The suite accent (ADR 0017): read colours from <see cref="Tokens"/> with it.</summary>
+    public const SuiteAccent Accent = SuiteAccent.AccentPlaceholder;
+
     public override void Initialize()
     {
         AvaloniaXamlLoader.Load(this);
-        Themes = new CheeseTheme(this, AppInfo.Accent, Services?.Settings.Settings.Theme);
+        Themes = new CheeseTheme(this, Accent, Services?.Settings.Settings.Theme);
     }
 
     public override void OnFrameworkInitializationCompleted()

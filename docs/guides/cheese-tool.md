@@ -29,6 +29,7 @@ then fails the build until it is fixed or excepted with a reason in `cheese.json
 | `sdk-import` | R6 | `Directory.Build.props` / `.targets` don't import `Sdk.props` / `Sdk.targets` from the SDK |
 | `package-baseline` | R6 | `Directory.Packages.props` doesn't import `CheeseSolutions.Packages.props` |
 | `app-name` | R18 | `Directory.Build.props` doesn't set `CheeseAppName` |
+| `app-id` | R18 | `cheese.json`'s `app.id` differs from the SDK's `CheeseAppId` (from 0.16.0) |
 | `tfm` | R4 | a project targets something other than `net11.0` or `net11.0-<platform>` |
 | `sdk-override:<Property>` | R24 | `Directory.Build.*` or a project sets a property the SDK's `Sdk.props` sets (the message names every file) |
 | `package-override:<Package>` | R6 | `Directory.Packages.props` moves a baseline package with `PackageVersion Update` |

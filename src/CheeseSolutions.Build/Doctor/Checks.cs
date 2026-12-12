@@ -30,6 +30,11 @@ internal static partial class Checks
     public static string? AppName(Repo repo) =>
         Properties(repo.Xml("Directory.Build.props"), "CheeseAppName").Select(e => e.Value.Trim()).FirstOrDefault(v => v.Length > 0);
 
+    /// <summary>The app id the SDK generates: CheeseAppId in Directory.Build.props, else io.github.CheeseSolutions.&lt;CheeseAppName&gt;.</summary>
+    public static string? AppId(Repo repo) =>
+        Properties(repo.Xml("Directory.Build.props"), "CheeseAppId").Select(e => e.Value.Trim()).FirstOrDefault(v => v.Length > 0)
+        ?? (AppName(repo) is { } name ? "io.github.CheeseSolutions." + name : null);
+
     public static IEnumerable<Finding> All(Repo repo) =>
         Sdk(repo)
             .Concat(Overrides(repo))
@@ -61,6 +66,10 @@ internal static partial class Checks
         if (AppName(repo) is null)
         {
             yield return new("app-name", "R18", "Directory.Build.props does not set CheeseAppName (the SDK derives the product, copyright and repository URL from it).");
+        }
+        else if (AppId(repo) is { } id && CheeseJson.Load(repo).Manifest?.AppId is { } listed && listed != id)
+        {
+            yield return new("app-id", "R18", $"cheese.json's app.id {listed} differs from the SDK's CheeseAppId {id} (set CheeseAppId in Directory.Build.props, or fix cheese.json).");
         }
         foreach (var project in repo.Projects())
         {

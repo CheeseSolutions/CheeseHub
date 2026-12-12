@@ -61,6 +61,24 @@ public sealed class DoctorTests : IDisposable
     }
 
     [Fact]
+    public void Cheese_json_app_id_must_match_the_sdk_app_id()
+    {
+        _repo.Write("cheese.json", """{ "app": { "id": "io.github.CheeseSolutions.CheeseTest" } }""");
+        Assert.Empty(_repo.WarningIds());
+
+        _repo.Write("cheese.json", """{ "app": { "id": "io.github.Someone.CheeseTest" } }""");
+        Assert.Equal(["app-id"], _repo.WarningIds());
+
+        _repo.Write("Directory.Build.props", """
+            <Project>
+              <Import Project="Sdk.props" Sdk="CheeseSolutions.Sdk" />
+              <PropertyGroup><CheeseAppName>CheeseTest</CheeseAppName><CheeseAppId>io.github.Someone.CheeseTest</CheeseAppId></PropertyGroup>
+            </Project>
+            """);
+        Assert.Empty(_repo.WarningIds());
+    }
+
+    [Fact]
     public void Platform_tfm_is_fine_but_an_old_tfm_is_not()
     {
         _repo.Write("src/Android/Android.csproj", """<Project><PropertyGroup><TargetFramework>net11.0-android</TargetFramework></PropertyGroup></Project>""");

@@ -17,16 +17,16 @@ internal sealed class MainViewModel : INotifyPropertyChanged, IUpdateHost
     {
         _app = app;
         _theme = theme;
-        Updates = new UpdateBannerViewModel(AppInfo.UpdaterOptions, app.Updates, this);
+        Updates = new UpdateBannerViewModel(AppMain.UpdaterOptions, app.Updates, this);
     }
 
     public event PropertyChangedEventHandler? PropertyChanged;
 
-    public string Title { get; } = AppInfo.Name;
+    public string Title { get; } = CheeseApp.Name;
 
     public string Greeting { get; } = Core.Greeting.For("");
 
-    public string VersionText { get; } = $"{AppInfo.Name} {AppInfo.Version}";
+    public string VersionText { get; } = $"{CheeseApp.Name} {CheeseApp.Version}";
 
     /// <summary>The update banner, What's new and the update settings (CheeseSolutions.Avalonia).</summary>
     public UpdateBannerViewModel Updates { get; }

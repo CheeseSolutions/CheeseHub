@@ -2,13 +2,56 @@
   <!-- CheeseSolutions.Sdk targets. An app imports this in its Directory.Build.targets:
          <Import Project="Sdk.targets" Sdk="CheeseSolutions.Sdk" /> -->
 
-  <!-- Metadata from the app's name (set CheeseAppName in Directory.Build.props). -->
+  <!-- Metadata from the app's name (set CheeseAppName in Directory.Build.props). CheeseAppId (the app id: desktop file,
+       AppStream, macOS bundle, X11 WM_CLASS, Wayland app id) and CheeseAppRepository (GitHub owner/name) follow it
+       unless set. -->
   <PropertyGroup Condition="'$(CheeseAppName)' != ''">
+    <CheeseAppId Condition="'$(CheeseAppId)' == ''">io.github.CheeseSolutions.$(CheeseAppName)</CheeseAppId>
+    <CheeseAppRepository Condition="'$(CheeseAppRepository)' == ''">CheeseSolutions/$(CheeseAppName)</CheeseAppRepository>
     <!-- Microsoft.NET.Sdk has already defaulted Product to the assembly name: replace only that default. -->
     <Product Condition="'$(Product)' == '' Or '$(Product)' == '$(AssemblyName)'">$(CheeseAppName)</Product>
     <Copyright Condition="'$(Copyright)' == ''">Copyright © CheeseSolutions contributors</Copyright>
-    <RepositoryUrl Condition="'$(RepositoryUrl)' == ''">https://github.com/CheeseSolutions/$(CheeseAppName)</RepositoryUrl>
+    <RepositoryUrl Condition="'$(RepositoryUrl)' == ''">https://github.com/$(CheeseAppRepository)</RepositoryUrl>
   </PropertyGroup>
+
+  <!-- The app's identity as code (P8): obj/CheeseApp.g.cs declares <RootNamespace>.CheeseApp with Name, Id, Repository
+       and Version, so no app writes them by hand. Version is this build's version without build metadata.
+       CheeseAppInfo: internal (the default in the app's executable projects, not in test projects), public (a shared
+       library the other projects read it from) or false (none). The default is decided here, after evaluation: the test
+       platform marks its projects (IsTestingPlatformApplication) only in its own targets. -->
+  <Target Name="CheeseGenerateAppInfo" Condition="'$(CheeseAppName)' != '' And '$(CheeseAppInfo)' != 'false'" BeforeTargets="CoreCompile" DependsOnTargets="PrepareForBuild">
+    <PropertyGroup>
+      <CheeseAppInfo Condition="'$(CheeseAppInfo)' == '' And ('$(OutputType)' == 'WinExe' Or '$(OutputType)' == 'Exe') And '$(IsTestProject)' != 'true' And '$(IsTestingPlatformApplication)' != 'true'">internal</CheeseAppInfo>
+      <CheeseAppInfoFile Condition="'$(CheeseAppInfo)' == 'internal' Or '$(CheeseAppInfo)' == 'public'">$(IntermediateOutputPath)CheeseApp.g.cs</CheeseAppInfoFile>
+      <_CheeseAppVersion>$([System.Text.RegularExpressions.Regex]::Replace('$(Version)', '\+.*$', ''))</_CheeseAppVersion>
+      <_CheeseAppNamespace>$([System.Text.RegularExpressions.Regex]::Replace('$(RootNamespace)', '[^A-Za-z0-9_.]', '_'))</_CheeseAppNamespace>
+      <_CheeseAppNamespaceLine Condition="'$(_CheeseAppNamespace)' != ''">namespace $(_CheeseAppNamespace)%3B</_CheeseAppNamespaceLine>
+    </PropertyGroup>
+    <ItemGroup>
+      <_CheeseAppInfoLine Include="// &lt;auto-generated&gt; by CheeseSolutions.Sdk (CheeseAppInfo) from the app's MSBuild properties. &lt;/auto-generated&gt;" />
+      <_CheeseAppInfoLine Include="$(_CheeseAppNamespaceLine)" />
+      <_CheeseAppInfoLine Include="/// &lt;summary&gt;The app's identity, from CheeseAppName, CheeseAppId, CheeseAppRepository and Version.&lt;/summary&gt;" />
+      <_CheeseAppInfoLine Include="[global::System.CodeDom.Compiler.GeneratedCode(&quot;CheeseSolutions.Sdk&quot;, &quot;1&quot;)]" />
+      <_CheeseAppInfoLine Include="$(CheeseAppInfo) static class CheeseApp" />
+      <_CheeseAppInfoLine Include="{" />
+      <_CheeseAppInfoLine Include="%20%20%20%20/// &lt;summary&gt;The product name (CheeseAppName): titles, folders, logs, the updater.&lt;/summary&gt;" />
+      <_CheeseAppInfoLine Include="%20%20%20%20public const string Name = &quot;$(CheeseAppName)&quot;%3B" />
+      <_CheeseAppInfoLine Include="%20%20%20%20/// &lt;summary&gt;The app id (CheeseAppId): desktop file, AppStream, macOS bundle, X11 WM_CLASS, Wayland app id.&lt;/summary&gt;" />
+      <_CheeseAppInfoLine Include="%20%20%20%20public const string Id = &quot;$(CheeseAppId)&quot;%3B" />
+      <_CheeseAppInfoLine Include="%20%20%20%20/// &lt;summary&gt;The GitHub repository with the releases, owner/name (CheeseAppRepository).&lt;/summary&gt;" />
+      <_CheeseAppInfoLine Include="%20%20%20%20public const string Repository = &quot;$(CheeseAppRepository)&quot;%3B" />
+      <_CheeseAppInfoLine Include="%20%20%20%20/// &lt;summary&gt;This build's version (1.2.3, 1.2.3-nightly.20261212), without build metadata.&lt;/summary&gt;" />
+      <_CheeseAppInfoLine Include="%20%20%20%20public const string Version = &quot;$(_CheeseAppVersion)&quot;%3B" />
+      <_CheeseAppInfoLine Include="}" />
+    </ItemGroup>
+    <Error Condition="'$(CheeseAppInfo)' != '' And '$(CheeseAppInfoFile)' == ''" Code="CHEESE0003" Text="CheeseAppInfo is '$(CheeseAppInfo)'; use internal, public or false." />
+    <WriteLinesToFile Condition="'$(CheeseAppInfoFile)' != ''" File="$(CheeseAppInfoFile)" Lines="@(_CheeseAppInfoLine)" Overwrite="true" WriteOnlyWhenDifferent="true" />
+    <ItemGroup Condition="'$(CheeseAppInfoFile)' != ''">
+      <Compile Remove="$(CheeseAppInfoFile)" />
+      <Compile Include="$(CheeseAppInfoFile)" />
+      <FileWrites Include="$(CheeseAppInfoFile)" />
+    </ItemGroup>
+  </Target>
 
   <!-- Builds the system's package manager updates (cheese.json distroProperties: CheeseUpdater=false): NO_UPDATER for
        the app's own code, and assembly metadata that CheeseSolutions.Updater reads (UpdaterOptions.IsSystemManagedBuild),

@@ -2,7 +2,7 @@
 
 The suite's MSBuild SDK ([ADR 0012](../adr/0012-sdk-package.md)). One NuGet package holds:
 - `Sdk/Sdk.props`: the build settings of [coding.md](../standards/coding.md) and the metadata of [naming-branding.md](../standards/naming-branding.md);
-- `Sdk/Sdk.targets`: metadata derived from `CheeseAppName`, the licence files of the app, symbols out of the publish, and IconGen;
+- `Sdk/Sdk.targets`: metadata derived from `CheeseAppName`, the generated `CheeseApp` class, the licence files of the app, symbols out of the publish, and IconGen;
 - `Sdk/CheeseSolutions.Packages.props`: the package baseline (CPM);
 - `tools/icongen/`: IconGen, run by the build.
 
@@ -65,9 +65,26 @@ Source: `src/CheeseSolutions.Sdk/` and `src/CheeseSolutions.IconGen/` in the hub
 | `AvaloniaUseCompiledBindingsByDefault`, `BuiltInComInteropSupport` | `true`, `false` (from 0.15.0): compiled bindings, no built-in COM interop (Native AOT); nothing without Avalonia |
 | Licence files | from 0.15.0, the app (`WinExe`, not a test project) gets the repo root's `LICENSE` and `THIRD-PARTY-NOTICES.md` in its output and publish folders (R3). A copy the csproj still lists is replaced, not doubled; `CheeseShipLicenses=false` turns it off. The repo root is the folder of `global.json` (`CheeseRepoRoot`) |
 | `Company`, `Authors`, `PackageLicenseExpression` | `CheeseSolutions`, `CheeseSolutions contributors`, `GPL-3.0-or-later` |
-| `Product`, `Copyright`, `RepositoryUrl` | from `CheeseAppName`, unless the project sets them |
+| `Product`, `Copyright`, `RepositoryUrl` | from `CheeseAppName` (`RepositoryUrl` from `CheeseAppRepository`), unless the project sets them |
+| `CheeseAppId`, `CheeseAppRepository` | `io.github.CheeseSolutions.<CheeseAppName>`, `CheeseSolutions/<CheeseAppName>` (from 0.16.0), unless `Directory.Build.props` sets them |
 
 CA1707 (underscores in test names) is off for `tests/**` in the managed `.editorconfig`, not in the SDK.
+
+## The app's identity in code (from 0.16.0)
+The build generates `obj/.../CheeseApp.g.cs`: a static class `CheeseApp` in the project's `RootNamespace` with four
+constants, so no app writes them by hand (MUST: use them instead of copies):
+
+| Member | From |
+|---|---|
+| `Name` | `CheeseAppName` |
+| `Id` | `CheeseAppId`: desktop file, AppStream, macOS bundle id, X11 `WM_CLASS`, Wayland app id |
+| `Repository` | `CheeseAppRepository` (`owner/name`) |
+| `Version` | `Version` without build metadata (`1.2.3`, `1.2.3-nightly.20261212`; `1.0.0` in a local build) |
+
+`CheeseAppInfo` picks where: `internal` (the default in `Exe`/`WinExe` projects that are not test projects), `public`
+(a shared library the other projects read it from; set `false` in the executables then) or `false`. The updater's
+options are one line: `new UpdaterOptions(CheeseApp.Name, CheeseApp.Repository, CheeseApp.Version)`.
+`cheese doctor` reports a `cheese.json` `app.id` that differs from `CheeseAppId` (`app-id`).
 
 ## IconGen
 Set `CheeseAppIcon` in the project that produces the app's executable:

@@ -26,6 +26,15 @@ internal sealed partial class AppMain : IDisposable
         Updates = updates;
     }
 
+    /// <summary>
+    /// Who the app is, for the updater: the identity CheeseSolutions.Sdk generates (<see cref="CheeseApp"/>, from
+    /// CheeseAppName and the build's version).
+    /// </summary>
+    public static UpdaterOptions UpdaterOptions { get; } = new(CheeseApp.Name, CheeseApp.Repository, CheeseApp.Version)
+    {
+        HowToUpdate = "This copy of CheeseTemplateApp is updated by its package manager; the AppImage and the Windows and macOS installs update themselves.",
+    };
+
     public AppPaths Paths { get; }
 
     public JsonSettingsStore<Settings> Settings { get; }
@@ -42,10 +51,10 @@ internal sealed partial class AppMain : IDisposable
     /// <param name="updates">Replaces this copy's updater (tests).</param>
     public static AppMain Start(AppPaths paths, IUpdateService? updates = null)
     {
-        var logs = AppLog.Create(AppInfo.Name, paths.Logs);
+        var logs = AppLog.Create(CheeseApp.Name, paths.Logs);
         var settings = JsonSettingsStore.Load(Path.Combine(paths.Config, "settings.json"), SettingsJson.Default.Settings);
-        var service = updates ?? CheeseUpdates.Create(AppInfo.UpdaterOptions, settings.Settings.NightlyBuilds);
-        var app = new AppMain(paths, logs, settings, new UpdateFlow(service, new SettingsUpdateState(settings), AppInfo.Version));
+        var service = updates ?? CheeseUpdates.Create(UpdaterOptions, settings.Settings.NightlyBuilds);
+        var app = new AppMain(paths, logs, settings, new UpdateFlow(service, new SettingsUpdateState(settings), CheeseApp.Version));
         if (settings.LoadProblem is { } problem)
         {
             Log.SettingsReset(app._log, problem);
@@ -54,7 +63,7 @@ internal sealed partial class AppMain : IDisposable
         {
             settings.Save();
         }
-        Log.Started(app._log, AppInfo.Version, service.Mode);
+        Log.Started(app._log, CheeseApp.Version, service.Mode);
         return app;
     }
 

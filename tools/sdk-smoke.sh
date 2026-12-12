@@ -57,16 +57,17 @@ dotnet build -c Release -nologo -v q --disable-build-servers
 for ext in ico icns png; do
     [ -s "obj/cheesesmoke.$ext" ] || { echo "FAIL: IconGen wrote no obj/cheesesmoke.$ext" >&2; exit 1; }
 done
-expected_meta="CheeseSmoke|CheeseSolutions|Copyright © CheeseSolutions contributors|11|#f59e0b|None"
+expected_meta="CheeseSmoke|CheeseSolutions|Copyright © CheeseSolutions contributors|CheeseSmoke|io.github.CheeseSolutions.CheeseSmoke|CheeseSolutions/CheeseSmoke|1.0.0|11|#f59e0b|None"
 actual=$(dotnet bin/Release/net11.0/cheesesmoke.dll | tr -d '\r')
 [ "$actual" = "$expected_meta" ] || { echo "FAIL: metadata '$actual', expected '$expected_meta'" >&2; exit 1; }
 ls home/data/logs/cheesesmoke-*.log > /dev/null 2>&1 || { echo "FAIL: CheeseSolutions.Platform wrote no log in home/data/logs" >&2; exit 1; }
 grep -q "Smoke test on .NET 11" home/data/logs/cheesesmoke-*.log || { echo "FAIL: the log line is missing" >&2; exit 1; }
 
-echo "== a build the package manager updates (-p:CheeseUpdater=false) only gets the notice"
-dotnet build -c Release -nologo -v q --disable-build-servers -p:CheeseUpdater=false
+echo "== a build the package manager updates (-p:CheeseUpdater=false) only gets the notice; CheeseApp.Version follows -p:Version"
+dotnet build -c Release -nologo -v q --disable-build-servers -p:CheeseUpdater=false -p:Version=2.3.4-nightly.20261212
 actual=$(dotnet bin/Release/net11.0/cheesesmoke.dll | tr -d '\r')
-[ "$actual" = "${expected_meta%|None}|NoticeOnly" ] || { echo "FAIL: with CheeseUpdater=false the app printed '$actual'" >&2; exit 1; }
+expected=$(echo "${expected_meta%|None}|NoticeOnly" | sed 's/|1\.0\.0|/|2.3.4-nightly.20261212|/')
+[ "$actual" = "$expected" ] || { echo "FAIL: with CheeseUpdater=false and a version the app printed '$actual', expected '$expected'" >&2; exit 1; }
 
 echo "== a warning must fail the build"
 if dotnet build -c Release -nologo -v q --disable-build-servers -p:SmokeWarning=true > build.log 2>&1; then

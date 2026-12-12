@@ -1,7 +1,9 @@
 # P8 plan: shared app core
 
 Status: **approved 2026-12-11** (Q1 A, Q2 A, Q3 A: the AppStream metainfo is the metadata source, Q4 A, Q5 A).
-**Not started.** Next: step 1. Every repo pins hub 0.15.0 (2026-12-12).
+**In progress.** Step 1 hub side done on `main` (2026-12-12, unreleased; ships in hub 0.16.0): `CheeseApp` is
+generated, the template uses it, doctor checks `app-id`. Next: release 0.16.0, then the app op below. Every repo pins
+hub 0.15.0.
 
 Goal: move what the three apps still write three times into the hub (audit `work/audit-2026-12-11.md` §3), so a new
 app needs less glue and the apps cannot drift. Each step ships in a hub release and reaches the apps through Renovate
@@ -15,6 +17,14 @@ repos lose their copies; doctor checks the rest for consistency.
    `CheeseAppName` and a new `CheeseAppId` (one property instead of CheeseFM's `CheeseFMAppId`, CheeseCAD's
    `Program.AppId`, CheeseGit's `AppIdentity`). `UpdaterOptions.For(CheeseApp…)` as the default. Apps: delete
    `AppIdentity.cs` / `AppInfo.cs` / the three CheeseCAD constants; the template loses its `AppInfo.cs`.
+   - Done in the hub: `CheeseAppId` / `CheeseAppRepository` (defaults `io.github.CheeseSolutions.<Name>`,
+     `CheeseSolutions/<Name>`), `obj/.../CheeseApp.g.cs` in the `RootNamespace` (`CheeseAppInfo` = `internal` by
+     default in non-test executables, `public` for a shared library, `false`), doctor `app-id`. No
+     `UpdaterOptions.For`: `new UpdaterOptions(CheeseApp.Name, CheeseApp.Repository, CheeseApp.Version)` is one line.
+   - App op after 0.16.0: CheeseGit: `AppIdentity.Name/AppId`, `App.AppVersion()` and `Updates.Repository` →
+     `CheeseApp`; CheeseFM: `CheeseFMAppId` and `AppInfo.AppId/Version` gone, `CheeseAppInfo=public` in
+     `CheeseFM.Core` (`false` in the executables), `AppInfo.Legacy` stays; CheeseCAD: `Program.AppId`,
+     `AppFolders.AppName`, `AppUpdates.Version` and the repository string → `CheeseApp`.
 2. **Embedded app icon** (S): `Sdk.targets` embeds IconGen's `obj/<Asm>.png` as `avares://<Asm>/Assets/icon.png`;
    an `AppIcon.Png()` helper. Apps delete the committed `icon.png` (3 different places today).
 3. **Updater settings** (S): `CheeseSolutions.Updater` ships `UpdateSettings` (implements `IUpdateState`, saved with

@@ -3,6 +3,7 @@
   <PropertyGroup>
     <OutputType>Exe</OutputType>
     <AssemblyName>cheesesmoke</AssemblyName>
+    <RootNamespace>CheeseSmoke</RootNamespace>
     <CheeseAppIcon>icon.svg</CheeseAppIcon>
     <!-- Native AOT, as the apps publish: the smoke test runs the binary cheese package published. -->
     <PublishAot>true</PublishAot>

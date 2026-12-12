@@ -10,7 +10,7 @@ internal static class Program
         // Velopack's install, update and uninstall hooks run first: they start the app with special arguments and exit here.
         CheeseUpdates.RunStartupHooks();
 
-        using var services = AppMain.Start(AppPaths.For(AppInfo.Name));
+        using var services = AppMain.Start(AppPaths.For(CheeseApp.Name));
         App.Services = services;
         return BuildAvaloniaApp().StartWithClassicDesktopLifetime(args);
     }
@@ -22,5 +22,5 @@ internal static class Program
             .WithInterFont()
             .LogToTrace()
             // Launchers match windows to the desktop file by WM_CLASS, which is named after the app id.
-            .With(new X11PlatformOptions { WmClass = AppInfo.Id });
+            .With(new X11PlatformOptions { WmClass = CheeseApp.Id });
 }

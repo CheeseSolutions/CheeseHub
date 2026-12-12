@@ -51,7 +51,8 @@ Optional before step 7 (🔐): a test release to prove an installed 0.8.2 update
 ## Where we left off (2026-12-12, end of session)
 
 ### ▶ Start here
-- **P1–P5 and P7 done**, **P6 mostly done**, **P8 next** (plan `work/p8-plan.md`, approved, not started) for
+- **P1–P5 and P7 done**, **P6 mostly done**, **P8 in progress** (plan `work/p8-plan.md`; step 1's hub side is on
+  `main`, unreleased, for hub 0.16.0) for
   CheeseGit, CheeseFM and CheeseCAD (RiffRind on hold).
 - **Hub `v0.15.0`** is the latest release, and **every repo pins it** (the three apps, `packages`, `flatpak`, the site).
   No open PRs in any org repo. Latest app releases: CheeseGit 0.10.0, CheeseFM 0.5.0, CheeseCAD 0.3.0.
@@ -83,7 +84,8 @@ Optional before step 7 (🔐): a test release to prove an installed 0.8.2 update
   keys still in `~/Downloads` (release App, Renovate App; both are in repo secrets already).
 
 ### Next, in order
-1. **P8 step 1: SDK-generated app identity** (`work/p8-plan.md`). Each step: hub change + tests → hub release (user
+1. **P8 step 1: SDK-generated app identity** (`work/p8-plan.md`): hub side done (generated `CheeseApp`, template,
+   doctor `app-id`); next the hub release, then the app op. Each step: hub change + tests → hub release (user
    pushes the tag) → Renovate bump PRs → a commit on each bump branch (or a `cheese fleet pr` op) deleting the app
    copies → merges with the user's OK. P8 answers: one phase (Q1), hub APIs may break (Q2), the AppStream metainfo is
    the metadata source (Q3), CheeseCAD gets the AppImage menu entry (Q4), migrate CheeseGit's settings (Q5).
