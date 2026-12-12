@@ -85,7 +85,8 @@ Optional before step 7 (🔐): a test release to prove an installed 0.8.2 update
 
 ### Next, in order
 1. **P8 is done except step 9** (`work/p8-plan.md`: the snapshot capture core and a hub screenshot job option, low
-   priority). Choose the next phase with the user.
+   priority). Choose the next phase with the user. Hub `main` has unreleased changes for 0.21.0: the template's Flatpak
+   sockets (`x11` only) and `fleet pr --include`; release whenever convenient (no app needs it).
 2. **When each winget PR merges:** add `"winget": "CheeseSolutions.<App>"` to `channels` in the app's `cheese.json`,
    run `dotnet cheese readme` (app PR), and have the user run `winget install CheeseSolutions.<App>` on Windows
    (P6 exit criterion). Check with `gh api repos/microsoft/winget-pkgs/pulls/<n> -q .state`.
@@ -97,9 +98,15 @@ Optional before step 7 (🔐): a test release to prove an installed 0.8.2 update
 4. **Open P6 questions for the user:** Q7 signing (Windows: SignPath Foundation / Certum / Azure Trusted Signing;
    macOS: Apple Developer Program, which would also unblock Homebrew). AUR when registration reopens (needs an AUR
    account + `AUR_SSH_KEY` org secret).
-5. **Small open items from the audit** (`work/audit-2026-12-11.md` §2): the apps' nfpm `vendor: Peter Lenkefi` →
-   "CheeseSolutions contributors" (a `cheese fleet pr` op); a Flatpak sockets policy; the "nice to have" list.
-6. Later: RiffRind (on hold), TUnit side quest.
+5. **Audit (`work/audit-2026-12-11.md`) closed out 2026-12-12** except: light README screenshots for CheeseGit and
+   CheeseFM (README standard: Dark | Light). Neither app records how its screenshots were made (which repository,
+   which library), so ask the user for the content, then do it with P8 step 9 (snapshot core, screenshot job).
+   Done: nfpm vendor (`work/global-ops/nfpm-vendor.md`), Flatpak sockets policy (packaging-distribution.md), roadmaps
+   in `work/` and CheeseCAD file names (`work/global-ops/docs-tidy.md`; CheeseGit #70, CheeseCAD #52 green, **merge
+   only with the user's OK**), `fleet pr --include`.
+6. **Native Wayland** once Avalonia calls its backend stable (12.2: experimental): turn it on in CheeseFM and
+   CheeseGit, test on Wayland, then `wayland` + `fallback-x11` in their Flatpaks and the template.
+7. Later: RiffRind (on hold), TUnit side quest.
 
 ### P7 history (2026-12-11 – 2026-12-12)
 - ADR 0023: Renovate self-hosted in the hub (`renovate.yml`, GitHub App `cheesesolutions-renovate`, presets
