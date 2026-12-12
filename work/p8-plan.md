@@ -2,8 +2,8 @@
 
 Status: **approved 2026-12-11** (Q1 A, Q2 A, Q3 A: the AppStream metainfo is the metadata source, Q4 A, Q5 A).
 **In progress.** Steps 1 and 2 **done** (hub 0.16.0, rolled out 2026-12-12: CheeseGit #64, CheeseFM #50, CheeseCAD
-#46). Steps 3 and 4 hub side done on `main` (unreleased, for hub 0.17.0); the app changes are ready and tested on
-scratch clones against the dev packages. Every repo pins hub 0.16.0.
+#46). Steps 3 and 4 **done** (hub 0.17.0, rolled out 2026-12-12: CheeseGit #65, CheeseFM #51, CheeseCAD #47). Next: step 5
+(AppImage "add to applications menu"). Every repo pins hub 0.17.0.
 Follow-up for a later hub release: `AppIcon` without an argument reads the entry assembly, which is the test host in
 tests; the apps pass their assembly name. An `AppIcon.Open(Assembly)` overload (or `typeof(X)`) would be clearer.
 
@@ -42,7 +42,7 @@ repos lose their copies; doctor checks the rest for consistency.
    - Done in the hub: `UpdateSettings` (+ `Bind`, `MoveFromTopLevel`), `KeyValueUpdateState` (CheeseFM's keys),
      `CannedUpdateService`, `JsonSettingsStore.Load(..., migrate:)` (writes a migrated file back). Template on
      `UpdateSettings`, with a banner test on `CannedUpdateService`.
-   - Apps (0.17.0): CheeseGit `Updates` object, 0.10 files move once (old names `PendingChangelog*`; checked on a copy
+   - Rolled out with 0.17.0: CheeseGit `Updates` object, 0.10 files move once (old names `PendingChangelog*`; checked on a copy
      of a real settings file); CheeseCAD `updates` (camelCase), 0.3 files move once; CheeseFM `KeyValueUpdateState`,
      same keys, nothing moves. All fakes and snapshot services → `CannedUpdateService` (`on-quit` → `on-exit`).
 4. **Desktop startup** (S): `CheeseSolutions.Avalonia` `UseCheeseDesktop(appId)`: X11 WmClass, Wayland AppId,
@@ -50,7 +50,7 @@ repos lose their copies; doctor checks the rest for consistency.
    - Done in the hub: new package `CheeseSolutions.Avalonia.Desktop` (user's choice: keeps Avalonia.Desktop and
      Wayland out of CheeseFM's Android app), `UseCheeseDesktop(appId, nativeWayland, overlayPopups)`; baseline, CI,
      publish (and its nuget.org wait, a new package id lists slowly) and the template use it.
-   - Apps (0.17.0): CheeseGit (setting/env native Wayland, snapshot overlay popups), CheeseCAD (`CHEESECAD_X11`),
+   - Rolled out with 0.17.0: CheeseGit (setting/env native Wayland, snapshot overlay popups), CheeseCAD (`CHEESECAD_X11`),
      CheeseFM (X11 only, snapshot overlay popups). WM_CLASS checked with xprop. CheeseFM gains ~0.8 MB (Wayland
      backend), ~59.2 of its 60 MB linux-x64 budget.
 5. **AppImage "add to applications menu"** (M): a `DesktopEntryViewModel` in `CheeseSolutions.Avalonia` from

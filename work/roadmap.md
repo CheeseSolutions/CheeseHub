@@ -51,10 +51,10 @@ Optional before step 7 (🔐): a test release to prove an installed 0.8.2 update
 ## Where we left off (2026-12-12, end of session)
 
 ### ▶ Start here
-- **P1–P5 and P7 done**, **P6 mostly done**, **P8 in progress** (plan `work/p8-plan.md`; steps 1–2 done in hub 0.16.0,
-  step 3 next) for
+- **P1–P5 and P7 done**, **P6 mostly done**, **P8 in progress** (plan `work/p8-plan.md`; steps 1–4 done in hubs 0.16.0
+  and 0.17.0, step 5 next) for
   CheeseGit, CheeseFM and CheeseCAD (RiffRind on hold).
-- **Hub `v0.16.0`** is the latest release, and **every repo pins it** (the three apps, `packages`, `flatpak`, the site).
+- **Hub `v0.17.0`** is the latest release, and **every repo pins it** (the three apps, `packages`, `flatpak`, the site).
   No open PRs in any org repo. Latest app releases: CheeseGit 0.10.0, CheeseFM 0.5.0, CheeseCAD 0.3.0.
 - **How a hub release reaches the apps now** (ADR 0023, `docs/guides/global-ops.md`): the user pushes the tag →
   `publish.yml` pushes to nuget.org, waits until it is listed, then starts `renovate.yml` → Renovate opens "Update
@@ -84,8 +84,9 @@ Optional before step 7 (🔐): a test release to prove an installed 0.8.2 update
   keys still in `~/Downloads` (release App, Renovate App; both are in repo secrets already).
 
 ### Next, in order
-1. **P8 steps 3–4** (`work/p8-plan.md`): hub side on `main`, app changes ready on scratch clones; next hub 0.17.0,
-   then replay the app commits on the Renovate branches. Each step: hub change + tests → hub release (user
+1. **P8 step 5: AppImage "add to applications menu"** (`work/p8-plan.md`; steps 1–4 shipped in hubs 0.16.0, 0.17.0).
+   App changes are prepared on scratch clones against the dev packages before the release, then cherry-picked onto
+   the Renovate branches. Each step: hub change + tests → hub release (user
    pushes the tag) → Renovate bump PRs → a commit on each bump branch (or a `cheese fleet pr` op) deleting the app
    copies → merges with the user's OK. P8 answers: one phase (Q1), hub APIs may break (Q2), the AppStream metainfo is
    the metadata source (Q3), CheeseCAD gets the AppImage menu entry (Q4), migrate CheeseGit's settings (Q5).
