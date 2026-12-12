@@ -4,7 +4,6 @@ Never act on an open decision; ask the user. Once one is decided, move it to **D
 
 | # | Decision | Options / recommendation | Blocks |
 |---|---|---|---|
-| D10 | RiffRind Light / High-contrast variants (theming.md: at least Dark and Light) | (a) a Light variant of the Tolex UI; (b) a recorded exception: a game drawn as dark gear, Dark only (recommended for now: the gear look has no light form); (c) Light for menus/settings only | Nothing in P4; RiffRind's first release notes it |
 
 ## Decided
 | Date | Decision | Where recorded |
@@ -209,3 +208,4 @@ Never act on an open decision; ask the user. Once one is decided, move it to **D
 | 2026-12-12 | RiffRind: three Windows-only test failures of the first CI run are skipped on Windows with their numbers (not investigated without a Windows machine); the plugin host tests skip where the C test plugins aren't built | `work/migrations/riffrind.md` |
 | 2026-12-12 | RiffRind theme: hybrid (user's choice). Suite neutrals/text/status/scrim from CheeseSolutions.Theme; red becomes a sixth suite accent (`#f5563d`/`#bb301b`/`#f7806e`, brighter than RiffRind's `#E0382D`, which failed contrast); the cream panel, gear materials, effect/string/seat colours stay RiffRind domain tokens | ADR 0024 |
 | 2026-12-12 | Hub 0.21.0 released (user: "Yes go ahead"): red accent, doctor readme-image, `fleet pr --include`, Flatpak sockets; Renovate rolls it out | `v0.21.0` |
+| 2026-12-12 | D10: RiffRind's first versions ship Dark only (user). Distinct Dark / Light / High-contrast variants MUST come eventually (theming.md); recorded as a RiffRind follow-up, not an exception | `work/migrations/riffrind.md` |

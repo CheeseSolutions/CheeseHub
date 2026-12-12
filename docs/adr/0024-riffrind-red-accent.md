@@ -21,8 +21,8 @@ The user chose (2026-12-12, `work/decisions.md`): suite UI, the game look stays,
   `CheeseSolutions.Theme` (an adapter to its `Vector4` colours). What stays RiffRind's own, as documented domain
   tokens in its `Theme.cs`: the cream panel and its text, the gear materials (knobs, metal, LEDs, readouts, cables,
   grill cloth, trim), the pedal colours by effect type and family, the string palette and the player seats.
-- RiffRind has one variant (Dark) today; `theming.md` asks for at least Dark and Light. Whether RiffRind gets a
-  Light variant or a recorded exception (a game drawn as dark gear) is **open** (`work/decisions.md`).
+- RiffRind has one variant (Dark) today; `theming.md` asks for at least Dark and Light. Decided (D10, 2026-12-12):
+  the first versions ship Dark only; Light and High contrast are added later, not excepted.
 
 ## Consequences
 - `fleet.json` RiffRind `accent: red`; `theming.md`'s accent table gets the row.

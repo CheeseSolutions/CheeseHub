@@ -57,10 +57,14 @@ Optional before step 7 (🔐): a test release to prove an installed 0.8.2 update
 - **RiffRind adopted up to P4 (2026-12-12)**: RiffRind#1–#4 merged (rename, GPL + plugin exception, net11 + SDK,
   xUnit v3, CI on Linux + Windows, packages, nightlies with the native engine, suite folders, update banner, suite
   palette with the new red accent). Repo still **private** (no arm64, no branch protection). Next: first release
-  0.1.0 (🔐), D10 (Light variant or exception), P6 channels, making the repo public. Checklist:
+  0.1.0 (🔐), P6 channels, making the repo public; later Light/High-contrast variants (D10). Checklist:
   `work/migrations/riffrind.md`.
 - **Hub `v0.21.0`** is the latest release (red accent, ADR 0024). RiffRind pins it; Renovate's "Update CheeseHub"
-  PRs are open for CheeseGit#72, CheeseCAD#53, CheeseFM#57, packages#13, flatpak#11, site#10 (merge with the user's OK). Latest app releases: CheeseGit 0.10.0, CheeseFM 0.5.0, CheeseCAD 0.3.0.
+  PRs merged (CheeseGit#72, CheeseFM#57, packages#13, flatpak#11, site#10; CheeseCAD#53 after a CI rerun).
+- **Follow-up (hub CI):** a label event other than `no-changelog` starts a `ci` run whose job is skipped; when it is the
+  commit's newest `ci` run, GitHub hides the required checks of the earlier green run ("Expected — waiting") and the
+  merge is blocked (CheeseCAD#53, Renovate's `dependencies` label). Workaround: rerun the green run. Fix in
+  `app-ci`/`ci.yml` template (e.g. no `labeled` trigger for other labels, or a no-op job carrying the required names). Latest app releases: CheeseGit 0.10.0, CheeseFM 0.5.0, CheeseCAD 0.3.0.
 - **How a hub release reaches the apps now** (ADR 0023, `docs/guides/global-ops.md`): the user pushes the tag →
   `publish.yml` pushes to nuget.org, waits until it is listed, then starts `renovate.yml` → Renovate opens "Update
   CheeseHub" in each app (all pins, `cheese sync` + `cheese readme` applied) and a tool bump in the other repos →
