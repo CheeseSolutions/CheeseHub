@@ -1,8 +1,10 @@
 # P8 plan: shared app core
 
 Status: **approved 2026-12-11** (Q1 A, Q2 A, Q3 A: the AppStream metainfo is the metadata source, Q4 A, Q5 A).
-**In progress.** Steps 1 and 2 hub side done on `main` (2026-12-12, unreleased; ship in hub 0.16.0). Next: release
-0.16.0, then one app op for both steps (below). Every repo pins hub 0.15.0.
+**In progress.** Steps 1 and 2 **done** (hub 0.16.0, rolled out 2026-12-12: CheeseGit #64, CheeseFM #50, CheeseCAD
+#46). Next: step 3. Every repo pins hub 0.16.0.
+Follow-up for a later hub release: `AppIcon` without an argument reads the entry assembly, which is the test host in
+tests; the apps pass their assembly name. An `AppIcon.Open(Assembly)` overload (or `typeof(X)`) would be clearer.
 
 Goal: move what the three apps still write three times into the hub (audit `work/audit-2026-12-11.md` §3), so a new
 app needs less glue and the apps cannot drift. Each step ships in a hub release and reaches the apps through Renovate
@@ -20,7 +22,7 @@ repos lose their copies; doctor checks the rest for consistency.
      `CheeseSolutions/<Name>`), `obj/.../CheeseApp.g.cs` in the `RootNamespace` (`CheeseAppInfo` = `internal` by
      default in non-test executables, `public` for a shared library, `false`), doctor `app-id`. No
      `UpdaterOptions.For`: `new UpdaterOptions(CheeseApp.Name, CheeseApp.Repository, CheeseApp.Version)` is one line.
-   - App op after 0.16.0: CheeseGit: `AppIdentity.Name/AppId`, `App.AppVersion()` and `Updates.Repository` →
+   - Rolled out with 0.16.0 (commits on the Renovate branches): CheeseGit: `AppIdentity.Name/AppId`, `App.AppVersion()` and `Updates.Repository` →
      `CheeseApp`; CheeseFM: `CheeseFMAppId` and `AppInfo.AppId/Version` gone, `CheeseAppInfo=public` in
      `CheeseFM.Core` (`false` in the executables), `AppInfo.Legacy` stays; CheeseCAD: `Program.AppId`,
      `AppFolders.AppName`, `AppUpdates.Version` and the repository string → `CheeseApp`.
@@ -29,10 +31,10 @@ repos lose their copies; doctor checks the rest for consistency.
    - Done in the hub: target `CheeseEmbedAppIcon` (replaces a project's own `Assets/icon.png` resource, so the bump
      builds before the app op), `AppIcon.Bitmap/Open/Uri` in `CheeseSolutions.Avalonia`, template's own target gone.
      Checked on scratch clones: CheeseGit and CheeseCAD embed the SDK's PNG, not their copy.
-   - App op after 0.16.0: CheeseGit deletes `src/CheeseGit.App/Assets/icon.png`; CheeseCAD deletes
+   - Rolled out with 0.16.0: CheeseGit deletes `src/CheeseGit.App/Assets/icon.png`; CheeseCAD deletes
      `packaging/icon/icon.png` and its `AvaloniaResource` (check packaging templates don't read it), `MainWindow.AppIcon`
-     → `AppIcon.Bitmap()`; CheeseFM deletes the `AvaloniaResource` line, keeps `Assets/icon.png` only if
-     `CheeseFM.Android` still needs a file (`AndroidResource`), `AssetLoader.Open(...)` ×3 → `AppIcon`.
+     → `AppIcon.Bitmap()`; CheeseFM deletes the `AvaloniaResource` line and keeps `Assets/icon.png` for
+     `CheeseFM.Android` (`AndroidResource`; not buildable here), `AssetLoader.Open(...)` ×3 → `AppIcon`.
 3. **Updater settings** (S): `CheeseSolutions.Updater` ships `UpdateSettings` (implements `IUpdateState`, saved with
    the app's settings) and `CannedUpdateService` (snapshots, tests). Apps delete `SettingsUpdateState` ×2,
    `HostUpdateState`, the canned services ×2.
