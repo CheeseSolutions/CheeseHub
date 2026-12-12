@@ -34,12 +34,9 @@ on:
         type: boolean
         default: false
       build-matrix:
-        description: "JSON list of { os, rid }: every RID the app ships, each on a runner of its OS"
+        description: "JSON list of { os, rid }: every RID the app ships, each on a runner of its OS. Empty (the default): cheese.json's rids (all six when it has none), each on its runner below"
         type: string
-        default: >-
-          [{ "os": "ubuntu-22.04", "rid": "linux-x64" }, { "os": "ubuntu-22.04-arm", "rid": "linux-arm64" },
-           { "os": "windows-latest", "rid": "win-x64" }, { "os": "windows-11-arm", "rid": "win-arm64" },
-           { "os": "macos-latest", "rid": "osx-arm64" }, { "os": "macos-15-intel", "rid": "osx-x64" }]
+        default: ""
       winget-id:
         description: "The winget package id; empty: CheeseSolutions.<repository name>; none: no winget update"
         type: string
@@ -72,6 +69,7 @@ jobs:
     outputs:
       mode: ${{ steps.plan.outputs.mode }}
       version: ${{ steps.plan.outputs.version }}
+      matrix: ${{ steps.matrix.outputs.matrix }}
       prune: ${{ steps.plan.outputs.prune }}
     steps:
       - uses: actions/checkout@v7
@@ -81,6 +79,25 @@ jobs:
         with:
           global-json-file: global.json
       - run: dotnet tool restore
+      - id: matrix
+        name: Build matrix
+        env:
+          BUILD_MATRIX: ${{ inputs.build-matrix }}
+        run: |
+          set -euo pipefail
+          if [ -n "$BUILD_MATRIX" ]; then
+            matrix=$(jq -c . <<<"$BUILD_MATRIX")
+          else
+            # cheese.json's rids (CheeseJson.DefaultRids when it names none), each on the runner of its OS and CPU.
+            matrix=$(jq -c '(.rids // ["linux-x64", "linux-arm64", "win-x64", "win-arm64", "osx-arm64", "osx-x64"])
+              | map({ rid: ., os: {
+                  "linux-x64": "ubuntu-22.04", "linux-arm64": "ubuntu-22.04-arm",
+                  "win-x64": "windows-latest", "win-arm64": "windows-11-arm",
+                  "osx-arm64": "macos-latest", "osx-x64": "macos-15-intel" }[.] })' cheese.json)
+            if jq -e 'any(.os == null)' <<<"$matrix" >/dev/null; then echo "::error::cheese.json rids: no runner for $(jq -c '[.[] | select(.os == null) | .rid]' <<<"$matrix")"; exit 1; fi
+          fi
+          echo "matrix=$matrix" >> "$GITHUB_OUTPUT"
+          echo "Build matrix: $matrix"
       - id: plan
         env:
           NIGHTLY: ${{ inputs.nightly }}
@@ -170,7 +187,7 @@ jobs:
     strategy:
       fail-fast: true
       matrix:
-        include: ${{ fromJSON(inputs.build-matrix) }}
+        include: ${{ fromJSON(needs.plan.outputs.matrix) }}
     runs-on: ${{ matrix.os }}
     timeout-minutes: 60
     defaults:

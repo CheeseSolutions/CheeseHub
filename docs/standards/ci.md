@@ -12,6 +12,7 @@ All build, package and release logic lives in C#: the `cheese` dotnet tool, publ
 | `changelog-label.yml` | PR `labeled`/`unlabeled` | Managed (`cheese sync`, from 0.22.0). When `no-changelog` is added or removed, reruns the head commit's latest `ci` run (the fragment check reads the PR's labels when it runs). `ci.yml` MUST NOT listen to label events: a skipped run for another label (Renovate's `dependencies`) becomes the commit's newest `ci` run and GitHub then waits for required checks it never reports (CheeseCAD#53). Doctor: `ci-label-events` |
 | `dco.yml` | PR | Every commit has a DCO sign-off by its author or committer ([ADR 0011](../adr/0011-dco-check.md)); copied from `templates/`, required in branch protection |
 
+- `app-release.yml` builds the RIDs of `cheese.json` `rids` (the six standard ones when it has none), each on its runner (linux-arm64: `ubuntu-22.04-arm`, win-arm64: `windows-11-arm`, osx-x64: `macos-15-intel`); `build-matrix` overrides it (from 0.22.0).
 - Branch protection names the reusable jobs `<caller job> / <job>`, e.g. `ci / test (ubuntu-22.04)`, `ci / size (linux-x64)`, `ci / checks`.
 - The release PR is opened with the org's release GitHub App ([release-app.md](../guides/release-app.md)); everything else uses `GITHUB_TOKEN`.
 - Reusable workflows are referenced by the **hub release tag** (`@v0.3.0`), in lockstep with the SDK in `global.json` and the tool in `dotnet-tools.json`; one bump PR moves all three. Renovate opens it ([ADR 0014](../adr/0014-release-tooling.md)).

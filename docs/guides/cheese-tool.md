@@ -276,7 +276,7 @@ cheese-fleet pr --branch hub/<slug> --title "<title>" [--body-file <md>] [--trai
 | `app.packId` | package, manifests | `CheeseAppName` |
 | `app.linuxName` | package, manifests | `CheeseAppName` in lower case |
 | `app.categories` | package (AppImage) | none |
-| `rids` | publish, package, readme | the six standard RIDs |
+| `rids` | publish, package, readme; the release and nightly build matrix (`app-release.yml`, from 0.22.0, unless the caller passes `build-matrix`) | the six standard RIDs |
 | `sizeBudgetMB` | publish, package | none (measured only) |
 | `distroProperties` | publish `--distro`, package (Linux) | `{"CheeseUpdater": "false"}` (from 0.20.0); the file's entries are added or override |
 | `app.repo` | readme, doctor | `CheeseSolutions/<CheeseAppName>` |
