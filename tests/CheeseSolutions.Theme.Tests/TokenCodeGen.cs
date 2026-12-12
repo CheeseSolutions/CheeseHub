@@ -12,7 +12,7 @@ internal static class TokenCodeGen
     private static readonly string[] Neutrals = ["background", "surface", "raised", "hover", "border", "borderStrong", "text", "textMuted", "textFaint"];
     private static readonly string[] Status = ["danger", "warning", "success"];
     private static readonly string[] Syntax = ["keyword", "string", "number", "type", "function", "comment", "meta", "plain", "punctuation"];
-    private static readonly string[] Accents = ["amber", "rose", "blue", "violet", "teal"];
+    private static readonly string[] Accents = ["amber", "rose", "blue", "violet", "teal", "red"];
 
     public static string RepoRoot
     {

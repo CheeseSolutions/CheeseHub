@@ -25,6 +25,9 @@ public enum SuiteAccent
 
     /// <summary>Free.</summary>
     Teal,
+
+    /// <summary>RiffRind (ADR 0024). Close to danger in hue: danger always comes with its icon or word.</summary>
+    Red,
 }
 
 /// <summary>Colours for code (diffs, script editors). One set for the suite.</summary>

@@ -36,7 +36,7 @@
 - **Layout language**: a custom title bar (`WindowChrome`), left nav or sidebar where the domain fits, a status/update banner area, and a consistent settings dialog structure.
 
 ## Accent policy (decided 2026-12-04: per-app accent from a curated suite palette)
-- The hub defines **five suite accents** in `theme/tokens.json` (ADR 0017): amber, rose, blue, violet, teal. Each has light, dark and high-contrast values that pass WCAG AA contrast against the neutrals and the accent foreground. A sixth is added only when an app needs one.
+- The hub defines **six suite accents** in `theme/tokens.json` (ADR 0017, red: ADR 0024): amber, rose, blue, violet, teal, red. Each has light, dark and high-contrast values that pass WCAG AA contrast against the neutrals and the accent foreground. A sixth is added only when an app needs one.
 - **Each app picks exactly one accent** and records it in `fleet.json` (`accent`) and `docs/apps/<app>.md`. Two apps should not share an accent unless the user approves it.
 - **Amber is the suite brand colour.** It is used in app icons, the website and the suite mark. CheeseGit also uses it as its UI accent.
 - **Assignments** (dark / light / high contrast):
@@ -48,9 +48,9 @@
   | CheeseCAD | blue | `#5aaaff` / `#1d63d8` / `#8cc4ff` |
   | free | violet | `#a78bfa` / `#6d28d9` / `#c4b5fd` |
   | free | teal | `#2dd4bf` / `#0f766e` / `#5eead4` |
-  | RiffRind | (on hold) | — |
+  | RiffRind | red (ADR 0024) | `#f5563d` / `#bb301b` / `#f7806e` |
 
-- **Warning never equals an accent.** Warning is orange (`#fb923c`), not amber; this fixes CheeseGit's accent = warning clash. Rose and danger are the closest pair (16° in hue); danger's icon or word tells them apart.
+- **Warning never equals an accent.** Warning is orange (`#fb923c`), not amber; this fixes CheeseGit's accent = warning clash. Red and danger are the closest pair (8° in hue; rose and danger 16°); danger's icon or word tells them apart.
 - **Dynamic accents** (CheeseFM's album-cover tint) are a documented app mode. They must fall back to the app's suite accent and keep its contrast guarantees.
 - Adding a new accent to the palette is a hub change (tokens + contrast check); an app never invents an accent of its own.
 

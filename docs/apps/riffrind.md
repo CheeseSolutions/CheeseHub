@@ -12,6 +12,7 @@ A guitar amp/effects rig and a learning game in the style of Rocksmith. It inclu
 | Projects | Music → Songs → Charts → Play/Learn; Dsp → Audio.Engine.*; Devices.*; Render → Ui → Views → AppCore → App; Sdk + analyzers; tools Probe/Bench |
 | Platforms | Linux, Windows; macOS later |
 | Icon | designed (2026-12-06), in the app's `packaging/icon/`: `icon.svg` (a cheese pick with a cut-out double-cut guitar) and `icon-single-cut.svg`, an alternate for players of single-cut guitars that the app switches to automatically where the platform allows changing the app icon |
+| Accent | red (ADR 0024); the Tolex game look (cream panel, gear, effect/string/seat colours) stays as RiffRind domain tokens |
 | License | GPL-3.0-or-later with a plugin exception (`PLUGIN-EXCEPTION.md`); `RiffRind.Sdk`, its analyzer, the plugin template and the samples MIT (D9, 2026-12-12) |
 
 ## Exceptions to standards (proposed)

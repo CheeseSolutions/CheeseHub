@@ -4,6 +4,7 @@ Never act on an open decision; ask the user. Once one is decided, move it to **D
 
 | # | Decision | Options / recommendation | Blocks |
 |---|---|---|---|
+| D10 | RiffRind Light / High-contrast variants (theming.md: at least Dark and Light) | (a) a Light variant of the Tolex UI; (b) a recorded exception: a game drawn as dark gear, Dark only (recommended for now: the gear look has no light form); (c) Light for menus/settings only | Nothing in P4; RiffRind's first release notes it |
 
 ## Decided
 | Date | Decision | Where recorded |
@@ -206,3 +207,4 @@ Never act on an open decision; ask the user. Once one is decided, move it to **D
 | 2026-12-12 | RiffRind P2+P3 as one PR (user: "continue P2 and P3"): RiffRind#1. `AnalysisLevel latest` stays as a recorded exception (coding.md allows it) until its ~300 findings get their own PR | `work/migrations/riffrind.md` |
 | 2026-12-12 | RiffRind ships linux-x64 and win-x64 only while the repo is private (GitHub's arm64 runners are free for public repos only), no macOS until CoreAudio; its nightly passes `build-matrix` (exception to the managed file) until `app-release.yml` derives the matrix from `cheese.json` `rids` | RiffRind `cheese.json` |
 | 2026-12-12 | RiffRind: three Windows-only test failures of the first CI run are skipped on Windows with their numbers (not investigated without a Windows machine); the plugin host tests skip where the C test plugins aren't built | `work/migrations/riffrind.md` |
+| 2026-12-12 | RiffRind theme: hybrid (user's choice). Suite neutrals/text/status/scrim from CheeseSolutions.Theme; red becomes a sixth suite accent (`#f5563d`/`#bb301b`/`#f7806e`, brighter than RiffRind's `#E0382D`, which failed contrast); the cream panel, gear materials, effect/string/seat colours stay RiffRind domain tokens | ADR 0024 |

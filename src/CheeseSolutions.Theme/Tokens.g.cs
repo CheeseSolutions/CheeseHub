@@ -111,6 +111,7 @@ public static partial class Tokens
         [Rgba.Parse("#5aaaff"), Rgba.Parse("#1d63d8"), Rgba.Parse("#8cc4ff")], // blue
         [Rgba.Parse("#a78bfa"), Rgba.Parse("#6d28d9"), Rgba.Parse("#c4b5fd")], // violet
         [Rgba.Parse("#2dd4bf"), Rgba.Parse("#0f766e"), Rgba.Parse("#5eead4")], // teal
+        [Rgba.Parse("#f5563d"), Rgba.Parse("#bb301b"), Rgba.Parse("#f7806e")], // red
     ];
 }
 
