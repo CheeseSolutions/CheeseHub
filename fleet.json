@@ -72,7 +72,7 @@
       ],
       "summary": "Guitar amp/effects rig and learn-to-play game",
       "repo": "https://github.com/CheeseSolutions/RiffRind",
-      "currentRemote": "ssh://git@codeberg.org/LPeter1997/fretbuzz.git",
+      "currentRemote": "https://github.com/CheeseSolutions/RiffRind",
       "localPath": "../fretbuzz",
       "appId": "io.github.CheeseSolutions.RiffRind",
       "currentAppId": null,
@@ -85,7 +85,7 @@
       "status": "migrating",
       "icon": "permanent",
       "accent": null,
-      "phase": "P1 identity (rename done locally; repo creation pending)"
+      "phase": "P1 identity done (private repo); next P2+P3"
     }
   ]
 }
