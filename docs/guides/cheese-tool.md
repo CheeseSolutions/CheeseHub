@@ -259,7 +259,7 @@ cheese-fleet pr --branch hub/<slug> --title "<title>" [--body-file <md>] [--trai
   `hub MIXED …` when out of lockstep, as doctor's `hub-lockstep`), open PRs (`gh pr list`).
 - `run`: the command in each app's folder; exit 1 when it failed in any app (all apps still run).
 - `pr`: in each app with uncommitted changes on `--base`: a new branch, one commit of the changes to tracked files and
-  of the untracked files `--include` names (a file or a folder above it; from 0.21.0, before: everything); an app with
+  of the untracked files `--include` names (a file or a folder above it); an app with
   any other untracked file is skipped, so a stray key or local `nuget.config` never rides along (`-s`, plus the
   trailers; the body file becomes the commit body too), push to `origin`, `gh pr create`; the clone goes back to
   `--base`. Apps without changes are skipped; an app on another branch, or with the branch already there, is

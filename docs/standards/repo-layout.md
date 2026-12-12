@@ -20,8 +20,8 @@
   packaging/  icon/icon.svg, linux/, flatpak/, aur/, winget/, homebrew/, macos/, windows/
   changes/unreleased/         # changelog fragments; .gitkeep (hub-managed) keeps the folder
   docs/       permanent docs (architecture.md, adr/, guides, screenshots/)
-  work/       transient docs (plans, status, hand-overs)
-  .github/    managed workflow wrappers, PR/issue templates
+  work/       transient docs (plans, status, hand-overs, the roadmap)
+  .github/    workflow wrappers (ci, release, nightly), actions/cheese-native if the app has native code
 ```
 Put nothing else at the root. One-off scripts go in `tools/`, and the per-repo package and size scripts are replaced by the `cheese` tool.
 
