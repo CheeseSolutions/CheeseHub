@@ -67,6 +67,11 @@ repos lose their copies; doctor checks the rest for consistency.
      `~/.config/CheeseGit`), CheeseFM also for `CHEESEHUB_HOME`, CheeseCAD uses the helper.
 6. **One source for packaging metadata** (M): summary, description, keywords and categories once (Q3), and
    `cheese manifests`/`package` fill winget, PKGBUILD, nfpm and the desktop entry from it; doctor checks the rest.
+   - Done in the hub (for 0.19.0): `Metainfo` in the cheese tool; `package` writes the packaged desktop file's
+     Name/Comment/Categories/Keywords and fills `nfpm.yaml`; `manifests` gains `@SUMMARY@`, `@DESCRIPTION@`, `@TAGS@`
+     (escaped per file type); doctor `metadata`/`metadata-copy` (R31); the SDK's `CheeseApp` gains `Summary`,
+     `GenericName`, `Categories`, `Keywords` (MSBuild turns `\` into `/` in item text on Unix: verbatim strings).
+     Template on tokens, and its Avalonia variant now offers the menu entry (R30 had left it out).
 7. **Workflow inputs** (S–M): `app-ci` gets `test-suites:` (replaces the copied test loop in CheeseFM and CheeseCAD)
    and owns the label filter; `app-release` defaults `winget-id` to `CheeseSolutions.<repo>`.
 8. **`cheese.json` defaults** (S): `distroProperties.CheeseUpdater=false` and the apt/flatpak channel ids by default.

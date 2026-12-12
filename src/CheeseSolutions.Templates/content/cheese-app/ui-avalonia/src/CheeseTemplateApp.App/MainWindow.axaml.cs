@@ -32,6 +32,7 @@ public sealed partial class MainWindow : Window
         Opened += async (_, _) =>
         {
             viewModel.Updates.ShowWhatsNewIfUpdated();
+            viewModel.CheckMenuEntry();
             await viewModel.Updates.CheckOnStartAsync();
         };
     }

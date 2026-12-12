@@ -4,7 +4,9 @@ arch: ${NFPM_ARCH}
 platform: linux
 version: ${VERSION}
 maintainer: CheeseSolutions <noreply@cheesesolutions.invalid>
-description: The CheeseHub smoke test.
+description: '@SUMMARY@
+
+  @DESCRIPTION@'
 license: GPL-3.0-or-later
 contents:
   - src: ./lib

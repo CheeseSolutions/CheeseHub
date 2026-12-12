@@ -1,4 +1,4 @@
 {
-  "app": { "project": "CheeseSmoke.csproj", "id": "io.github.CheeseSolutions.CheeseSmoke", "categories": "Development" },
+  "app": { "project": "CheeseSmoke.csproj", "id": "io.github.CheeseSolutions.CheeseSmoke" },
   "distroProperties": { "SmokeDistro": "true" }
 }

@@ -17,6 +17,9 @@ public sealed class Settings
 
     /// <summary>The main window's last size, position and state (CheeseSolutions.Avalonia).</summary>
     public WindowPlacement? Window { get; set; }
+
+    /// <summary>An AppImage not in the applications menu said so once, on start.</summary>
+    public bool DesktopEntryHinted { get; set; }
 //#else
     /// <summary>Dark, Light or HighContrast (CheeseSolutions.Theme <c>PaletteVariant</c>).</summary>
     public string Theme { get; set; } = "Dark";

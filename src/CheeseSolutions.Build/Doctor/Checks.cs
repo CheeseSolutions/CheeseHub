@@ -41,6 +41,7 @@ internal static partial class Checks
             .Concat(Tests(repo))
             .Concat(Files(repo))
             .Concat(Layout(repo))
+            .Concat(Metadata(repo))
             .Concat(Lockstep(repo));
 
     private static IEnumerable<Finding> Sdk(Repo repo)
@@ -166,6 +167,84 @@ internal static partial class Checks
         if (!repo.Projects().Append("Directory.Build.props").Any(p => Properties(repo.Xml(p), "CheeseAppIcon").Any()))
         {
             yield return new("app-icon", "R17", "No project sets CheeseAppIcon (the SDK renders the app icons from the master SVG).");
+        }
+    }
+
+    /// <summary>
+    /// The packaging metadata lives once, in the AppStream metainfo (R31, P8 Q3): its summary, description, categories
+    /// and keywords; the desktop file, nfpm, winget and the PKGBUILD take them from it through <c>cheese package</c>
+    /// and <c>cheese manifests</c>, so a hand-written copy (which drifts) is a finding.
+    /// </summary>
+    private static IEnumerable<Finding> Metadata(Repo repo)
+    {
+        if (AppId(repo) is not { } id || !repo.DirectoryExists("packaging/linux"))
+        {
+            yield break;
+        }
+        var path = Package.Metainfo.RelativePath(id);
+        if (repo.Read(path) is not { } xml)
+        {
+            yield return new("metadata", "R31", $"{path} is missing: the packaging metadata (summary, description, categories, keywords) lives there.");
+            yield break;
+        }
+        var (info, error) = ParseMetainfo(xml);
+        if (info is null)
+        {
+            yield return new("metadata", "R31", $"{path}: {error}");
+            yield break;
+        }
+        if (info.Gaps().ToList() is { Count: > 0 } gaps)
+        {
+            yield return new("metadata", "R31", $"{path} has no {string.Join(", ", gaps)}.");
+        }
+
+        var copies = new List<string>();
+        if (repo.Read($"packaging/linux/{id}.desktop") is { } desktop)
+        {
+            var keys = desktop.Split('\n').Select(l => l.Split('=', 2)[0].Trim()).Where(k => Package.Metainfo.DesktopKeys.Contains(k)).ToList();
+            if (keys.Count > 0)
+            {
+                copies.Add($"packaging/linux/{id}.desktop sets {string.Join(", ", keys)} (cheese package writes them)");
+            }
+        }
+        void Expect(string file, string key, string token)
+        {
+            if (repo.Read(file) is { } text && text.Split('\n').FirstOrDefault(l => l.TrimStart().StartsWith(key, StringComparison.Ordinal)) is { } line
+                && !line.Contains(token, StringComparison.Ordinal))
+            {
+                copies.Add($"{file}: {key.TrimEnd(':', '=')} is not {token}");
+            }
+        }
+        foreach (var locale in repo.FilesIn("packaging/winget", "*.locale.*.yaml.in"))
+        {
+            Expect(locale, "ShortDescription:", "@SUMMARY@");
+            Expect(locale, "Description:", "@DESCRIPTION@");
+            Expect(locale, "Tags:", "@TAGS@");
+        }
+        Expect("packaging/aur/PKGBUILD.in", "pkgdesc=", "@SUMMARY@");
+        if (repo.Read("packaging/linux/nfpm.yaml") is { } nfpm && !nfpm.Contains("@SUMMARY@", StringComparison.Ordinal))
+        {
+            copies.Add("packaging/linux/nfpm.yaml: the description does not use @SUMMARY@");
+        }
+        if (CheeseJson.Load(repo).Manifest?.Categories is not null)
+        {
+            copies.Add("cheese.json app.categories (the metainfo's first category is used)");
+        }
+        foreach (var copy in copies)
+        {
+            yield return new("metadata-copy", "R31", $"{copy}; the metainfo is the one source.");
+        }
+    }
+
+    private static (Package.Metainfo? Info, string? Error) ParseMetainfo(string xml)
+    {
+        try
+        {
+            return (Package.Metainfo.Parse(xml), null);
+        }
+        catch (CommandException e)
+        {
+            return (null, e.Message);
         }
     }
 

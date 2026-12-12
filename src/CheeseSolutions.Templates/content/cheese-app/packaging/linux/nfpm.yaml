@@ -8,8 +8,10 @@ version: ${VERSION}
 section: misc
 priority: optional
 maintainer: Peter Lenkefi <lenkefi.peti@gmail.com>
-description: |
-  TODO: one line on what CheeseTemplateApp does.
+# The summary and description come from the metainfo (cheese package fills them).
+description: '@SUMMARY@
+
+  @DESCRIPTION@'
 vendor: CheeseSolutions contributors
 homepage: https://github.com/CheeseSolutions/CheeseTemplateApp
 license: GPL-3.0-or-later

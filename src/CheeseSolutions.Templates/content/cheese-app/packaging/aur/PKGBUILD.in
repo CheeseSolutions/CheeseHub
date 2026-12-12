@@ -4,7 +4,7 @@
 pkgname=cheesetemplateapp-bin
 pkgver=@VERSION@
 pkgrel=1
-pkgdesc='TODO: one line on what CheeseTemplateApp does'
+pkgdesc='@SUMMARY@'
 arch=('x86_64' 'aarch64')
 url='https://github.com/CheeseSolutions/CheeseTemplateApp'
 license=('GPL-3.0-or-later')

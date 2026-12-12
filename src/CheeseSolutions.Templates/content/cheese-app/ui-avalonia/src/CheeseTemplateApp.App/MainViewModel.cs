@@ -2,6 +2,7 @@ using System.ComponentModel;
 using System.Runtime.CompilerServices;
 using CheeseSolutions.Avalonia;
 using CheeseSolutions.Avalonia.Updates;
+using CheeseSolutions.Platform;
 
 namespace CheeseTemplateApp.App;
 
@@ -18,7 +19,15 @@ internal sealed class MainViewModel : INotifyPropertyChanged, IUpdateHost
         _app = app;
         _theme = theme;
         Updates = new UpdateBannerViewModel(AppMain.UpdaterOptions, app.Updates, this);
+        MenuEntry = new DesktopEntryViewModel(LauncherEntry, typeof(MainViewModel).Assembly, Notify);
     }
+
+    /// <summary>
+    /// The AppImage's applications-menu entry (CheeseHub R30): the text is the metainfo's and the desktop file's, through
+    /// the SDK's CheeseApp, so it matches the packages.
+    /// </summary>
+    public static DesktopEntryInfo LauncherEntry { get; } = new(
+        CheeseApp.Id, CheeseApp.Id + ".desktop", CheeseApp.Name, CheeseApp.GenericName, CheeseApp.Summary, CheeseApp.Categories, CheeseApp.Keywords);
 
     public event PropertyChangedEventHandler? PropertyChanged;
 
@@ -30,6 +39,18 @@ internal sealed class MainViewModel : INotifyPropertyChanged, IUpdateHost
 
     /// <summary>The update banner, What's new and the update settings (CheeseSolutions.Avalonia).</summary>
     public UpdateBannerViewModel Updates { get; }
+
+    /// <summary>"Add to applications menu" for an AppImage (CheeseSolutions.Avalonia); the settings panel offers it.</summary>
+    public DesktopEntryViewModel MenuEntry { get; }
+
+    /// <summary>On start: an AppImage that is not in the applications menu says so once.</summary>
+    public void CheckMenuEntry()
+    {
+        if (!MenuEntry.Check() || _app.Settings.Settings.DesktopEntryHinted) return;
+        _app.Settings.Settings.DesktopEntryHinted = true;
+        _app.Settings.Save();
+        Notify(MenuEntry.Prompt + " See Settings.");
+    }
 
     public IReadOnlyList<string> ThemeChoices { get; } = CheeseTheme.Choices;
 

@@ -15,6 +15,11 @@
 | macOS | Velopack `.pkg`, `.dmg`, portable zip; Homebrew cask (SHOULD) | in-app |
 | Linux | AppImage (in-app updates), `.tar.gz`, `.deb`, `.rpm` (nfpm); Flatpak template (`packaging/flatpak/<app-id>.yml.in`); AUR `-bin` PKGBUILD | AppImage in-app; others notice only |
 
+Packaging metadata MUST be written once, in the AppStream metainfo (R31): its `<summary>`, `<description>`,
+`<categories>` and `<keywords>`. The desktop file, nfpm, winget and the PKGBUILD take them through `cheese package` and
+`cheese manifests` tokens (`docs/guides/cheese-tool.md`), and the app's own launcher entry through the SDK's
+`CheeseApp`; `cheese doctor` reports copies (`metadata-copy`).
+
 An AppImage MUST offer to add itself to the applications menu (R30; it has no installer): CheeseSolutions.Avalonia
 `DesktopEntryViewModel`, with the same name, categories and keywords as the app's packaged `.desktop` file.
 

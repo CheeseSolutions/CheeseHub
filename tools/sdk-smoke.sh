@@ -57,7 +57,7 @@ dotnet build -c Release -nologo -v q --disable-build-servers
 for ext in ico icns png; do
     [ -s "obj/cheesesmoke.$ext" ] || { echo "FAIL: IconGen wrote no obj/cheesesmoke.$ext" >&2; exit 1; }
 done
-expected_meta="CheeseSmoke|CheeseSolutions|Copyright © CheeseSolutions contributors|CheeseSmoke|io.github.CheeseSolutions.CheeseSmoke|CheeseSolutions/CheeseSmoke|1.0.0|11|#f59e0b|None"
+expected_meta="CheeseSmoke|CheeseSolutions|Copyright © CheeseSolutions contributors|CheeseSmoke|io.github.CheeseSolutions.CheeseSmoke|CheeseSolutions/CheeseSmoke|1.0.0|The CheeseHub's \"smoke\" test|Smoke test|Development;|smoke;smoke test;|11|#f59e0b|None"
 actual=$(dotnet bin/Release/net11.0/cheesesmoke.dll | tr -d '\r')
 [ "$actual" = "$expected_meta" ] || { echo "FAIL: metadata '$actual', expected '$expected_meta'" >&2; exit 1; }
 ls home/data/logs/cheesesmoke-*.log > /dev/null 2>&1 || { echo "FAIL: CheeseSolutions.Platform wrote no log in home/data/logs" >&2; exit 1; }
@@ -114,7 +114,17 @@ if [ "$os" = linux ]; then
     # The listing first: grep -q stops early, and tar would then fail on SIGPIPE under pipefail.
     listing=$(tar tzf "$releases/cheesesmoke-1.0.0-linux-$arch.tar.gz")
     grep -q "^cheesesmoke-1.0.0/share/metainfo/" <<< "$listing" || { echo "FAIL: the tarball has no metainfo" >&2; exit 1; }
+    # The desktop file takes Name, Comment, Categories and Keywords from the metainfo (R31).
+    desktop=$(tar xzf "$releases/cheesesmoke-1.0.0-linux-$arch.tar.gz" -O cheesesmoke-1.0.0/share/applications/io.github.CheeseSolutions.CheeseSmoke.desktop)
+    for line in 'Name=CheeseSmoke' 'Comment=The CheeseHub'"'"'s "smoke" test' 'Categories=Development;' 'Keywords=smoke;smoke test;' 'GenericName=Smoke test'; do
+        grep -qxF "$line" <<< "$desktop" || { echo "$desktop" >&2; echo "FAIL: the packaged desktop file has no '$line'" >&2; exit 1; }
+    done
+    # nfpm's description: the summary, then the paragraphs (YAML single quotes, the apostrophe doubled).
+    dpkg-deb -f "$releases"/cheesesmoke_1.0.0_*.deb Description 2>/dev/null | grep -qF 'Builds, packages and checks a tiny app. Second paragraph.' \
+        || ! command -v dpkg-deb > /dev/null || { echo "FAIL: the .deb description is not the metainfo's" >&2; exit 1; }
 fi
 dotnet cheese manifests --version 1.0.0 --allow-missing "$releases" > /dev/null
 grep -q "^pkgver=1.0.0$" "$releases/manifests/aur/PKGBUILD" || { echo "FAIL: cheese manifests did not fill PKGBUILD" >&2; exit 1; }
+# The summary in shell single quotes: the apostrophe closes, escapes and reopens them.
+grep -qxF "pkgdesc='The CheeseHub'\\''s \"smoke\" test'" "$releases/manifests/aur/PKGBUILD" || { cat "$releases/manifests/aur/PKGBUILD" >&2; echo "FAIL: pkgdesc is not the metainfo's summary" >&2; exit 1; }
 echo "OK: cheese package $rid (${expected[*]})"

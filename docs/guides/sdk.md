@@ -72,7 +72,7 @@ Source: `src/CheeseSolutions.Sdk/` and `src/CheeseSolutions.IconGen/` in the hub
 CA1707 (underscores in test names) is off for `tests/**` in the managed `.editorconfig`, not in the SDK.
 
 ## The app's identity in code (from 0.16.0)
-The build generates `obj/.../CheeseApp.g.cs`: a static class `CheeseApp` in the project's `RootNamespace` with four
+The build generates `obj/.../CheeseApp.g.cs`: a static class `CheeseApp` in the project's `RootNamespace` with these
 constants, so no app writes them by hand (MUST: use them instead of copies):
 
 | Member | From |
@@ -81,6 +81,12 @@ constants, so no app writes them by hand (MUST: use them instead of copies):
 | `Id` | `CheeseAppId`: desktop file, AppStream, macOS bundle id, X11 `WM_CLASS`, Wayland app id |
 | `Repository` | `CheeseAppRepository` (`owner/name`) |
 | `Version` | `Version` without build metadata (`1.2.3`, `1.2.3-nightly.20261212`; `1.0.0` in a local build) |
+| `Summary`, `Categories`, `Keywords` | the AppStream metainfo (`packaging/linux/<CheeseAppId>.metainfo.xml`, or `CheeseMetainfo`), from 0.19.0; categories and keywords each end in `;` |
+| `GenericName` | the desktop file's `GenericName=` (`packaging/linux/<CheeseAppId>.desktop`, or `CheeseDesktopFile`), from 0.19.0 |
+
+The last four are empty without those files. An AppImage's own launcher entry is
+`new DesktopEntryInfo(CheeseApp.Id, CheeseApp.Id + ".desktop", CheeseApp.Name, CheeseApp.GenericName, CheeseApp.Summary, CheeseApp.Categories, CheeseApp.Keywords)`,
+the same text as its packages (R31).
 
 `CheeseAppInfo` picks where: `internal` (the default in `Exe`/`WinExe` projects that are not test projects), `public`
 (a shared library the other projects read it from; set `false` in the executables then) or `false`. The updater's

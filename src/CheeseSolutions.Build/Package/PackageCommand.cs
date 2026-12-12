@@ -82,7 +82,8 @@ internal sealed class PackageCommand(string root, TextWriter output, IProcessRun
         {
             case "linux":
                 vpk.AddRange(["--icon", Icon(app.Png, "png")]);
-                if (manifest.Categories is { } categories)
+                // The AppImage's own desktop file: cheese.json's category, else the metainfo's first.
+                if ((manifest.Categories ?? (Metainfo.Load(root, manifest.AppId!)?.Categories is [var first, ..] ? first : null)) is { } categories)
                 {
                     vpk.AddRange(["--categories", categories]);
                 }
@@ -99,7 +100,7 @@ internal sealed class PackageCommand(string root, TextWriter output, IProcessRun
         if (os == "linux")
         {
             var top = Distro(manifest, publisher, app, rid, arch, version, outDir, releases);
-            Nfpm(arch, version, top, outDir, releases);
+            Nfpm(manifest.AppId!, arch, version, top, outDir, releases);
         }
         else if (os == "osx")
         {
@@ -133,7 +134,9 @@ internal sealed class PackageCommand(string root, TextWriter output, IProcessRun
         output.WriteLine("== distro build (" + string.Join(", ", manifest.DistroProperties.Select(p => $"{p.Key}={p.Value}")) + ")");
         output.WriteLine(publisher.Publish(rid, Path.Combine(top, "lib"), version, distro: true));
 
-        Copy(desktop, Path.Combine(top, "share", "applications", id + ".desktop"));
+        // Name, Comment, Categories and Keywords come from the metainfo (P8 Q3); the committed desktop file has the rest.
+        var info = Metainfo.Parse(File.ReadAllText(metainfo));
+        Write(Path.Combine(top, "share", "applications", id + ".desktop"), info.Desktop(File.ReadAllText(desktop), app.Name));
         var date = DateTime.UtcNow.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture);
         Write(Path.Combine(top, "share", "metainfo", id + ".metainfo.xml"),
             File.ReadAllText(metainfo).Replace("<!-- @RELEASES@ -->", $"<release version=\"{version}\" date=\"{date}\" />", StringComparison.Ordinal));
@@ -171,15 +174,19 @@ internal sealed class PackageCommand(string root, TextWriter output, IProcessRun
 
     /// <summary>
     /// <c>.deb</c> and <c>.rpm</c> from the distro folder through <c>packaging/linux/nfpm.yaml</c>, which reads
-    /// <c>NFPM_ARCH</c> and <c>VERSION</c> and takes its content paths relative to the distro folder.
+    /// <c>NFPM_ARCH</c> and <c>VERSION</c> and takes its content paths relative to the distro folder. Its
+    /// <c>@SUMMARY@</c>, <c>@DESCRIPTION@</c> and <c>@TAGS@</c> come from the metainfo (a filled copy is used).
     /// </summary>
-    private void Nfpm(string arch, SemVer version, string top, string outDir, string releases)
+    private void Nfpm(string appId, string arch, SemVer version, string top, string outDir, string releases)
     {
-        var config = Path.Combine(root, "packaging", "linux", "nfpm.yaml");
-        if (!File.Exists(config))
+        var template = Path.Combine(root, "packaging", "linux", "nfpm.yaml");
+        if (!File.Exists(template))
         {
             return;
         }
+        var config = Path.Combine(outDir, "nfpm.yaml");
+        var tokens = Metainfo.Load(root, appId)?.Tokens("nfpm.yaml") ?? new Dictionary<string, string>();
+        Write(config, TokenText.Fill(File.ReadAllText(template), tokens));
         var nfpmArch = arch == "x64" ? "amd64" : arch;
         var nfpm = runner.Find("nfpm");
         var engine = nfpm is null ? runner.Find("podman") ?? runner.Find("docker") : null;
@@ -200,9 +207,9 @@ internal sealed class PackageCommand(string root, TextWriter output, IProcessRun
                     new Dictionary<string, string> { ["NFPM_ARCH"] = nfpmArch, ["VERSION"] = version.ToString() })
                 : new(engine!,
                 [
-                    "run", "--rm", "-v", $"{Path.Combine(root, "packaging")}:/packaging:ro,z", "-v", $"{outDir}:{outDir}:z", "-w", top,
+                    "run", "--rm", "-v", $"{outDir}:{outDir}:z", "-w", top,
                     "-e", $"NFPM_ARCH={nfpmArch}", "-e", $"VERSION={version}",
-                    NfpmImage, "package", "--packager", format, "--target", releases + "/", "--config", "/packaging/linux/nfpm.yaml",
+                    NfpmImage, "package", "--packager", format, "--target", releases + "/", "--config", config,
                 ], root);
             var exit = runner.Run(spec);
             if (exit != 0)

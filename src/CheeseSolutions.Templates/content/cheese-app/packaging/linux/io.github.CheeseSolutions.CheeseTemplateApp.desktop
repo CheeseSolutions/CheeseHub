@@ -1,9 +1,7 @@
 [Desktop Entry]
 Type=Application
-Name=CheeseTemplateApp
-Comment=TODO: one line on what CheeseTemplateApp does
+GenericName=TODO: what kind of app (Git client, Music player)
 Exec=cheesetemplateapp %F
 Icon=io.github.CheeseSolutions.CheeseTemplateApp
 Terminal=false
-Categories=CategoryPlaceholder;
 StartupWMClass=io.github.CheeseSolutions.CheeseTemplateApp

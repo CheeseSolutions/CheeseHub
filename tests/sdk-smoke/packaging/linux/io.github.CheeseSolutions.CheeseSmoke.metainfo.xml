@@ -2,9 +2,20 @@
 <component type="desktop-application">
   <id>io.github.CheeseSolutions.CheeseSmoke</id>
   <name>CheeseSmoke</name>
-  <summary>The CheeseHub smoke test</summary>
+  <summary>The CheeseHub's "smoke" test</summary>
   <metadata_license>CC0-1.0</metadata_license>
   <project_license>GPL-3.0-or-later</project_license>
+  <description>
+    <p>Builds, packages and checks a tiny app.</p>
+    <p>Second paragraph.</p>
+  </description>
+  <categories>
+    <category>Development</category>
+  </categories>
+  <keywords>
+    <keyword>smoke</keyword>
+    <keyword>smoke test</keyword>
+  </keywords>
   <releases>
     <!-- @RELEASES@ -->
   </releases>

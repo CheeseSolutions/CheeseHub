@@ -50,6 +50,10 @@
             <Button Content="Check now" Command="{Binding Updates.CheckNowCommand}" IsVisible="{Binding Updates.CanCheck}" />
             <TextBlock Classes="muted" Text="{Binding Updates.StatusText}" TextWrapping="Wrap"
                        IsVisible="{Binding Updates.StatusText, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
+            <StackPanel Spacing="6" Margin="0,8,0,0" IsVisible="{Binding MenuEntry.CanRegister}">
+              <TextBlock Text="{Binding MenuEntry.Prompt}" TextWrapping="Wrap" />
+              <Button Content="{Binding MenuEntry.ActionText}" Command="{Binding MenuEntry.RegisterCommand}" />
+            </StackPanel>
             <TextBlock Classes="muted" Text="{Binding VersionText}" Margin="0,8,0,0" />
           </StackPanel>
         </Border>

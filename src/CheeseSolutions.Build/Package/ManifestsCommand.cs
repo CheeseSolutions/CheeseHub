@@ -1,6 +1,5 @@
 using System.Globalization;
 using System.Security.Cryptography;
-using System.Text.RegularExpressions;
 using CheeseSolutions.Build.Changes;
 using CheeseSolutions.Build.Doctor;
 
@@ -12,13 +11,15 @@ namespace CheeseSolutions.Build.Package;
 /// <c>&lt;dir&gt;/manifests/&lt;path without .in&gt;</c>. Tokens:
 /// <list type="bullet">
 /// <item><c>@VERSION@</c>, <c>@DATE@</c> (UTC, yyyy-mm-dd).</item>
+/// <item><c>@SUMMARY@</c>, <c>@DESCRIPTION@</c> (the paragraphs on one line), <c>@TAGS@</c> (a YAML list of the keywords):
+/// the AppStream metainfo's (<see cref="Metainfo"/>), the one source of packaging metadata.</item>
 /// <item><c>@SHA256_LINUX_X64@</c>, <c>@SHA256_LINUX_ARM64@</c>: the distro tarballs.</item>
 /// <item><c>@SHA256_WIN_X64@</c>, <c>@SHA256_WIN_ARM64@</c>: the Setup.exe files, in upper case (winget's style).</item>
 /// <item><c>@SHA256_OSX_ARM64@</c>, <c>@SHA256_OSX_X64@</c>: the .dmg files.</item>
 /// </list>
 /// A token left over (a file missing, or an unknown <c>@SHA256_…@</c>) is an error unless <c>--allow-missing</c>.
 /// </summary>
-internal sealed partial class ManifestsCommand(string root, TextWriter output, IProcessRunner runner, TimeProvider clock)
+internal sealed class ManifestsCommand(string root, TextWriter output, IProcessRunner runner, TimeProvider clock)
 {
     /// <summary>The release file behind each checksum token.</summary>
     public static IReadOnlyDictionary<string, string> Files(string packId, string linuxName, SemVer version) => new Dictionary<string, string>
@@ -56,6 +57,7 @@ internal sealed partial class ManifestsCommand(string root, TextWriter output, I
             ["VERSION"] = version.ToString(),
             ["DATE"] = DateOnly.FromDateTime(clock.GetUtcNow().UtcDateTime).ToString("yyyy-MM-dd", CultureInfo.InvariantCulture),
         };
+        var metainfo = manifest.AppId is { } appId ? Metainfo.Load(root, appId) : null;
         foreach (var (token, file) in Files(manifest.PackId ?? app.Name, manifest.LinuxName ?? app.Name.ToLowerInvariant(), version))
         {
             var path = Path.Combine(dir, file);
@@ -71,8 +73,16 @@ internal sealed partial class ManifestsCommand(string root, TextWriter output, I
         {
             var relative = Path.GetRelativePath(packaging, template)[..^3];
             var text = Templates.Normalize(File.ReadAllText(template));
-            var filled = Token().Replace(text, m => tokens.TryGetValue(m.Groups[1].Value, out var v) ? v : m.Value);
-            var left = Token().Matches(filled).Select(m => m.Value).Distinct().ToList();
+            var own = metainfo is null ? tokens : new Dictionary<string, string>(tokens, StringComparer.Ordinal);
+            if (metainfo is not null)
+            {
+                foreach (var (token, value) in metainfo.Tokens(Path.GetFileName(relative)))
+                {
+                    own[token] = value;
+                }
+            }
+            var filled = TokenText.Fill(text, own);
+            var left = TokenText.Left(filled);
             if (left.Count > 0)
             {
                 missing.Add($"{relative.Replace('\\', '/')}: {string.Join(", ", left)}");
@@ -92,7 +102,4 @@ internal sealed partial class ManifestsCommand(string root, TextWriter output, I
             output.WriteLine("warning: " + message);
         }
     }
-
-    [GeneratedRegex("@([A-Z][A-Z0-9_]*)@")]
-    private static partial Regex Token();
 }

@@ -26,11 +26,38 @@
       <_CheeseAppVersion>$([System.Text.RegularExpressions.Regex]::Replace('$(Version)', '\+.*$', ''))</_CheeseAppVersion>
       <_CheeseAppNamespace>$([System.Text.RegularExpressions.Regex]::Replace('$(RootNamespace)', '[^A-Za-z0-9_.]', '_'))</_CheeseAppNamespace>
       <_CheeseAppNamespaceLine Condition="'$(_CheeseAppNamespace)' != ''">namespace $(_CheeseAppNamespace)%3B</_CheeseAppNamespaceLine>
+      <CheeseMetainfo Condition="'$(CheeseMetainfo)' == '' And '$(CheeseRepoRoot)' != ''">$(CheeseRepoRoot)/packaging/linux/$(CheeseAppId).metainfo.xml</CheeseMetainfo>
+      <CheeseDesktopFile Condition="'$(CheeseDesktopFile)' == '' And '$(CheeseRepoRoot)' != ''">$(CheeseRepoRoot)/packaging/linux/$(CheeseAppId).desktop</CheeseDesktopFile>
+    </PropertyGroup>
+    <!-- The packaging metadata, written once in the AppStream metainfo (R31), and the desktop file's GenericName: the
+         app's own launcher entry (CheeseSolutions.Platform DesktopEntryInfo) uses the same text as its packages. -->
+    <XmlPeek Condition="'$(CheeseAppInfo)' != 'false' And Exists('$(CheeseMetainfo)')" XmlInputPath="$(CheeseMetainfo)" Query="/component/summary[not(@xml:lang)]/text()">
+      <Output TaskParameter="Result" ItemName="_CheeseMetaSummary" />
+    </XmlPeek>
+    <XmlPeek Condition="'$(CheeseAppInfo)' != 'false' And Exists('$(CheeseMetainfo)')" XmlInputPath="$(CheeseMetainfo)" Query="/component/categories/category/text()">
+      <Output TaskParameter="Result" ItemName="_CheeseMetaCategory" />
+    </XmlPeek>
+    <XmlPeek Condition="'$(CheeseAppInfo)' != 'false' And Exists('$(CheeseMetainfo)')" XmlInputPath="$(CheeseMetainfo)" Query="/component/keywords/keyword[not(@xml:lang)]/text()">
+      <Output TaskParameter="Result" ItemName="_CheeseMetaKeyword" />
+    </XmlPeek>
+    <ReadLinesFromFile Condition="'$(CheeseAppInfo)' != 'false' And Exists('$(CheeseDesktopFile)')" File="$(CheeseDesktopFile)">
+      <Output TaskParameter="Lines" ItemName="_CheeseDesktopLine" />
+    </ReadLinesFromFile>
+    <ItemGroup>
+      <_CheeseDesktopGenericName Include="@(_CheeseDesktopLine)" Condition="$([System.String]::Copy('%(Identity)').StartsWith('GenericName='))" />
+    </ItemGroup>
+    <PropertyGroup>
+      <_CheeseAppSummary>@(_CheeseMetaSummary)</_CheeseAppSummary>
+      <_CheeseAppSummary>$(_CheeseAppSummary.Trim())</_CheeseAppSummary>
+      <_CheeseAppCategories>@(_CheeseMetaCategory->'%(Identity)%3B', '')</_CheeseAppCategories>
+      <_CheeseAppKeywords>@(_CheeseMetaKeyword->'%(Identity)%3B', '')</_CheeseAppKeywords>
+      <_CheeseAppGenericName>@(_CheeseDesktopGenericName)</_CheeseAppGenericName>
+      <_CheeseAppGenericName Condition="'$(_CheeseAppGenericName)' != ''">$(_CheeseAppGenericName.Substring(12).Trim())</_CheeseAppGenericName>
     </PropertyGroup>
     <ItemGroup>
       <_CheeseAppInfoLine Include="// &lt;auto-generated&gt; by CheeseSolutions.Sdk (CheeseAppInfo) from the app's MSBuild properties. &lt;/auto-generated&gt;" />
       <_CheeseAppInfoLine Include="$(_CheeseAppNamespaceLine)" />
-      <_CheeseAppInfoLine Include="/// &lt;summary&gt;The app's identity, from CheeseAppName, CheeseAppId, CheeseAppRepository and Version.&lt;/summary&gt;" />
+      <_CheeseAppInfoLine Include="/// &lt;summary&gt;The app's identity, from CheeseAppName, CheeseAppId, CheeseAppRepository and Version, and its packaging metadata.&lt;/summary&gt;" />
       <_CheeseAppInfoLine Include="[global::System.CodeDom.Compiler.GeneratedCode(&quot;CheeseSolutions.Sdk&quot;, &quot;1&quot;)]" />
       <_CheeseAppInfoLine Include="$(CheeseAppInfo) static class CheeseApp" />
       <_CheeseAppInfoLine Include="{" />
@@ -42,6 +69,14 @@
       <_CheeseAppInfoLine Include="%20%20%20%20public const string Repository = &quot;$(CheeseAppRepository)&quot;%3B" />
       <_CheeseAppInfoLine Include="%20%20%20%20/// &lt;summary&gt;This build's version (1.2.3, 1.2.3-nightly.20261212), without build metadata.&lt;/summary&gt;" />
       <_CheeseAppInfoLine Include="%20%20%20%20public const string Version = &quot;$(_CheeseAppVersion)&quot;%3B" />
+      <_CheeseAppInfoLine Include="%20%20%20%20/// &lt;summary&gt;One line on what the app does: the metainfo's summary (empty without one).&lt;/summary&gt;" />
+      <_CheeseAppInfoLine Include="%20%20%20%20public const string Summary = %40&quot;$([MSBuild]::Escape($(_CheeseAppSummary.Replace('&quot;', '&quot;&quot;'))))&quot;%3B" />
+      <_CheeseAppInfoLine Include="%20%20%20%20/// &lt;summary&gt;What kind of app it is (Git client): the desktop file's GenericName.&lt;/summary&gt;" />
+      <_CheeseAppInfoLine Include="%20%20%20%20public const string GenericName = %40&quot;$([MSBuild]::Escape($(_CheeseAppGenericName.Replace('&quot;', '&quot;&quot;'))))&quot;%3B" />
+      <_CheeseAppInfoLine Include="%20%20%20%20/// &lt;summary&gt;The metainfo's freedesktop categories, each ending in a semicolon.&lt;/summary&gt;" />
+      <_CheeseAppInfoLine Include="%20%20%20%20public const string Categories = %40&quot;$([MSBuild]::Escape($(_CheeseAppCategories.Replace('&quot;', '&quot;&quot;'))))&quot;%3B" />
+      <_CheeseAppInfoLine Include="%20%20%20%20/// &lt;summary&gt;The metainfo's search keywords, each ending in a semicolon.&lt;/summary&gt;" />
+      <_CheeseAppInfoLine Include="%20%20%20%20public const string Keywords = %40&quot;$([MSBuild]::Escape($(_CheeseAppKeywords.Replace('&quot;', '&quot;&quot;'))))&quot;%3B" />
       <_CheeseAppInfoLine Include="}" />
     </ItemGroup>
     <Error Condition="'$(CheeseAppInfo)' != '' And '$(CheeseAppInfoFile)' == ''" Code="CHEESE0003" Text="CheeseAppInfo is '$(CheeseAppInfo)'; use internal, public or false." />

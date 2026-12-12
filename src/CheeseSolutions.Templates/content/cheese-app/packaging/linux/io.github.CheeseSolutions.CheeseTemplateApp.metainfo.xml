@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- AppStream metadata for the Flatpak, deb and rpm (software centres, Flathub). Release entries are added by
-     dotnet cheese package from the version it builds. -->
+<!-- AppStream metadata for the Flatpak, deb and rpm (software centres, Flathub), and the one source of the summary,
+     description, categories and keywords (CheeseHub R31): dotnet cheese package and cheese manifests fill the desktop
+     file, nfpm, winget and the PKGBUILD from it. Release entries are added by dotnet cheese package. -->
 <component type="desktop-application">
   <id>io.github.CheeseSolutions.CheeseTemplateApp</id>
   <name>CheeseTemplateApp</name>
@@ -30,6 +31,9 @@
   <categories>
     <category>CategoryPlaceholder</category>
   </categories>
+  <keywords>
+    <keyword>TODO</keyword>
+  </keywords>
   <releases>
     <!-- @RELEASES@ -->
   </releases>

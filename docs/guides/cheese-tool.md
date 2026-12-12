@@ -30,6 +30,8 @@ then fails the build until it is fixed or excepted with a reason in `cheese.json
 | `package-baseline` | R6 | `Directory.Packages.props` doesn't import `CheeseSolutions.Packages.props` |
 | `app-name` | R18 | `Directory.Build.props` doesn't set `CheeseAppName` |
 | `app-id` | R18 | `cheese.json`'s `app.id` differs from the SDK's `CheeseAppId` (from 0.16.0) |
+| `metadata` | R31 | the metainfo is missing, not XML, or lacks a summary, a description paragraph, categories or keywords (from 0.19.0) |
+| `metadata-copy` | R31 | a hand-written copy: the desktop file sets `Name`/`Comment`/`Categories`/`Keywords`, winget's `ShortDescription`/`Description`/`Tags`, the `PKGBUILD`'s `pkgdesc` or `nfpm.yaml`'s description do not use the tokens, or `cheese.json` sets `app.categories` (from 0.19.0) |
 | `tfm` | R4 | a project targets something other than `net11.0` or `net11.0-<platform>` |
 | `sdk-override:<Property>` | R24 | `Directory.Build.*` or a project sets a property the SDK's `Sdk.props` sets (the message names every file) |
 | `package-override:<Package>` | R6 | `Directory.Packages.props` moves a baseline package with `PackageVersion Update` |
@@ -145,8 +147,16 @@ dotnet cheese manifests --version 1.2.3 [--allow-missing] artifacts/package/linu
 
 `manifests` fills every `packaging/**/*.in` into `<dir>/manifests/<path without .in>`. Tokens: `@VERSION@`, `@DATE@`
 (UTC), `@SHA256_LINUX_X64@`/`_ARM64@` (distro tarballs), `@SHA256_WIN_X64@`/`_ARM64@` (`Setup.exe`, upper case for
-winget), `@SHA256_OSX_ARM64@`/`_X64@` (`.dmg`). A token left over (a missing file or an unknown token) is an error;
+winget), `@SHA256_OSX_ARM64@`/`_X64@` (`.dmg`); from 0.19.0 `@SUMMARY@`, `@DESCRIPTION@` (the description's
+paragraphs on one line) and `@TAGS@` (the keywords as a YAML list) from the AppStream metainfo (R31). Text tokens are
+escaped for their place: YAML templates put them inside single quotes, a `PKGBUILD` inside shell single quotes;
+`@TAGS@` stands alone (`Tags: @TAGS@`). A token left over (a missing file or an unknown token) is an error;
 `--allow-missing` makes it a warning, for a local build of one OS.
+
+From 0.19.0 `package` also takes the packaging metadata from the metainfo: the packaged desktop file gets `Name`,
+`Comment` (the summary), `Categories` and `Keywords` (the committed one has the rest: `GenericName`, `Exec`, `Icon`,
+`MimeType`, ...), `nfpm.yaml`'s `@SUMMARY@`/`@DESCRIPTION@` are filled into a copy, and the AppImage's category is the
+metainfo's first unless `cheese.json` sets `app.categories`.
 
 ## sync and readme (from 0.4.0)
 ```sh
