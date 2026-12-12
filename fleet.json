@@ -85,7 +85,7 @@
       "status": "migrating",
       "icon": "permanent",
       "accent": "red",
-      "phase": "P4 in RiffRind#4; then first release 0.1.0"
+      "phase": "P4 done; public; release 0.1.0 PR RiffRind#5"
     }
   ]
 }

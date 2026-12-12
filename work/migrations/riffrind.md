@@ -55,7 +55,12 @@ platform debt for P2/P3:
 - [x] PR #1 merged (3d3b1af). First nightly failed: `vpk pack` needs `VelopackApp.Build().Run()` in a JIT app's Main → PR #2 (5785041, also win-x64 budget 140 MB; `no-changelog` label created in the repo)
 - [x] Nightly v0.1.0-nightly.20261212 published (the release secrets do reach the private repo): AppImage, deb, rpm, tar.gz, Setup.exe, Portable.zip
 - [x] That nightly's AppImage and Windows packages had a managed engine (in-process fallback): `PublishNativeEngine` restored and published in one MSBuild call, so on a fresh checkout the engine came out managed. PR #3 (798dc59): separate calls, and the target fails on a managed engine. Nightly v0.1.0-nightly.20261212.2 checked: the AppImage runs "native (isolated runtime)"; the Windows zip has the 3.7 MB native engine
-- [ ] 🔐 First release (0.1.0)
+- [x] Repo **public** (2026-12-12, user): GitHub Free shares org secrets with public repos only, so the release App's
+  `RELEASE_APP_CLIENT_ID` / `RELEASE_APP_PRIVATE_KEY` needed it; App installed on RiffRind; `cheese repo protect` +
+  secret scanning (`cheese repo check` clean)
+- [ ] 🔐 First release 0.1.0: release PR RiffRind#5 green, awaiting the user's merge
+- [ ] arm64 RIDs (linux-arm64, win-arm64) now that the repo is public; nightly back to the managed file once
+  app-release derives the matrix from `rids`
 - [ ] Hub: `app-release.yml` derives the build matrix from `cheese.json` `rids` (then RiffRind's nightly is the managed file again)
 
 ## P4: Runtime packages (PR #4)
