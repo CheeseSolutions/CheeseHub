@@ -344,6 +344,10 @@ internal static partial class Checks
         {
             yield return new("readme-sections", "R23", $"README.md lacks the standard heading(s) {string.Join(", ", sections)} (docs/standards/readme.md).");
         }
+        if (MissingImages(repo, readme) is { Count: > 0 } images)
+        {
+            yield return new("readme-image", "R23", $"README.md shows {string.Join(", ", images)}, which {(images.Count == 1 ? "is" : "are")} not in the repo (GitHub, the org profile and the download site show a broken image).");
+        }
         var (manifest, _) = CheeseJson.Load(repo);
         var (inputs, _) = manifest is null ? (null, null) : ReadmeInputs.For(repo, manifest);
         if (inputs is null)
@@ -363,6 +367,18 @@ internal static partial class Checks
             }
         }
     }
+
+    /// <summary>The README's repo-relative images (HTML or Markdown) that do not exist; URLs are not checked.</summary>
+    internal static List<string> MissingImages(Repo repo, string readme) =>
+        [.. ReadmeImage().Matches(readme)
+            .Select(m => (m.Groups[1].Success ? m.Groups[1] : m.Groups[2]).Value)
+            .Where(src => !src.Contains(':', StringComparison.Ordinal) && !src.StartsWith('#') && !src.StartsWith('/'))
+            .Select(src => src.Split('?', '#')[0])
+            .Distinct(StringComparer.Ordinal)
+            .Where(src => !repo.Exists(src.StartsWith("./", StringComparison.Ordinal) ? src[2..] : src))];
+
+    [System.Text.RegularExpressions.GeneratedRegex("""<img[^>]*\ssrc="([^"]+)"|!\[[^\]]*\]\(\s*<?([^)\s>]+)""")]
+    private static partial System.Text.RegularExpressions.Regex ReadmeImage();
 
     private static string? Text(JsonNode? node) => node is JsonValue v && v.TryGetValue<string>(out var s) ? s : null;
 

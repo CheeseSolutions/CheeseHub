@@ -56,5 +56,6 @@ PRs welcome. Sign off commits (`git commit -s`, DCO) and add a changelog fragmen
 - The badges and the install table follow the app's state: no Latest release badge and "Not yet" in Install before the first stable release; a Nightly badge and line once `nightly.yml` exists; only the platforms in `rids`; channels count once listed in `channels`.
 - Badges use shields.io: GitHub Actions workflow status, GitHub release (stable), GitHub release with prereleases (nightly), license, and a static platforms badge.
 - Screenshots are generated headlessly by the app's snapshot mode (`<NAME>_SNAPSHOT`, later `cheese screenshots`). Store both dark and light versions as PNG, at most 1600 px wide.
+- Images in the README use repo-relative paths to committed files (MUST): the icon is `packaging/icon/icon.svg` (the SDK renders the PNGs at build time; none is committed). The download site shows the README's first image at the release tag. Doctor reports a missing file (`readme-image`).
 - An app without a final icon uses the placeholder from `branding/icon-template.svg` until its icon is signed off.
 - Do not include a roadmap or milestone status. That belongs in `work/` or GitHub issues.

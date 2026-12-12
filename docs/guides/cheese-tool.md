@@ -44,6 +44,7 @@ then fails the build until it is fixed or excepted with a reason in `cheese.json
 | `app-icon` | R17 | no project sets `CheeseAppIcon` |
 | `readme` | R23 | no `README.md` |
 | `readme-sections` | R23 | a standard heading (Features, Screenshots, Install, Updating, Development, Contributing, License) is missing or out of order |
+| `readme-image` | R23 | an image the README links by a repo-relative path (`<img src>` or `![](…)`) is not in the repo; URLs are not checked |
 | `readme-block:<name>` | R23 | the `cheese:badges`, `cheese:install` or `cheese:footer` block is missing, or differs from what `cheese readme` writes |
 | `ai-docs` | R20 | no `CLAUDE.md` |
 | `changelog` | R26 | no `changes/` folder |

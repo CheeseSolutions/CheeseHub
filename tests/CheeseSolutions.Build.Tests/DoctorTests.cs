@@ -10,6 +10,28 @@ public sealed class DoctorTests : IDisposable
     public void Conforming_repo_has_no_warnings() => Assert.Empty(_repo.WarningIds());
 
     [Fact]
+    public void Readme_images_missing_from_the_repo_are_reported()
+    {
+        var readme = _repo.Read("README.md");
+        _repo.Write("packaging/icon/icon.svg", "<svg />");
+        _repo.Write("docs/shot.png", "");
+        _repo.Write("README.md", readme.Replace("## Screenshots\n", """
+            <img src="packaging/icon/icon.svg" width="128" alt="icon">
+            ## Screenshots
+            ![Dark](./docs/shot.png) ![Badge](https://img.shields.io/badge/x-y-blue)
+
+            """, StringComparison.Ordinal));
+        Assert.Empty(_repo.WarningIds());
+
+        _repo.Delete("packaging/icon/icon.svg");
+        _repo.Delete("docs/shot.png");
+        var warning = Assert.Single(_repo.Doctor().Warnings);
+
+        Assert.Equal("readme-image", warning.Id);
+        Assert.Contains("packaging/icon/icon.svg, ./docs/shot.png", warning.Message, StringComparison.Ordinal);
+    }
+
+    [Fact]
     public void Old_sdk_and_missing_pin_are_reported()
     {
         _repo.Write("global.json", """{ "sdk": { "version": "10.0.100" } }""");

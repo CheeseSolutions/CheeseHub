@@ -85,7 +85,7 @@ Optional before step 7 (🔐): a test release to prove an installed 0.8.2 update
 
 ### Next, in order
 1. **P8 is done except step 9** (`work/p8-plan.md`: the snapshot capture core and a hub screenshot job option, low
-   priority). Choose the next phase with the user. Hub `main` has unreleased changes for 0.21.0: the template's Flatpak
+   priority). Choose the next phase with the user. Hub `main` has unreleased changes for 0.21.0: doctor `readme-image` (README images that are not in the repo), the template's Flatpak
    sockets (`x11` only) and `fleet pr --include`; release whenever convenient (no app needs it).
 2. **When each winget PR merges:** add `"winget": "CheeseSolutions.<App>"` to `channels` in the app's `cheese.json`,
    run `dotnet cheese readme` (app PR), and have the user run `winget install CheeseSolutions.<App>` on Windows
