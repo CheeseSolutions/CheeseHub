@@ -85,7 +85,7 @@
       "status": "migrating",
       "icon": "permanent",
       "accent": "red",
-      "phase": "P2+P3 done, nightlies running; next: first release 0.1.0, P4"
+      "phase": "P4 in RiffRind#4; then first release 0.1.0"
     }
   ]
 }

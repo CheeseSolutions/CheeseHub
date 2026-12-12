@@ -58,11 +58,12 @@ platform debt for P2/P3:
 - [ ] 🔐 First release (0.1.0)
 - [ ] Hub: `app-release.yml` derives the build matrix from `cheese.json` `rids` (then RiffRind's nightly is the managed file again)
 
-## P4: Runtime packages
-- [ ] `Theme.cs` values → `CheeseSolutions.Theme` tokens (Vector4 adapter); game note/string colours stay app tokens
-- [ ] `AppPaths.cs` → `CheeseSolutions.Platform`: config already in `CheeseHub/RiffRind` (P1); split models/irs/plugins/tones (data) and art/library caches (cache) out with `FolderMove.MoveOnce(old, new, entries)`; `RIFFRIND_HOME`/`CHEESEHUB_HOME`
-- [ ] `CheeseSolutions.Updater` core + update banner drawn in the SDL UI
-- [ ] Consider `RR0001` for an opt-in `CheeseSolutions.Analyzers`
+## P4: Runtime packages (PR #4)
+- [x] Theme: grounds, controls, text, status, scrim from `CheeseSolutions.Theme`; accent = suite **red** (ADR 0024, hub 0.21.0); cream panel, gear, pedal/string/seat colours stay RiffRind domain tokens
+- [x] `AppPaths` → `CheeseSolutions.Platform`: config / data / cache; tones, models, irs, plugins, themes → data, library/learn index/plugin scan/art/lesson take → cache (`FolderMove`, data first); none while `RIFFRIND_HOME`/`CHEESEHUB_HOME` is set
+- [x] `CheeseSolutions.Updater`: `AppUpdates` + the main menu's update strip, What's new, Settings › Updates (state in `MachineSettings.Updates`); `RIFFRIND_CANNED_UPDATE` for screenshots
+- [ ] D10: Light / High-contrast variants or an exception (open)
+- [ ] Deferred: `RR0001` in an opt-in `CheeseSolutions.Analyzers` (not needed for adoption)
 
 ## P5: Template
 - [ ] `riffrind-plugin` template stays in-repo (plugin authors' template, not a suite app template)
