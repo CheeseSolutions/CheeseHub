@@ -48,7 +48,8 @@ clone (by hand or with `… fleet run -- <command>`), verify, and let `fleet pr`
 After the user agrees, from the hub:
 `dotnet run --project src/CheeseSolutions.Build -- fleet pr --branch hub/<slug> --title "<Op title>" --body-file <md>`
 (the body links `work/global-ops/<slug>.md`; add `--trailer` lines for attribution). It opens one PR per app with
-changes and never merges. Record the PR URLs. **Fallback:** `git push -u origin hub/<slug>` and `gh pr create` per app.
+changes and never merges. New files are committed only when named with `--include <path>`; an app with any other
+untracked file is skipped. Record the PR URLs. **Fallback:** `git push -u origin hub/<slug>` and `gh pr create` per app.
 
 ## 5. Close out
 - Once every PR is merged, mark the op done.

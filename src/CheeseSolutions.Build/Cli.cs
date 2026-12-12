@@ -293,9 +293,10 @@ internal static class Cli
         var body = new Option<string?>("--body-file") { Description = "The PR body (Markdown), also the commit body.", HelpName = "file" };
         var baseBranch = new Option<string>("--base") { Description = "The branch the changes sit on and the PR targets.", DefaultValueFactory = _ => "main", HelpName = "branch" };
         var trailer = new Option<string[]>("--trailer") { Description = "A commit trailer (repeatable), e.g. \"Co-Authored-By: …\". The sign-off is always added.", HelpName = "text", DefaultValueFactory = _ => [] };
-        var pr = new Command("pr", "In each app with uncommitted changes on --base: a branch, one signed-off commit, push to origin, gh pr create. Never merges.") { prFleet, prOnly, branch, title, body, baseBranch, trailer };
+        var include = new Option<string[]>("--include") { Description = "An untracked file or folder to commit (repeatable). An app with any other untracked file is skipped.", HelpName = "path", DefaultValueFactory = _ => [] };
+        var pr = new Command("pr", "In each app with uncommitted changes on --base: a branch, one signed-off commit (tracked changes and the --include files), push to origin, gh pr create. Never merges.") { prFleet, prOnly, branch, title, body, baseBranch, trailer, include };
         pr.SetAction(r => Checked("fleet pr", () =>
-            Make().Pr(Apps(r, prFleet, prOnly), r.GetValue(branch)!, r.GetValue(title)!, r.GetValue(body), r.GetValue(baseBranch)!, r.GetValue(trailer)!)));
+            Make().Pr(Apps(r, prFleet, prOnly), r.GetValue(branch)!, r.GetValue(title)!, r.GetValue(body), r.GetValue(baseBranch)!, r.GetValue(trailer)!, r.GetValue(include)!)));
 
         return new Command("fleet", "One action across every app of the hub's fleet.json (on-hold apps left out), run from the hub (ADR 0023).") { clone, status, run, pr };
     }

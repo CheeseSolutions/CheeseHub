@@ -84,7 +84,7 @@ public sealed class FleetTests : IDisposable
     [Fact]
     public void Pr_commits_signed_off_pushes_and_opens_a_pr_only_where_something_changed()
     {
-        Write("AppA", ".github/workflows/ci.yml", "fixed\n");
+        Write("AppA", "global.json", Global("9.9.9"));
         File.WriteAllText(Path.Combine(_root, "body.md"), "Why it changes.\n");
 
         Assert.Equal(0, Cheese("fleet", "pr", "--branch", "ci-fix", "--title", "Fix CI", "--body-file", "../body.md", "--trailer", "Co-Authored-By: Bot <bot@example.invalid>"));
@@ -101,6 +101,25 @@ public sealed class FleetTests : IDisposable
         Assert.Equal(["pr", "create", "-R", "CheeseSolutions/AppA", "--base", "main", "--head", "ci-fix", "--title", "Fix CI", "--body", "Why it changes.\n"], create.Args);
         Assert.Contains("AppA: https://github.com/CheeseSolutions/AppA/pull/1", Output, StringComparison.Ordinal);
         Assert.Contains("AppB: no changes; skipped", Output, StringComparison.Ordinal);
+    }
+
+    [Fact]
+    public void Pr_commits_untracked_files_only_when_named_and_skips_an_app_with_a_stray_one()
+    {
+        Write("AppA", "global.json", Global("9.9.9"));
+        Write("AppA", "changes/unreleased/fix.md", "fragment\n");
+        Write("AppB", "global.json", Global("9.9.9"));
+        Write("AppB", "id_ed25519", "secret\n");
+
+        Assert.Equal(1, Cheese("fleet", "pr", "--branch", "ci-fix", "--title", "Fix CI", "--include", "changes/unreleased"));
+
+        var files = new Git(Origin("AppA")).Run("show", "--name-only", "--format=", "ci-fix");
+        Assert.Contains("changes/unreleased/fix.md", files, StringComparison.Ordinal);
+        Assert.Contains("AppB: untracked id_ed25519; skipped", Output, StringComparison.Ordinal);
+        Assert.Single(_runner.Calls, c => c.Args is ["pr", "create", "-R", "CheeseSolutions/AppA", ..]);
+        var b = new Git(Path.Combine(_root, "AppB"));
+        Assert.Equal("main", b.Run("rev-parse", "--abbrev-ref", "HEAD").Trim());
+        Assert.Empty(b.Lines("branch", "--list", "ci-fix"));
     }
 
     [Fact]

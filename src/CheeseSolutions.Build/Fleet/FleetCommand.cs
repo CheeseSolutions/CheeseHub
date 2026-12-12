@@ -128,11 +128,14 @@ internal sealed class FleetCommand(string hubRoot, TextWriter output, IProcessRu
     }
 
     /// <summary>
-    /// In each app with uncommitted changes on <paramref name="baseBranch"/>: a new branch, one signed-off commit of
-    /// everything, a push to origin and a PR. The clone goes back to the base branch. Never merges. False when it
-    /// failed anywhere.
+    /// In each app with uncommitted changes on <paramref name="baseBranch"/>: a new branch, one signed-off commit of the
+    /// changes to tracked files and of the untracked files <paramref name="include"/> names (a path or a folder above
+    /// it), a push to origin and a PR. An app with any other untracked file is skipped: a stray file (a key, a local
+    /// nuget.config) must never ride along. The clone goes back to the base branch. Never merges. False when it failed
+    /// anywhere.
     /// </summary>
-    public bool Pr(IReadOnlyList<FleetApp> apps, string branch, string title, string? bodyFile, string baseBranch, IReadOnlyList<string> trailers)
+    public bool Pr(IReadOnlyList<FleetApp> apps, string branch, string title, string? bodyFile, string baseBranch, IReadOnlyList<string> trailers,
+        IReadOnlyList<string>? include = null)
     {
         var body = bodyFile is null ? "" : File.ReadAllText(Path.GetFullPath(bodyFile, hubRoot));
         var failed = new List<string>();
@@ -157,6 +160,15 @@ internal sealed class FleetCommand(string hubRoot, TextWriter output, IProcessRu
                 failed.Add(app.Name);
                 continue;
             }
+            var untracked = git.Lines("ls-files", "--others", "--exclude-standard").ToList();
+            var named = include?.Select(p => p.Replace('\\', '/').TrimEnd('/')).Where(p => p.Length > 0).ToList() ?? [];
+            bool Named(string file) => named.Any(p => file == p || file.StartsWith(p + "/", StringComparison.Ordinal));
+            if (untracked.Where(f => !Named(f)).ToList() is { Count: > 0 } stray)
+            {
+                output.WriteLine($"{app.Name}: untracked {string.Join(", ", stray)}; skipped (add them with --include, or remove them)");
+                failed.Add(app.Name);
+                continue;
+            }
             if (git.Lines("branch", "--list", branch).Any())
             {
                 output.WriteLine($"{app.Name}: branch {branch} exists already; skipped");
@@ -166,7 +178,11 @@ internal sealed class FleetCommand(string hubRoot, TextWriter output, IProcessRu
             try
             {
                 git.Run("switch", "-q", "-c", branch);
-                git.Run("add", "-A");
+                git.Run("add", "-u");
+                if (untracked.Count > 0)
+                {
+                    git.Run(["add", "--", .. untracked]);
+                }
                 List<string> commit = ["commit", "-q", "-s", "-m", title];
                 if (body.Length > 0)
                 {
