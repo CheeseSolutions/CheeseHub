@@ -1,22 +1,28 @@
 # Migration checklist: FretBuzz → RiffRind
 
-> **On hold (2026-12-04):** all RiffRind work is postponed until the user is at their main work PC. Do not start any item here, including the rename, until the user resumes it.
-
 Assessment: [../assessments/riffrind.md](../assessments/riffrind.md). 🔐 = needs the user's approval.
 
 ## P1: Identity
-- [ ] Merge or close all open branches (the rename invalidates them)
-- [ ] Scripted rename commit (git mv + case-preserving replace; exclude `third_party/`): Fretbuzz→RiffRind, fretbuzz→riffrind, FRETBUZZ→RIFFRIND, `fb_`→`rr_`, `FB0001`→`RR0001`, `fbprobe/fbbench`→`rrprobe/rrbench`, `.fretbuzz.json`→`.riffrind.json`, `~/Music/Fretbuzz`→`~/Music/RiffRind`, PipeWire/JACK client names, `FretbuzzPluginWindow`; build + test green
-- [ ] `HostStrings.cs`: Name/Vendor RiffRind/CheeseSolutions, URL → GitHub, version from the assembly
-- [ ] 🔐 Create `CheeseSolutions/RiffRind`, push, drop Codeberg
-- [ ] 🔐 License: app GPL-3.0-or-later with a plugin exception; `RiffRind.Sdk`, template and samples MIT (or LGPL-3.0)
-- [ ] 🔐 **Song import legal decision** (D7)
-- [ ] App id `io.github.CheeseSolutions.RiffRind`
-- [ ] CONTRIBUTING (DCO), SECURITY.md, CODE_OF_CONDUCT, branch protection
-- [ ] 🔐 Icon: designed (D10), in `branding/riffrind/` (`icon.svg`, `icon-single-cut.svg`); move it into the repo after the rename
-- [ ] README (none exists) to the standard skeleton
-- [ ] Split the 74 KB CLAUDE.md: permanent (rules, architecture, commands) vs `work/status.md` (milestones)
-- [ ] Delete `imgui.ini`; move `spikes/` reports to `work/` or archive
+Done locally on the app's `main` (2026-12-12; nothing pushed to GitHub yet): `873845f` rename (`riffrind-rename.sh`),
+`ab68891` AlphaTab test race (exposed by the rename's new test order), `67d7d3a` data locations, `03b62bc` license +
+README + icon, `3e94a6c` parked patches. Build 0 warnings; all 18 test assemblies green (Detection skips GuitarSet
+until `~/.cache/riffrind` exists; the documented allocation flake can still hit a full parallel run).
+- [x] Branches: `seek-lag` fast-forwarded; `piano-working` parked as renamed patches (`work/parked/piano-working/`)
+- [x] Final pre-rename `main` (`cfef868`) pushed to Codeberg
+- [x] Scripted rename commit (`riffrind-rename.sh`), build + test green
+- [x] Data locations: `<AppData>/CheeseHub/RiffRind`, `~/Music/RiffRind`, one-time moves from the Fretbuzz folders
+- [x] `HostStrings.cs`: RiffRind / CheeseSolutions / GitHub URL / assembly version
+- [x] License: GPL-3.0-or-later + `PLUGIN-EXCEPTION.md`; Sdk, analyzer, template, samples MIT (D9)
+- [x] Song import (D7): kept as is
+- [x] App id `io.github.CheeseSolutions.RiffRind` (used from P3 packaging on; nothing carried an id before)
+- [x] CONTRIBUTING (DCO), SECURITY.md, CODE_OF_CONDUCT
+- [x] Icon in `packaging/icon/` (`icon.svg`, `icon-single-cut.svg`)
+- [x] README to the standard skeleton
+- [x] CLAUDE.md is already short (8.8 KB, history in `docs/history.md`); no `imgui.ini` left
+- [ ] 🔐 Create `CheeseSolutions/RiffRind`, push `main`; the user archives Codeberg
+- [ ] Branch protection (`cheese repo protect`) after the first green CI
+- [ ] Remove `branding/riffrind/` from the hub once the repo is pushed
+- [ ] Later (P3): milestone docs (`docs/M*.md`, `cleanup-*.md`, `P*-*.md`) and `spikes/` → `work/` or archive
 
 ## P2: SDK and conventions
 - [ ] global.json 11.0.100, `CheeseSolutions.Sdk`, net11.0; keep the engine-specific targets local
@@ -34,7 +40,7 @@ Assessment: [../assessments/riffrind.md](../assessments/riffrind.md). 🔐 = nee
 
 ## P4: Runtime packages
 - [ ] `Theme.cs` values → `CheeseSolutions.Theme` tokens (Vector4 adapter); game note/string colours stay app tokens
-- [ ] `AppPaths.cs` → `CheeseSolutions.Platform` (`CheeseHub/RiffRind`); one-time move from `~/.config/fretbuzz`
+- [ ] `AppPaths.cs` → `CheeseSolutions.Platform`: config already in `CheeseHub/RiffRind` (P1); split models/irs/plugins/tones (data) and art/library caches (cache) out with `FolderMove.MoveOnce(old, new, entries)`; `RIFFRIND_HOME`/`CHEESEHUB_HOME`
 - [ ] `CheeseSolutions.Updater` core + update banner drawn in the SDL UI
 - [ ] Consider `RR0001` for an opt-in `CheeseSolutions.Analyzers`
 
@@ -42,7 +48,7 @@ Assessment: [../assessments/riffrind.md](../assessments/riffrind.md). 🔐 = nee
 - [ ] `riffrind-plugin` template stays in-repo (plugin authors' template, not a suite app template)
 
 ## P6: Distribution
-- [ ] 🔐 Flathub (audio device access)
+- [ ] ~~Flathub~~: not ours to do (Flathub bans AI-written manifests); the own Flatpak repo instead (ADR 0021)
 - [ ] AUR
 - [ ] apt/dnf repo
 - [ ] winget

@@ -1,6 +1,6 @@
 # Roadmap
 
-Current phase: **P6 Distribution & site, mostly done** (2026-12-11): apt/dnf repo (all apps incl. Ubuntu 26.04), Flatpak repo and download site live; winget waiting on moderators; AUR, Homebrew and signing open. P1–P5 done for CheeseGit, CheeseFM and CheeseCAD (RiffRind on hold). Hub `v0.13.0`, apps pin `0.12.0`. Start at **Where we left off** below.
+Current phase: **P6 Distribution & site, mostly done** (2026-12-11): apt/dnf repo (all apps incl. Ubuntu 26.04), Flatpak repo and download site live; winget waiting on moderators; AUR, Homebrew and signing open. P1–P5 done for CheeseGit, CheeseFM and CheeseCAD; **RiffRind resumed 2026-12-12** (P1 done locally). Hub `v0.13.0`, apps pin `0.12.0`. Start at **Where we left off** below.
 
 | Phase | Goal | Exit criteria |
 |---|---|---|
@@ -46,14 +46,18 @@ CheeseGit pilots; same working pattern as P2. Design: ADR 0014.
 
 Optional before step 7 (🔐): a test release to prove an installed 0.8.2 updates to a .NET 11 build (macOS: new bundle id).
 
-**RiffRind is on hold** (see `work/decisions.md`). Nothing happens in that repo until the user resumes it.
+**RiffRind resumed 2026-12-12** in larger steps (user): P1 done locally; next the GitHub repo, then P2+P3 together (`work/migrations/riffrind.md`).
 
 ## Where we left off (2026-12-12, end of session)
 
 ### ▶ Start here
 - **P1–P5 and P7 done**, **P6 mostly done**, **P8 in progress** (plan `work/p8-plan.md`; steps 1–8 done in hubs 0.16.0–0.20.0;
   step 9 left, low priority) for
-  CheeseGit, CheeseFM and CheeseCAD (RiffRind on hold).
+  CheeseGit, CheeseFM and CheeseCAD.
+- **RiffRind adoption started 2026-12-12** (user: larger steps). P1 identity is committed on the app's local `main`
+  (rename, data folders, GPL + plugin exception, README, icon; `work/migrations/riffrind.md`). **Next:** 🔐 create
+  `CheeseSolutions/RiffRind` and push; the user archives Codeberg. Then one step for P2+P3 (net11, SDK, xUnit v3,
+  `.editorconfig`/`.gitattributes`, `cheese.json`, reusable CI, packaging, nightly).
 - **Hub `v0.20.0`** is the latest release, and **every repo pins it** (the three apps, `packages`, `flatpak`, the site).
   No open PRs in any org repo. Latest app releases: CheeseGit 0.10.0, CheeseFM 0.5.0, CheeseCAD 0.3.0.
 - **How a hub release reaches the apps now** (ADR 0023, `docs/guides/global-ops.md`): the user pushes the tag →
@@ -106,7 +110,7 @@ Optional before step 7 (🔐): a test release to prove an installed 0.8.2 update
    merged), `fleet pr --include`.
 6. **Native Wayland** once Avalonia calls its backend stable (12.2: experimental): turn it on in CheeseFM and
    CheeseGit, test on Wayland, then `wayland` + `fallback-x11` in their Flatpaks and the template.
-7. Later: RiffRind (on hold), TUnit side quest.
+7. Later: RiffRind (resumed 2026-12-12), TUnit side quest.
 
 ### P7 history (2026-12-11 – 2026-12-12)
 - ADR 0023: Renovate self-hosted in the hub (`renovate.yml`, GitHub App `cheesesolutions-renovate`, presets
@@ -271,5 +275,6 @@ Optional before step 7 (🔐): a test release to prove an installed 0.8.2 update
   `gh auth refresh -h github.com -s workflow`.
 
 ### RiffRind
-On hold since 2026-12-05 (the user does the smaller apps first). When resuming on the main PC (`../fretbuzz`), re-run
-`assess-app` against that machine's clone first: the assessment was made from an older clone on another PC.
+Resumed 2026-12-12 on the main PC (`../fretbuzz`). Re-checked against this clone instead of a full re-assessment:
+57 src / 25 test projects (was 48 / 18), 3,886 rename hits in ~830 files, CLAUDE.md already short; the rest of the
+assessment still holds. P1 is committed locally (`work/migrations/riffrind.md`).

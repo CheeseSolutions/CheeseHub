@@ -5,12 +5,6 @@ Never act on an open decision; ask the user. Once one is decided, move it to **D
 | # | Decision | Options / recommendation | Blocks |
 |---|---|---|---|
 
-### On hold: RiffRind (formerly FretBuzz)
-**Postponed by the user (2026-12-04)** until they are at their main work PC. Do not touch the RiffRind repo or its items until the user resumes.
-- D7: legal review of the song import.
-- D9: license for the plugin SDK (MIT recommended) plus a GPL plugin exception.
-- The mechanical rename, relicensing and repo move. (Its icon is designed; it waits in `branding/riffrind/`.)
-
 ## Decided
 | Date | Decision | Where recorded |
 |---|---|---|
@@ -202,3 +196,9 @@ Never act on an open decision; ask the user. Once one is decided, move it to **D
 | 2026-12-12 | nfpm vendor PRs merged (user: "Yes you can"): CheeseGit #69 `bb38e5c`, CheeseFM #55 `eea4201`, CheeseCAD #51 `b54aca7` | `work/global-ops/nfpm-vendor.md` |
 | 2026-12-12 | Audit leftovers (user: "Do A and B"): `fleet pr --include` (hub `136a579`); docs-tidy op CheeseGit #70, CheeseCAD #52 (roadmap → `work/`, CheeseCAD `architecture.md`, default `rids` dropped), CI green, awaiting merge OK. Light README screenshots deferred to P8 step 9 (content unknown) | `work/global-ops/docs-tidy.md` |
 | 2026-12-12 | docs-tidy PRs merged (user: "yes"): CheeseGit #70 `d67a446`, CheeseCAD #52 `b83dcc4`. No open PRs in any org repo | `work/global-ops/docs-tidy.md` |
+| 2026-12-12 | **RiffRind resumed** by the user ("Start adoptation, ideally in larger steps"); the on-hold notes are removed | `work/migrations/riffrind.md` |
+| 2026-12-12 | RiffRind branches (user): `seek-lag` fast-forwarded into `main`; `piano-working` (MIDI keyboards, 2 commits) **parked** as renamed patches in the app's `work/parked/piano-working/` | `work/migrations/riffrind.md` |
+| 2026-12-12 | **D9** (user, sole author): RiffRind app GPL-3.0-or-later with a GPLv3 §7 **plugin exception** (`PLUGIN-EXCEPTION.md`: plugins using only `RiffRind.Sdk`, CLAP or VST3); `RiffRind.Sdk`, its analyzer, the plugin template and the samples **MIT** | RiffRind `PLUGIN-EXCEPTION.md`, `docs/apps/riffrind.md` |
+| 2026-12-12 | **D7** (user): the song importers stay as they are (Rocksmith with user-supplied keys, none in the repo; RB3, Guitar Pro, MusicXML, MIDI). No longer a gate for going public | `docs/apps/riffrind.md` |
+| 2026-12-12 | Codeberg `LPeter1997/fretbuzz` (user): final pre-rename `main` (`cfef868`) pushed there; the user **archives** it once GitHub has the code; GitHub becomes the only remote | `work/migrations/riffrind.md` |
+| 2026-12-12 | RiffRind data locations: config `<AppData>/CheeseHub/RiffRind` (whole folder for now; the data/cache split comes with `CheeseSolutions.Platform` in P4), music `~/Music/RiffRind`; the app moves `~/.config/fretbuzz` and `~/Music/Fretbuzz` once on start | RiffRind `AppPaths.cs` |
