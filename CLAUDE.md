@@ -30,7 +30,8 @@ Use `tools/wait.sh` (run it in the background and wait for it to exit) instead o
 `tools/wait.sh pr CheeseGit#64 packages#8`, `tools/wait.sh run CheeseHub <run-id>`,
 `tools/wait.sh workflow CheeseHub publish.yml v0.16.0`. It retries failed API calls, counts a PR without checks as
 done after a grace period, reports a failed check at once (not after the rest), follows a PR to a new head commit,
-and exits 0 (all passed), 1 (failed/cancelled), 3 (timeout). Before pushing app changes, also run the CI style check:
+and exits 0 (all passed), 1 (failed/cancelled), 3 (timeout), 4 (the workflow has no run for that commit: its
+paths filter skipped it, e.g. a push of `work/` only; wait on the run of the last commit it covers). Before pushing app changes, also run the CI style check:
 `dotnet format --verify-no-changes --severity warn`.
 
 ## Working style with the user

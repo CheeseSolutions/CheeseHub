@@ -4,8 +4,10 @@
 # checks (repos without PR CI) counts as done once the grace period has passed with none reported. A failed or
 # cancelled check (or job) decides its PR (or run) at once, without waiting for the rest (--all waits for every check).
 # A PR whose head commit moves (a new push) is followed to the new commit, said so, and gets a fresh grace period.
+# A commit the workflow never runs for (a push whose files its paths filter skips) is reported once the grace period
+# has passed, instead of waiting for the timeout: wait on the run of the last commit it covers.
 # Prints one line per finished item and a summary; exits 0 when everything passed, 1 when something failed or was
-# cancelled, 2 on a usage error, 3 on timeout.
+# cancelled, 2 on a usage error, 3 on timeout, 4 when a workflow has no run for the commit.
 #
 # Usage:
 #   tools/wait.sh pr <owner/repo#n>...            e.g. tools/wait.sh pr CheeseSolutions/CheeseGit#64 CheeseSolutions/packages#8
@@ -137,6 +139,10 @@ case "$mode" in
         while :; do
             id=$(gh run list -R "$repo" --workflow "$wf" --commit "$sha" -L 1 --json databaseId -q '.[0].databaseId // empty' 2>/dev/null)
             [ -n "$id" ] && break
+            if [ $(( $(date +%s) - start )) -ge "$grace" ]; then
+                log "no $wf run for ${sha:0:7} after ${grace}s: its trigger skips this commit (paths filter?); wait on the run of the last commit it covers"
+                exit 4
+            fi
             timed_out && { log "timeout: $wf never started for ${sha:0:7}"; exit 3; }
             sleep "$interval"
         done
