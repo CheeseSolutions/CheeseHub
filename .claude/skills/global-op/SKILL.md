@@ -55,6 +55,13 @@ changes and never merges. Record the PR URLs. **Fallback:** `git push -u origin 
 - If the op set a new permanent rule, update the relevant `docs/standards/*.md` (or add an ADR).
 - Prune `work/global-ops/<slug>.md` after a release cycle.
 
+## Rolling out a hub release
+A hub version bump is **not** a fleet op: after the user pushes the tag, `publish.yml` starts Renovate, which opens
+"Update CheeseHub" in each app with `cheese sync` and `cheese readme` applied. Check each PR's diff and CI, then
+merge with the user's OK. If the release added an **SDK default**, `doctor --strict` fails (`sdk-override`) until the
+app's own copy is gone: commit the removal on each Renovate branch (`renovate/cheesehub`), build, and push with the
+user's OK.
+
 ## Rules for specific op types
 - **Lint rule:** introduce it in the hub `.editorconfig` at `suggestion` severity, fix every app, then raise it to `warning` (which becomes an error) in a second op.
 - **Breaking upgrade:** spike it on the pilot first and write up the findings in the op file before touching the other apps.

@@ -8,7 +8,7 @@ Renovate yet. The hosted Mend app cannot run commands, so its PRs would leave ma
 not a version bump (a new lint rule, a CI change) need a way to branch, commit and open a PR in every app at once;
 today they are done by hand with the `global-op` skill's shell fallbacks.
 
-The user chose (2026-12-11, `work/p7-plan.md`): Renovate self-hosted in the hub (Q1), its own GitHub App (Q2), every
+The user chose (2026-12-11, `work/decisions.md`): Renovate self-hosted in the hub (Q1), its own GitHub App (Q2), every
 Renovate PR merged only with the user's OK (Q3).
 
 ## Decision

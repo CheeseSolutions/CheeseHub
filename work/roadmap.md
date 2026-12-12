@@ -11,7 +11,8 @@ Current phase: **P6 Distribution & site, mostly done** (2026-12-11): apt/dnf rep
 | **P4 Runtime packages** ✅ | Theme tokens + Avalonia theme + icons, Platform (paths, settings, logging), Updater, Avalonia controls | CheeseGit and LocalFM consume them; CheeseCAD's colours are tokenized; RiffRind uses the C# tokens |
 | **P5 Template** ✅ | `dotnet new cheese-app` | Hub CI smoke test passes on 3 OSes; doctor is clean |
 | **P6 Distribution & site** (mostly done) | winget, own Flatpak repo (ADR 0021, instead of Flathub), AUR, Homebrew tap, signed apt/dnf repo, signing (D5/D6), download site | Install of every app tested on each channel |
-| **P7 Global ops** | Renovate on all repos, `cheese fleet`, playbooks exercised once (e.g. Avalonia bump) | One real suite-wide change shipped through the mechanism |
+| **P7 Global ops** ✅ | Renovate on all repos, `cheese fleet`, playbooks exercised once (e.g. Avalonia bump) | One real suite-wide change shipped through the mechanism |
+| **P8 Shared app core** | Move what the apps still write three times into the hub: identity, icon, updater settings, desktop startup, AppImage menu entry, packaging metadata, workflow inputs, `cheese.json` defaults (`work/p8-plan.md`) | Each app's identity, update settings and packaging metadata come from the hub; the app copies are deleted |
 
 Side quest: a TUnit spike on `CheeseGit.Core.Tests` (results go in `work/spikes/tunit.md`).
 
@@ -47,23 +48,29 @@ Optional before step 7 (🔐): a test release to prove an installed 0.8.2 update
 
 **RiffRind is on hold** (see `work/decisions.md`). Nothing happens in that repo until the user resumes it.
 
-## Where we left off (2026-12-11, end of session)
+## Where we left off (2026-12-12, end of session)
 
 ### ▶ Start here
-- **P1–P5 done**, **P6 mostly done** for CheeseGit, CheeseFM and CheeseCAD (RiffRind on hold). Hub stable
-  **`v0.13.0`** (0.11.0 `cheese packages`, 0.12.0 `cheese flatpak` + README Flatpak channel, 0.13.0 `cheese site`).
-  Every app `main` pins **0.12.0** (global op `work/global-ops/hub-0.12.0.md`, done); 0.13.0 only added the site
-  generator, so no app re-pin is needed for it.
+- **P1–P5 and P7 done**, **P6 mostly done**, **P8 next** (plan `work/p8-plan.md`, approved, not started) for
+  CheeseGit, CheeseFM and CheeseCAD (RiffRind on hold).
+- **Hub `v0.15.0`** is the latest release, and **every repo pins it** (the three apps, `packages`, `flatpak`, the site).
+  No open PRs in any org repo. Latest app releases: CheeseGit 0.10.0, CheeseFM 0.5.0, CheeseCAD 0.3.0.
+- **How a hub release reaches the apps now** (ADR 0023, `docs/guides/global-ops.md`): the user pushes the tag →
+  `publish.yml` pushes to nuget.org, waits until it is listed, then starts `renovate.yml` → Renovate opens "Update
+  CheeseHub" in each app (all pins, `cheese sync` + `cheese readme` applied) and a tool bump in the other repos →
+  merge each with the user's OK. 0.15.0 took ~10 min from publish to PRs. A **new SDK default** makes
+  `doctor --strict` fail in the apps (`sdk-override`) until their copies are removed: commit that on each Renovate
+  branch, or run a `cheese fleet pr` op before the release.
 - **P6 state per channel** (plan `work/p6-plan.md`, results `work/p6-install-tests.md`):
 
   | Channel | State | Where |
   |---|---|---|
   | GitHub Releases | ✅ all apps | app releases |
-  | winget | ⏳ first versions submitted by hand, validation passed, **awaiting moderators**: CheeseGit #503349, CheeseFM #503361, CheeseCAD #503362 (microsoft/winget-pkgs) | later versions automatic (`WINGET_TOKEN` org secret, fork `CheeseSolutions/winget-pkgs`) |
+  | winget | ⏳ first versions submitted by hand, validation passed, **still awaiting moderators (checked 2026-12-12)**: CheeseGit #503349, CheeseFM #503361, CheeseCAD #503362 (microsoft/winget-pkgs) | later versions automatic (`WINGET_TOKEN` org secret, fork `CheeseSolutions/winget-pkgs`) |
   | apt/dnf repo | ✅ live, every 6 h | https://cheesesolutions.github.io/packages/ (`CheeseSolutions/packages`, ADR 0020) |
   | Flatpak repo | ✅ live, x86_64 + aarch64, every 6 h | https://cheesesolutions.github.io/flatpak/ (`CheeseSolutions/flatpak`, ADR 0021) |
-  | Download site | ✅ live, every 6 h, platform detection, suite themes | https://cheesesolutions.github.io/ (`CheeseSolutions/CheeseSolutions.github.io`, ADR 0022) |
-  | AUR | ⏸ deferred: AUR account registration closed (bot attacks) | check again later |
+  | Download site | ✅ live, every 6 h, platform detection, suite themes, download sizes (0.15.0) | https://cheesesolutions.github.io/ (`CheeseSolutions/CheeseSolutions.github.io`, ADR 0022) |
+  | AUR | ⏸ deferred: AUR account registration closed (bot attacks) | check again later; all three apps have `packaging/aur/PKGBUILD.in` |
   | Homebrew | ⏸ postponed: no Mac, apps unsigned (Q5) | revisit with macOS signing |
   | Flathub | ✗ not ours to do: Flathub bans AI-written manifests and AI-opened PRs | only if the user writes and submits it by hand |
   | Signing (Q7, D5/D6) | open | `docs/guides/signing.md` |
@@ -72,27 +79,45 @@ Optional before step 7 (🔐): a test release to prove an installed 0.8.2 update
   secrets `PACKAGES_GPG_KEY` / `PACKAGES_GPG_PASSPHRASE` limited to `packages` and `flatpak`. The user keeps the
   only backup. The first key (`33AC…DA29`) leaked on 2026-12-11 and was replaced; its commit may still be fetchable
   by SHA on GitHub until GitHub Support purges it (`work/decisions.md`).
+- **Waiting on the user:** pinned repos on the org profile (web UI only); move or delete the two GitHub App private
+  keys still in `~/Downloads` (release App, Renovate App; both are in repo secrets already).
 
 ### Next, in order
-1. **When each winget PR merges:** add `"winget": "CheeseSolutions.<App>"` to `channels` in the app's `cheese.json`,
+1. **P8 step 1: SDK-generated app identity** (`work/p8-plan.md`). Each step: hub change + tests → hub release (user
+   pushes the tag) → Renovate bump PRs → a commit on each bump branch (or a `cheese fleet pr` op) deleting the app
+   copies → merges with the user's OK. P8 answers: one phase (Q1), hub APIs may break (Q2), the AppStream metainfo is
+   the metadata source (Q3), CheeseCAD gets the AppImage menu entry (Q4), migrate CheeseGit's settings (Q5).
+2. **When each winget PR merges:** add `"winget": "CheeseSolutions.<App>"` to `channels` in the app's `cheese.json`,
    run `dotnet cheese readme` (app PR), and have the user run `winget install CheeseSolutions.<App>` on Windows
    (P6 exit criterion). Check with `gh api repos/microsoft/winget-pkgs/pulls/<n> -q .state`.
-   **Then submit the versions released meanwhile:** CheeseFM **0.5.0** and CheeseCAD **0.3.0** (2026-12-11) were
-   not sent to winget: their release runs failed in the winget step only, because winget-releaser needs the package
-   to exist in `microsoft/winget-pkgs` first. Submit them by hand (as the first versions, `docs/guides/winget.md`);
-   every release after that goes out automatically. Any release before the merges fails the same way (harmless:
-   winget is the last step).
-2. ✅ (2026-12-11) CheeseFM 0.5.0 and CheeseCAD 0.3.0 released (larger icons, Ubuntu 26.04 `libicu78` fix);
-   `packages` #2 removed `KNOWN_BROKEN`; the apt verify installs all three apps on Ubuntu 26.04.
+   **Then submit the versions released meanwhile** by hand (as the first versions, `docs/guides/winget.md`):
+   CheeseFM **0.5.0** and CheeseCAD **0.3.0** failed only in the winget step, because winget-releaser needs the
+   package to exist in `microsoft/winget-pkgs` first. Every release after that goes out automatically.
 3. **P6 exit:** install tests still missing are listed in `work/p6-install-tests.md` (winget on Windows; a real
    Flatpak install on the user's desktop is optional, CI verifies Fedora).
 4. **Open P6 questions for the user:** Q7 signing (Windows: SignPath Foundation / Certum / Azure Trusted Signing;
    macOS: Apple Developer Program, which would also unblock Homebrew). AUR when registration reopens (needs an AUR
-   account + `AUR_SSH_KEY` org secret; PKGBUILD templates exist).
-5. **P7 Global ops — started 2026-12-11:** plan `work/p7-plan.md` approved (Q4 open until step 3); ADR 0023 accepted; steps 2–3 done (Renovate on all seven repos); all repos on hub 0.13.0 via the first Renovate PRs; step 4 done (`cheese fleet`; first op `ci-label-race` merged); step 5 = hub 0.14.0 ready (CI green), waiting for the user to push tag `v0.14.0`; Renovate then opens "Update CheeseHub" in every repo (~2 h after the tag). (phase table): Renovate on all repos, `cheese fleet` (clone/status/pr across the fleet),
-   one suite-wide change shipped through the mechanism (several global ops already ran by hand:
-   hub-0.10.x/0.11.0/0.12.0). macOS checks stay not required (Working mode).
+   account + `AUR_SSH_KEY` org secret).
+5. **Small open items from the audit** (`work/audit-2026-12-11.md` §2): the apps' nfpm `vendor: Peter Lenkefi` →
+   "CheeseSolutions contributors" (a `cheese fleet pr` op); a Flatpak sockets policy; the "nice to have" list.
 6. Later: RiffRind (on hold), TUnit side quest.
+
+### P7 history (2026-12-11 – 2026-12-12)
+- ADR 0023: Renovate self-hosted in the hub (`renovate.yml`, GitHub App `cheesesolutions-renovate`, presets
+  `renovate/default.json` and `renovate/app.json`), on all seven org repos (not the winget-pkgs fork); every PR merged
+  only with the user's OK.
+- `cheese fleet clone|status|run|pr` (hub 0.14.0); first op `work/global-ops/ci-label-race.md` (label events no longer
+  cancel CI).
+- Exit criterion met twice: hub 0.14.0 and 0.15.0 each reached every repo through Renovate bump PRs, merged green.
+- GitHub's schedules in this org start 12–16 h late and the hourly Renovate schedule never fired, so `publish.yml`
+  now starts Renovate itself once nuget.org lists the release (0.15.0) and the 2-hour `minimumReleaseAge` is gone.
+- Also on 2026-12-11: the audit (`work/audit-2026-12-11.md`: no leaked secrets; secret scanning, push protection,
+  Dependabot alerts on), consistency PRs CheeseGit #62, CheeseFM #48, CheeseCAD #43, the org profile README
+  (`CheeseSolutions/.github`), repo descriptions, download sizes on the site.
+- Hub 0.15.0: download sizes, `cheese repo` security settings, template catch-up, SDK defaults (compiled bindings,
+  `StripSymbols`, no built-in COM, LICENSE/THIRD-PARTY-NOTICES shipped), managed `nightly.yml`, the rollout trigger.
+  CheeseCAD #45 fixed its vcpkg cache (vcpkg at `builtin-baseline`; save only when it grew): CI restores all 83
+  packages in seconds instead of rebuilding OCCT each job.
 
 ### P6 history (2026-12-11)
 - Plan `work/p6-plan.md` (Q1 order, Q2 PAT, Q3 Flathub → own repo, Q4 key, Q5 Homebrew postponed, Q6 C# site).
@@ -178,6 +203,15 @@ Optional before step 7 (🔐): a test release to prove an installed 0.8.2 update
 - **GitHub caches are per branch:** a cache saved on a PR is not visible to `main`. After merging a change to
   CheeseCAD's `native/`, `main`'s `native.yml` must finish (cold OCCT: 24 min to 1 h 15 min per RID) before a release
   or nightly can restore it; a cold build in the hub's 60-minute jobs fails.
+- **CheeseCAD's vcpkg cache** is keyed on the vcpkg commit (`builtin-baseline` in `native/vcpkg.json`) and the
+  manifest hash. Changing the baseline means a cold OCCT build: CI jobs of that PR time out until its `native.yml`
+  finishes, then re-run them (`gh run rerun <id> --failed`).
+- Re-running a PR's failed jobs uses the PR's **old head commit**: a fix merged to `main` meanwhile is not in it.
+- `gh pr merge` can report BLOCKED with every check green (stale GitHub state); the REST merge
+  (`gh api -X PUT repos/<org>/<repo>/pulls/<n>/merge -f merge_method=squash`) works but needs the user's OK.
+- GitHub's **scheduled workflows in this org start 12–16 h late** (nightlies at 02:17 ran at 14:50–18:09); do not
+  wait on a schedule, dispatch instead (with the user's OK for app repos).
+- Pushing a commit to a Renovate branch stops Renovate from rebasing it: merge soon after.
 - `macos-latest` (arm64) jobs often get no runner and are cancelled after ~15 min ("not acquired by Runner"): re-run.
 - The GitHub API sometimes answers HTTP 502: watch loops must tolerate a failed call (`until s=$(gh api … 2>/dev/null)`).
 - `gh workflow run` only works for a workflow that exists on the default branch (a new `release.yml` needs merging first).
