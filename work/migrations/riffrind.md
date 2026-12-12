@@ -61,7 +61,6 @@ platform debt for P2/P3:
 - [x] First release **0.1.0** (2026-12-12, RiffRind#5): linux-x64 + win-x64; AppImage checked (native engine), Windows zip has the native engine
 - [x] arm64 RIDs (linux-arm64 135.4 MB / budget 150, win-arm64 141.5 MB / 155) and hub 0.22.0 (matrix from `rids`,
   managed nightly.yml again): RiffRind#6 merged; the arm64 size checks are required
-- [ ] Hub: `app-release.yml` derives the build matrix from `cheese.json` `rids` (then RiffRind's nightly is the managed file again)
 
 ## P4: Runtime packages (PR #4)
 - [x] Theme: grounds, controls, text, status, scrim from `CheeseSolutions.Theme`; accent = suite **red** (ADR 0024, hub 0.21.0); cream panel, gear, pedal/string/seat colours stay RiffRind domain tokens
@@ -75,7 +74,10 @@ platform debt for P2/P3:
 
 ## P6: Distribution
 - [ ] ~~Flathub~~: not ours to do (Flathub bans AI-written manifests); the own Flatpak repo instead (ADR 0021)
-- [ ] AUR
-- [ ] apt/dnf repo
-- [ ] winget
+- [ ] Flatpak repo: template in RiffRind#7 (Wayland + X11 for plugin editors, PipeWire socket, home + media; the 0.1.0
+  tarball run in the 26.08 runtime with these permissions draws and lists the host's PipeWire devices). Live with the
+  first release after #7 (the flatpak repo reads the template at the release tag)
+- [ ] AUR: `riffrind-bin` template in RiffRind#7; publishing waits for AUR registration (suite-wide)
+- [x] apt/dnf repo: `riffrind` 0.1.0 served since 2026-12-12 (packages run 49035290038; container installs passed)
+- [ ] winget: templates + `winget-id` on in RiffRind#7; the first version is submitted by hand (docs/guides/winget.md)
 - [ ] macOS later (CoreAudio backend first)
