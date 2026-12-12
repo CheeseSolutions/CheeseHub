@@ -214,7 +214,8 @@ Optional before step 7 (🔐): a test release to prove an installed 0.8.2 update
   wait on a schedule, dispatch instead (with the user's OK for app repos).
 - Pushing a commit to a Renovate branch stops Renovate from rebasing it: merge soon after.
 - `macos-latest` (arm64) jobs often get no runner and are cancelled after ~15 min ("not acquired by Runner"): re-run.
-- The GitHub API sometimes answers HTTP 502: watch loops must tolerate a failed call (`until s=$(gh api … 2>/dev/null)`).
+- Waiting on CI: `tools/wait.sh` (CLAUDE.md). Hand-written loops hung twice on 2026-12-12 (a `--commit` filter that
+  never matched; repos whose PRs have no checks). The GitHub API sometimes answers HTTP 502; the script retries.
 - `gh workflow run` only works for a workflow that exists on the default branch (a new `release.yml` needs merging first).
 - nuget.org: the flat container lists a new version before the registration index that `dotnet tool restore` and the
   SDK resolver read (5–50 min). Wait for `registration5-gz-semver2/<id>/index.json`.
