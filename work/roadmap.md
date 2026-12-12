@@ -190,8 +190,8 @@ Optional before step 7 (🔐): a test release to prove an installed 0.8.2 update
   (clicks, `ctrl+q`) and `import -window root` for screenshots.
 - **An `<APP>_HOME` run can move real folders:** CheeseGit's one-time move from `~/.config/CheeseGit` (≤ 0.9) only
   checks `CHEESEGIT_CONFIG_DIR`, so a plain run with just `CHEESEGIT_HOME` moved the real folder into the scratchpad
-  (2026-12-12, moved back). For CheeseGit set `CHEESEGIT_CONFIG_DIR` too; CheeseFM ignores `CHEESEHUB_HOME` for its
-  LocalFM move, so use `CHEESEFM_HOME`. A hub fix is proposed (P8 step 5 report).
+  (2026-12-12, moved back). Fixed for hub 0.18.0 (`AppPaths.IsRedirected`, all three apps); until those app builds
+  are merged, set `CHEESEGIT_CONFIG_DIR` for CheeseGit and use `CHEESEFM_HOME` (not `CHEESEHUB_HOME`) for CheeseFM.
 - Never `pkill -f`/`pgrep -f` a pattern that also appears in your own command line: it matches the shell itself.
   Stop Xvfb by PID (`pgrep -x Xvfb -a`).
 - A release: dispatch `release.yml` → "Release vX.Y.Z" PR from the release App; fix wording by committing to its

@@ -62,6 +62,9 @@ repos lose their copies; doctor checks the rest for consistency.
    - Apps (0.18.0): CheeseGit (info bar asked once until dismissed + options menu; 849 tests), CheeseFM (hint once +
      Sources → Updates; the `AppMenuViewModel` is gone), CheeseCAD gains it (Help ▸ Add to applications menu, hint
      once, changelog fragment; checked under Xvfb, entry passes `desktop-file-validate`).
+   - With it (user's OK, 2026-12-12): `AppPaths.IsRedirected(app)`; no earlier folder moves while `<APP>_HOME` or
+     `CHEESEHUB_HOME` is set (config-paths MUST). CheeseGit now honours it (a test run had moved the real
+     `~/.config/CheeseGit`), CheeseFM also for `CHEESEHUB_HOME`, CheeseCAD uses the helper.
 6. **One source for packaging metadata** (M): summary, description, keywords and categories once (Q3), and
    `cheese manifests`/`package` fill winget, PKGBUILD, nfpm and the desktop entry from it; doctor checks the rest.
 7. **Workflow inputs** (S–M): `app-ci` gets `test-suites:` (replaces the copied test loop in CheeseFM and CheeseCAD)

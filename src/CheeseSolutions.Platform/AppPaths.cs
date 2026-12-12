@@ -20,6 +20,19 @@ public sealed record AppPaths(string Config, string Data, string Cache, string L
     /// </summary>
     public static AppPaths For(string appName) => For(appName, HostEnvironment.Current);
 
+    /// <summary>
+    /// True when <c>&lt;APPNAME&gt;_HOME</c> or <see cref="SuiteHomeVariable"/> moves the folders (a test run, a portable
+    /// setup). A one-time move of an earlier folder (<see cref="FolderMove"/>) MUST then be skipped: the earlier folder
+    /// is the user's real one, not this run's.
+    /// </summary>
+    public static bool IsRedirected(string appName) => IsRedirected(appName, HostEnvironment.Current);
+
+    internal static bool IsRedirected(string appName, HostEnvironment host)
+    {
+        ArgumentException.ThrowIfNullOrWhiteSpace(appName);
+        return Absolute(host.Get(HomeVariable(appName))) is not null || Absolute(host.Get(SuiteHomeVariable)) is not null;
+    }
+
     /// <summary>The name of the variable that moves one app's folders: <c>CHEESEGIT_HOME</c>.</summary>
     public static string HomeVariable(string appName) => appName.ToUpperInvariant() + "_HOME";
 

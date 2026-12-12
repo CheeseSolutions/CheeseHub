@@ -71,5 +71,14 @@ public sealed class AppPathsTests
     }
 
     [Fact]
+    public void Either_home_variable_redirects_the_folders_and_a_relative_one_does_not()
+    {
+        Assert.False(AppPaths.IsRedirected("CheeseGit", Host(HostOs.Linux)));
+        Assert.True(AppPaths.IsRedirected("CheeseGit", Host(HostOs.Linux, ("CHEESEGIT_HOME", Path.Combine(Root, "git")))));
+        Assert.True(AppPaths.IsRedirected("CheeseGit", Host(HostOs.Windows, ("CHEESEHUB_HOME", Path.Combine(Root, "suite")))));
+        Assert.False(AppPaths.IsRedirected("CheeseGit", Host(HostOs.Linux, ("CHEESEGIT_HOME", "relative"), ("CHEESEFM_HOME", Path.Combine(Root, "fm")))));
+    }
+
+    [Fact]
     public void The_home_variable_is_the_upper_case_name() => Assert.Equal("CHEESEFM_HOME", AppPaths.HomeVariable("CheeseFM"));
 }
