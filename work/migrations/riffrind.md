@@ -52,8 +52,10 @@ platform debt for P2/P3:
 - [x] `changes/` + fragments; nightly.yml + release.yml (winget-id none until P6)
 - [ ] Windows test debt, skipped there with their numbers: `EngineCoreTests.A_chain_switch_dips_to_silence_instead_of_jumping`, `Song_is_mixed_after_the_guitar_and_publishes_its_clock`, `UiTests.A_frame_does_not_allocate`; the C test plugins on Windows (mingw) and macOS
 - [x] PR #1 CI green (2026-12-12): checks, tests Linux + Windows, size linux-x64 + win-x64, dco. CI's first run also found a real one: a C# plugin's first block was counted as allocating (32 B of runtime one-time work on ubuntu-22.04); no longer counted
-- [ ] 🔐 Merge PR #1, then the first nightly (needs the release App's org secrets on this private repo), then 🔐 first release (0.1.0)
-- [ ] win-x64 size budget from the size job's number
+- [x] PR #1 merged (3d3b1af). First nightly failed: `vpk pack` needs `VelopackApp.Build().Run()` in a JIT app's Main → PR #2 (5785041, also win-x64 budget 140 MB; `no-changelog` label created in the repo)
+- [x] Nightly v0.1.0-nightly.20261212 published (the release secrets do reach the private repo): AppImage, deb, rpm, tar.gz, Setup.exe, Portable.zip
+- [ ] The nightly's AppImage (and likely the Windows packages) ran the in-process engine: `PublishNativeEngine` restored and published in one MSBuild call, so on a fresh checkout the engine came out managed. Fix on branch `hub/engine-restore` (5683df7, local), awaiting approval to push/PR
+- [ ] 🔐 First release (0.1.0)
 - [ ] Hub: `app-release.yml` derives the build matrix from `cheese.json` `rids` (then RiffRind's nightly is the managed file again)
 
 ## P4: Runtime packages
