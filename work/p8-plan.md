@@ -4,7 +4,8 @@ Status: **approved 2026-12-11** (Q1 A, Q2 A, Q3 A: the AppStream metainfo is the
 **In progress.** Steps 1 and 2 **done** (hub 0.16.0, rolled out 2026-12-12: CheeseGit #64, CheeseFM #50, CheeseCAD
 #46). Steps 3 and 4 **done** (hub 0.17.0, rolled out 2026-12-12: CheeseGit #65, CheeseFM #51, CheeseCAD #47). Step 5 **done**
 (hub 0.18.0 with the `AppIcon(Assembly)` follow-up and `AppPaths.IsRedirected`; rolled out 2026-12-12: CheeseGit
-#66, CheeseFM #52, CheeseCAD #48). Step 6 hub side done on `main` (for hub 0.19.0); app commits ready on scratch clones. Every repo pins hub 0.18.0.
+#66, CheeseFM #52, CheeseCAD #48). Step 6 **done** (hub 0.19.0, rolled out 2026-12-12: CheeseGit #67, CheeseFM #53, CheeseCAD #49). Next: step 7.
+Every repo pins hub 0.19.0.
 Follow-up (done with step 5): `AppIcon.Uri/Open/Bitmap/Png(Assembly)` overloads, and `AppIcon.Png()` for the bytes.
 
 Goal: move what the three apps still write three times into the hub (audit `work/audit-2026-12-11.md` §3), so a new
@@ -73,7 +74,7 @@ repos lose their copies; doctor checks the rest for consistency.
      `GenericName`, `Categories`, `Keywords` (MSBuild turns `\` into `/` in item text on Unix: verbatim strings).
      Template on tokens, and its Avalonia variant now offers the menu entry (R30 had left it out). The description
      token keeps lists in order (CheeseGit's first paragraph leads into one).
-   - Apps (0.19.0): metainfo `<keywords>` = the desktop file's and winget's tags together; the desktop file loses
+   - Rolled out with 0.19.0: metainfo `<keywords>` = the desktop file's and winget's tags together; the desktop file loses
      Name/Comment/Categories/Keywords; winget/PKGBUILD/nfpm on tokens; `cheese.json` `app.categories` gone; launcher
      entries from `CheeseApp`. CheeseCAD's launcher comment was a drifted copy and now is the metainfo summary.
      Checked: doctor clean (bar the dev pin), CheeseGit packaged (desktop file passes `desktop-file-validate`, rpm
