@@ -51,10 +51,10 @@ Optional before step 7 (🔐): a test release to prove an installed 0.8.2 update
 ## Where we left off (2026-12-12, end of session)
 
 ### ▶ Start here
-- **P1–P5 and P7 done**, **P6 mostly done**, **P8 in progress** (plan `work/p8-plan.md`; steps 1–4 done in hubs 0.16.0
-  and 0.17.0, step 5 next) for
+- **P1–P5 and P7 done**, **P6 mostly done**, **P8 in progress** (plan `work/p8-plan.md`; steps 1–5 done in hubs 0.16.0–0.18.0,
+  step 6 next) for
   CheeseGit, CheeseFM and CheeseCAD (RiffRind on hold).
-- **Hub `v0.17.0`** is the latest release, and **every repo pins it** (the three apps, `packages`, `flatpak`, the site).
+- **Hub `v0.18.0`** is the latest release, and **every repo pins it** (the three apps, `packages`, `flatpak`, the site).
   No open PRs in any org repo. Latest app releases: CheeseGit 0.10.0, CheeseFM 0.5.0, CheeseCAD 0.3.0.
 - **How a hub release reaches the apps now** (ADR 0023, `docs/guides/global-ops.md`): the user pushes the tag →
   `publish.yml` pushes to nuget.org, waits until it is listed, then starts `renovate.yml` → Renovate opens "Update
@@ -84,13 +84,9 @@ Optional before step 7 (🔐): a test release to prove an installed 0.8.2 update
   keys still in `~/Downloads` (release App, Renovate App; both are in repo secrets already).
 
 ### Next, in order
-1. **P8 step 5: AppImage "add to applications menu"** (`work/p8-plan.md`; steps 1–4 shipped in hubs 0.16.0, 0.17.0):
-   hub side on `main`, app commits ready on scratch clones; next hub 0.18.0.
+1. **P8 step 6: one source for packaging metadata** (`work/p8-plan.md`; steps 1–5 shipped in hubs 0.16.0–0.18.0).
    App changes are prepared on scratch clones against the dev packages before the release, then cherry-picked onto
-   the Renovate branches. Each step: hub change + tests → hub release (user
-   pushes the tag) → Renovate bump PRs → a commit on each bump branch (or a `cheese fleet pr` op) deleting the app
-   copies → merges with the user's OK. P8 answers: one phase (Q1), hub APIs may break (Q2), the AppStream metainfo is
-   the metadata source (Q3), CheeseCAD gets the AppImage menu entry (Q4), migrate CheeseGit's settings (Q5).
+   the Renovate branches.
 2. **When each winget PR merges:** add `"winget": "CheeseSolutions.<App>"` to `channels` in the app's `cheese.json`,
    run `dotnet cheese readme` (app PR), and have the user run `winget install CheeseSolutions.<App>` on Windows
    (P6 exit criterion). Check with `gh api repos/microsoft/winget-pkgs/pulls/<n> -q .state`.
@@ -190,8 +186,10 @@ Optional before step 7 (🔐): a test release to prove an installed 0.8.2 update
   (clicks, `ctrl+q`) and `import -window root` for screenshots.
 - **An `<APP>_HOME` run can move real folders:** CheeseGit's one-time move from `~/.config/CheeseGit` (≤ 0.9) only
   checks `CHEESEGIT_CONFIG_DIR`, so a plain run with just `CHEESEGIT_HOME` moved the real folder into the scratchpad
-  (2026-12-12, moved back). Fixed for hub 0.18.0 (`AppPaths.IsRedirected`, all three apps); until those app builds
-  are merged, set `CHEESEGIT_CONFIG_DIR` for CheeseGit and use `CHEESEFM_HOME` (not `CHEESEHUB_HOME`) for CheeseFM.
+  (2026-12-12, moved back). Fixed in hub 0.18.0 (`AppPaths.IsRedirected`), merged in all three apps.
+- **Re-running a failed PR check:** take the run id from the check's link (`gh pr checks <n> --json name,link`), not
+  the newest run of the workflow: that may be an older commit's (Renovate's own) run. CheeseGit's
+  `SyntaxHighlighterTests.Diff_tokens_index_the_displayed_text` failed once on macOS and passed on re-run (#66).
 - Never `pkill -f`/`pgrep -f` a pattern that also appears in your own command line: it matches the shell itself.
   Stop Xvfb by PID (`pgrep -x Xvfb -a`).
 - A release: dispatch `release.yml` → "Release vX.Y.Z" PR from the release App; fix wording by committing to its

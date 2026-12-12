@@ -2,9 +2,9 @@
 
 Status: **approved 2026-12-11** (Q1 A, Q2 A, Q3 A: the AppStream metainfo is the metadata source, Q4 A, Q5 A).
 **In progress.** Steps 1 and 2 **done** (hub 0.16.0, rolled out 2026-12-12: CheeseGit #64, CheeseFM #50, CheeseCAD
-#46). Steps 3 and 4 **done** (hub 0.17.0, rolled out 2026-12-12: CheeseGit #65, CheeseFM #51, CheeseCAD #47). Step 5 (with the
-`AppIcon(Assembly)` follow-up) hub side done on `main` (unreleased, for hub 0.18.0); app commits ready on scratch
-clones. Every repo pins hub 0.17.0.
+#46). Steps 3 and 4 **done** (hub 0.17.0, rolled out 2026-12-12: CheeseGit #65, CheeseFM #51, CheeseCAD #47). Step 5 **done**
+(hub 0.18.0 with the `AppIcon(Assembly)` follow-up and `AppPaths.IsRedirected`; rolled out 2026-12-12: CheeseGit
+#66, CheeseFM #52, CheeseCAD #48). Next: step 6. Every repo pins hub 0.18.0.
 Follow-up (done with step 5): `AppIcon.Uri/Open/Bitmap/Png(Assembly)` overloads, and `AppIcon.Png()` for the bytes.
 
 Goal: move what the three apps still write three times into the hub (audit `work/audit-2026-12-11.md` §3), so a new
@@ -59,7 +59,7 @@ repos lose their copies; doctor checks the rest for consistency.
      `CheeseSolutions.Platform`): `Check()` (an older entry for this file is rewritten quietly), `CanRegister`,
      `Prompt`, `ActionText`, `RegisterCommand`; asking on start, once, stays the app's choice. Packaging standard:
      an AppImage MUST offer it.
-   - Apps (0.18.0): CheeseGit (info bar asked once until dismissed + options menu; 849 tests), CheeseFM (hint once +
+   - Rolled out with 0.18.0: CheeseGit (info bar asked once until dismissed + options menu; 849 tests), CheeseFM (hint once +
      Sources → Updates; the `AppMenuViewModel` is gone), CheeseCAD gains it (Help ▸ Add to applications menu, hint
      once, changelog fragment; checked under Xvfb, entry passes `desktop-file-validate`).
    - With it (user's OK, 2026-12-12): `AppPaths.IsRedirected(app)`; no earlier folder moves while `<APP>_HOME` or
