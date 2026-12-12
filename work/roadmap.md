@@ -54,13 +54,13 @@ Optional before step 7 (🔐): a test release to prove an installed 0.8.2 update
 - **P1–P5 and P7 done**, **P6 mostly done**, **P8 in progress** (plan `work/p8-plan.md`; steps 1–8 done in hubs 0.16.0–0.20.0;
   step 9 left, low priority) for
   CheeseGit, CheeseFM and CheeseCAD.
-- **RiffRind adoption started 2026-12-12** (user: larger steps). P1 identity is committed on the app's local `main`
-  (rename, data folders, GPL + plugin exception, README, icon; `work/migrations/riffrind.md`). Repo
-  `CheeseSolutions/RiffRind` created **private** and pushed; the user archives Codeberg. First CI: Linux green except
-  the AOT engine publish; Windows/macOS test debt listed in the checklist. P2+P3 done (RiffRind#1–#3); hub 0.21.0 released (red accent); P4 in RiffRind#4. **Then:** first release 0.1.0 (🔐); earlier text: one step for P2+P3 (net11, SDK, xUnit v3,
-  `.editorconfig`/`.gitattributes`, `cheese.json`, reusable CI, packaging, nightly).
-- **Hub `v0.20.0`** is the latest release, and **every repo pins it** (the three apps, `packages`, `flatpak`, the site).
-  No open PRs in any org repo. Latest app releases: CheeseGit 0.10.0, CheeseFM 0.5.0, CheeseCAD 0.3.0.
+- **RiffRind adopted up to P4 (2026-12-12)**: RiffRind#1–#4 merged (rename, GPL + plugin exception, net11 + SDK,
+  xUnit v3, CI on Linux + Windows, packages, nightlies with the native engine, suite folders, update banner, suite
+  palette with the new red accent). Repo still **private** (no arm64, no branch protection). Next: first release
+  0.1.0 (🔐), D10 (Light variant or exception), P6 channels, making the repo public. Checklist:
+  `work/migrations/riffrind.md`.
+- **Hub `v0.21.0`** is the latest release (red accent, ADR 0024). RiffRind pins it; Renovate's "Update CheeseHub"
+  PRs are open for CheeseGit#72, CheeseCAD#53, CheeseFM#57, packages#13, flatpak#11, site#10 (merge with the user's OK). Latest app releases: CheeseGit 0.10.0, CheeseFM 0.5.0, CheeseCAD 0.3.0.
 - **How a hub release reaches the apps now** (ADR 0023, `docs/guides/global-ops.md`): the user pushes the tag →
   `publish.yml` pushes to nuget.org, waits until it is listed, then starts `renovate.yml` → Renovate opens "Update
   CheeseHub" in each app (all pins, `cheese sync` + `cheese readme` applied) and a tool bump in the other repos →
