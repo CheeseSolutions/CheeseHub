@@ -84,7 +84,8 @@ Optional before step 7 (🔐): a test release to prove an installed 0.8.2 update
   keys still in `~/Downloads` (release App, Renovate App; both are in repo secrets already).
 
 ### Next, in order
-1. **P8 step 6: one source for packaging metadata** (`work/p8-plan.md`; steps 1–5 shipped in hubs 0.16.0–0.18.0).
+1. **P8 step 6: one source for packaging metadata** (`work/p8-plan.md`; steps 1–5 shipped in hubs 0.16.0–0.18.0):
+   hub side on `main`, app commits ready on scratch clones; next hub 0.19.0.
    App changes are prepared on scratch clones against the dev packages before the release, then cherry-picked onto
    the Renovate branches.
 2. **When each winget PR merges:** add `"winget": "CheeseSolutions.<App>"` to `channels` in the app's `cheese.json`,
