@@ -102,8 +102,8 @@ Optional before step 7 (🔐): a test release to prove an installed 0.8.2 update
    CheeseFM (README standard: Dark | Light). Neither app records how its screenshots were made (which repository,
    which library), so ask the user for the content, then do it with P8 step 9 (snapshot core, screenshot job).
    Done: nfpm vendor (`work/global-ops/nfpm-vendor.md`), Flatpak sockets policy (packaging-distribution.md), roadmaps
-   in `work/` and CheeseCAD file names (`work/global-ops/docs-tidy.md`; CheeseGit #70, CheeseCAD #52 green, **merge
-   only with the user's OK**), `fleet pr --include`.
+   in `work/` and CheeseCAD file names (`work/global-ops/docs-tidy.md`; CheeseGit #70 `d67a446`, CheeseCAD #52 `b83dcc4`,
+   merged), `fleet pr --include`.
 6. **Native Wayland** once Avalonia calls its backend stable (12.2: experimental): turn it on in CheeseFM and
    CheeseGit, test on Wayland, then `wayland` + `fallback-x11` in their Flatpaks and the template.
 7. Later: RiffRind (on hold), TUnit side quest.

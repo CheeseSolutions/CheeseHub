@@ -9,9 +9,10 @@
 - **Not changed:** CheeseGit's `src-tauri/…` comments cite the port's source at commit 5764ed0 (provenance, resolvable
   in its history). The light README screenshots (CheeseGit, CheeseFM) wait for a separate step: neither app records
   how its screenshots were made (repository, library), and P8 step 9 is the snapshot core.
+- **Done 2026-12-12.**
 - **How:** edits in the clones, `cheese fleet pr --branch hub/docs-tidy`, label `no-changelog`.
 
 | App | Branch | PR | Notes |
 |---|---|---|---|
-| CheeseGit | `hub/docs-tidy` | CheeseGit#70 | |
-| CheeseCAD | `hub/docs-tidy` | CheeseCAD#52 | |
+| CheeseGit | `hub/docs-tidy` | CheeseGit#70 | merged `d67a446` |
+| CheeseCAD | `hub/docs-tidy` | CheeseCAD#52 | merged `b83dcc4` |
