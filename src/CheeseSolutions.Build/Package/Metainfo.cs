@@ -39,12 +39,12 @@ internal sealed record Metainfo(string Name, string Summary, IReadOnlyList<strin
         return new(
             Text("name"),
             Text("summary"),
-            description?.Elements("p").Where(Untranslated).Select(p => Clean(p.Value)).Where(p => p.Length > 0).ToList() ?? [],
+            description?.Elements().Where(Untranslated).Select(Block).Where(p => p.Length > 0).ToList() ?? [],
             component.Element("categories")?.Elements("category").Select(c => Clean(c.Value)).Where(c => c.Length > 0).ToList() ?? [],
             component.Element("keywords")?.Elements("keyword").Where(Untranslated).Select(k => Clean(k.Value)).Where(k => k.Length > 0).ToList() ?? []);
     }
 
-    /// <summary>The description's paragraphs as one line (winget's Description, nfpm's long description).</summary>
+    /// <summary>The description's paragraphs and lists, in order, as one line (winget's Description, nfpm's long description).</summary>
     public string Description => string.Join(" ", Paragraphs);
 
     /// <summary>winget's tags: the keywords in lower case, spaces as hyphens, as a YAML flow list of quoted strings.</summary>
@@ -103,6 +103,22 @@ internal sealed record Metainfo(string Name, string Summary, IReadOnlyList<strin
 
     /// <summary>The desktop file keys the metainfo supplies; the committed file MUST NOT set them (doctor).</summary>
     public static readonly string[] DesktopKeys = ["Name", "Comment", "Categories", "Keywords"];
+
+    /// <summary>A description block on one line: a paragraph as it is, a list as its items joined by semicolons.</summary>
+    private static string Block(XElement block)
+    {
+        if (block.Name.LocalName is not ("ul" or "ol"))
+        {
+            return block.Name.LocalName == "p" ? Clean(block.Value) : "";
+        }
+        var items = block.Elements("li").Select(li => Clean(li.Value)).Where(i => i.Length > 0).ToList();
+        if (items.Count == 0)
+        {
+            return "";
+        }
+        var text = string.Join("; ", items);
+        return text[^1] is '.' or '!' or '?' ? text : text + ".";
+    }
 
     private static string Clean(string? text) => string.Join(" ", (text ?? "").Split((char[]?)null, StringSplitOptions.RemoveEmptyEntries));
 }

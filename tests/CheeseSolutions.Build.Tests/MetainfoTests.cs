@@ -36,7 +36,7 @@ public sealed class MetainfoTests : IDisposable
         var info = Metainfo.Parse(Xml);
 
         Assert.Equal("A test's \"app\"", info.Summary);
-        Assert.Equal("First paragraph, over two lines. Second.", info.Description);
+        Assert.Equal("First paragraph, over two lines. a list item. Second.", info.Description);
         Assert.Equal(["Development", "Utility"], info.Categories);
         Assert.Equal(["test", "version control"], info.Keywords);
         Assert.Empty(info.Gaps());
