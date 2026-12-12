@@ -22,6 +22,7 @@
     <PackageReference Include="Avalonia.Themes.Fluent" />
     <PackageReference Include="Avalonia.Fonts.Inter" />
     <PackageReference Include="CheeseSolutions.Avalonia" />
+    <PackageReference Include="CheeseSolutions.Avalonia.Desktop" />
 <!--#endif -->
     <PackageReference Include="CheeseSolutions.Platform" />
     <PackageReference Include="CheeseSolutions.Theme" />

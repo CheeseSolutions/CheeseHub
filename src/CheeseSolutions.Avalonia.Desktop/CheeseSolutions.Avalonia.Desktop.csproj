@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- The desktop start of a suite app (P8): the window identity for Linux launchers and native Wayland. Its own package
+       so Android heads, which share CheeseSolutions.Avalonia, take no desktop or Wayland backend. -->
+  <PropertyGroup>
+    <PackageId>CheeseSolutions.Avalonia.Desktop</PackageId>
+    <Description>CheeseSolutions for Avalonia desktop apps: UseCheeseDesktop sets the X11 WM_CLASS and the Wayland app id to the app id (so launchers match windows to the desktop file) and turns on native Wayland with an X11 fallback.</Description>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <IsAotCompatible>true</IsAotCompatible>
+  </PropertyGroup>
+  <ItemGroup>
+    <None Include="README.md" Pack="true" PackagePath="/" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="Avalonia.Desktop" />
+    <PackageReference Include="Avalonia.Wayland" />
+  </ItemGroup>
+</Project>

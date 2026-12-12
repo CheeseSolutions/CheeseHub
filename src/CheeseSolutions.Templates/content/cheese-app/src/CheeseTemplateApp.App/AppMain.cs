@@ -53,8 +53,8 @@ internal sealed partial class AppMain : IDisposable
     {
         var logs = AppLog.Create(CheeseApp.Name, paths.Logs);
         var settings = JsonSettingsStore.Load(Path.Combine(paths.Config, "settings.json"), SettingsJson.Default.Settings);
-        var service = updates ?? CheeseUpdates.Create(UpdaterOptions, settings.Settings.NightlyBuilds);
-        var app = new AppMain(paths, logs, settings, new UpdateFlow(service, new SettingsUpdateState(settings), CheeseApp.Version));
+        var service = updates ?? CheeseUpdates.Create(UpdaterOptions, settings.Settings.Updates.NightlyBuilds);
+        var app = new AppMain(paths, logs, settings, new UpdateFlow(service, settings.Settings.Updates.Bind(() => settings.Save()), CheeseApp.Version));
         if (settings.LoadProblem is { } problem)
         {
             Log.SettingsReset(app._log, problem);

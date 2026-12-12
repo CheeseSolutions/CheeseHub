@@ -1,4 +1,5 @@
 using System.Text.Json;
+using System.Text.Json.Nodes;
 using System.Text.Json.Serialization.Metadata;
 
 namespace CheeseSolutions.Platform;
@@ -72,8 +73,12 @@ public sealed class JsonSettingsStore<T>
 /// <summary>Creates <see cref="JsonSettingsStore{T}"/>s.</summary>
 public static class JsonSettingsStore
 {
-    /// <summary>Reads <paramref name="path"/>; defaults when it is missing or broken. <paramref name="readOnly"/>: never writes.</summary>
-    public static JsonSettingsStore<T> Load<T>(string path, JsonTypeInfo<T> type, bool readOnly = false)
+    /// <summary>
+    /// Reads <paramref name="path"/>; defaults when it is missing or broken. <paramref name="readOnly"/>: never writes.
+    /// <paramref name="migrate"/> may change the file's JSON object before it is read (an older format: e.g.
+    /// <c>UpdateSettings.MoveFromTopLevel</c>) and returns whether it did; a changed file is written back at once.
+    /// </summary>
+    public static JsonSettingsStore<T> Load<T>(string path, JsonTypeInfo<T> type, bool readOnly = false, Func<JsonObject, bool>? migrate = null)
         where T : class, new()
     {
         ArgumentNullException.ThrowIfNull(type);
@@ -81,13 +86,25 @@ public static class JsonSettingsStore
         string? problem;
         try
         {
-            if (JsonSerializer.Deserialize(File.ReadAllText(path), type) is { } settings)
+            var text = File.ReadAllText(path);
+            var migrated = false;
+            if (migrate is not null && JsonNode.Parse(text) is JsonObject root && migrate(root))
             {
-                return new JsonSettingsStore<T>(readOnly ? null : path, type, settings, isNew: false, null);
+                text = root.ToJsonString();
+                migrated = true;
+            }
+            if (JsonSerializer.Deserialize(text, type) is { } settings)
+            {
+                var store = new JsonSettingsStore<T>(readOnly ? null : path, type, settings, isNew: false, null);
+                if (migrated)
+                {
+                    store.Save();
+                }
+                return store;
             }
             problem = "the file holds null";
         }
-        catch (Exception e) when (e is IOException or UnauthorizedAccessException or JsonException)
+        catch (Exception e) when (e is IOException or UnauthorizedAccessException or JsonException or InvalidOperationException)
         {
             problem = e.Message;
         }

@@ -41,8 +41,9 @@ Source: `src/CheeseSolutions.Sdk/` and `src/CheeseSolutions.IconGen/` in the hub
   </ItemGroup>
 </Project>
 ```
-- The baseline pins the hub's runtime packages (`CheeseSolutions.Platform`, `.Updater`, `.Updater.Velopack`) to the
-  SDK's own version (`$(CheeseSolutionsVersion)`, written into the package at pack time): an app adds
+- The baseline pins the hub's runtime packages (`CheeseSolutions.Platform`, `.Updater`, `.Updater.Velopack`, `.Theme`,
+  `.Avalonia`, `.Avalonia.Desktop`) to the SDK's own version (`$(CheeseSolutionsVersion)`, written into the package at
+  pack time): an app adds
   `<PackageReference Include="CheeseSolutions.Platform" />` without a version.
 - `-p:CheeseUpdater=false` (cheese.json `distroProperties`, for builds a package manager updates) defines `NO_UPDATER`
   and stamps assembly metadata that `CheeseSolutions.Updater` reads, so the build only shows the update notice.

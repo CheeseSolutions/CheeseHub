@@ -1,6 +1,8 @@
 # CheeseSolutions.Avalonia
 
 The CheeseSolutions suite theme and icons for Avalonia apps (CheeseHub ADR 0016, 0017, 0018). Shared controls follow.
+The desktop start (`UseCheeseDesktop`: window app id, native Wayland) is in `CheeseSolutions.Avalonia.Desktop`, so
+Android heads that share this package take no desktop backend.
 
 ```csharp
 public override void OnFrameworkInitializationCompleted()

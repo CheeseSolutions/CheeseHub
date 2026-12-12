@@ -17,6 +17,10 @@
 ## Implementation
 - `CheeseSolutions.Updater` (ADR 0016): `IUpdateService`, `ReleaseNoticeService`, `UpdateFlow` + `IUpdateState` (check
   at start, check now, download, skip, What's new once), `Versions`. No UI, no Velopack (Android heads use it too).
+- **State (MUST, from hub 0.17.0):** an app keeps the updater's state in its settings with the hub's types, not its own
+  adapter: `UpdateSettings` in JSON settings (property `Updates`; an older flat file moves once through
+  `UpdateSettings.MoveFromTopLevel`), or `KeyValueUpdateState` in a key-value store. Snapshot runs and tests use
+  `CannedUpdateService` instead of their own fakes.
 - `CheeseSolutions.Updater.Velopack`: `CheeseUpdates.RunStartupHooks()` first in `Main` (apply on startup **off**: the
   download folder is shared by both channels), `CheeseUpdates.Create(options, state.NightlyBuilds)`. An app that is
   **not** Native AOT MUST instead call `VelopackApp.Build().SetAutoApplyOnStartup(false).Run()` in its own `Main`:

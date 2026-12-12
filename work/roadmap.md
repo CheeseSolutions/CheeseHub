@@ -84,7 +84,8 @@ Optional before step 7 (🔐): a test release to prove an installed 0.8.2 update
   keys still in `~/Downloads` (release App, Renovate App; both are in repo secrets already).
 
 ### Next, in order
-1. **P8 step 3: updater settings** (`work/p8-plan.md`; steps 1–2 shipped in hub 0.16.0). Each step: hub change + tests → hub release (user
+1. **P8 steps 3–4** (`work/p8-plan.md`): hub side on `main`, app changes ready on scratch clones; next hub 0.17.0,
+   then replay the app commits on the Renovate branches. Each step: hub change + tests → hub release (user
    pushes the tag) → Renovate bump PRs → a commit on each bump branch (or a `cheese fleet pr` op) deleting the app
    copies → merges with the user's OK. P8 answers: one phase (Q1), hub APIs may break (Q2), the AppStream metainfo is
    the metadata source (Q3), CheeseCAD gets the AppImage menu entry (Q4), migrate CheeseGit's settings (Q5).

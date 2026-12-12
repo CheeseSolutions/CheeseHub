@@ -51,6 +51,23 @@ public sealed class MainWindowTests : IDisposable
     }
 
     [AvaloniaFact]
+    public async Task A_found_update_shows_the_banner_and_skip_is_kept()
+    {
+        var service = new CannedUpdateService(latest: new AvailableUpdate("99.0.0", "- New things", "https://example.invalid/99.0.0"));
+        using (var app = AppMain.Start(Paths, service))
+        {
+            var viewModel = new MainViewModel(app, CurrentApp.Themes);
+            await viewModel.Updates.CheckOnStartAsync();
+            Assert.True(viewModel.Updates.ShowBanner);
+            Assert.Equal(["check"], service.Calls);
+            app.Updates.Skip(viewModel.Updates.Available!);
+        }
+
+        using var again = AppMain.Start(Paths, new NoUpdateService());
+        Assert.Equal("99.0.0", again.Settings.Settings.Updates.SkippedVersion);
+    }
+
+    [AvaloniaFact]
     public void The_sdk_embeds_the_app_icon()
     {
         // The PNG's IHDR (the headless platform does not decode images): 512 px wide.

@@ -1,6 +1,7 @@
 <Solution>
   <Folder Name="/src/">
     <Project Path="src/CheeseSolutions.Avalonia/CheeseSolutions.Avalonia.csproj" />
+    <Project Path="src/CheeseSolutions.Avalonia.Desktop/CheeseSolutions.Avalonia.Desktop.csproj" />
     <Project Path="src/CheeseSolutions.Build/CheeseSolutions.Build.csproj" />
     <Project Path="src/CheeseSolutions.IconGen/CheeseSolutions.IconGen.csproj" />
     <Project Path="src/CheeseSolutions.Platform/CheeseSolutions.Platform.csproj" />

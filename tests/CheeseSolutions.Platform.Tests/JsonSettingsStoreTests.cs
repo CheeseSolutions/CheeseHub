@@ -72,6 +72,40 @@ public sealed class JsonSettingsStoreTests
     }
 
     [Fact]
+    public void A_migration_changes_the_json_before_it_is_read_and_is_written_back()
+    {
+        using var dir = new TempDir();
+        var path = dir["settings.json"];
+        File.WriteAllText(path, """{ "Version": 1, "OldTheme": "Light" }""");
+
+        var store = JsonSettingsStore.Load(path, TestJsonContext.Default.TestSettings, migrate: root =>
+        {
+            if (!root.Remove("OldTheme", out var theme)) return false;
+            root["Theme"] = theme;
+            return true;
+        });
+
+        Assert.Null(store.LoadProblem);
+        Assert.Equal("Light", store.Settings.Theme);
+        Assert.Contains("\"Theme\":\"Light\"", File.ReadAllText(path), StringComparison.Ordinal);
+        Assert.DoesNotContain("OldTheme", File.ReadAllText(path), StringComparison.Ordinal);
+    }
+
+    [Fact]
+    public void A_migration_that_changes_nothing_leaves_the_file_alone()
+    {
+        using var dir = new TempDir();
+        var path = dir["settings.json"];
+        const string Text = """{ "Version": 1, "Theme": "Dark" }""";
+        File.WriteAllText(path, Text);
+
+        var store = JsonSettingsStore.Load(path, TestJsonContext.Default.TestSettings, migrate: _ => false);
+
+        Assert.Equal("Dark", store.Settings.Theme);
+        Assert.Equal(Text, File.ReadAllText(path));
+    }
+
+    [Fact]
     public void An_in_memory_store_keeps_the_given_settings()
     {
         var settings = new TestSettings { Theme = "Dark" };

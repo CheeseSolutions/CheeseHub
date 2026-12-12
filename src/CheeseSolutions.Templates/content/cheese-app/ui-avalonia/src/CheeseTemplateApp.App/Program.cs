@@ -1,4 +1,5 @@
 using Avalonia;
+using CheeseSolutions.Avalonia.Desktop;
 
 namespace CheeseTemplateApp.App;
 
@@ -20,7 +21,8 @@ internal static class Program
         AppBuilder.Configure<App>()
             .UsePlatformDetect()
             .WithInterFont()
-            .LogToTrace()
-            // Launchers match windows to the desktop file by WM_CLASS, which is named after the app id.
-            .With(new X11PlatformOptions { WmClass = CheeseApp.Id });
+            // Launchers match windows to the desktop file by WM_CLASS / Wayland app id: the app id. nativeWayland: true
+            // runs on Wayland itself where a compositor is (CheeseSolutions.Avalonia.Desktop).
+            .UseCheeseDesktop(CheeseApp.Id)
+            .LogToTrace();
 }
