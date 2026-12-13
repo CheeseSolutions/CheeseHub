@@ -17,7 +17,7 @@ Renovate opens the bump PRs for everything a repo pins ([ADR 0010](../adr/0010-c
 - Any other org repo: `{ "extends": ["github>CheeseSolutions/CheeseHub//renovate/default.json"] }`
 - Add the repo to the App's installation (below). The next hourly run picks it up; the Dependency Dashboard issue
   appears in the repo.
-- RiffRind stays out while on hold; the `winget-pkgs` fork never opts in.
+- Every app repo opts in (RiffRind since 2026-12-13); the `winget-pkgs` fork never opts in.
 
 ## Merging (MUST)
 Renovate PRs are ordinary PRs: CI green, then the user's explicit OK per merge. Nothing automerges (decision
