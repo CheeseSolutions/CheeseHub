@@ -85,7 +85,7 @@
       "status": "migrating",
       "icon": "permanent",
       "accent": "red",
-      "phase": "0.2.0 released (arm64, Flatpak, apt/dnf); next: winget first submission, Light/HC variants"
+      "phase": "0.3.0 released (Light/HC variants); Windows tests complete; waiting on winget #505287 and AUR; macOS after CoreAudio"
     }
   ]
 }

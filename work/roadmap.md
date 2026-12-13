@@ -56,15 +56,16 @@ Optional before step 7 (🔐): a test release to prove an installed 0.8.2 update
   1. **Try the new app instructions** (ADR 0025): a fresh session in an app (e.g. CheeseGit) asked for a small change
      should branch, sign off, run the checks and open a PR on its own, and ask before merging. Needs
      `CHEESEHUB_REPO` set first (the user: shell profile or `env` in `~/.claude/settings.json`).
-  2. **RiffRind's Windows test debt** (`work/migrations/riffrind.md`): three tests skipped on Windows, the C test
-     plugins on mingw/macOS.
-  3. RiffRind leftovers: archive Codeberg `LPeter1997/fretbuzz` (user) and point the local remote at GitHub; P3 docs
-     move (milestone docs and spikes → `work/` or archive); macOS later (CoreAudio first).
+  2. RiffRind: only waiting items left (winget, AUR) and macOS after CoreAudio. Org profile README PR
+     `CheeseSolutions/.github#1` (RiffRind joins) waits for the user's merge; RiffRind's repo description and homepage
+     still differ from the standard (tagline, download site).
 - **Waiting on others:** winget first submissions (microsoft/winget-pkgs: CheeseGit #503349, CheeseFM #503361,
   CheeseCAD #503362, RiffRind #505287; after RiffRind's merges add `"winget"` to its `cheese.json` channels); AUR
   registration.
 - **Small tidy-ups:** the `hub/ai-instructions` branches (CheeseGit, CheeseFM, CheeseCAD, RiffRind) and RiffRind's
   `theme-variants` / `analysis-level` branches are still on GitHub (merged; the user may delete them).
+- **Done 2026-12-13 (late):** RiffRind#16 (milestone docs → `work/milestones/`, spikes → `tools/spikes/`) and
+  RiffRind#17 (no Windows skips: chain-switch timing, C test plugins with MinGW) merged; Codeberg archived.
 - **Done 2026-12-13 (evening):** **hub v0.24.0**: managed `.claude/suite.md` + `.claude/settings.json`, doctor
   `claude-suite-import` (R32), ADR 0025; app permissions changed (push feature branches and open PRs freely; merges,
   releases, settings need approval). Rolled out: CheeseGit#76, CheeseFM#62, CheeseCAD#56, RiffRind#14 (Renovate's
