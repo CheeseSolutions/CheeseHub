@@ -25,6 +25,11 @@ public sealed class WindowPlacement
     /// constructor) and calls <paramref name="save"/> with its placement once it has closed. The window's own size is the
     /// default and its MinWidth/MinHeight the floor.
     /// </summary>
+    /// <remarks>
+    /// <paramref name="save"/> runs from the window's <c>Closed</c> event, after any <c>Closed</c> handler subscribed
+    /// earlier. Call <see cref="Track"/> before subscribing a handler that shuts the app down or disposes the store
+    /// <paramref name="save"/> writes to, or the save runs against a disposed store (CheeseFM 0.5.0 crashed that way).
+    /// </remarks>
     public static void Track(Window window, WindowPlacement? saved, Action<WindowPlacement> save)
     {
         ArgumentNullException.ThrowIfNull(window);
