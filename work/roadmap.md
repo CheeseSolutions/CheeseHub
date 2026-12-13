@@ -51,9 +51,11 @@ Optional before step 7 (🔐): a test release to prove an installed 0.8.2 update
 ## Where we left off (2026-12-13, evening)
 
 ### ▶ Start here
-- **Next session:** start a new chat from here. Open: the managed AI instructions (ADR 0025): hub v0.24.0 (user tags),
-  then one PR per app (sync + CLAUDE.md trimmed to the import plus app specifics); then RiffRind's Windows test debt
-  (`work/migrations/riffrind.md`). RiffRind#13 (AnalysisLevel latest-recommended) merged 2026-12-13.
+- **Next session:** start a new chat from here. Next: RiffRind's Windows test debt (`work/migrations/riffrind.md`).
+  Done 2026-12-13: **hub v0.24.0** with the managed AI instructions (ADR 0025): every app's `CLAUDE.md` imports
+  `.claude/suite.md` (CheeseGit#76, CheeseFM#62, CheeseCAD#56, RiffRind#14; Renovate's duplicates closed;
+  packages#16, flatpak#14, site#13 merged). Sessions find the hub through `CHEESEHUB_REPO` (the user sets it).
+  RiffRind#13 (AnalysisLevel latest-recommended) merged.
   winget's first RiffRind submission (0.2.0) is microsoft/winget-pkgs#505287 (2026-12-13); AUR registration waits.
   New: `tools/wait.sh dispatch <repo> <workflow>` starts a workflow and waits for that run (CLAUDE.md).
 - **P1–P5 and P7 done**, **P6 mostly done**, **P8 in progress** (plan `work/p8-plan.md`; steps 1–8 done in hubs 0.16.0–0.20.0;
