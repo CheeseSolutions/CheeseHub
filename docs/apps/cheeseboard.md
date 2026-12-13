@@ -9,7 +9,7 @@ and a circuit board.
 |---|---|
 | Repo | `github.com/CheeseSolutions/CheeseBoard` (private until it is ready to show) |
 | App id | `io.github.CheeseSolutions.CheeseBoard`; exe `cheeseboard`; env prefix `CHEESEBOARD_` |
-| Stack | .NET 11, Native AOT, Avalonia with CheeseSolutions.Avalonia; `CheeseBoard.Core`, `.App`, `.Cli` (template) |
+| Stack | .NET 11, Avalonia with CheeseSolutions.Avalonia, SpiceSharp (simulation), Roslyn scripting (planned, M5); `CheeseBoard.Core`, `.Formats`, `.Simulation`, `.Scripting`, `.App`, `.Cli` (planned) |
 | Origin | `dotnet new cheese-app --ui avalonia --accent Teal --categories Development` at hub 0.24.0 (2026-12-13) |
 | Categories | Development; Electronics |
 | Platforms | linux, windows, macos (macOS CI runs once the repo is public) |
@@ -19,12 +19,15 @@ and a circuit board.
 | Releases | none yet |
 
 ## Status
-Planning. The user's brief is in the app's `work/initial-brief.md`: research (reliability, extensibility, import/export
-formats), architecture, milestones, questions for the user. Maturity goal: design a class-A amp or a vibrato pedal,
-simulate it, lay it out on a perfboard, export a 3D model and a standard netlist.
+M0 (foundations). The plan is agreed (CheeseBoard#2, #3): the app's `docs/architecture.md`, `docs/milestones.md`,
+`docs/formats.md`; progress in `work/status.md`. Maturity goal (end of M4): a transistor and a tube class-A amp and a
+JFET/BJT vibrato, simulated live, laid out on a perfboard, exported as a 3D model (glTF/STL/3MF) and a SPICE and KiCad
+netlist.
 
 ## Exceptions to standards
-None.
+- **AOT (R5):** not used: Roslyn C# scripting (M5) compiles and loads scripts at run time. A self-contained publish
+  without trimming or ReadyToRun (as CheeseCAD); the Core stays `IsAotCompatible`. Decided 2026-12-13 (CheeseBoard#4).
+- **Binary size:** budgets 120–125 MB per RID (`cheese.json`); linux-x64 measured 111.6 MB before Roslyn.
 
 ## Open items
 - Public: then `dotnet cheese repo protect`, `dotnet cheese repo check`, and the repo added to the CheeseSolutions
