@@ -63,7 +63,7 @@ Optional before step 7 (🔐): a test release to prove an installed 0.8.2 update
 - **Hub `v0.22.0`** is the latest release (2026-12-12): `ci.yml` without label events + managed `changelog-label.yml`
   (doctor `ci-label-events`; fixes the CheeseCAD#53 label race) and `app-release.yml` building `cheese.json` `rids`.
   Rolled out: RiffRind#6, CheeseGit#73, CheeseCAD#54, CheeseFM#58 (each with its `ci.yml` edited on the Renovate
-  branch). Tool bumps packages#14, flatpak#12, site#11 open.
+  branch) and the tool bumps packages#14, flatpak#12, site#11 (their publish runs pass on 0.22.0).
 - **How a hub release reaches the apps now** (ADR 0023, `docs/guides/global-ops.md`): the user pushes the tag →
   `publish.yml` pushes to nuget.org, waits until it is listed, then starts `renovate.yml` → Renovate opens "Update
   CheeseHub" in each app (all pins, `cheese sync` + `cheese readme` applied) and a tool bump in the other repos →
