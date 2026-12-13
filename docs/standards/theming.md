@@ -47,7 +47,7 @@
   | CheeseFM | rose | `#e0567a` / `#be185d` / `#fb7196` |
   | CheeseCAD | blue | `#5aaaff` / `#1d63d8` / `#8cc4ff` |
   | free | violet | `#a78bfa` / `#6d28d9` / `#c4b5fd` |
-  | free | teal | `#2dd4bf` / `#0f766e` / `#5eead4` |
+  | CheeseBoard | teal | `#2dd4bf` / `#0f766e` / `#5eead4` |
   | RiffRind | red (ADR 0024) | `#f5563d` / `#bb301b` / `#f7806e` |
 
 - **Warning never equals an accent.** Warning is orange (`#fb923c`), not amber; this fixes CheeseGit's accent = warning clash. Red and danger are the closest pair (8° in hue; rose and danger 16°); danger's icon or word tells them apart.

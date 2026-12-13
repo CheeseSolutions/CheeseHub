@@ -85,6 +85,26 @@
       "icon": "permanent",
       "accent": "red",
       "phase": "0.3.0 released (Light/HC variants); Windows tests complete; waiting on winget #505287 and AUR; macOS after CoreAudio"
+    },
+    {
+      "name": "CheeseBoard",
+      "previousNames": [],
+      "summary": "Electronics CAD for hobbyists: schematic, layout, simulation, 3D",
+      "repo": "https://github.com/CheeseSolutions/CheeseBoard",
+      "currentRemote": "https://github.com/CheeseSolutions/CheeseBoard",
+      "localPath": "../CheeseBoard",
+      "appId": "io.github.CheeseSolutions.CheeseBoard",
+      "currentAppId": "io.github.CheeseSolutions.CheeseBoard",
+      "ui": "avalonia",
+      "platforms": [
+        "linux",
+        "windows",
+        "macos"
+      ],
+      "status": "new",
+      "icon": "placeholder",
+      "accent": "teal",
+      "phase": "Scaffolded from the template (hub 0.24.0), private; planning from work/initial-brief.md"
     }
   ]
 }

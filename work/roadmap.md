@@ -56,7 +56,10 @@ Optional before step 7 (🔐): a test release to prove an installed 0.8.2 update
   1. **Try the new app instructions** (ADR 0025): a fresh session in an app (e.g. CheeseGit) asked for a small change
      should branch, sign off, run the checks and open a PR on its own, and ask before merging. Needs
      `CHEESEHUB_REPO` set first (the user: shell profile or `env` in `~/.claude/settings.json`).
-  2. RiffRind: only waiting items left (winget, AUR) and macOS after CoreAudio. On the org profile README since
+  2. **CheeseBoard** (new app, 2026-12-13): generated from the template at 0.24.0, private, CI green on `main`;
+     CheeseBoard#1 (TODOs filled, `work/initial-brief.md`) waiting for the user's merge. Planning happens in the app
+     repo. Later: public → `repo protect`, Renovate installation, icon, hub README row.
+  3. RiffRind: only waiting items left (winget, AUR) and macOS after CoreAudio. On the org profile README since
      `CheeseSolutions/.github#1`; repo description = tagline, homepage = download site (2026-12-13).
 - **Consistency check 2026-12-13** (`work/audit-2026-12-13.md`): tooling, CI, settings and pins clean on all four
   apps; notices and CheeseFM Renovate fixed (4 PRs merged); hub docs and tools tidied (12-12 audit B, C, A4, A5); open: R22 docs gaps and release-branch rule (user decision), app docs (12-12 audit D).
