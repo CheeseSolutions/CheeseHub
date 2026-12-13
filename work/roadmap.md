@@ -52,7 +52,7 @@ Optional before step 7 (🔐): a test release to prove an installed 0.8.2 update
 
 ### ▶ Start here
 - **Next session (user, 2026-12-13):** start a new chat from here. Recommended first: RiffRind's Light/High-contrast
-  variants (D10), designed fresh. Waiting on the user: winget's first RiffRind submission (0.2.0), AUR registration.
+  variants (D10), designed fresh. winget's first RiffRind submission (0.2.0) is microsoft/winget-pkgs#505287 (2026-12-13); AUR registration waits.
   New: `tools/wait.sh dispatch <repo> <workflow>` starts a workflow and waits for that run (CLAUDE.md).
 - **P1–P5 and P7 done**, **P6 mostly done**, **P8 in progress** (plan `work/p8-plan.md`; steps 1–8 done in hubs 0.16.0–0.20.0;
   step 9 left, low priority) for
@@ -60,8 +60,8 @@ Optional before step 7 (🔐): a test release to prove an installed 0.8.2 update
 - **RiffRind adopted up to P4 (2026-12-12)**: RiffRind#1–#4 merged (rename, GPL + plugin exception, net11 + SDK,
   xUnit v3, CI on Linux + Windows, packages, nightlies with the native engine, suite folders, update banner, suite
   palette with the new red accent). Repo **public** and protected; **0.1.0** then **0.2.0 released** (2026-12-13:
-  linux/win arm64, Flatpak repo, apt/dnf; RiffRind#6–#8). Next: the user submits winget's first version (0.2.0) by
-  hand; AUR waits like the others; later Light/High-contrast variants (D10). Checklist:
+  linux/win arm64, Flatpak repo, apt/dnf; RiffRind#6–#8). winget's first version (0.2.0) submitted as
+  microsoft/winget-pkgs#505287; AUR waits like the others; later Light/High-contrast variants (D10). Checklist:
   `work/migrations/riffrind.md`.
 - **Hub `v0.23.0`** is the latest release (2026-12-13): the site's platform picker no longer shifts ("(your system)"
   after the buttons), `WindowPlacement.Track` documents the `Closed` handler order, `wait.sh dispatch`, and
@@ -83,7 +83,7 @@ Optional before step 7 (🔐): a test release to prove an installed 0.8.2 update
   | Channel | State | Where |
   |---|---|---|
   | GitHub Releases | ✅ all apps | app releases |
-  | winget | ⏳ first versions submitted by hand, validation passed, **still awaiting moderators (checked 2026-12-12)**: CheeseGit #503349, CheeseFM #503361, CheeseCAD #503362 (microsoft/winget-pkgs) | later versions automatic (`WINGET_TOKEN` org secret, fork `CheeseSolutions/winget-pkgs`) |
+  | winget | ⏳ first versions submitted by hand, validation passed, **still awaiting moderators (checked 2026-12-12)**: CheeseGit #503349, CheeseFM #503361, CheeseCAD #503362, RiffRind #505287 (2026-12-13) (microsoft/winget-pkgs) | later versions automatic (`WINGET_TOKEN` org secret, fork `CheeseSolutions/winget-pkgs`) |
   | apt/dnf repo | ✅ live, every 6 h | https://cheesesolutions.github.io/packages/ (`CheeseSolutions/packages`, ADR 0020) |
   | Flatpak repo | ✅ live, x86_64 + aarch64, every 6 h | https://cheesesolutions.github.io/flatpak/ (`CheeseSolutions/flatpak`, ADR 0021) |
   | Download site | ✅ live, every 6 h, platform detection, suite themes, download sizes (0.15.0) | https://cheesesolutions.github.io/ (`CheeseSolutions/CheeseSolutions.github.io`, ADR 0022) |

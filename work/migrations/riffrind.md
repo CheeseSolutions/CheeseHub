@@ -80,6 +80,6 @@ platform debt for P2/P3:
 - [ ] AUR: `riffrind-bin` template in RiffRind#7; publishing waits for AUR registration (suite-wide)
 - [x] apt/dnf repo: `riffrind` served since 2026-12-12 (0.1.0), 0.2.0 on 2026-12-13 (amd64 + arm64; container installs passed)
 - [x] Release **0.2.0** (2026-12-13, RiffRind#8): first with linux-arm64 and win-arm64 (native aarch64/ARM64 engines checked), 30 assets
-- [ ] winget: templates + `winget-id` on in RiffRind#7; **the user** submits the first version (0.2.0) by hand
+- [x] winget: templates + `winget-id` on in RiffRind#7; first version (0.2.0) submitted 2026-12-13 as microsoft/winget-pkgs#505287 (awaiting moderators)
   (docs/guides/winget.md); later releases then update it automatically
 - [ ] macOS later (CoreAudio backend first)
