@@ -1,6 +1,6 @@
 # Roadmap
 
-Current phase: **P6 Distribution & site, mostly done** (2026-12-11): apt/dnf repo (all apps incl. Ubuntu 26.04), Flatpak repo and download site live; winget waiting on moderators; AUR, Homebrew and signing open. P1–P5 done for CheeseGit, CheeseFM and CheeseCAD; **RiffRind resumed 2026-12-12** (P1 done locally). Hub `v0.13.0`, apps pin `0.12.0`. Start at **Where we left off** below.
+Current phase: **P6 Distribution & site, mostly done**: apt/dnf repo, Flatpak repo and download site live for all four apps; winget waiting on moderators; AUR, Homebrew and signing open. P1–P5 and P7 done for CheeseGit, CheeseFM and CheeseCAD; RiffRind adopted through P4 and released (0.3.0). Hub `v0.24.0`; all apps, packages, flatpak and the site pin it (2026-12-13). Start at **Where we left off** below.
 
 | Phase | Goal | Exit criteria |
 |---|---|---|
@@ -51,13 +51,25 @@ Optional before step 7 (🔐): a test release to prove an installed 0.8.2 update
 ## Where we left off (2026-12-13, evening)
 
 ### ▶ Start here
-- **Next session:** start a new chat from here. Next: RiffRind's Windows test debt (`work/migrations/riffrind.md`).
-  Done 2026-12-13: **hub v0.24.0** with the managed AI instructions (ADR 0025): every app's `CLAUDE.md` imports
-  `.claude/suite.md` (CheeseGit#76, CheeseFM#62, CheeseCAD#56, RiffRind#14; Renovate's duplicates closed;
-  packages#16, flatpak#14, site#13 merged). Sessions find the hub through `CHEESEHUB_REPO` (the user sets it).
-  RiffRind#13 (AnalysisLevel latest-recommended) merged.
-  winget's first RiffRind submission (0.2.0) is microsoft/winget-pkgs#505287 (2026-12-13); AUR registration waits.
-  New: `tools/wait.sh dispatch <repo> <workflow>` starts a workflow and waits for that run (CLAUDE.md).
+- **Next session:** start a new chat from here.
+- **Open, in the recommended order:**
+  1. **Try the new app instructions** (ADR 0025): a fresh session in an app (e.g. CheeseGit) asked for a small change
+     should branch, sign off, run the checks and open a PR on its own, and ask before merging. Needs
+     `CHEESEHUB_REPO` set first (the user: shell profile or `env` in `~/.claude/settings.json`).
+  2. **RiffRind's Windows test debt** (`work/migrations/riffrind.md`): three tests skipped on Windows, the C test
+     plugins on mingw/macOS.
+  3. RiffRind leftovers: archive Codeberg `LPeter1997/fretbuzz` (user) and point the local remote at GitHub; P3 docs
+     move (milestone docs and spikes → `work/` or archive); macOS later (CoreAudio first).
+- **Waiting on others:** winget first submissions (microsoft/winget-pkgs: CheeseGit #503349, CheeseFM #503361,
+  CheeseCAD #503362, RiffRind #505287; after RiffRind's merges add `"winget"` to its `cheese.json` channels); AUR
+  registration.
+- **Small tidy-ups:** the `hub/ai-instructions` branches (CheeseGit, CheeseFM, CheeseCAD, RiffRind) and RiffRind's
+  `theme-variants` / `analysis-level` branches are still on GitHub (merged; the user may delete them).
+- **Done 2026-12-13 (evening):** **hub v0.24.0**: managed `.claude/suite.md` + `.claude/settings.json`, doctor
+  `claude-suite-import` (R32), ADR 0025; app permissions changed (push feature branches and open PRs freely; merges,
+  releases, settings need approval). Rolled out: CheeseGit#76, CheeseFM#62, CheeseCAD#56, RiffRind#14 (Renovate's
+  duplicates closed), packages#16, flatpak#14, site#13. **RiffRind#13**: AnalysisLevel latest-recommended.
+  **RiffRind 0.3.0** released and published. `tools/wait.sh dispatch` and the tag wait (CLAUDE.md).
 - **P1–P5 and P7 done**, **P6 mostly done**, **P8 in progress** (plan `work/p8-plan.md`; steps 1–8 done in hubs 0.16.0–0.20.0;
   step 9 left, low priority) for
   CheeseGit, CheeseFM and CheeseCAD.
@@ -69,7 +81,7 @@ Optional before step 7 (🔐): a test release to prove an installed 0.8.2 update
   High contrast (D10, Colours setting, game views per variant), the window's own frame (double-click to maximize on
   Wayland and Windows), the icon filling its canvas; published to the Flatpak repo and apt/dnf. Checklist:
   `work/migrations/riffrind.md`.
-- **Hub `v0.23.0`** is the latest release (2026-12-13): the site's platform picker no longer shifts ("(your system)"
+- **Hub `v0.23.0`** (2026-12-13): the site's platform picker no longer shifts ("(your system)"
   after the buttons), `WindowPlacement.Track` documents the `Closed` handler order, `wait.sh dispatch`, and
   `wait.sh workflow` waits for a tag the run creates. Rolled out: CheeseGit#74, CheeseCAD#55, CheeseFM#61, packages#15,
   flatpak#13, site#12 (publish runs pass on 0.23.0), RiffRind#9. RiffRind got no PR at first (not in the Renovate App's installation
