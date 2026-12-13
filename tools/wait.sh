@@ -14,7 +14,8 @@
 # Usage:
 #   tools/wait.sh pr <owner/repo#n>...            e.g. tools/wait.sh pr CheeseSolutions/CheeseGit#64 CheeseSolutions/packages#8
 #   tools/wait.sh run <owner/repo> <run-id>...
-#   tools/wait.sh workflow <owner/repo> <workflow file> <commit sha or tag>   (a short sha works: it is resolved first)
+#   tools/wait.sh workflow <owner/repo> <workflow file> <commit sha or tag>   (a short sha works: it is resolved first;
+#                 a tag not created yet, e.g. right after merging a release PR, is waited for up to 15 min)
 #   tools/wait.sh dispatch <owner/repo> <workflow file> [--ref <branch>] [-f key=value]...   starts it, then waits
 # Options (before the mode): --timeout <minutes> (default 120), --grace <seconds> (default 120: how long a PR may show
 # no checks before it counts as having none), --interval <seconds> (default 30), --all (wait for every check even
@@ -32,7 +33,7 @@ while [ $# -gt 0 ]; do
         *) break ;;
     esac
 done
-[ $# -ge 2 ] || { sed -n '2,18p' "$0" >&2; exit 2; }
+[ $# -ge 2 ] || { sed -n '2,19p' "$0" >&2; exit 2; }
 mode=$1; shift
 start=$(date +%s)
 deadline=$((start + timeout_min * 60))
@@ -159,7 +160,23 @@ case "$mode" in
     workflow)
         [ $# -eq 3 ] || { echo "workflow needs <owner/repo> <workflow file> <commit sha or tag>" >&2; exit 2; }
         repo=$(repo_of "$1") wf=$2 ref=$3
-        sha=$(gh api "repos/$repo/commits/$ref" -q .sha 2>/dev/null) || { echo "unknown commit or tag $ref in $repo" >&2; exit 2; }
+        # A tag may not exist yet (merging a release PR creates it during the run): wait for it, up to tag_wait.
+        # A sha GitHub does not know is a usage error; any other failure is retried.
+        tag_wait=900 waited_tag=false errf=$(mktemp); trap 'rm -f "$errf"' EXIT; trap 'exit 143' TERM INT
+        until sha=$(gh api "repos/$repo/commits/$ref" -q .sha 2>"$errf"); do
+            err=$(cat "$errf")
+            if [[ "$err" == *"HTTP 404"* || "$err" == *"HTTP 422"* ]]; then
+                [[ "$ref" =~ ^[0-9a-f]{7,40}$ ]] && { echo "unknown commit $ref in $repo" >&2; exit 2; }
+                $waited_tag || { log "tag $ref not in $repo yet; waiting up to $((tag_wait / 60)) min for it"; waited_tag=true; }
+                if [ $(( $(date +%s) - start )) -ge "$tag_wait" ]; then
+                    echo "no tag $ref in $repo after $((tag_wait / 60)) min" >&2; exit 2
+                fi
+            fi
+            timed_out && { log "timeout: cannot resolve $ref in $repo"; exit 3; }
+            sleep 10
+        done
+        # The run started before the tag existed; the grace period for it counts from now.
+        start=$(date +%s)
         log "waiting for $wf on $repo@${sha:0:7}"
         while :; do
             id=$(gh run list -R "$repo" --workflow "$wf" --commit "$sha" -L 1 --json databaseId -q '.[0].databaseId // empty' 2>/dev/null)
