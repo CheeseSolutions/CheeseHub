@@ -66,7 +66,7 @@ Optional before step 7 (🔐): a test release to prove an installed 0.8.2 update
 - **Hub `v0.23.0`** is the latest release (2026-12-13): the site's platform picker no longer shifts ("(your system)"
   after the buttons), `WindowPlacement.Track` documents the `Closed` handler order, `wait.sh dispatch`, and
   `wait.sh workflow` waits for a tag the run creates. Rolled out: CheeseGit#74, CheeseCAD#55, CheeseFM#61, packages#15,
-  flatpak#13, site#12 (publish runs pass on 0.23.0). RiffRind got no PR at first (not in the Renovate App's installation
+  flatpak#13, site#12 (publish runs pass on 0.23.0), RiffRind#9. RiffRind got no PR at first (not in the Renovate App's installation
   while on hold); the user added it on 2026-12-13.
 - **CheeseFM 0.5.1** released 2026-12-13: fixes the crash when the main window is closed with ✕ (the placement
   save ran after the library was disposed; CheeseFM#59). Verified by the user on the Flatpak.
