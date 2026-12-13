@@ -1,7 +1,8 @@
 # The `cheese` tool
 
 `CheeseSolutions.Build` is the suite's dotnet tool (ADR 0003): `dotnet cheese <command>`. Commands: `doctor`
-(ADR 0013), `changes`, `version`, `nightly`, `publish`, `package` and `manifests` (ADR 0014; from 0.3.0). `dotnet cheese --help` and
+(ADR 0013); `changes`, `version`, `nightly`, `publish`, `package` and `manifests` (ADR 0014); `sync` and `readme`;
+`repo`; `packages`, `flatpak` and `site` (the suite's distribution repos); `fleet` (run from the hub). `dotnet cheese --help` and
 `dotnet cheese <command> --help` list every option. Exit codes: 0 done, 1 a problem in the repo or a failed step, 2 a
 usage error. Source: `src/CheeseSolutions.Build`. It is released with `CheeseSolutions.Sdk` at the same version
 ([sdk.md → Releasing](sdk.md#releasing)).
@@ -29,17 +30,17 @@ then fails the build until it is fixed or excepted with a reason in `cheese.json
 | `sdk-import` | R6 | `Directory.Build.props` / `.targets` don't import `Sdk.props` / `Sdk.targets` from the SDK |
 | `package-baseline` | R6 | `Directory.Packages.props` doesn't import `CheeseSolutions.Packages.props` |
 | `app-name` | R18 | `Directory.Build.props` doesn't set `CheeseAppName` |
-| `app-id` | R18 | `cheese.json`'s `app.id` differs from the SDK's `CheeseAppId` (from 0.16.0) |
-| `metadata` | R31 | the metainfo is missing, not XML, or lacks a summary, a description paragraph, categories or keywords (from 0.19.0) |
-| `metadata-copy` | R31 | a hand-written copy: the desktop file sets `Name`/`Comment`/`Categories`/`Keywords`, winget's `ShortDescription`/`Description`/`Tags`, the `PKGBUILD`'s `pkgdesc` or `nfpm.yaml`'s description do not use the tokens, or `cheese.json` sets `app.categories` (from 0.19.0) |
+| `app-id` | R18 | `cheese.json`'s `app.id` differs from the SDK's `CheeseAppId` |
+| `metadata` | R31 | the metainfo is missing, not XML, or lacks a summary, a description paragraph, categories or keywords |
+| `metadata-copy` | R31 | a hand-written copy: the desktop file sets `Name`/`Comment`/`Categories`/`Keywords`, winget's `ShortDescription`/`Description`/`Tags`, the `PKGBUILD`'s `pkgdesc` or `nfpm.yaml`'s description do not use the tokens, or `cheese.json` sets `app.categories` |
 | `tfm` | R4 | a project targets something other than `net11.0` or `net11.0-<platform>` |
 | `sdk-override:<Property>` | R24 | `Directory.Build.*` or a project sets a property the SDK's `Sdk.props` sets (the message names every file) |
 | `package-override:<Package>` | R6 | `Directory.Packages.props` moves a baseline package with `PackageVersion Update` |
 | `tests` | R14 | no test projects under `tests/` |
 | `test-runner` | R15 | `global.json` doesn't select `Microsoft.Testing.Platform` |
 | `test-framework` | R15 | a test project references xUnit v2, `Microsoft.NET.Test.Sdk`, the VSTest runner or coverlet |
-| `managed-file:<path>` | R24 | `.editorconfig`, `.gitattributes`, `.github/workflows/dco.yml`, `.github/workflows/nightly.yml` (from 0.15.0; `CHEESEHUB_VERSION` = the repo's tool pin), `.github/workflows/changelog-label.yml` (from 0.22.0), `changes/unreleased/.gitkeep`, `.claude/suite.md` or `.claude/settings.json` (from 0.24.0, ADR 0025) is missing or differs from the hub's `templates/` (line endings ignored); `cheese sync` fixes it |
-| `ci-label-events` | R24 | `.github/workflows/ci.yml` runs on `labeled`/`unlabeled` (from 0.22.0): a skipped run for another label hides the required checks (docs/standards/ci.md); remove the label events and the label `if` |
+| `managed-file:<path>` | R24 | `.editorconfig`, `.gitattributes`, `.github/workflows/dco.yml`, `.github/workflows/nightly.yml` (`CHEESEHUB_VERSION` = the repo's tool pin), `.github/workflows/changelog-label.yml`, `changes/unreleased/.gitkeep`, `.claude/suite.md` or `.claude/settings.json` (ADR 0025) is missing or differs from the hub's `templates/` (line endings ignored); `cheese sync` fixes it |
+| `ci-label-events` | R24 | `.github/workflows/ci.yml` runs on `labeled`/`unlabeled`: a skipped run for another label hides the required checks (docs/standards/ci.md); remove the label events and the label `if` |
 | `community-file:<file>` | R29 | `CONTRIBUTING.md`, `SECURITY.md` or `CODE_OF_CONDUCT.md` is missing or differs from the template with `{{App}}` = `CheeseAppName`; `cheese sync` fixes it |
 | `license` | R3 | `LICENSE` is missing or not the GPL v3 text |
 | `app-icon` | R17 | no project sets `CheeseAppIcon` |
@@ -48,7 +49,7 @@ then fails the build until it is fixed or excepted with a reason in `cheese.json
 | `readme-image` | R23 | an image the README links by a repo-relative path (`<img src>` or `![](…)`) is not in the repo; URLs are not checked |
 | `readme-block:<name>` | R23 | the `cheese:badges`, `cheese:install` or `cheese:footer` block is missing, or differs from what `cheese readme` writes |
 | `ai-docs` | R20 | no `CLAUDE.md` |
-| `claude-suite-import` | R32 | `CLAUDE.md` has no line `@.claude/suite.md` (from 0.24.0, ADR 0025) |
+| `claude-suite-import` | R32 | `CLAUDE.md` has no line `@.claude/suite.md` (ADR 0025) |
 | `changelog` | R26 | no `changes/` folder |
 | `layout` | R25 | no `src/` or no `.slnx` in the root |
 | `layout-root-scripts` | R25 | `*.sh` or `*.ps1` in the root (they go in `tools/`) |
@@ -79,7 +80,7 @@ Add it to `src/CheeseSolutions.Build/Doctor/Checks.cs` with a stable id and its 
 `tests/CheeseSolutions.Build.Tests` (the `AppRepo` fixture is a repo that passes every check), and add a row above.
 A new check warns in every app that misses it, so say so in the release's notes.
 
-## changes and version (from 0.3.0)
+## changes and version
 They run in the repo root and need git. Fragments: `changes/unreleased/<slug>.md` ([versioning-changelog.md](../standards/versioning-changelog.md)).
 
 ```sh
@@ -104,7 +105,7 @@ dotnet cheese changes notes [1.0.0]                # a section of CHANGELOG.md (
   writes the pending fragments and the commits since the last release tag.
 - Exit codes: 0 done, 1 a problem in the repo (on stderr), 2 a usage error.
 
-## publish (from 0.3.0)
+## publish
 ```sh
 dotnet cheese publish -r linux-x64                     # artifacts/publish/linux-x64/, then the size budget
 dotnet cheese publish -r win-x64 --version 1.2.3 -o "$RUNNER_TEMP/publish"   # -o must be new or empty
@@ -115,7 +116,7 @@ budget exits 1 (on GitHub Actions also as an `::error::` annotation); a RID with
 Sizes are the sum of the files' lengths in MB of 10^6 bytes. Native AOT does not cross-compile between operating
 systems, so publish runs on the RID's OS.
 
-The `cheese.json` fields it reads (ADR 0014; `package` will add more):
+The `cheese.json` fields it reads (ADR 0014; all fields: [below](#all-cheesejson-fields)):
 ```json
 {
   "app": { "project": "src/CheeseGit.App" },
@@ -129,7 +130,7 @@ The `cheese.json` fields it reads (ADR 0014; `package` will add more):
   list is an error.
 - Set a budget once a RID has been measured, with about 10% headroom.
 
-## package and manifests (from 0.3.0)
+## package and manifests
 ```sh
 dotnet cheese package -r linux-x64 --version 1.2.3 [--notes notes.md] [--previous prev/] [-o dir]
 dotnet cheese manifests --version 1.2.3 [--allow-missing] artifacts/package/linux-x64/releases
@@ -140,7 +141,7 @@ dotnet cheese manifests --version 1.2.3 [--allow-missing] artifacts/package/linu
 | OS | What it runs | Release files |
 |---|---|---|
 | all | `publish` + size budget, then `dotnet vpk pack` (channel `<rid>`, or `<rid>-nightly` for a nightly version; a delta against `--previous`) | `<packId>-<version>-<channel>-full.nupkg` (+ delta), `releases.<channel>.json` |
-| Linux | a second publish with `distroProperties`; nfpm, or `docker.io/goreleaser/nfpm` through podman/docker | `<packId>-<channel>.AppImage`, `<linuxName>-<version>-linux-<arch>.tar.gz` (licences: the repo's `LICENSE`, `THIRD-PARTY-NOTICES.md` and any `*COPYING*`/`LICENSE*` file the publish brings; from 0.6.0 the app's file types, `packaging/linux/<id>.mime.xml`, in `share/mime/packages/<id>.xml`), `.deb`, `.rpm` |
+| Linux | a second publish with `distroProperties`; nfpm, or `docker.io/goreleaser/nfpm` through podman/docker | `<packId>-<channel>.AppImage`, `<linuxName>-<version>-linux-<arch>.tar.gz` (licences: the repo's `LICENSE`, `THIRD-PARTY-NOTICES.md` and any `*COPYING*`/`LICENSE*` file the publish brings; the app's file types, `packaging/linux/<id>.mime.xml`, in `share/mime/packages/<id>.xml`), `.deb`, `.rpm` |
 | macOS | `ditto`, `hdiutil`; `codesign` and `notarytool` when `VPK_SIGN_APP_IDENTITY` / `VPK_NOTARY_PROFILE` are set | `.pkg`, `<packId>-<channel>-Portable.zip`, `<packId>-<version>-<rid>.dmg` |
 | Windows | — | `<packId>-<channel>-Setup.exe`, `<packId>-<channel>-Portable.zip` |
 
@@ -151,18 +152,18 @@ dotnet cheese manifests --version 1.2.3 [--allow-missing] artifacts/package/linu
 
 `manifests` fills every `packaging/**/*.in` into `<dir>/manifests/<path without .in>`. Tokens: `@VERSION@`, `@DATE@`
 (UTC), `@SHA256_LINUX_X64@`/`_ARM64@` (distro tarballs), `@SHA256_WIN_X64@`/`_ARM64@` (`Setup.exe`, upper case for
-winget), `@SHA256_OSX_ARM64@`/`_X64@` (`.dmg`); from 0.19.0 `@SUMMARY@`, `@DESCRIPTION@` (the description's
+winget), `@SHA256_OSX_ARM64@`/`_X64@` (`.dmg`); `@SUMMARY@`, `@DESCRIPTION@` (the description's
 paragraphs on one line) and `@TAGS@` (the keywords as a YAML list) from the AppStream metainfo (R31). Text tokens are
 escaped for their place: YAML templates put them inside single quotes, a `PKGBUILD` inside shell single quotes;
 `@TAGS@` stands alone (`Tags: @TAGS@`). A token left over (a missing file or an unknown token) is an error;
 `--allow-missing` makes it a warning, for a local build of one OS.
 
-From 0.19.0 `package` also takes the packaging metadata from the metainfo: the packaged desktop file gets `Name`,
+`package` also takes the packaging metadata from the metainfo: the packaged desktop file gets `Name`,
 `Comment` (the summary), `Categories` and `Keywords` (the committed one has the rest: `GenericName`, `Exec`, `Icon`,
 `MimeType`, ...), `nfpm.yaml`'s `@SUMMARY@`/`@DESCRIPTION@` are filled into a copy, and the AppImage's category is the
-metainfo's first unless `cheese.json` sets `app.categories`.
+metainfo's first.
 
-## sync and readme (from 0.4.0)
+## sync and readme
 ```sh
 dotnet cheese sync [repo] [--check]      # the hub-owned files
 dotnet cheese readme [repo] [--check]    # README.md's cheese:* blocks
@@ -170,10 +171,9 @@ dotnet cheese readme [repo] [--check]    # README.md's cheese:* blocks
 Both write files and never commit: review the diff and commit it in a PR. `--check` writes nothing and exits 1 when
 something would change. They fix what doctor reports as `managed-file`, `community-file` and `readme-block`.
 
-- `sync` writes `.editorconfig`, `.gitattributes`, `.github/workflows/dco.yml`, `.github/workflows/changelog-label.yml` (0.22.0), `.github/workflows/nightly.yml` (from
-  0.15.0, its hub workflow ref at the repo's `cheesesolutions.build` pin), `changes/unreleased/.gitkeep`, `.claude/suite.md`
-  and `.claude/settings.json` (0.24.0) exactly
-  as in the hub's `templates/`,
+- `sync` writes `.editorconfig`, `.gitattributes`, `.github/workflows/dco.yml`, `.github/workflows/changelog-label.yml`, `.github/workflows/nightly.yml` (its
+  hub workflow ref at the repo's `cheesesolutions.build` pin), `changes/unreleased/.gitkeep`, `.claude/suite.md` and
+  `.claude/settings.json` exactly as in the hub's `templates/`,
   and `CONTRIBUTING.md`, `SECURITY.md` and `CODE_OF_CONDUCT.md` with `{{App}}` = `CheeseAppName`. A file excepted in
   `cheese.json` (`managed-file:<path>`, `community-file:<file>`) is skipped; any other local change is overwritten. A
   deliberate change goes into the hub's copy, or becomes an exception with its reason. Version pins and the thin
@@ -189,7 +189,7 @@ something would change. They fix what doctor reports as `managed-file`, `communi
 - Every input is local: `CheeseAppName`, `app.repo`, the git tags, the workflow files, `rids`, `channels`.
 - An app moving to a hub version with new doctor checks runs both in the same PR, so `doctor --strict` stays green.
 
-## repo (from 0.10.0)
+## repo
 ```sh
 dotnet cheese repo create [--public] [--local]   # local repo + first commit if missing, then the GitHub repo
 dotnet cheese repo protect [--exclude <text>]    # vulnerability reporting + branch protection on main
@@ -203,12 +203,12 @@ post-action (`--repo false`: `create --local`).
 - `protect`: public repos only (GitHub Free). Turns on private vulnerability reporting (R29) and protects `main` (D17):
   the required checks are the jobs of the newest finished `ci.yml` run on `main` (of the last 10, re-runs included) in which every job not excluded passed
   (skipped jobs are left out), plus `dco` (which runs on PRs only),
-  pinned to GitHub Actions. Run it after the first green CI on `main`. `--exclude macos` leaves the macOS jobs out
-  while they are not required (until the end of P7, `work/roadmap.md`). Re-run it when the CI jobs change.
+  pinned to GitHub Actions. Run it after the first green CI on `main`, with `--exclude macos`: macOS jobs are not
+  required ([repo-settings.md](repo-settings.md)). Re-run it when the CI jobs change.
 - `check`: exit 1 when a merge setting, vulnerability reporting or the protection differs; private repos are only
   checked for the merge settings.
 
-## packages (from 0.11.0)
+## packages
 ```sh
 dotnet cheese packages check [--fleet <file>] [--site <url>]                  # prints changed=, tags=, reason=
 dotnet cheese packages build --key <fingerprint> -o <dir> [--fleet <file>] [--site <url>]
@@ -222,7 +222,7 @@ Not an app command: it runs in that repo's workflow. The apps come from `fleet.j
   passphrase comes from `PACKAGES_GPG_PASSPHRASE`. It writes the whole site into an empty `<dir>`. The site URL
   (default `https://cheesesolutions.github.io/packages`) goes into `cheesesolutions.repo` and `index.html`.
 
-## flatpak (from 0.12.0)
+## flatpak
 ```sh
 dotnet cheese flatpak check [--fleet <file>] [--site <url>]          # prints changed=, tags=, reason=
 dotnet cheese flatpak build --arch x86_64|aarch64 --repo <dir> [--fleet <file>]
@@ -238,7 +238,7 @@ an `appId` in `fleet.json` and a `packaging/flatpak/<app-id>.yml.in` on their de
   refs only, no `.Debug`), signs every commit and the summary, and writes `repo/`, `cheesesolutions.flatpakrepo`, one
   `<app-id>.flatpakref` per app (with `RuntimeRepo` = Flathub), `cheesesolutions.asc`, `state.json` and `index.html`.
 
-## site (from 0.13.0)
+## site
 ```sh
 dotnet cheese site build -o <dir> [--fleet <file>]
 ```
@@ -248,7 +248,7 @@ from `cheese.json` on the app's default branch, and the icon (the README's first
 `.nojekyll` into an empty `<dir>`. The page shows the visitor's platform first and highlights the download for their
 architecture; tabs switch platform.
 
-## fleet (from 0.14.0)
+## fleet
 Run in the hub (it reads `fleet.json` there), from source so it is always the hub's own version:
 ```sh
 alias cheese-fleet='dotnet run --project src/CheeseSolutions.Build -- fleet'   # in the hub
@@ -259,7 +259,7 @@ cheese-fleet pr --branch hub/<slug> --title "<title>" [--body-file <md>] [--trai
 ```
 - Every command takes `--app <name>` (repeatable) to narrow the set; apps `on-hold` are left out unless named, and
   `--fleet <file>` uses another `fleet.json` (ADR 0023).
-- `status`: one line per app: branch, uncommitted changes, ahead/behind its upstream, the hub pins (`hub 0.13.0`, or
+- `status`: one line per app: branch, uncommitted changes, ahead/behind its upstream, the hub pins (`hub X.Y.Z`, or
   `hub MIXED …` when out of lockstep, as doctor's `hub-lockstep`), open PRs (`gh pr list`).
 - `run`: the command in each app's folder; exit 1 when it failed in any app (all apps still run).
 - `pr`: in each app with uncommitted changes on `--base`: a new branch, one commit of the changes to tracked files and
@@ -277,17 +277,16 @@ cheese-fleet pr --branch hub/<slug> --title "<title>" [--body-file <md>] [--trai
 | `app.id` | package (Linux, macOS) | required there |
 | `app.packId` | package, manifests | `CheeseAppName` |
 | `app.linuxName` | package, manifests | `CheeseAppName` in lower case |
-| `app.categories` | package (AppImage) | none |
-| `rids` | publish, package, readme; the release and nightly build matrix (`app-release.yml`, from 0.22.0, unless the caller passes `build-matrix`) | the six standard RIDs |
+| `rids` | publish, package, readme; the release and nightly build matrix (`app-release.yml`, unless the caller passes `build-matrix`) | the six standard RIDs |
 | `sizeBudgetMB` | publish, package | none (measured only) |
-| `distroProperties` | publish `--distro`, package (Linux) | `{"CheeseUpdater": "false"}` (from 0.20.0); the file's entries are added or override |
+| `distroProperties` | publish `--distro`, package (Linux) | `{"CheeseUpdater": "false"}`; the file's entries are added or override |
 | `app.repo` | readme, doctor | `CheeseSolutions/<CheeseAppName>` |
-| `channels` | readme, site, doctor | `apt` = the Linux name and `flatpak` = the app id when `packaging/flatpak/<id>.yml.in` exists (from 0.20.0; `""` leaves one out): the live install channels and their ids, any of `winget`, `homebrew`, `flatpak`, `flathub`, `aur`, `apt` (e.g. `{"winget": "CheeseSolutions.CheeseGit"}`) |
+| `channels` | readme, site, doctor | `apt` = the Linux name and `flatpak` = the app id when `packaging/flatpak/<id>.yml.in` exists (`""` leaves one out): the live install channels and their ids, any of `winget`, `homebrew`, `flatpak`, `flathub`, `aur`, `apt` (e.g. `{"winget": "CheeseSolutions.CheeseGit"}`) |
 
 ## Developing
 ```sh
 dotnet test --project tests/CheeseSolutions.Build.Tests
-dotnet run --project src/CheeseSolutions.Build -- doctor ../CheeseFM
+dotnet run --project src/CheeseSolutions.Build -- doctor ../localfm
 dotnet pack src/CheeseSolutions.Build -c Release     # artifacts/packages/; tools/sdk-smoke.sh installs it, runs doctor
                                                      # and packages the smoke app for this machine's RID
 ```
@@ -296,4 +295,4 @@ class, and external programs go through `IProcessRunner`, which the tests replac
 packed tool, install it with a separate package cache (`NUGET_PACKAGES=<empty folder>`), as
 `tools/sdk-smoke.sh` does. A local build installed into `~/.nuget/packages` under a version that is later released
 keeps running instead of the published one: delete `~/.nuget/packages/cheesesolutions.build/<version>` if that
-happened (it did with 0.2.0).
+happened.

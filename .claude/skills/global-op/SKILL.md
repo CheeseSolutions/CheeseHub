@@ -18,24 +18,25 @@ Run this from a **hub session** (the CheeseHub repo open, apps as siblings).
 - If the change belongs in the hub itself (the SDK package baseline, the `.editorconfig` master, reusable workflows), make it there first. Then each app's job is just to bump its pin (see `docs/guides/global-ops.md`).
 
 ## 2. Get the fleet
-- Read `fleet.json` and take the apps whose `status` is not `archived`.
+- Read `fleet.json` and take every app except those with `status` `on-hold` (as `cheese fleet` does; name one with
+  `--app` to include it). Each app's folder is its `localPath` (relative to the hub), written `<path>` below.
 - In the hub: `dotnet run --project src/CheeseSolutions.Build -- fleet clone`, then `… fleet status --fetch`
   (`docs/guides/cheese-tool.md` → fleet). Every app must be on `main`, clean, not behind. **Fallback**, for each app:
   ```
-  test -d ../<repo> || gh repo clone CheeseSolutions/<repo> ../<repo>
-  git -C ../<repo> switch main && git -C ../<repo> pull --ff-only
-  git -C ../<repo> status --short   # must be clean; stop and report if not
+  test -d <path> || gh repo clone CheeseSolutions/<repo> <path>
+  git -C <path> switch main && git -C <path> pull --ff-only
+  git -C <path> status --short   # must be clean; stop and report if not
   ```
 
 ## 3. Apply, pilot first
 Order: **CheeseGit** (the pilot, with the broadest tests), then the other apps in `fleet.json` order. Don't move past the pilot until it is green.
 
 For each app:
-1. `git -C ../<repo> switch -c hub/<slug>`
+1. `git -C <path> switch -c hub/<slug>`
 2. Apply the change.
    - Prefer bumping a pin: SDK version in `global.json`, `dotnet-tools.json`, CPM in `Directory.Packages.props`, workflow `@vN`.
-   - Managed and community files: `dotnet cheese sync` (tool ≥ 0.4.0), then review the diff. **Fallback** for an app on an older tool: copy the file from the hub, keeping its `managed by CheeseHub` marker.
-   - README blocks (badges, install, footer): `dotnet cheese readme` (tool ≥ 0.4.0). A hub-version bump PR runs both, so `doctor --strict` stays green.
+   - Managed and community files: `dotnet cheese sync`, then review the diff.
+   - README blocks (badges, install, footer): `dotnet cheese readme`. A hub-version bump PR runs both, so `doctor --strict` stays green.
 3. Verify with `dotnet build -c Release` and `dotnet test`, plus the app-specific checks listed in its CLAUDE.md (snapshot mode, size budget).
 4. If the change is visible to users (a runtime upgrade, a UI library bump), add `changes/unreleased/<slug>.md` with `type: changed`.
 5. Commit with the message `<Op title> (CheeseHub global op <slug>)` and a DCO sign-off.

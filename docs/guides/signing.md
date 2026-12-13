@@ -1,6 +1,6 @@
 # Code and package signing
 
-> **Status (2026-12-04):** macOS: no Apple Developer Program for now (ad-hoc signature only, not notarized). Windows: ship unsigned for now (D6). Revisit SignPath Foundation (preferred) or Certum once the repos are public with release CI. Unsigned releases are allowed; the release log warns about them.
+> **Status:** macOS: no Apple Developer Program for now (ad-hoc signature only, not notarized; D5). Windows: ship unsigned for now (D6). The revisit trigger (public repos with release CI) is met: applying to SignPath Foundation (preferred) or Certum is open. Unsigned releases are allowed; `app-release.yml` signs only when the secrets below are set.
 
 ## Windows
 Unsigned installers trigger SmartScreen's "Windows protected your PC" warning. winget accepts unsigned packages.
@@ -22,7 +22,7 @@ Unsigned installers trigger SmartScreen's "Windows protected your PC" warning. w
   1. codesign with the hardened runtime.
   2. `xcrun notarytool submit --wait` using an app-specific password or an App Store Connect API key.
   3. `xcrun stapler staple` the `.app`, `.pkg` and `.dmg`.
-  Velopack does steps 1–3 for its outputs when `--signAppIdentity`, `--signInstallIdentity` and `--notaryProfile` are set. The existing CheeseGit and LocalFM workflows already wire this up from secrets.
+  Velopack does steps 1–3 for its outputs when `--signAppIdentity`, `--signInstallIdentity` and `--notaryProfile` are set. The hub's `app-release.yml` wires this up from the secrets below (`VPK_SIGN_*`, `VPK_NOTARY_PROFILE`) when they exist.
 - The Homebrew cask works unsigned, but `brew` warns and users still hit Gatekeeper.
 
 ## Linux
@@ -40,5 +40,5 @@ Unsigned installers trigger SmartScreen's "Windows protected your PC" warning. w
 | `NUGET_USER` | nuget.org profile name for trusted publishing of hub packages (hub repo only; no API key is stored) |
 
 - Restrict secrets to the repos that need them (org secret → "selected repositories").
-- Only `release.yml` and the hub's publish workflows use secrets, and they run in a protected `release` environment.
+- Only the release workflows (an app's `release.yml` through `app-release.yml`, the hub's `publish.yml`, the `packages` and `flatpak` publish workflows) use secrets. No deployment environment is used: only maintainers can push tags and dispatch them.
 - PR workflows from forks never get secrets.

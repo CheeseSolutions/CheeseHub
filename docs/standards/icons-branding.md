@@ -1,6 +1,6 @@
 # App icons and branding
 
-**Status:** every app has a permanent icon. CheeseGit's (a 512 px PNG) was the first and set the style; CheeseCAD, CheeseFM and RiffRind (with an alternate) came from an artist as raster images on 2026-12-06 and were traced to SVG. CheeseGit's was traced too on 2026-12-06, from its PNG upscaled to 1024 px; tracing snapped it to the five roles (cream highlights instead of bright yellow).
+**Status:** every app has a permanent icon. CheeseGit's (a 512 px PNG) was the first and set the style; CheeseCAD, CheeseFM and RiffRind (with an alternate) came from an artist as raster images and were traced to SVG. CheeseGit's was traced too, from its PNG upscaled to 1024 px; tracing snapped it to the five roles (cream highlights instead of bright yellow).
 
 ## Icon language (MUST)
 - **Concept**: a **cheese motif** (wedge, slice with holes, wheel, rind) combined with **one** domain glyph (a git branch, a CAD wireframe or caliper, a sound wave or note, a guitar pick or fret). There must be one clear idea per icon. Use no text and no letters, except a single initial if it is essential.
@@ -15,13 +15,13 @@
   | `highlight` | `#f9e5ba` | the lit edge of holes and bites |
 
   The domain glyph is a **cut-out** (transparent), so it shows the background in both light and dark themes.
-- **Shape**: a 1024×1024 canvas, **no margin**: the artwork (rim and shadow included) fills the canvas edge to edge along its longer side, centred along the other, so every app's icon looks the same size side by side (CheeseGit, CheeseFM and CheeseCAD all do; decided 2026-12-11). A cheese silhouette with a rim, a bite on the left, two or three holes, and the glyph cut out. Flat fills, no gradients, no photorealism, no drop shadows.
+- **Shape**: a 1024×1024 canvas, **no margin**: the artwork (rim and shadow included) fills the canvas edge to edge along its longer side, centred along the other, so every app's icon looks the same size side by side (every app's does). A cheese silhouette with a rim, a bite on the left, two or three holes, and the glyph cut out. Flat fills, no gradients, no photorealism, no drop shadows.
 - **Legibility**: the icon must be recognizable at **32 px** (SHOULD at 16 px) and must read on both light and dark backgrounds. Check it at 16/32/64/256 before sign-off.
 - **Consistency**: the same rim weight, hole style and palette roles, so the icons look like one family side by side.
 - **Don't**: no emoji as an icon (CheeseCAD's 🧀 title-bar logo goes), no third-party logos (Git logo, Rocksmith, guitar brands), no stock art.
 
 ## Files
-- Per app (MUST): a master `icon.svg`: plain SVG, no embedded raster images, every path's colour set by its role class in one `<style>` block. Where it lives follows the app's build (CheeseFM: `src/CheeseFM.UI/Assets/`; CheeseCAD and CheeseGit: `packaging/icon/`). `CheeseSolutions.Sdk` renders it to `.ico`, `.icns` and a 512 px `.png` at build time (`CheeseAppIcon`, [guide](../guides/sdk.md)) and fails the build if the SVG strays from this form. The SDK also embeds the `.png` as the Avalonia resource `Assets/icon.png` (from 0.16.0), so a rendered `icon.png` for the UI MUST NOT be committed; one MAY stay committed only where a build cannot take the SDK's output (e.g. Android resources, webOS).
+- Per app (MUST): a master `icon.svg`: plain SVG, no embedded raster images, every path's colour set by its role class in one `<style>` block. Where it lives follows the app's build (CheeseFM: `src/CheeseFM.UI/Assets/`; the others: `packaging/icon/`). `CheeseSolutions.Sdk` renders it to `.ico`, `.icns` and a 512 px `.png` at build time (`CheeseAppIcon`, [guide](../guides/sdk.md)) and fails the build if the SVG strays from this form. The SDK also embeds the `.png` as the Avalonia resource `Assets/icon.png`, so a rendered `icon.png` for the UI MUST NOT be committed; one MAY stay committed only where a build cannot take the SDK's output (e.g. Android resources, webOS).
 - Hub `branding/`:
   - `sources/<app>.png`: the artist's raster originals, cleaned (opaque body, stray pixels removed) and fitted to 1024 px; `cheesegit.png` is CheeseGit's original 512 px icon upscaled. Keep them: they are what a re-trace starts from.
   - `trace-icon.py`: traces a source into the master SVG with the role palette and prints how far the result is from the source.

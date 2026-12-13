@@ -18,13 +18,13 @@ The checklist is `work/migrations/<app>.md` in the hub. If it is missing, run th
 Record each decision in `work/decisions.md` with the date.
 
 ## Step loop (per item)
-1. `git -C ../<Repo> switch main && git pull`, then `git switch -c hub/<item-slug>`.
+1. In the app's folder (`fleet.json` `localPath`): `git switch main && git pull`, then `git switch -c hub/<item-slug>`.
 2. Do the change.
 3. Verify:
    - `dotnet build -c Release` with warnings as errors.
    - `dotnet test`.
    - For UI changes, use the app's snapshot or screenshot mode if it has one.
-   - `cheese doctor` (`dotnet cheese doctor` in the app, or `dotnet run --project src/CheeseSolutions.Build -- doctor ../<App>` from the hub); a finding the item accepts goes in `cheese.json` with its reason. **Also:** re-check the areas the item touched against `docs/standards/*`.
+   - `cheese doctor` (`dotnet cheese doctor` in the app, or `dotnet run --project src/CheeseSolutions.Build -- doctor <localPath>` from the hub); a finding the item accepts goes in `cheese.json` with its reason. **Also:** re-check the areas the item touched against `docs/standards/*`.
 4. Add a changelog fragment for user-visible changes (`write-changelog-fragment` skill; fallback: write `changes/unreleased/<slug>.md` by hand).
 5. Commit (DCO `Signed-off-by:` trailer, plus any attribution lines the session requires). Push and open a PR with `gh pr create` **only after the user agrees**.
 6. Tick the item in `work/migrations/<app>.md` and note the PR URL.
@@ -70,4 +70,4 @@ Record each decision in `work/decisions.md` with the date.
 ## Adoption items (after identity)
 Layout → global.json/SDK/CPM → .editorconfig and analyzers → tests (xUnit v3 on MTP) → theme tokens → updater → CI / `cheese` tool → README standard → icon (`design-icon`, needs sign-off). Each item's target is described in the matching `docs/standards/*.md`.
 
-Until `dotnet cheese sync` exists, copy managed files by hand from the hub's `templates/`, or from the paths listed in `docs/standards/ci.md` and `repo-layout.md`.
+Managed and community files come from `dotnet cheese sync` (once the app pins the `cheese` tool); README blocks from `dotnet cheese readme`.

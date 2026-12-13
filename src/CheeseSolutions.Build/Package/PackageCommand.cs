@@ -82,8 +82,8 @@ internal sealed class PackageCommand(string root, TextWriter output, IProcessRun
         {
             case "linux":
                 vpk.AddRange(["--icon", Icon(app.Png, "png")]);
-                // The AppImage's own desktop file: cheese.json's category, else the metainfo's first.
-                if ((manifest.Categories ?? (Metainfo.Load(root, manifest.AppId!)?.Categories is [var first, ..] ? first : null)) is { } categories)
+                // The AppImage's own desktop file: the metainfo's first category.
+                if (Metainfo.Load(root, manifest.AppId!)?.Categories is [var categories, ..])
                 {
                     vpk.AddRange(["--categories", categories]);
                 }

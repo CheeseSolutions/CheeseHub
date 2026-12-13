@@ -236,7 +236,8 @@ internal static partial class Checks
         {
             copies.Add("packaging/linux/nfpm.yaml: the description does not use @SUMMARY@");
         }
-        if (CheeseJson.Load(repo).Manifest?.Categories is not null)
+        // Removed from cheese.json in P8: the field is ignored now, so report a leftover.
+        if (repo.Read("cheese.json") is { } json && JsonObjectOrNull(json)?["app"]?["categories"] is not null)
         {
             copies.Add("cheese.json app.categories (the metainfo's first category is used)");
         }
@@ -286,7 +287,7 @@ internal static partial class Checks
         var scripts = repo.RootFiles("*.sh").Concat(repo.RootFiles("*.ps1")).ToList();
         if (scripts.Count > 0)
         {
-            yield return new("layout-root-scripts", "R25", $"Scripts in the root ({string.Join(", ", scripts)}) belong in tools/ until the cheese tool replaces them.");
+            yield return new("layout-root-scripts", "R25", $"Scripts in the root ({string.Join(", ", scripts)}) belong in tools/.");
         }
         var tools = repo.Json("dotnet-tools.json") ?? repo.Json(".config/dotnet-tools.json");
         if (tools?["tools"] is not JsonObject pinned || !pinned.Any(t => string.Equals(t.Key, ToolPackage, StringComparison.OrdinalIgnoreCase)))
@@ -392,6 +393,18 @@ internal static partial class Checks
 
     [System.Text.RegularExpressions.GeneratedRegex("""<img[^>]*\ssrc="([^"]+)"|!\[[^\]]*\]\(\s*<?([^)\s>]+)""")]
     private static partial System.Text.RegularExpressions.Regex ReadmeImage();
+
+    private static JsonNode? JsonObjectOrNull(string json)
+    {
+        try
+        {
+            return JsonNode.Parse(json);
+        }
+        catch (System.Text.Json.JsonException)
+        {
+            return null; // cheese-json reports it
+        }
+    }
 
     private static string? Text(JsonNode? node) => node is JsonValue v && v.TryGetValue<string>(out var s) ? s : null;
 

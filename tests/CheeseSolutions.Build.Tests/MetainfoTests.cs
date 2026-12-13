@@ -93,9 +93,11 @@ public sealed class MetainfoTests : IDisposable
         _repo.Write("packaging/winget/CheeseSolutions.CheeseTest.locale.en-US.yaml.in", "ShortDescription: '@SUMMARY@'\nDescription: Hand-written\nTags: @TAGS@\n");
         _repo.Write("packaging/aur/PKGBUILD.in", "pkgdesc='Hand-written'\n");
         _repo.Write("packaging/linux/nfpm.yaml", "description: Hand-written\n");
+        _repo.Write("cheese.json", """{ "app": { "project": "src/CheeseTest", "categories": "Development" } }""");
 
         var messages = _repo.Doctor().Warnings.Where(f => f.Id == "metadata-copy").Select(f => f.Message).ToList();
-        Assert.Equal(4, messages.Count);
+        Assert.Equal(5, messages.Count);
+        Assert.Contains(messages, m => m.Contains("cheese.json app.categories", StringComparison.Ordinal));
         Assert.Contains(messages, m => m.Contains("sets Name, Comment", StringComparison.Ordinal));
         Assert.Contains(messages, m => m.Contains("Description is not @DESCRIPTION@", StringComparison.Ordinal));
         Assert.Contains(messages, m => m.Contains("pkgdesc is not @SUMMARY@", StringComparison.Ordinal));

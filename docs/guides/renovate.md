@@ -17,11 +17,10 @@ Renovate opens the bump PRs for everything a repo pins ([ADR 0010](../adr/0010-c
 - Any other org repo: `{ "extends": ["github>CheeseSolutions/CheeseHub//renovate/default.json"] }`
 - Add the repo to the App's installation (below). The next hourly run picks it up; the Dependency Dashboard issue
   appears in the repo.
-- Every app repo opts in (RiffRind since 2026-12-13); the `winget-pkgs` fork never opts in.
+- Every app repo opts in; the `winget-pkgs` fork never opts in.
 
 ## Merging (MUST)
-Renovate PRs are ordinary PRs: CI green, then the user's explicit OK per merge. Nothing automerges (decision
-2026-12-11). A hub bump comes as one PR named "Update CheeseHub" with the SDK, the tool, the workflow refs and the
+Renovate PRs are ordinary PRs: CI green, then the user's explicit OK per merge. Nothing automerges. A hub bump comes as one PR named "Update CheeseHub" with the SDK, the tool, the workflow refs and the
 synced files; `cheese doctor` (`hub-lockstep`) warns if they ever disagree.
 
 ## The GitHub App (one-time, by an org owner 🔐)

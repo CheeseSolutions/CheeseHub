@@ -7,7 +7,7 @@ Goal: once a CheeseHub app is open source, it stays open source.
 - **MUST**: suite libraries consumed only by our apps (CheeseSolutions.*) are GPL-3.0-or-later unless an ADR says otherwise.
 - **MUST**: contributions use a **DCO** sign-off (`git commit -s`). **No CLA.** A CLA would let someone relicense the code as closed source later.
 - **MUST**: the managed `dco.yml` workflow checks every PR, and branch protection requires its `dco` check ([ADR 0011](../adr/0011-dco-check.md)).
-- **SHOULD**: source files carry `// SPDX-License-Identifier: GPL-3.0-or-later`, added through the template and `cheese sync`, never by hand.
+- **SHOULD**: source files carry `// SPDX-License-Identifier: GPL-3.0-or-later`. No hub tool adds them yet.
 - **MUST**: dependencies are GPL-3.0-compatible (MIT, BSD, Apache-2.0, ISC, MPL-2.0, LGPL, OFL for fonts). **No** GPL-2.0-only code and no proprietary or no-commercial licenses.
 - **MUST**: distributed binaries include a `THIRD-PARTY-NOTICES` file listing every bundled component and its license text. LGPL components (FFmpeg, OCCT) stay dynamically linked and replaceable.
 

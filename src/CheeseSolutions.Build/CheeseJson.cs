@@ -12,7 +12,6 @@ namespace CheeseSolutions.Build;
 /// <item><c>app.id</c>: the app id (desktop file, metainfo, icon names, macOS bundle id).</item>
 /// <item><c>app.packId</c>: the Velopack package id, every install's update identity (default: CheeseAppName).</item>
 /// <item><c>app.linuxName</c>: the Linux package and command name (default: CheeseAppName in lower case).</item>
-/// <item><c>app.categories</c>: the AppImage's desktop categories, e.g. <c>Development</c>.</item>
 /// <item><c>rids</c>: the RIDs the app ships (default: all six of packaging-distribution.md).</item>
 /// <item><c>sizeBudgetMB</c>: RID → the most the publish folder may weigh, in MB (10^6 bytes).</item>
 /// <item><c>distroProperties</c>: MSBuild properties for builds that a package manager updates, over the defaults
@@ -22,7 +21,7 @@ namespace CheeseSolutions.Build;
 /// README. The suite's apt repo and Flatpak repo carry every app, so <c>apt</c> (the Linux name) and <c>flatpak</c> (the
 /// app id, when <c>packaging/flatpak/&lt;app-id&gt;.yml.in</c> exists) are there by default; an empty id leaves one out.</item>
 /// </list>
-/// Other keys are left for later commands.
+/// Other keys are ignored.
 /// </summary>
 internal sealed class CheeseJson
 {
@@ -42,8 +41,6 @@ internal sealed class CheeseJson
     public string? PackId { get; private init; }
 
     public string? LinuxName { get; private init; }
-
-    public string? Categories { get; private init; }
 
     public IReadOnlyList<string> Rids { get; private init; } = DefaultRids;
 
@@ -191,7 +188,6 @@ internal sealed class CheeseJson
             AppId = AppString("id"),
             PackId = AppString("packId"),
             LinuxName = linuxName,
-            Categories = AppString("categories"),
             Rids = rids,
             SizeBudgetMB = budgets,
             DistroProperties = DefaultDistroProperties.Concat(Strings(root["distroProperties"], "\"distroProperties\" must map MSBuild properties to values"))

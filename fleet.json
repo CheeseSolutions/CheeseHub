@@ -1,5 +1,5 @@
 {
-  "$comment": "Machine-readable list of CheeseHub apps. Used by skills now and by `dotnet cheese fleet` later. localPath is relative to the hub repo.",
+  "$comment": "Machine-readable list of CheeseHub apps. Used by the skills, `cheese fleet` and `cheese site`. localPath is relative to the hub repo.",
   "org": "CheeseSolutions",
   "apps": [
     {
@@ -62,8 +62,7 @@
       "status": "migrating",
       "icon": "permanent",
       "accent": "rose",
-      "phase": "P8 shared app core (P1-P5 and P7 done, P6 mostly done)",
-      "velopackPackId": "LocalFM"
+      "phase": "P8 shared app core (P1-P5 and P7 done, P6 mostly done)"
     },
     {
       "name": "RiffRind",

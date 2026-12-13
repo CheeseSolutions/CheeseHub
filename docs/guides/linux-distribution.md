@@ -1,6 +1,6 @@
 # Linux distribution
 
-Today the apps ship `.deb`, `.rpm`, AppImage and tarballs as GitHub release assets, and fill in Flatpak and AUR manifests that nobody publishes. Users get no updates through their package manager. This guide explains what "being in a repo" involves, what we chose, and how to run our own repos.
+The apps ship `.deb`, `.rpm`, AppImage and tarballs as GitHub release assets, and the suite publishes its own signed apt/dnf repo (`CheeseSolutions/packages`, ADR 0020) and Flatpak repo (`CheeseSolutions/flatpak`, ADR 0021), so installs from those get updates through the package manager. This guide explains what "being in a repo" involves, what we chose, and how the repos run.
 
 ## What each kind of repository involves
 
@@ -27,7 +27,7 @@ Today the apps ship `.deb`, `.rpm`, AppImage and tarballs as GitHub release asse
 3. **Signed apt and dnf repos** in `CheeseSolutions/packages`, served by GitHub Pages (custom domain optional).
 4. **COPR** (optional): upload the release RPM to a `cheesesolutions/<app>` project for Fedora users who prefer COPR.
 
-Installs through any of these channels use updater mode **NoticeOnly**: the app tells the user a new version exists and the package manager does the update. These builds use `-p:<App>Updater=false`, which defines `NO_UPDATER`; the updater standard is in `docs/standards/updater.md`.
+Installs through any of these channels use updater mode **NoticeOnly**: the app tells the user a new version exists and the package manager does the update. These builds use `-p:CheeseUpdater=false` (`cheese.json` `distroProperties`), which defines `NO_UPDATER`; the updater standard is in `docs/standards/updater.md`.
 
 ## Self-hosted repo layout
 One Pages site serves both formats:
@@ -111,9 +111,6 @@ Flatpak: `flatpak install --user https://cheesesolutions.github.io/flatpak/io.gi
 
 ## Verification
 - After each deploy, the `packages` workflow runs the snippets above in `debian:stable`, `ubuntu:latest` and
-  `fedora:latest` containers and installs every app with signature checks on. `rpm -K` must say OK. Rehearsed
-  locally on 2026-12-11 with a throwaway key: Debian and Fedora installed all three apps. Ubuntu 26.04 found that
-  CheeseFM's and CheeseCAD's `.deb` need `libicu78`.
+  `fedora:latest` containers and installs every app with signature checks on. `rpm -K` must say OK.
 - Flatpak: after each deploy the `flatpak` workflow adds the live `.flatpakrepo` in a Fedora container and installs
-  every app. Rehearsed locally on 2026-12-11 (throwaway key): CheeseFM 0.4.0 built from its tarball in 30 s, installed
-  from the signed repo, and a remote with the wrong key was refused.
+  every app.

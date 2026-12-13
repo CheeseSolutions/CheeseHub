@@ -16,12 +16,12 @@ public sealed class PackageCommandTests : IDisposable
     {
         _runner = new(_repo.Root);
         _repo.Write("cheese.json", """
-            { "app": { "project": "src/CheeseTest", "id": "io.github.CheeseSolutions.CheeseTest", "categories": "Development" },
+            { "app": { "project": "src/CheeseTest", "id": "io.github.CheeseSolutions.CheeseTest" },
               "sizeBudgetMB": { "linux-x64": 1 },
               "distroProperties": { "CheeseTestUpdater": "false" } }
             """);
         _repo.Write("packaging/linux/io.github.CheeseSolutions.CheeseTest.desktop", "[Desktop Entry]\n");
-        _repo.Write("packaging/linux/io.github.CheeseSolutions.CheeseTest.metainfo.xml", "<releases><!-- @RELEASES@ --></releases>\n");
+        _repo.Write("packaging/linux/io.github.CheeseSolutions.CheeseTest.metainfo.xml", "<component><categories><category>Development</category></categories><releases><!-- @RELEASES@ --></releases></component>\n");
         _repo.Write("packaging/linux/nfpm.yaml", "name: cheesetest\n");
         _repo.Write("THIRD-PARTY-NOTICES.md", "none\n");
         foreach (var ext in new[] { "ico", "icns", "png" })

@@ -5,30 +5,30 @@
 - Three modes, chosen at build time and at start:
   | Mode | Builds | Behaviour |
   |---|---|---|
-  | `InApp` | Setup.exe, portable zip, AppImage, macOS pkg/dmg | Banner: "Restart now" / "When I quit" / "Skip this version" / dismiss |
-  | `NoticeOnly` | deb, rpm, AUR, Flatpak, apt/dnf repo, Homebrew, winget-installed | Says a new version exists and how to update through the package manager. Built with `-p:CheeseUpdater=false` (cheese.json `distroProperties`) → `NO_UPDATER` and assembly metadata the updater reads |
+  | `InApp` | Setup.exe (also when winget installed it), portable zip, AppImage, macOS pkg/dmg | Banner: "Restart now" / "When I quit" / "Skip this version" / dismiss |
+  | `NoticeOnly` | deb, rpm, AUR, Flatpak, apt/dnf repo, Homebrew | Says a new version exists and how to update through the package manager. Built with `-p:CheeseUpdater=false` (cheese.json `distroProperties`) → `NO_UPDATER` and assembly metadata the updater reads |
   | `None` | dev builds | No checks |
-- **Channels**: stable is `<rid>` and nightly is `<rid>-nightly`. Users switch channel in settings, and moving from nightly back to stable is allowed (downgrade prompt).
+- **Channels**: stable is `<rid>` and nightly is `<rid>-nightly`. Users switch channel in settings (the Nightly builds setting below); nothing older than the running version is offered.
 - **Release notes** are shown once after an update, as "What's new".
 - **Override**: the env var `<NAME>_UPDATE_SOURCE` points at a local folder or URL of Velopack output, for testing.
 - **Privacy**: the check sends no identifiers. It can be turned off in settings (R19).
-- Program entry calls `VelopackApp.Build().Run()` first thing.
+- Program entry runs Velopack's startup hooks first thing (`CheeseUpdates.RunStartupHooks()`, see below).
 
 ## Implementation
 - `CheeseSolutions.Updater` (ADR 0016): `IUpdateService`, `ReleaseNoticeService`, `UpdateFlow` + `IUpdateState` (check
   at start, check now, download, skip, What's new once), `Versions`. No UI, no Velopack (Android heads use it too).
-- **State (MUST, from hub 0.17.0):** an app keeps the updater's state in its settings with the hub's types, not its own
+- **State (MUST):** an app keeps the updater's state in its settings with the hub's types, not its own
   adapter: `UpdateSettings` in JSON settings (property `Updates`; an older flat file moves once through
   `UpdateSettings.MoveFromTopLevel`), or `KeyValueUpdateState` in a key-value store. Snapshot runs and tests use
   `CannedUpdateService` instead of their own fakes.
 - `CheeseSolutions.Updater.Velopack`: `CheeseUpdates.RunStartupHooks()` first in `Main` (apply on startup **off**: the
   download folder is shared by both channels), `CheeseUpdates.Create(options, state.NightlyBuilds)`. An app that is
   **not** Native AOT MUST instead call `VelopackApp.Build().SetAutoApplyOnStartup(false).Run()` in its own `Main`:
-  `vpk pack` scans a JIT main assembly for that call and fails without it (CheeseCAD nightly, 2026-12-09).
+  `vpk pack` scans a JIT main assembly for that call and fails without it.
 - **Nightly builds setting** (`IUpdateState.NightlyBuilds`): null follows the install; on: channel `<rid>-nightly` and
   GitHub prereleases; off on a nightly install: stays put until a stable release is newer. Nothing older than the
-  running version is ever offered (no downgrade, in place of the prompt above).
-- The banner and What's new live in `CheeseSolutions.Avalonia` (ADR 0018, hub 0.9.0): `UpdateBannerViewModel` on top of
+  running version is ever offered.
+- The banner and What's new live in `CheeseSolutions.Avalonia` (ADR 0018): `UpdateBannerViewModel` on top of
   `UpdateFlow`, drawn by `UpdateBanner` and `WhatsNewView`. Apps MUST use them. App hooks go through `IUpdateHost`
   (`CanRestartNow`, `PrepareRestartAsync` (e.g. ask to save), `RestartFailed` (undo what Prepare did), `Notify`,
   `OpenUrlAsync`). The start-up check never throws: any failure waits for the next start or "Check now".

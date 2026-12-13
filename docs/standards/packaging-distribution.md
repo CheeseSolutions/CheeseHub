@@ -23,7 +23,7 @@ Packaging metadata MUST be written once, in the AppStream metainfo (R31): its `<
 An AppImage MUST offer to add itself to the applications menu (R30; it has no installer): CheeseSolutions.Avalonia
 `DesktopEntryViewModel`, with the same name, categories and keywords as the app's packaged `.desktop` file.
 
-All of these are produced by `cheese package`, and the manifests by `cheese manifests` (`docs/guides/cheese-tool.md`). Apps that have not switched still use their own `tools/package.*` and `packaging/fill.sh`.
+All of these are produced by `cheese package`, and the manifests by `cheese manifests` (`docs/guides/cheese-tool.md`).
 
 ## Channels (SHOULD, see `docs/guides/linux-distribution.md`)
 1. GitHub Releases (always).
@@ -39,17 +39,17 @@ An app MUST record each live channel in `cheese.json` → `channels`, so the REA
 apt/dnf repo and Flatpak repo are live for every app by default (the Flatpak repo once `packaging/flatpak/<id>.yml.in`
 exists); `""` as the id leaves one out.
 
-## Signing (SHOULD, open decision)
+## Signing (SHOULD)
 - Windows: Authenticode through SignPath Foundation or Azure Trusted Signing.
 - macOS: Developer ID + notarization.
-- Linux repos: the suite GPG key.
+- Linux repos: the suite GPG key (in place for the apt/dnf and Flatpak repos).
 
 See `docs/guides/signing.md`.
 
-**Current state (2026-12-04):** releases ship **unsigned** on Windows and macOS. macOS binaries still get a free **ad-hoc signature** (`codesign -s -`), which Apple Silicon requires to run them at all. READMEs and release notes explain the one-time Gatekeeper ("Open Anyway") and SmartScreen ("More info → Run anyway") steps.
+Until Windows and macOS signing are set up, releases ship **unsigned** on Windows and macOS. macOS binaries still get a free **ad-hoc signature** (`codesign -s -`), which Apple Silicon requires to run them at all. READMEs and release notes explain the one-time Gatekeeper ("Open Anyway") and SmartScreen ("More info → Run anyway") steps.
 
 ## Desktop integration (MUST)
-- The Flatpak display sockets MUST match how the app draws (decision 2026-12-12): an app on X11 (Avalonia's default,
+- The Flatpak display sockets MUST match how the app draws: an app on X11 (Avalonia's default,
   XWayland on a Wayland desktop) declares `--socket=x11`; an app on native Wayland with an X11 fallback
   (`UseCheeseDesktop(..., nativeWayland: true)`) declares `--socket=wayland` and `--socket=fallback-x11`; an app where
   the user picks the backend declares both `x11` and `wayland`. Native Wayland everywhere with

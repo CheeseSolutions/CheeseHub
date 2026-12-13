@@ -15,7 +15,7 @@ Read `docs/standards/icons-branding.md` first; it is the style guide. Use Cheese
 - Combine it with the cheese motif: wedge silhouette, holes, rind.
 - Constraints:
   - Start from the shared template `branding/icon-template.svg` (1024 canvas; the artwork fills it edge to edge along its longer side, no margin).
-  - Use the amber palette from `theme/tokens.json` plus at most one secondary colour.
+  - Use only the five colour roles of `docs/standards/icons-branding.md` (Palette), each as a role class in one `<style>` block.
   - It must read at 16 px. Avoid text, fine detail and thin strokes below 1/32 of the canvas.
 
 ## 2. Concepts

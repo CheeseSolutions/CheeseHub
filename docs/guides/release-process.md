@@ -15,7 +15,7 @@ The model:
 - `dotnet cheese nightly` reports `due=false` when `main`'s HEAD already carries a release tag (the last nightly, or a stable release); the workflow then stops.
 - **Version:** `X.Y.Z-nightly.YYYYMMDD`, where X.Y.Z is the *next* stable version computed from the pending fragments. A second run on the same day appends `.N`.
 - It builds every RID and publishes a **GitHub prerelease**. The notes are a preview of the pending fragments plus the commit list since the last nightly.
-- The Velopack channel is `<rid>-nightly`, so stable installs never see nightlies. Users opt in by installing a nightly build; a nightly install checks prereleases and stays on its nightly channel. A "Nightly builds" setting for stable installs comes with `CheeseSolutions.Updater` (P4): turning it off **stays put** on the installed nightly until a stable release is newer (no downgrade), and the setting says so.
+- The Velopack channel is `<rid>-nightly`, so stable installs never see nightlies. Users opt in by installing a nightly build; a nightly install checks prereleases and stays on its nightly channel. Stable installs have a "Nightly builds" setting (`CheeseSolutions.Updater`): turning it off **stays put** on the installed nightly until a stable release is newer (no downgrade), and the setting says so.
 - **Retention:** keep the newest **14** nightly releases and tags; `cheese nightly` lists the older ones and the workflow deletes them in the same run.
 - Nightlies are not pushed to winget, AUR, Homebrew or the Flatpak and apt/dnf repos.
 
@@ -32,7 +32,7 @@ The model:
 3. Build matrix:
    - Each RID: linux-x64, linux-arm64, win-x64, win-arm64, osx-arm64, osx-x64.
    - Each leg runs `dotnet cheese package -r <rid>`, which uses Velopack deltas against the previous release, then a size-budget check.
-4. Signing uses the org secrets described in [signing.md](signing.md). An unsigned build is allowed but logged as a warning.
+4. Signing uses the org secrets described in [signing.md](signing.md); without them the build is unsigned, which is allowed (D5, D6).
 5. The GitHub release is created with the changelog section (`dotnet cheese changes notes`) as its body. The same notes are embedded for the in-app "What's new".
 
 ## Artifacts per OS
@@ -45,7 +45,7 @@ The model:
 ## Post-release (in the release workflow, stable only)
 | Channel | Action |
 |---|---|
-| winget | `winget-releaser` PR to `microsoft/winget-pkgs` (`WINGET_TOKEN`). Skipped with a warning while the package is not in `winget-pkgs` yet (the first version goes by hand, [winget.md](winget.md)); from hub 0.14.0 |
+| winget | `winget-releaser` PR to `microsoft/winget-pkgs` (`WINGET_TOKEN`). Skipped with a warning while the package is not in `winget-pkgs` yet (the first version goes by hand, [winget.md](winget.md)) |
 | Flatpak | Nothing to do: `CheeseSolutions/flatpak` rebuilds from the release tarball within 6 hours, or at once by running its workflow (ADR 0021) |
 | AUR | Push the generated `PKGBUILD` and `.SRCINFO` for `<app>-bin` (`AUR_SSH_KEY`). Not set up yet (registration closed) |
 | Homebrew | Update the cask in `CheeseSolutions/homebrew-tap`. Postponed until macOS signing |

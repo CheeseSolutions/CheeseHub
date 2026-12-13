@@ -10,13 +10,13 @@ Everything shared reaches an app as a **pinned version**, and an app changes onl
 | MSBuild SDK `CheeseSolutions.Sdk` (props/targets, package baseline, IconGen; [guide](sdk.md)) | `global.json` → `msbuild-sdks` | Renovate PR |
 | `cheese` build tool | `dotnet-tools.json` | Renovate PR |
 | Runtime libraries (`CheeseSolutions.Theme`, `.Updater`, …) | `Directory.Packages.props` (CPM) | Renovate PR |
-| Reusable workflows | `uses: CheeseSolutions/CheeseHub/.github/workflows/app-ci.yml@v0.3.0` | Renovate PR, together with the SDK and tool pins (ADR 0014) |
+| Reusable workflows | `uses: CheeseSolutions/CheeseHub/.github/workflows/app-ci.yml@vX.Y.Z` | Renovate PR, together with the SDK and tool pins (ADR 0014) |
 | Managed files (`.editorconfig`, `.gitattributes`, `dco.yml`, `nightly.yml`, CONTRIBUTING, SECURITY, CODE_OF_CONDUCT) | the files themselves (`nightly.yml` carries the hub version) | `dotnet cheese sync` (Renovate's post-upgrade task in the hub bump PR) |
 | .NET SDK | `global.json` `sdk.version` | global op |
 
 - All hub packages release in **lockstep** (one version number).
 - **Renovate** (self-hosted in the hub, [guide](renovate.md)) runs on every org repo that has a `renovate.json`: app repos extend `renovate/app.json` (which also runs `cheese sync` and `cheese readme` in each hub bump PR), other repos `renovate/default.json`.
-- **`cheese fleet`** ([cheese-tool.md](cheese-tool.md#fleet-from-0140), run in the hub) reads `fleet.json`: `clone`, `status` (branch, changes, hub pins, open PRs), `run -- <command>` in every app, and `pr` (branch, signed-off commit, push, PR per app; never merges), for changes that are not a simple version bump.
+- **`cheese fleet`** ([cheese-tool.md](cheese-tool.md#fleet), run in the hub) reads `fleet.json`: `clone`, `status` (branch, changes, hub pins, open PRs), `run -- <command>` in every app, and `pr` (branch, signed-off commit, push, PR per app; never merges), for changes that are not a simple version bump.
 - **AI:** the `global-op` skill is the playbook, and `work/global-ops/<slug>.md` tracks progress. Fallback commands are in the skill.
 
 - **A hub release reaches the apps by itself:** `publish.yml` waits until nuget.org lists it, then starts Renovate,
@@ -24,7 +24,7 @@ Everything shared reaches an app as a **pinned version**, and an app changes onl
   user's OK.
 - **A new SDK default is a breaking change for the apps (SHOULD be avoided in a plain bump):** `cheese doctor --strict`
   reports an app's own copy of a setting the SDK now sets (`sdk-override`), so CI fails until the copy goes. Either
-  remove the app copies in the same bump PRs (as hub 0.15.0 did: a commit on each Renovate branch), or run a global op
+  remove the app copies in the same bump PRs (a commit on each Renovate branch), or run a global op
   that removes them before the release.
 
 Rollout order is always **CheeseGit pilot first**, then the rest. A failure in one app does not block the others: it is recorded as `blocked`.
@@ -36,7 +36,7 @@ Rollout order is always **CheeseGit pilot first**, then the rest. A failure in o
 2. Renovate opens "Update CheeseSolutions.Sdk to X.Y+1" in each app.
 3. Each app's CI runs the build, the tests (headless UI included) and a snapshot.
 4. Merge CheeseGit first. Fix any breakage there, and if the fix belongs in a shared package, release the hub again.
-5. Merge the remaining PRs. Apps that pin Avalonia with `VersionOverride` get a manual follow-up.
+5. Merge the remaining PRs. Apps that move Avalonia with `PackageVersion Update` (doctor `package-override`) get a manual follow-up.
 
 ### Upgrade .NET (e.g. net10 → net11)
 1. Spike on CheeseGit:

@@ -9,8 +9,8 @@ New apps start from the app template, `dotnet new cheese-app` (ADR 0019). The re
 `docs/guides/template.md`; this skill is the order of work and the gates. Do one step at a time and report after each.
 
 ## 1. Name (gate: the user confirms)
-- The name must relate to cheese (a cheese variety, dairy pun or cheese verb) unless the user records a good excuse in
-  `work/decisions.md`.
+- The name must relate to cheese (a cheese variety, dairy pun or cheese verb) unless the user gives a good reason; write it in
+  `docs/apps/<app>.md` (`docs/standards/naming-branding.md`).
 - Check that it is free:
   - `gh repo view CheeseSolutions/<App>` (should fail: not found)
   - nuget.org `CheeseSolutions.<App>` / `<App>`

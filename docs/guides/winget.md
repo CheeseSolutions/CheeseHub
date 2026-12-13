@@ -15,14 +15,14 @@ GitHub release, so winget installs the same per-user build as a manual download 
   uninstall key = the Velopack pack id (CheeseFM: `LocalFM`). The locale manifest uses that Publisher and
   `PublisherUrl: https://github.com/CheeseSolutions`; the installer manifest has `AppsAndFeaturesEntries`
   (`DisplayName`, `Publisher`, `ProductCode` = pack id) so `winget upgrade` recognises a non-winget install.
-- App `release.yml`: nothing to add; app-release uses `CheeseSolutions.<repository name>` (from hub 0.20.0). Set
+- App `release.yml`: nothing to add; app-release uses `CheeseSolutions.<repository name>`. Set
   `winget-id: <WingetId>` only for another identifier, or `winget-id: none` to leave winget out.
 - Hub `app-release.yml`: after a stable release, `winget-releaser` opens the update PR. Skipped without
   `WINGET_TOKEN` or `winget-id`, and never for nightlies.
 
 ## One-time setup (org, done once)
 1. **Token.** As the maintainer: GitHub → Settings → Developer settings → Personal access tokens → **Tokens
-   (classic)** → Generate. Note `CheeseSolutions winget-releaser`, scopes `public_repo` and `workflow`. The current token (2026-12-11) has
+   (classic)** → Generate. Note `CheeseSolutions winget-releaser`, scopes `public_repo` and `workflow`. The current token has
    **no expiration** (user's choice); if it is ever revoked or leaks, regenerate it and replace the secret. Fine-grained tokens and GitHub App tokens are not supported by `winget-releaser`
    (exception to ADR 0014).
 2. **Secret.** `CheeseSolutions` → Settings → Secrets and variables → Actions → New organization secret
@@ -43,8 +43,7 @@ So the first version is submitted by hand:
 4. Once merged, add `"winget": "<WingetId>"` to `cheese.json` → `channels` and run `cheese readme`.
 
 From then on every stable release opens the next PR automatically. A release made before the first version is merged
-skips the winget step with a warning (hub 0.14.0 and later; before that it failed the release run, after the GitHub
-release was out). Submit those versions by hand too, once the first one is in.
+skips the winget step with a warning. Submit those versions by hand too, once the first one is in.
 
 ## Updating behaviour
 winget installs with Velopack's `Setup.exe` (per user, no admin), so the in-app updater stays on; `winget upgrade`

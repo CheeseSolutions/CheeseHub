@@ -16,10 +16,10 @@ CheeseHub ties together a family of open-source, on-prem, cross-platform desktop
 
 | App | What it is | Status |
 |---|---|---|
-| [CheeseGit](https://github.com/CheeseSolutions/CheeseGit) | Fast, native Git client | Reference app, migrating |
-| [CheeseCAD](https://github.com/CheeseSolutions/CheeseCAD) | Parametric, scriptable CAD | Migrating |
-| CheeseFM *(formerly LocalFM)* | Local-first music player & knowledge base | Migrating |
-| RiffRind *(formerly FretBuzz)* | Guitar rig and learn-to-play game | Migration on hold |
+| [CheeseGit](https://github.com/CheeseSolutions/CheeseGit) | Fast, native Git client | Released (reference app) |
+| [CheeseCAD](https://github.com/CheeseSolutions/CheeseCAD) | Parametric, scriptable CAD | Released |
+| [CheeseFM](https://github.com/CheeseSolutions/CheeseFM) *(formerly LocalFM)* | Local-first music player & knowledge base | Released |
+| [RiffRind](https://github.com/CheeseSolutions/RiffRind) *(formerly Fretbuzz)* | Guitar amp/effects rig and learn-to-play game | Released |
 
 The machine-readable list is [`fleet.json`](fleet.json).
 
@@ -32,10 +32,10 @@ The machine-readable list is [`fleet.json`](fleet.json).
 | [`docs/guides/`](docs/guides/) | How-tos: new apps (template), release, Linux distribution, signing, global operations, AI workflow |
 | [`docs/apps/`](docs/apps/) | One permanent profile per app, including documented exceptions |
 | [`work/`](work/) | Temporary material: assessments, migration checklists, open decisions, roadmap |
-| [`.claude/skills/`](.claude/skills/) | AI playbooks: assess, migrate, scaffold, global op, icon design |
-| `branding/`, `theme/` | Suite brand assets and design tokens *(filled in phase P4)* |
+| [`.claude/skills/`](.claude/skills/) | AI playbooks: assess, migrate, scaffold, global op, icon design, changelog fragment |
+| `branding/`, `theme/` | Suite brand assets and design tokens |
 | [`src/`](src/), [`tests/`](tests/) | Shared packages: [`CheeseSolutions.Sdk`](docs/guides/sdk.md) (build settings, package baseline, IconGen) the [`cheese` build tool](docs/guides/cheese-tool.md), the runtime packages (Platform, Updater, Theme, Avalonia) and the [app template](docs/guides/template.md) (`dotnet new cheese-app`) |
-| [`templates/`](templates/) | Managed files copied into every app (`.editorconfig`, `.gitattributes`, community files, `dco.yml`, `changes/unreleased/.gitkeep`); the app template takes them from here at pack time |
+| [`templates/`](templates/) | Managed files `cheese sync` writes into every app (`.editorconfig`, `.gitattributes`, community files, the `dco`, `nightly` and `changelog-label` workflows, `.claude/suite.md` and `.claude/settings.json`, `changes/unreleased/.gitkeep`); the app template takes them from here at pack time |
 
 The roadmap is [`work/roadmap.md`](work/roadmap.md).
 

@@ -1,7 +1,8 @@
 # CheeseHub — guidance for AI sessions
 
 CheeseHub is the hub repo of the **CheeseSolutions** suite (GitHub org `CheeseSolutions`). It holds suite-wide
-standards, decisions, playbooks and shared packages (`CheeseSolutions.Sdk` and the `cheese` build tool in `src/`; later the app template).
+standards, decisions, playbooks and shared packages (in `src/`: `CheeseSolutions.Sdk`, the `cheese` build tool, the runtime
+packages and the app template).
 It is **not** an app.
 
 ## Read first
@@ -10,7 +11,7 @@ It is **not** an app.
 3. `work/roadmap.md` (especially **Where we left off**) and `work/decisions.md`: the current phase, the next step and open decisions. **Never act on an open decision; ask.**
 
 ## Workspace layout
-- App repos are cloned as **siblings** of this repo (`../CheeseGit`, `../CheeseCAD`, `../LocalFM`, `../fretbuzz`).
+- App repos are cloned as **siblings** of this repo (`../CheeseGit`, `../CheeseCAD`, `../localfm`, `../fretbuzz`).
   `fleet.json` → `localPath` gives the exact folder.
 - Suite-wide work starts here. Work on a single app should normally happen in that app's own repo.
 

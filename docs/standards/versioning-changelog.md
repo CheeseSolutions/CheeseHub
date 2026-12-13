@@ -7,8 +7,7 @@
 
 ## Changelog fragments (MUST)
 - **MUST**: `changes/unreleased/.gitkeep` exists (empty). git stores no empty folders, so without it the release commit,
-  which consumes every fragment, removes `changes/` and `cheese doctor` fails R26 (seen in CheeseGit's first release,
-  2026-12-08). It is a hub-managed file: `cheese sync` writes it, `cheese doctor` reports it missing, and
+  which consumes every fragment, removes `changes/` and `cheese doctor` fails R26. It is a hub-managed file: `cheese sync` writes it, `cheese doctor` reports it missing, and
   `cheese changes release` puts it back if it is gone.
 - Every user-visible change adds a file `changes/unreleased/<short-slug>.md`:
   ```markdown

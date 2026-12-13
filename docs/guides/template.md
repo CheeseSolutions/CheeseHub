@@ -1,7 +1,7 @@
 # The app template: `dotnet new cheese-app`
 
 `CheeseSolutions.Templates` starts a new suite app that meets the standards on day one
-([ADR 0019](../adr/0019-app-template.md)). It ships in lockstep with the other hub packages, from hub `0.10.0`.
+([ADR 0019](../adr/0019-app-template.md)). It ships in lockstep with the other hub packages.
 Source: `src/CheeseSolutions.Templates/` in the hub.
 
 ## Before you start
@@ -58,7 +58,7 @@ AOT, as generated (hub CI proves this on Linux, Windows and macOS: `tools/templa
    unstarted); they run once the repo is public.
 4. When the repo is public and CI on `main` is green: `dotnet cheese repo protect` (private vulnerability reporting,
    branch protection with the jobs of that run plus `dco` as required checks), then `dotnet cheese repo check`.
-   Both are safe to run again from hub `0.10.0`. See [cheese-tool.md](cheese-tool.md#repo-from-0100).
+   Both are safe to run again. See [cheese-tool.md](cheese-tool.md#repo).
 5. Ask an org owner to add the repo to the **CheeseSolutions Renovate** App's installation ([renovate.md](renovate.md)).
 5. The icon: the `design-icon` skill, before the first public release.
 

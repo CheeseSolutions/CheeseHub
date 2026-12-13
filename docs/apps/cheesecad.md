@@ -13,7 +13,7 @@ A parametric CAD app with sketch constraints, a feature timeline and C# scriptin
 | Document format | `.cheesecad` (zip; was `.cheese`), MIME `application/x-cheesecad` |
 | Icon | permanent: a cheese hexagon with a cube cut out (`packaging/icon/icon.svg`) |
 | License | GPL-3.0-or-later since 2026-12-06 (was LGPL-2.1-or-later); `THIRD-PARTY-NOTICES.md` ships with every build |
-| Releases | Hub `cheese` tool and workflows (CI, release PR, nightly 02:17 UTC); latest 0.2.0 (2026-12-10, all of P4; 0.1.0 updates to it in-app) |
+| Releases | Hub `cheese` tool and workflows (CI, release PR, nightly 02:17 UTC); latest 0.3.0 |
 
 ## Exceptions to standards
 - **AOT:** not possible because of Roslyn scripting. A self-contained publish without trimming or ReadyToRun (R2R added
@@ -24,5 +24,4 @@ A parametric CAD app with sketch constraints, a feature timeline and C# scriptin
   builds through `.github/actions/cheese-native` and warms vcpkg's cache with `native.yml` (cold OCCT: up to 1 h 15 min).
 
 ## Links
-- Assessment: [work/assessments/cheesecad.md](../../work/assessments/cheesecad.md)
-- Migration: [work/migrations/cheesecad.md](../../work/migrations/cheesecad.md)
+- Migration checklist (temporary, still has open items): [work/migrations/cheesecad.md](../../work/migrations/cheesecad.md)

@@ -12,7 +12,7 @@ A local-first music player and music knowledge base. Features: gapless playback,
 | Platforms | linux-x64/arm64, win-x64/arm64, osx-arm64/x64 |
 | Icon | permanent: a cheese wedge with a play button (`src/CheeseFM.UI/Assets/icon.svg`) |
 | License | GPL-3.0-or-later (was MIT up to 0.2.0); bundles LGPL FFmpeg |
-| Releases | Hub `cheese` tool and workflows (CI, release PR, nightly 02:17 UTC; `cheese-native` builds FFmpeg); latest 0.5.0 (2026-12-11); Android APK only once the signing secrets exist |
+| Releases | Hub `cheese` tool and workflows (CI, release PR, nightly 02:17 UTC; `cheese-native` builds FFmpeg); latest 0.5.1; Android APK only once the signing secrets exist |
 
 ## Exceptions to standards
 - **Project names** (repo-layout.md): the desktop UI is `CheeseFM.UI` (with `CheeseFM.UI.Shared` for the Android app);
@@ -27,5 +27,4 @@ A local-first music player and music knowledge base. Features: gapless playback,
 - **Settings storage:** a SQLite kv table rather than JSON.
 
 ## Links
-- Assessment: [work/assessments/cheesefm.md](../../work/assessments/cheesefm.md)
-- Migration: [work/migrations/cheesefm.md](../../work/migrations/cheesefm.md)
+- Migration checklist (temporary, still has open items): [work/migrations/cheesefm.md](../../work/migrations/cheesefm.md)

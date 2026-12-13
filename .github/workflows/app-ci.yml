@@ -6,7 +6,7 @@
 #     workflow_dispatch:
 #   jobs:
 #     ci:
-#       uses: CheeseSolutions/CheeseHub/.github/workflows/app-ci.yml@v0.3.0
+#       uses: CheeseSolutions/CheeseHub/.github/workflows/app-ci.yml@vX.Y.Z   # the hub release; Renovate bumps it
 #       with:
 #         test-suites: |
 #           <App>.Core.Tests 100

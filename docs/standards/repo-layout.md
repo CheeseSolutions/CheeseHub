@@ -8,7 +8,7 @@
   Directory.Build.props       # imports CheeseSolutions.Sdk, then app settings
   Directory.Build.targets
   Directory.Packages.props    # CPM; imports CheeseSolutions.Packages.props
-  dotnet-tools.json           # vpk, later the cheese tool
+  dotnet-tools.json           # the cheese tool (CheeseSolutions.Build) and vpk
   cheese.json                 # app manifest for the cheese tool (ids, RIDs, size budget, exceptions)
   .editorconfig .gitattributes             # managed by cheese sync (.gitignore is the app's own)
   LICENSE  README.md  CLAUDE.md  CHANGELOG.md  THIRD-PARTY-NOTICES
