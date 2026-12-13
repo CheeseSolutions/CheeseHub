@@ -60,12 +60,10 @@ Optional before step 7 (🔐): a test release to prove an installed 0.8.2 update
   linux/win arm64, Flatpak repo, apt/dnf; RiffRind#6–#8). Next: the user submits winget's first version (0.2.0) by
   hand; AUR waits like the others; later Light/High-contrast variants (D10). Checklist:
   `work/migrations/riffrind.md`.
-- **Hub `v0.22.0`** is the latest release (2026-12-12): the CI label-race fix below and `app-release.yml` building
-  `cheese.json` `rids`. RiffRind pins it; the other apps get Renovate's "Update CheeseHub" PRs.
-- **Hub CI label race (fixed in 0.22.0):** `ci.yml` no longer listens to label events; the managed
-  `changelog-label.yml` reruns ci when `no-changelog` changes; app-ci reads the live labels; doctor `ci-label-events`
-  flags an old `ci.yml`. Rollout: each app's Renovate PR for 0.22.0 also needs its `ci.yml` edited (doctor fails it
-  until then): commit that on the Renovate branches.
+- **Hub `v0.22.0`** is the latest release (2026-12-12): `ci.yml` without label events + managed `changelog-label.yml`
+  (doctor `ci-label-events`; fixes the CheeseCAD#53 label race) and `app-release.yml` building `cheese.json` `rids`.
+  Rolled out: RiffRind#6, CheeseGit#73, CheeseCAD#54, CheeseFM#58 (each with its `ci.yml` edited on the Renovate
+  branch). Tool bumps packages#14, flatpak#12, site#11 open.
 - **How a hub release reaches the apps now** (ADR 0023, `docs/guides/global-ops.md`): the user pushes the tag →
   `publish.yml` pushes to nuget.org, waits until it is listed, then starts `renovate.yml` → Renovate opens "Update
   CheeseHub" in each app (all pins, `cheese sync` + `cheese readme` applied) and a tool bump in the other repos →

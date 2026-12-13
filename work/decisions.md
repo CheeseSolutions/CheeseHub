@@ -212,3 +212,4 @@ Never act on an open decision; ask the user. Once one is decided, move it to **D
 | 2026-12-12 | RiffRind made public (user), so org secrets reach it (GitHub Free); branch protection and secret scanning on | `work/migrations/riffrind.md` |
 | 2026-12-12 | Label race fixed at the source (user: "go ahead with recommended"): app `ci.yml` drops label events, the managed `changelog-label.yml` reruns ci on `no-changelog` changes, app-ci reads the live labels; doctor `ci-label-events`. `app-release.yml` builds `cheese.json` `rids` unless `build-matrix` is passed. Released as hub 0.22.0 | `docs/standards/ci.md`, `v0.22.0` |
 | 2026-12-13 | RiffRind 0.2.0 released (user: "Yes"): arm64, Flatpak repo, apt/dnf; winget enabled, first version by hand | `work/migrations/riffrind.md` |
+| 2026-12-13 | Hub 0.22.0 rolled out to the apps (user: "Yes"): CheeseGit#73, CheeseCAD#54, CheeseFM#58 merged with their `ci.yml` label events removed on the Renovate branch | `work/roadmap.md` |
