@@ -50,7 +50,7 @@ platform debt for P2/P3:
 - [x] Packaging: `packaging/linux` (desktop, metainfo, nfpm); `cheese package -r linux-x64` checked locally (AppImage, deb, rpm, tar.gz, nupkg; AppImage runs the native engine)
 - [x] THIRD-PARTY-NOTICES.md; SDL app metadata (Wayland app id / WM_CLASS)
 - [x] `changes/` + fragments; nightly.yml + release.yml (winget-id none until P6)
-- [ ] Windows test debt, skipped there with their numbers: `EngineCoreTests.A_chain_switch_dips_to_silence_instead_of_jumping`, `Song_is_mixed_after_the_guitar_and_publishes_its_clock`, `UiTests.A_frame_does_not_allocate`; the C test plugins on Windows (mingw) and macOS
+- [ ] Windows test debt, RiffRind#17 (green, waiting for merge): the chain switch test waited in milliseconds (Windows sleeps ~15.6 ms) and its unfinished fade leaked into the song mix test; the UI allocation test no longer allocates on Windows (.NET 11); the C test plugins build with MinGW on Windows (floor 1 → 19). macOS stays out until CoreAudio
 - [x] PR #1 CI green (2026-12-12): checks, tests Linux + Windows, size linux-x64 + win-x64, dco. CI's first run also found a real one: a C# plugin's first block was counted as allocating (32 B of runtime one-time work on ubuntu-22.04); no longer counted
 - [x] PR #1 merged (3d3b1af). First nightly failed: `vpk pack` needs `VelopackApp.Build().Run()` in a JIT app's Main → PR #2 (5785041, also win-x64 budget 140 MB; `no-changelog` label created in the repo)
 - [x] Nightly v0.1.0-nightly.20261212 published (the release secrets do reach the private repo): AppImage, deb, rpm, tar.gz, Setup.exe, Portable.zip
