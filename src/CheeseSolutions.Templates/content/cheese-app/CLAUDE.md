@@ -1,5 +1,7 @@
 # CheeseTemplateApp
 
+@.claude/suite.md
+
 <!--#if (avalonia) -->
 TODO: one paragraph on what CheeseTemplateApp is. Stack: .NET 11, C#, Native AOT, Avalonia with CheeseSolutions.Avalonia
 (suite theme, icons, window chrome, update banner).
@@ -7,8 +9,8 @@ TODO: one paragraph on what CheeseTemplateApp is. Stack: .NET 11, C#, Native AOT
 TODO: one paragraph on what CheeseTemplateApp is. Stack: .NET 11, C#, Native AOT; the UI toolkit is the app's own choice.
 <!--#endif -->
 
-This app follows the CheeseHub standards (https://github.com/CheeseSolutions/CheeseHub, `docs/standards/`); the
-`cheesehub` Claude Code plugin is enabled in `.claude/settings.json` and brings the suite's skills.
+The suite's rules for working here (git, checks, CI, releases) are in `.claude/suite.md`, imported above; the
+`cheesehub` Claude Code plugin (`.claude/settings.json`) brings the suite's skills.
 
 ## Commands
 ```sh
@@ -41,9 +43,6 @@ dotnet cheese changes add --type added --summary "…" # a changelog fragment (o
   `cs:Icons`, never hard-coded. Compiled bindings (`x:DataType`) only: the app is Native AOT.
 <!--#endif -->
 - Settings, data, cache and logs go through `AppPaths` (`CHEESETEMPLATEAPP_HOME` moves them all); never hard-code a folder.
-- Every user-visible change gets a changelog fragment in `changes/unreleased/`.
-- Managed files (`.editorconfig`, `.gitattributes`, `dco.yml`, `nightly.yml`, community files) come from the hub: change them there and
-  run `dotnet cheese sync`.
 
 ## Docs
 - `docs/`: permanent docs (`architecture.md`). Keep them true.
