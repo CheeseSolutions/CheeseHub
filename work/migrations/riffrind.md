@@ -40,8 +40,8 @@ platform debt for P2/P3:
 - [x] global.json 11.0.100 + MTP, `CheeseSolutions.Sdk` 0.20.0, net11.0; `CheeseAppName` RiffRind; the ILCompiler 10.0.15 pin removed (it broke the engine publish on CI)
 - [x] xunit v2 → xunit.v3 on MTP (`tests/Directory.Build.props`, 18 projects); `ITestOutputHelper` namespace, `GuitarSetFact` caller info, xUnit1051 tokens
 - [x] Managed `.editorconfig` (RiffRind's own was minimal, not the suite's base as the assessment thought) + `dotnet format` (339 files), `.gitattributes`, `dco.yml`, community files
-- [x] `cheese doctor --strict` clean; exceptions in `cheese.json`: `tfm` + `sdk-override:TargetFramework` (analyzer netstandard2.0), `sdk-override:PackageLicenseExpression` (MIT Sdk), `sdk-override:AnalysisLevel` (latest), `managed-file:nightly.yml` (build matrix)
-- [ ] Own PR: `AnalysisLevel latest-recommended` (~300 findings: CA1051 ×123 public fields in interop/audio structs, CA1806 ×43 unchecked native returns, CA1720 ×42, ...)
+- [x] `cheese doctor --strict` clean; exceptions in `cheese.json`: `tfm` + `sdk-override:TargetFramework` (analyzer netstandard2.0), `sdk-override:PackageLicenseExpression` (MIT Sdk), `managed-file:nightly.yml` (build matrix)
+- [x] `AnalysisLevel latest-recommended`: RiffRind#13 (2026-12-13); 301 findings fixed or suppressed with reasons, CA1720/CA1716 off app-wide, the `cheese.json` exception gone
 
 ## P3: Build tool and CI (PR #1)
 - [x] App: self-contained ReadyToRun, WinExe; the NativeAOT engine built per RID inside the publish (`PublishNativeEngine`); .NET 11 names it `libriffrind_engine.so` (loader fixed)
