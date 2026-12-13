@@ -20,10 +20,10 @@ until `~/.cache/riffrind` exists; the documented allocation flake can still hit 
 - [x] README to the standard skeleton
 - [x] CLAUDE.md is already short (8.8 KB, history in `docs/history.md`); no `imgui.ini` left
 - [x] 🔐 `CheeseSolutions/RiffRind` created **private** (squash only, delete head branches) and `main` pushed (2026-12-12); remote `codeberg` kept locally for the archive
-- [ ] The user archives Codeberg `LPeter1997/fretbuzz`; then the local clone's remote (still `codeberg`) points at GitHub
+- [x] The user archived Codeberg `LPeter1997/fretbuzz` (2026-12-13); the local `codeberg` remote is removed, `origin` is GitHub
 - [x] Branch protection (`cheese repo protect`): the repo is public and `main` is protected (checked 2026-12-13)
 - [x] `branding/riffrind/` removed from the hub (identical copies in the app's `packaging/icon/`)
-- [ ] Later (P3): milestone docs (`docs/M*.md`, `cleanup-*.md`, `P*-*.md`) and `spikes/` → `work/` or archive
+- [ ] Milestone docs (`A*`, `M*`, `P*`, `cleanup-*`, `shell-checklist.md`) → `work/milestones/`, spike projects → `tools/spikes/` (S4.Detection is still used; reports stay in `docs/spikes/`): RiffRind#16
 
 ## First CI run (2026-12-12, run 49001280804, the old `ci.yml`, net10)
 The first CI run the repo ever had (it never ran on Codeberg). Nothing here comes from the rename; all of it is
