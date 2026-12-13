@@ -48,7 +48,7 @@ Optional before step 7 (🔐): a test release to prove an installed 0.8.2 update
 
 **RiffRind resumed 2026-12-12** in larger steps (user): P1 done locally; next the GitHub repo, then P2+P3 together (`work/migrations/riffrind.md`).
 
-## Where we left off (2026-12-13)
+## Where we left off (2026-12-13, afternoon)
 
 ### ▶ Start here
 - **Next session (user, 2026-12-13):** start a new chat from here. Recommended first: RiffRind's Light/High-contrast
@@ -63,10 +63,16 @@ Optional before step 7 (🔐): a test release to prove an installed 0.8.2 update
   linux/win arm64, Flatpak repo, apt/dnf; RiffRind#6–#8). Next: the user submits winget's first version (0.2.0) by
   hand; AUR waits like the others; later Light/High-contrast variants (D10). Checklist:
   `work/migrations/riffrind.md`.
-- **Hub `v0.22.0`** is the latest release (2026-12-12): `ci.yml` without label events + managed `changelog-label.yml`
-  (doctor `ci-label-events`; fixes the CheeseCAD#53 label race) and `app-release.yml` building `cheese.json` `rids`.
-  Rolled out: RiffRind#6, CheeseGit#73, CheeseCAD#54, CheeseFM#58 (each with its `ci.yml` edited on the Renovate
-  branch) and the tool bumps packages#14, flatpak#12, site#11 (their publish runs pass on 0.22.0).
+- **Hub `v0.23.0`** is the latest release (2026-12-13): the site's platform picker no longer shifts ("(your system)"
+  after the buttons), `WindowPlacement.Track` documents the `Closed` handler order, `wait.sh dispatch`, and
+  `wait.sh workflow` waits for a tag the run creates. Rolled out: CheeseGit#74, CheeseCAD#55, CheeseFM#61, packages#15,
+  flatpak#13, site#12 (publish runs pass on 0.23.0). **RiffRind got no PR**: the Renovate App's installation does not
+  include it (left out while it was on hold, D 2026-12-11); its `renovate.json` is already there. Open question to
+  the user: add RiffRind to the App's repository access.
+- **CheeseFM 0.5.1** released 2026-12-13: fixes the crash when the main window is closed with ✕ (the placement
+  save ran after the library was disposed; CheeseFM#59). Verified by the user on the Flatpak.
+- Hub `v0.22.0` (2026-12-12): `ci.yml` without label events + managed `changelog-label.yml`, `app-release.yml`
+  building `cheese.json` `rids`.
 - **How a hub release reaches the apps now** (ADR 0023, `docs/guides/global-ops.md`): the user pushes the tag →
   `publish.yml` pushes to nuget.org, waits until it is listed, then starts `renovate.yml` → Renovate opens "Update
   CheeseHub" in each app (all pins, `cheese sync` + `cheese readme` applied) and a tool bump in the other repos →
