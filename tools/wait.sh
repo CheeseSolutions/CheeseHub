@@ -1,5 +1,7 @@
 #!/usr/bin/env bash
-# Waits for GitHub CI without hanging: PR checks, a workflow run by id, or the run a workflow starts for a commit.
+# Waits for GitHub CI without hanging: PR checks, a workflow run by id, the run a workflow starts for a commit, or a
+# workflow it starts itself (dispatch: the run is the first one with a higher id than any before the start, so no clock
+# or time zone is compared).
 # Every gh call may fail (HTTP 502, rate limits): failures are retried, never mistaken for a result. A PR without any
 # checks (repos without PR CI) counts as done once the grace period has passed with none reported. A failed or
 # cancelled check (or job) decides its PR (or run) at once, without waiting for the rest (--all waits for every check).
@@ -12,7 +14,8 @@
 # Usage:
 #   tools/wait.sh pr <owner/repo#n>...            e.g. tools/wait.sh pr CheeseSolutions/CheeseGit#64 CheeseSolutions/packages#8
 #   tools/wait.sh run <owner/repo> <run-id>...
-#   tools/wait.sh workflow <owner/repo> <workflow file> <commit sha or tag>
+#   tools/wait.sh workflow <owner/repo> <workflow file> <commit sha or tag>   (a short sha works: it is resolved first)
+#   tools/wait.sh dispatch <owner/repo> <workflow file> [--ref <branch>] [-f key=value]...   starts it, then waits
 # Options (before the mode): --timeout <minutes> (default 120), --grace <seconds> (default 120: how long a PR may show
 # no checks before it counts as having none), --interval <seconds> (default 30), --all (wait for every check even
 # after one failed).
@@ -29,7 +32,7 @@ while [ $# -gt 0 ]; do
         *) break ;;
     esac
 done
-[ $# -ge 2 ] || { sed -n '2,15p' "$0" >&2; exit 2; }
+[ $# -ge 2 ] || { sed -n '2,18p' "$0" >&2; exit 2; }
 mode=$1; shift
 start=$(date +%s)
 deadline=$((start + timeout_min * 60))
@@ -130,7 +133,29 @@ case "$mode" in
     pr) wait_prs "$@" ;;
     run)
         repo=$(repo_of "$1"); shift
-        for id in "$@"; do wait_run "$repo" "$id"; done ;;
+        for id in "$@"; do
+            # An empty id (a lookup that found nothing) must not pass as a result.
+            [[ "$id" =~ ^[0-9]+$ ]] || { echo "not a run id: '$id' (to find a commit's run, use: workflow <repo> <file> <sha>)" >&2; exit 2; }
+            wait_run "$repo" "$id"
+        done ;;
+    dispatch)
+        [ $# -ge 2 ] || { echo "dispatch needs <owner/repo> <workflow file> [--ref <branch>] [-f key=value]..." >&2; exit 2; }
+        repo=$(repo_of "$1") wf=$2; shift 2
+        # The newest dispatched run before the start; ids only grow, so the new run is the first with a higher one.
+        until before=$(gh run list -R "$repo" --workflow "$wf" --event workflow_dispatch -L 1 --json databaseId -q '.[0].databaseId // 0' 2>/dev/null); do
+            timed_out && { log "timeout: cannot list $wf runs on $repo"; exit 3; }
+            sleep 5
+        done
+        gh workflow run "$wf" -R "$repo" "$@" >/dev/null || { echo "could not start $wf on $repo" >&2; exit 2; }
+        log "started $wf on $repo; waiting for its run (newest before: ${before})"
+        while :; do
+            id=$(gh run list -R "$repo" --workflow "$wf" --event workflow_dispatch -L 5 --json databaseId -q "[.[] | select(.databaseId > $before) | .databaseId] | min // empty" 2>/dev/null)
+            [ -n "$id" ] && break
+            timed_out && { log "timeout: no run of $wf appeared"; exit 3; }
+            sleep 5
+        done
+        log "$repo $wf run $id"
+        wait_run "$repo" "$id" ;;
     workflow)
         [ $# -eq 3 ] || { echo "workflow needs <owner/repo> <workflow file> <commit sha or tag>" >&2; exit 2; }
         repo=$(repo_of "$1") wf=$2 ref=$3
@@ -148,7 +173,7 @@ case "$mode" in
         done
         log "$repo $wf run $id"
         wait_run "$repo" "$id" ;;
-    *) echo "unknown mode $mode (pr, run, workflow)" >&2; exit 2 ;;
+    *) echo "unknown mode $mode (pr, run, workflow, dispatch)" >&2; exit 2 ;;
 esac
 
 [ $failed -eq 0 ] && log "all passed" || log "something FAILED"

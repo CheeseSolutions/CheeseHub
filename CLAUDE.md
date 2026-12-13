@@ -28,7 +28,10 @@ Use them for those tasks rather than improvising.
 ## Waiting on CI
 Use `tools/wait.sh` (run it in the background and wait for it to exit) instead of hand-written watch loops:
 `tools/wait.sh pr CheeseGit#64 packages#8`, `tools/wait.sh run CheeseHub <run-id>`,
-`tools/wait.sh workflow CheeseHub publish.yml v0.16.0`. It retries failed API calls, counts a PR without checks as
+`tools/wait.sh workflow CheeseHub publish.yml v0.16.0`, `tools/wait.sh dispatch packages publish.yml` (starts a
+`workflow_dispatch` run and waits for exactly that run; pass `--ref`/`-f key=value` after the file). Never look a run up
+yourself by start time (time zones) or with `gh run list --commit <short sha>` (it matches nothing): use `workflow` or
+`dispatch`. It retries failed API calls, counts a PR without checks as
 done after a grace period, reports a failed check at once (not after the rest), follows a PR to a new head commit,
 and exits 0 (all passed), 1 (failed/cancelled), 3 (timeout), 4 (the workflow has no run for that commit: its
 paths filter skipped it, e.g. a push of `work/` only; wait on the run of the last commit it covers). Before pushing app changes, also run the CI style check:

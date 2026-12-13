@@ -51,6 +51,9 @@ Optional before step 7 (🔐): a test release to prove an installed 0.8.2 update
 ## Where we left off (2026-12-13)
 
 ### ▶ Start here
+- **Next session (user, 2026-12-13):** start a new chat from here. Recommended first: RiffRind's Light/High-contrast
+  variants (D10), designed fresh. Waiting on the user: winget's first RiffRind submission (0.2.0), AUR registration.
+  New: `tools/wait.sh dispatch <repo> <workflow>` starts a workflow and waits for that run (CLAUDE.md).
 - **P1–P5 and P7 done**, **P6 mostly done**, **P8 in progress** (plan `work/p8-plan.md`; steps 1–8 done in hubs 0.16.0–0.20.0;
   step 9 left, low priority) for
   CheeseGit, CheeseFM and CheeseCAD.
