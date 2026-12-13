@@ -58,6 +58,8 @@ Optional before step 7 (🔐): a test release to prove an installed 0.8.2 update
      `CHEESEHUB_REPO` set first (the user: shell profile or `env` in `~/.claude/settings.json`).
   2. RiffRind: only waiting items left (winget, AUR) and macOS after CoreAudio. On the org profile README since
      `CheeseSolutions/.github#1`; repo description = tagline, homepage = download site (2026-12-13).
+- **Consistency check 2026-12-13** (`work/audit-2026-12-13.md`): tooling, CI, settings and pins clean on all four
+  apps; open: notices drift, CheeseFM Renovate JDK rules, R22 docs gaps, stale app profiles, the 12-12 audit's doc items.
 - **Waiting on others:** winget first submissions (microsoft/winget-pkgs: CheeseGit #503349, CheeseFM #503361,
   CheeseCAD #503362, RiffRind #505287; after RiffRind's merges add `"winget"` to its `cheese.json` channels); AUR
   registration.
