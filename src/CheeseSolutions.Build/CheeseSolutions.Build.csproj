@@ -32,6 +32,8 @@
     <EmbeddedResource Include="$(MSBuildThisFileDirectory)../../templates/.github/workflows/nightly.yml" LogicalName="templates/.github/workflows/nightly.yml" />
     <EmbeddedResource Include="$(MSBuildThisFileDirectory)../../templates/.github/workflows/changelog-label.yml" LogicalName="templates/.github/workflows/changelog-label.yml" />
     <EmbeddedResource Include="$(MSBuildThisFileDirectory)../../templates/changes/unreleased/.gitkeep" LogicalName="templates/changes/unreleased/.gitkeep" />
+    <EmbeddedResource Include="$(MSBuildThisFileDirectory)../../templates/.claude/suite.md" LogicalName="templates/.claude/suite.md" />
+    <EmbeddedResource Include="$(MSBuildThisFileDirectory)../../templates/.claude/settings.json" LogicalName="templates/.claude/settings.json" />
     <EmbeddedResource Include="$(MSBuildThisFileDirectory)../../templates/CONTRIBUTING.md" LogicalName="templates/CONTRIBUTING.md" />
     <EmbeddedResource Include="$(MSBuildThisFileDirectory)../../templates/SECURITY.md" LogicalName="templates/SECURITY.md" />
     <EmbeddedResource Include="$(MSBuildThisFileDirectory)../../templates/CODE_OF_CONDUCT.md" LogicalName="templates/CODE_OF_CONDUCT.md" />

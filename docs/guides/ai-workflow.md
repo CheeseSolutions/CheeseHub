@@ -38,7 +38,7 @@ Use this for cross-repo work: assessments, migrations, global ops, scaffolding, 
   `dotnet run --project src/CheeseSolutions.Build -- fleet clone`, run in the hub, creates them. **Fallback:** `gh repo clone CheeseSolutions/<repo> ../<repo>` for each `fleet.json` entry.
 - `fleet.json` is the source of truth for which apps exist, their repo names, app ids and status.
 - Skills live in `.claude/skills/`: `assess-app`, `migrate-app`, `scaffold-app`, `global-op`, `design-icon`, `write-changelog-fragment`.
-- The hub never edits an app's `main` directly. Every change goes on a `hub/<slug>` branch and becomes a PR after the user agrees.
+- The hub never edits an app's `main` directly. Every change goes on a `hub/<slug>` branch and becomes a PR; merging it needs the user's approval.
 
 ## Documentation split (every repo)
 | Location | Holds | Lifetime |
@@ -56,5 +56,8 @@ Do not rely on Claude's per-user memory for project knowledge. Anything another 
 ## Conventions for AI-made changes
 - One PR per logical item, with the build and tests run before committing.
 - A changelog fragment for every user-visible change.
-- Ask the user before renames, relicensing, repo transfers, app id changes, pushes and PRs.
+- Pushing a feature branch and opening a PR need no approval. Ask the user before merging, tags, releases, release
+  dispatches, pushes to `main`, settings changes, renames, relicensing, repo transfers and app id changes (ADR 0025).
+- In an app, the managed `.claude/suite.md` (imported by its `CLAUDE.md`) carries these rules; the hub clone is found
+  through `CHEESEHUB_REPO`.
 - Visual changes are checked with the app's headless snapshot mode, not desktop screenshots.

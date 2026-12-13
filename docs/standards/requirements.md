@@ -42,6 +42,7 @@ Whether a rule applies is decided per app. Every exception needs a written reaso
 | R29 | Community files `CONTRIBUTING.md` (DCO, squash merge), `SECURITY.md` (GitHub private vulnerability reporting, turned on) and `CODE_OF_CONDUCT.md` (Contributor Covenant 2.1), from the hub's `templates/` | MUST | [repo-layout](repo-layout.md) |
 | R30 | An AppImage offers to add itself to the applications menu (CheeseSolutions.Avalonia `DesktopEntryViewModel`) | MUST | [packaging-distribution](packaging-distribution.md) |
 | R31 | Packaging metadata (summary, description, categories, keywords) is written once, in the AppStream metainfo; the desktop file, nfpm, winget and the PKGBUILD take it from there | MUST | [packaging-distribution](packaging-distribution.md) |
+| R32 | AI sessions in an app follow the managed `.claude/suite.md` (feature branch, DCO sign-off, checks before pushing; push and open PRs freely, merge/release/settings only with the user's approval), imported by the app's `CLAUDE.md`; the hub clone is found through `CHEESEHUB_REPO`; `.claude/settings.json` enables the `cheesehub` plugin | MUST | [ADR 0025](../adr/0025-ai-instructions-in-apps.md) |
 
 ## Migrating an existing app
 1. Assess **every** row above (skill `assess-app` → `work/assessments/<app>.md`).

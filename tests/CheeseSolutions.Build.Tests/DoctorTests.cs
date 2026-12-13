@@ -42,6 +42,23 @@ public sealed class DoctorTests : IDisposable
     }
 
     [Fact]
+    public void A_claude_md_without_the_suite_import_is_reported()
+    {
+        _repo.Write("CLAUDE.md", "# CheeseTest\n\nSee @.claude/suite.md for the rules.\n");
+        Assert.Equal(["claude-suite-import"], _repo.WarningIds());
+
+        _repo.Write("CLAUDE.md", "# CheeseTest\n   @.claude/suite.md   \nThe app's own notes.\n");
+        Assert.Empty(_repo.WarningIds());
+    }
+
+    [Fact]
+    public void The_suite_ai_files_are_managed()
+    {
+        _repo.Write(".claude/suite.md", "# My own rules\n");
+        Assert.Equal(["managed-file:.claude/suite.md"], _repo.WarningIds());
+    }
+
+    [Fact]
     public void Old_sdk_and_missing_pin_are_reported()
     {
         _repo.Write("global.json", """{ "sdk": { "version": "10.0.100" } }""");

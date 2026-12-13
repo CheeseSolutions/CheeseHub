@@ -25,7 +25,7 @@ public sealed class SyncReadmeTests : IDisposable
     {
         Assert.Equal(0, Cheese("sync", "--check"));
         Assert.Equal(0, Cheese("sync"));
-        Assert.Equal(9, _output.ToString().Split('\n').Count(l => l.StartsWith("unchanged", StringComparison.Ordinal)) / 2);
+        Assert.Equal(11, _output.ToString().Split('\n').Count(l => l.StartsWith("unchanged", StringComparison.Ordinal)) / 2);
     }
 
     [Fact]

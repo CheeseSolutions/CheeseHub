@@ -19,7 +19,8 @@
 
 ## CLAUDE.md template (MUST)
 1. One-paragraph description and tech stack.
-2. A pointer to the hub standards ("This app follows CheeseHub standards; the `cheesehub` plugin is enabled").
+2. The line `@.claude/suite.md`, which imports the suite's rules for AI sessions (the managed `.claude/suite.md`: git
+   and GitHub, the checks before pushing, CI, releases, what lives in the hub; ADR 0025). Do not repeat those rules.
 3. Commands: build, test, run, publish, package, snapshot or screenshot.
 4. A project map, one line per project.
 5. App-specific rules and gotchas (e.g. "no allocation on the audio thread").
@@ -29,4 +30,5 @@
 See `docs/guides/ai-workflow.md`.
 - App work happens in the app repo.
 - Cross-repo work happens in the hub.
-- Shared skills reach every app through the hub's Claude Code plugin marketplace.
+- Shared skills reach every app through the hub's Claude Code plugin marketplace (the managed `.claude/settings.json`).
+- A session in an app finds the hub clone through `CHEESEHUB_REPO` (ADR 0025).

@@ -48,7 +48,9 @@ paths filter skipped it, e.g. a push of `work/` only; wait on the run of the las
   changes **always** need explicit approval.
 - Never push, publish packages or create releases unless asked. **Exception:** commits to this hub repo may be pushed to
   `CheeseSolutions/CheeseHub` `main` without asking, in every session (standing permission from the user, 2026-12-06).
-  App repos always need the user's explicit approval for each push, PR, merge or settings change.
+  In app repos (and `packages`, `flatpak`, `site`): work on a feature branch; pushing it and opening a PR need no
+  approval. Merging, tags, releases, release dispatches, pushes to `main` and settings changes always need the user's
+  explicit approval, each time (ADR 0025). App sessions get the same rules from the managed `.claude/suite.md`.
 - Commits use a DCO sign-off (`git commit -s`).
 - New suite-level decisions become an ADR in `docs/adr/` (next free number; follow the format of the existing ones).
 - Writing style for docs: concise and factual. Tag each rule MUST / SHOULD / MAY.

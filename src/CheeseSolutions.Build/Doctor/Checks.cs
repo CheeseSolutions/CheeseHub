@@ -159,6 +159,10 @@ internal static partial class Checks
                     + "; run cheese sync (a deliberate change goes into the hub's copy, or becomes an exception).");
             }
         }
+        if (repo.Read("CLAUDE.md") is { } claude && !claude.Split('\n').Any(l => l.Trim() == SyncedFiles.ClaudeImport))
+        {
+            yield return new("claude-suite-import", "R32", $"CLAUDE.md does not import the suite's AI rules: add the line {SyncedFiles.ClaudeImport} near its top (ADR 0025).");
+        }
         if (repo.Read(".github/workflows/ci.yml") is { } ci && CiLabelEvents().IsMatch(ci))
         {
             yield return new("ci-label-events", "R24", ".github/workflows/ci.yml runs on labeled/unlabeled: a skipped run for any other "

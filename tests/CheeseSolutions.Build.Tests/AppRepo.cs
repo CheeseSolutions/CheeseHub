@@ -45,7 +45,7 @@ internal sealed class AppRepo : IDisposable
         }
         Write("LICENSE", "                    GNU GENERAL PUBLIC LICENSE\n                       Version 3, 29 June 2007\n");
         Write("README.md", ReadmeBlocks.Render(StandardReadme, new("CheeseTest", "CheeseSolutions/CheeseTest", CheeseJson.DefaultRids, new Dictionary<string, string>(), false, true)).Text);
-        Write("CLAUDE.md", "# CheeseTest\n");
+        Write("CLAUDE.md", "# CheeseTest\n\n@.claude/suite.md\n");
         Write("changes/unreleased/.gitkeep", "");
         Write("CheeseTest.slnx", "<Solution />\n");
         Write("dotnet-tools.json", """{ "version": 1, "tools": { "cheesesolutions.build": { "version": "0.1.0", "commands": ["cheese"] } } }""");
