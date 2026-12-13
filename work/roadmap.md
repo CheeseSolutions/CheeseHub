@@ -48,11 +48,12 @@ Optional before step 7 (🔐): a test release to prove an installed 0.8.2 update
 
 **RiffRind resumed 2026-12-12** in larger steps (user): P1 done locally; next the GitHub repo, then P2+P3 together (`work/migrations/riffrind.md`).
 
-## Where we left off (2026-12-13, afternoon)
+## Where we left off (2026-12-13, evening)
 
 ### ▶ Start here
-- **Next session (user, 2026-12-13):** start a new chat from here. Recommended first: RiffRind's Light/High-contrast
-  variants (D10), designed fresh. winget's first RiffRind submission (0.2.0) is microsoft/winget-pkgs#505287 (2026-12-13); AUR registration waits.
+- **Next session:** start a new chat from here. Open: RiffRind#13 (AnalysisLevel latest-recommended, CI running at the
+  end of 2026-12-13; merge after the user's OK), then RiffRind's Windows test debt (`work/migrations/riffrind.md`).
+  winget's first RiffRind submission (0.2.0) is microsoft/winget-pkgs#505287 (2026-12-13); AUR registration waits.
   New: `tools/wait.sh dispatch <repo> <workflow>` starts a workflow and waits for that run (CLAUDE.md).
 - **P1–P5 and P7 done**, **P6 mostly done**, **P8 in progress** (plan `work/p8-plan.md`; steps 1–8 done in hubs 0.16.0–0.20.0;
   step 9 left, low priority) for
@@ -61,7 +62,9 @@ Optional before step 7 (🔐): a test release to prove an installed 0.8.2 update
   xUnit v3, CI on Linux + Windows, packages, nightlies with the native engine, suite folders, update banner, suite
   palette with the new red accent). Repo **public** and protected; **0.1.0** then **0.2.0 released** (2026-12-13:
   linux/win arm64, Flatpak repo, apt/dnf; RiffRind#6–#8). winget's first version (0.2.0) submitted as
-  microsoft/winget-pkgs#505287; AUR waits like the others; later Light/High-contrast variants (D10). Checklist:
+  microsoft/winget-pkgs#505287; AUR waits like the others. **0.3.0 released** (2026-12-13, RiffRind#11/#12): Light and
+  High contrast (D10, Colours setting, game views per variant), the window's own frame (double-click to maximize on
+  Wayland and Windows), the icon filling its canvas; published to the Flatpak repo and apt/dnf. Checklist:
   `work/migrations/riffrind.md`.
 - **Hub `v0.23.0`** is the latest release (2026-12-13): the site's platform picker no longer shifts ("(your system)"
   after the buttons), `WindowPlacement.Track` documents the `Closed` handler order, `wait.sh dispatch`, and
