@@ -104,7 +104,7 @@ internal sealed record Metainfo(string Name, string Summary, IReadOnlyList<strin
     /// <summary>The desktop file keys the metainfo supplies; the committed file MUST NOT set them (doctor).</summary>
     public static readonly string[] DesktopKeys = ["Name", "Comment", "Categories", "Keywords"];
 
-    /// <summary>A description block on one line: a paragraph as it is, a list as its items joined by semicolons.</summary>
+    /// <summary>A description block on one line: a paragraph as it is, a list as its items, each a sentence.</summary>
     private static string Block(XElement block)
     {
         if (block.Name.LocalName is not ("ul" or "ol"))
@@ -116,8 +116,8 @@ internal sealed record Metainfo(string Name, string Summary, IReadOnlyList<strin
         {
             return "";
         }
-        var text = string.Join("; ", items);
-        return text[^1] is '.' or '!' or '?' ? text : text + ".";
+        // Each item becomes a sentence: joined by semicolons, items that start with a capital read wrongly.
+        return string.Join(" ", items.Select(i => i[^1] is '.' or '!' or '?' ? i : i + "."));
     }
 
     private static string Clean(string? text) => string.Join(" ", (text ?? "").Split((char[]?)null, StringSplitOptions.RemoveEmptyEntries));

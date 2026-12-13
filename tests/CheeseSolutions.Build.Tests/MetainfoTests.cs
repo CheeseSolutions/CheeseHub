@@ -31,6 +31,14 @@ public sealed class MetainfoTests : IDisposable
     public void Dispose() => _repo.Dispose();
 
     [Fact]
+    public void Turns_each_list_item_into_a_sentence()
+    {
+        var info = Metainfo.Parse(Xml.Replace("<li>a list item</li>", "<li>Guitar and bass</li><li>A tuner.</li><li>C# plugins</li>", StringComparison.Ordinal));
+
+        Assert.Equal("First paragraph, over two lines. Guitar and bass. A tuner. C# plugins. Second.", info.Description);
+    }
+
+    [Fact]
     public void Reads_the_untranslated_values()
     {
         var info = Metainfo.Parse(Xml);
