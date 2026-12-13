@@ -480,7 +480,7 @@ internal sealed partial class SiteCommand(string root, TextWriter output, IProce
         <h1>Free desktop apps that stay out of your way.</h1>
         <p>Open source, native on Windows, macOS and Linux, and kept up to date.</p>
         </section>
-        <div class="picker" hidden><span id="detected">Showing installs for</span><div role="tablist" aria-label="Platform">{{TABS}}</div></div>
+        <div class="picker" hidden><span>Showing installs for</span><div role="tablist" aria-label="Platform">{{TABS}}</div><span id="detected">(your system)</span></div>
         <div class="apps">
         {{CARDS}}</div>
         </main>
@@ -507,12 +507,12 @@ internal sealed partial class SiteCommand(string root, TextWriter output, IProce
           } catch { }
           if (!arch) arch = /aarch64|arm64/i.test(ua) ? 'arm64' : os === 'macos' ? 'arm64' : 'x64';
           const picker = document.querySelector('.picker');
-          const label = document.getElementById('detected');
+          const note = document.getElementById('detected');
           const tabs = [...document.querySelectorAll('[role=tab]')];
           const show = (which, detected) => {
             tabs.forEach(t => t.setAttribute('aria-selected', String(t.dataset.os === which)));
             document.querySelectorAll('.platform').forEach(p => p.classList.toggle('shown', p.dataset.os === which));
-            label.textContent = detected ? 'Showing installs for your system:' : 'Showing installs for';
+            note.style.visibility = detected ? 'visible' : 'hidden';
             document.querySelectorAll('.dl').forEach(a => a.classList.toggle('match', a.dataset.arch === arch && which === os));
           };
           tabs.forEach(t => t.addEventListener('click', () => show(t.dataset.os, t.dataset.os === os)));
