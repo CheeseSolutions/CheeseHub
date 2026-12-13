@@ -56,9 +56,8 @@ Optional before step 7 (🔐): a test release to prove an installed 0.8.2 update
   1. **Try the new app instructions** (ADR 0025): a fresh session in an app (e.g. CheeseGit) asked for a small change
      should branch, sign off, run the checks and open a PR on its own, and ask before merging. Needs
      `CHEESEHUB_REPO` set first (the user: shell profile or `env` in `~/.claude/settings.json`).
-  2. RiffRind: only waiting items left (winget, AUR) and macOS after CoreAudio. Org profile README PR
-     `CheeseSolutions/.github#1` (RiffRind joins) waits for the user's merge; RiffRind's repo description and homepage
-     still differ from the standard (tagline, download site).
+  2. RiffRind: only waiting items left (winget, AUR) and macOS after CoreAudio. On the org profile README since
+     `CheeseSolutions/.github#1`; repo description = tagline, homepage = download site (2026-12-13).
 - **Waiting on others:** winget first submissions (microsoft/winget-pkgs: CheeseGit #503349, CheeseFM #503361,
   CheeseCAD #503362, RiffRind #505287; after RiffRind's merges add `"winget"` to its `cheese.json` channels); AUR
   registration.
