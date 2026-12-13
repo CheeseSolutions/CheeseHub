@@ -66,8 +66,8 @@ platform debt for P2/P3:
 - [x] Theme: grounds, controls, text, status, scrim from `CheeseSolutions.Theme`; accent = suite **red** (ADR 0024, hub 0.21.0); cream panel, gear, pedal/string/seat colours stay RiffRind domain tokens
 - [x] `AppPaths` → `CheeseSolutions.Platform`: config / data / cache; tones, models, irs, plugins, themes → data, library/learn index/plugin scan/art/lesson take → cache (`FolderMove`, data first); none while `RIFFRIND_HOME`/`CHEESEHUB_HOME` is set
 - [x] `CheeseSolutions.Updater`: `AppUpdates` + the main menu's update strip, What's new, Settings › Updates (state in `MachineSettings.Updates`); `RIFFRIND_CANNED_UPDATE` for screenshots
-- [ ] Light and High-contrast variants (D10, 2026-12-12: first versions ship Dark only; the variants MUST come later): in progress on branch `theme-variants` (variants, Colours setting, own window frame; the game views next)
-- [ ] App icon fills its canvas edge to edge (icons-branding.md, decided 2026-12-11): `packaging/icon/icon.svg` and `icon-single-cut.svg` still have a 79 px margin top and bottom (artwork 865 of 1024 high); scale ×1.184 about the centre (noticed by the user 2026-12-13)
+- [ ] Light and High-contrast variants (D10, 2026-12-12: first versions ship Dark only; the variants MUST come later): built on branch `theme-variants` (variants, Colours setting, own window frame, game views; not pushed yet, 2026-12-13)
+- [ ] App icon fills its canvas edge to edge (icons-branding.md, decided 2026-12-11): both master SVGs scaled ×1.184 on branch `theme-variants` (path coordinates rewritten: the SDK's icon generator takes only `<style>` and `<path>`); done once merged
 - [ ] Deferred: `RR0001` in an opt-in `CheeseSolutions.Analyzers` (not needed for adoption)
 
 ## P5: Template
