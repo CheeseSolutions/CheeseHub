@@ -47,8 +47,8 @@ https://cheesesolutions.github.io/packages/
   cheesesolutions.repo                # dnf repo file
 ```
 
-How it is generated (ADR 0020): `CheeseSolutions/packages` runs `dotnet cheese packages check` every 6 hours (and by
-hand). When an app's newest stable release differs from the live site's `state.json`, `dotnet cheese packages build`
+How it is generated (ADR 0020): `CheeseSolutions/packages` runs `dotnet cheese packages check` when an app's stable
+release starts it (ADR 0026), every 6 hours as a backstop, and by hand. When an app's newest stable release differs from the live site's `state.json`, `dotnet cheese packages build`
 rebuilds the whole site:
 1. Read the apps from the hub's `fleet.json` (not `on-hold`) and download the `.deb` and `.rpm` assets of each app's
    newest stable release. Only that version is kept, because Pages allows at most 1 GB and the three apps already take

@@ -27,6 +27,7 @@ bandwidth limit of 100 GB a month.
   signed anything; see `work/decisions.md`.
 
 ### Pull, not push
+*(Changed by ADR 0026: a stable release now starts the rebuild through `repository_dispatch` with the release App; the cron is the backstop.)*
 - The `packages` workflow runs **every 6 hours** and by hand (`workflow_dispatch`). It reads the app list from the
   hub's `fleet.json` (apps not `on-hold`) and the newest **stable** GitHub release of each. When that set of tags
   equals the one in the live site's `state.json`, it stops.
