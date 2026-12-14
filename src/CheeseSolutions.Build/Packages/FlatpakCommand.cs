@@ -20,7 +20,7 @@ namespace CheeseSolutions.Build.Packages;
 /// </list>
 /// Signing goes through gpg-agent (flatpak uses gpgme): the caller presets the key's passphrase.
 /// </summary>
-internal sealed partial class FlatpakCommand(string root, TextWriter output, IProcessRunner runner, Func<string, string?> environment)
+internal sealed partial class FlatpakCommand(string root, TextWriter output, TextWriter log, IProcessRunner runner, Func<string, string?> environment)
 {
     public const string DefaultSite = "https://cheesesolutions.github.io/flatpak";
     public const string Branch = "stable";
@@ -34,7 +34,7 @@ internal sealed partial class FlatpakCommand(string root, TextWriter output, IPr
         ["aarch64"] = "arm64",
     };
 
-    private PackagesCommand Packages => new(root, output, runner, environment);
+    private PackagesCommand Packages => new(root, output, log, runner, environment);
 
     /// <summary>As <c>cheese packages check</c>, counting only the apps that have a Flatpak template.</summary>
     public bool Check(string? fleet, string site)

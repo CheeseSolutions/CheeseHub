@@ -17,7 +17,7 @@ namespace CheeseSolutions.Build.Packages;
 /// GitHub is reached through <c>gh</c> (<c>GH_TOKEN</c> in CI), the live site through <c>curl</c>. The key must be in
 /// the gpg keyring; its passphrase, if any, comes from <c>PACKAGES_GPG_PASSPHRASE</c>.
 /// </summary>
-internal sealed class PackagesCommand(string root, TextWriter output, IProcessRunner runner, Func<string, string?> environment)
+internal sealed class PackagesCommand(string root, TextWriter output, TextWriter log, IProcessRunner runner, Func<string, string?> environment)
 {
     public const string DefaultSite = "https://cheesesolutions.github.io/packages";
     public const string DefaultFleet = "CheeseSolutions/CheeseHub";
@@ -131,7 +131,8 @@ internal sealed class PackagesCommand(string root, TextWriter output, IProcessRu
             var tag = exit == 0 ? JsonNode.Parse(answer)?["tag_name"]?.GetValue<string>() : null;
             if (tag is null)
             {
-                output.WriteLine($"{app}: no stable release, skipped");
+                // To the log (stderr), not output: a check's stdout is copied to $GITHUB_OUTPUT as key=value lines.
+                log.WriteLine($"{app}: no stable release, skipped");
                 continue;
             }
             releases.Add(new Release(app, repo, tag, appId));
