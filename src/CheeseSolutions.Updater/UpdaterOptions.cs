@@ -11,7 +11,25 @@ public sealed record UpdaterOptions(string AppName, string Repository, string Cu
     /// <summary>What the notice says for package-manager installs; null: the app's default text.</summary>
     public string? HowToUpdate { get; init; }
 
+    public const string FlatpakStateUrl = "https://cheesesolutions.github.io/flatpak/state.json";
+
+    public const string PackagesStateUrl = "https://cheesesolutions.github.io/packages/state.json";
+
+    /// <summary>
+    /// The live <c>state.json</c> of the channel a package-manager build was installed from (ADR 0026): the notice
+    /// offers a version only once that channel serves it. Null: GitHub's latest release. Default: see
+    /// <see cref="ChannelStateUrlFor"/> for this process.
+    /// </summary>
+    public string? ChannelStateUrl { get; init; } =
+        ChannelStateUrlFor(OperatingSystem.IsLinux(), Environment.GetEnvironmentVariable("FLATPAK_ID"));
+
+    /// <summary>Flatpak (<c>FLATPAK_ID</c> set): the Flatpak repo; any other Linux build: the apt/dnf repo; elsewhere none.</summary>
+    public static string? ChannelStateUrlFor(bool linux, string? flatpakId) =>
+        !linux ? null : string.IsNullOrEmpty(flatpakId) ? PackagesStateUrl : FlatpakStateUrl;
+
     public string RepositoryUrl => "https://github.com/" + Repository;
+
+    public string ReleaseByTagApi(string tag) => $"https://api.github.com/repos/{Repository}/releases/tags/{Uri.EscapeDataString(tag)}";
 
     public string LatestReleaseApi => $"https://api.github.com/repos/{Repository}/releases/latest";
 

@@ -28,7 +28,7 @@ its install options first.
 - **Scope:** downloads only. CI and nightly status stay on the app READMEs; the site may grow later.
 
 ## Consequences
-- A release reaches the site within 6 hours with no step in the release process (`release-process.md` already says so).
+- *(ADR 0026: a stable release now starts the rebuild at once.)* A release reaches the site within 6 hours with no step in the release process (`release-process.md` already says so).
 - Install text lives in two places, the README blocks (`cheese readme`) and the site. Both are generated from the same
   `cheese.json` channels, so they change together.
 - Platform detection is a hint: macOS on Intel can't always be told apart from Apple silicon, so both downloads stay

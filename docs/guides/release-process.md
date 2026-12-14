@@ -46,11 +46,13 @@ The model:
 | Channel | Action |
 |---|---|
 | winget | `winget-releaser` PR to `microsoft/winget-pkgs` (`WINGET_TOKEN`). Skipped with a warning while the package is not in `winget-pkgs` yet (the first version goes by hand, [winget.md](winget.md)) |
-| Flatpak | Nothing to do: `CheeseSolutions/flatpak` rebuilds from the release tarball within 6 hours, or at once by running its workflow (ADR 0021) |
+| Flatpak | Nothing to do: the release starts `CheeseSolutions/flatpak`'s rebuild from the release tarball (ADR 0026, about 8 minutes); its 6-hour cron is the backstop (ADR 0021) |
 | AUR | Push the generated `PKGBUILD` and `.SRCINFO` for `<app>-bin` (`AUR_SSH_KEY`). Not set up yet (registration closed) |
 | Homebrew | Update the cask in `CheeseSolutions/homebrew-tap`. Postponed until macOS signing |
-| apt / dnf | Nothing to do: `CheeseSolutions/packages` picks the release up within 6 hours, or at once by running its workflow ([linux-distribution.md](linux-distribution.md), ADR 0020) |
-| Download site | Nothing to do: `cheesesolutions.github.io` rebuilds every 6 hours (ADR 0022) |
+| apt / dnf | Nothing to do: the release starts `CheeseSolutions/packages`' rebuild (ADR 0026); its 6-hour cron is the backstop ([linux-distribution.md](linux-distribution.md), ADR 0020) |
+| Download site | Nothing to do: the release starts `cheesesolutions.github.io`'s rebuild (ADR 0026); its 6-hour cron is the backstop (ADR 0022) |
+
+The three rebuilds are started by a `repository_dispatch` (`app-release`) with the release App's token. If it fails, the release still succeeds with a warning, and the cron picks the release up. By hand: `tools/wait.sh dispatch <repo> publish.yml` for `packages`, `flatpak` and `cheesesolutions.github.io`.
 
 ## Hotfix
 - Trunk only: fix it on `main` with a `fixed` fragment, then run `release.yml`.

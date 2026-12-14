@@ -324,6 +324,36 @@ jobs:
           if [ "$MODE" = nightly ]; then flags+=(--prerelease --title "$NAME $VERSION (nightly)"); else flags+=(--title "$NAME $VERSION"); fi
           gh release create "v$VERSION" release/* --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --notes-file "$NOTES" "${flags[@]}"
           echo "Released [v$VERSION](https://github.com/$GITHUB_REPOSITORY/releases/tag/v$VERSION)." >> "$GITHUB_STEP_SUMMARY"
+      # ADR 0026: start the apt/dnf, Flatpak and download-site rebuilds now instead of waiting for their cron. The
+      # release is already public, so a failure here only warns; the cron picks the release up later.
+      - uses: actions/create-github-app-token@v3
+        id: channels
+        if: env.MODE == 'release'
+        continue-on-error: true
+        with:
+          client-id: ${{ vars.RELEASE_APP_CLIENT_ID }}
+          private-key: ${{ secrets.RELEASE_APP_PRIVATE_KEY }}
+          owner: ${{ github.repository_owner }}
+          repositories: packages,flatpak,cheesesolutions.github.io
+      - name: Start the channel rebuilds
+        if: env.MODE == 'release'
+        env:
+          GH_TOKEN: ${{ steps.channels.outputs.token }}
+          OWNER: ${{ github.repository_owner }}
+          NAME: ${{ github.event.repository.name }}
+        run: |
+          if [ -z "$GH_TOKEN" ]; then
+            echo "::warning::no release App token for packages, flatpak and the site (is the App installed there?); their cron picks v$VERSION up within 6 hours."
+            exit 0
+          fi
+          for repo in packages flatpak cheesesolutions.github.io; do
+            if gh api "repos/$OWNER/$repo/dispatches" -f event_type=app-release \
+                -f "client_payload[app]=$NAME" -f "client_payload[tag]=v$VERSION" --silent; then
+              echo "Started the rebuild of $OWNER/$repo." >> "$GITHUB_STEP_SUMMARY"
+            else
+              echo "::warning::could not start the rebuild of $OWNER/$repo; its cron picks v$VERSION up within 6 hours."
+            fi
+          done
       - uses: actions/upload-artifact@v7
         if: env.MODE == 'release'
         with:

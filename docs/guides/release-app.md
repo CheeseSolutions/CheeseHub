@@ -21,7 +21,9 @@ Nothing else is needed: no callback URL, no user authorization, no events.
 
 ## Install
 **Install App** → CheeseSolutions → **Only select repositories**: every app repo that releases (CheeseGit, CheeseFM,
-CheeseCAD, RiffRind). Add more as they need it (e.g. `homebrew-tap` once it exists). The hub does not need it.
+CheeseCAD, RiffRind, CheeseBoard), plus **`packages`, `flatpak` and `cheesesolutions.github.io`**: a stable release sends
+them a `repository_dispatch` to start their rebuilds (ADR 0026; the dispatch needs Contents: write on the target repo).
+Add more as they need it (e.g. `homebrew-tap` once it exists). The hub does not need it.
 
 ## Secrets
 1. On the App's **General** tab: note the **Client ID** (starts with `Iv`; not the numeric App ID: `create-github-app-token`
@@ -45,7 +47,7 @@ Workflows get a token that lasts an hour:
 
 ## Rules
 - **MUST**: only the hub's reusable release workflows use the token, and only for what needs it (the release PR,
-  the tag, cross-repo pushes). Everything else uses `GITHUB_TOKEN`.
+  the tag, cross-repo pushes and dispatches). Everything else uses `GITHUB_TOKEN`.
 - **MUST NOT**: add the App to branch protection bypass lists. It opens PRs; it does not merge them.
 - **SHOULD**: rotate the key yearly, or at once if it may have leaked: generate a new key, replace the secret, delete
   the old key on the App's page.

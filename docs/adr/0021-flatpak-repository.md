@@ -34,7 +34,7 @@ submission by the user.
   automatically.
 
 ### Pull, rebuild, sign (as ADR 0020)
-- The workflow runs every 6 hours and by hand. `cheese flatpak check` compares each app's newest stable release
+- The workflow runs every 6 hours and by hand. *(ADR 0026: a stable release also starts it.)* `cheese flatpak check` compares each app's newest stable release
   (from `fleet.json`, skipping apps on hold) with the live `state.json`.
 - When something changed, `cheese flatpak build` runs once per architecture, on `ubuntu-24.04` (x86_64) and
   `ubuntu-24.04-arm` (aarch64). It fetches each app's template at the release tag, fills in the version and the
