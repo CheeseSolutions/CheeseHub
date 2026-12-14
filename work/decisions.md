@@ -4,6 +4,7 @@ Never act on an open decision; ask the user. Once one is decided, move it to **D
 
 | # | Decision | Options / recommendation | Blocks |
 |---|---|---|---|
+| D-0026 | Release propagation and channel-aware notice (ADR 0026, Proposed 2026-12-14) | Push via `repository_dispatch` with the release App (no new permission; install it on `packages`, `flatpak`, the site), cron kept as backstop; NoticeOnly reads the channel's `state.json` (Flatpak via `FLATPAK_ID`, else `packages`), falls back to GitHub when the app is not listed. Recommended: accept as written | Hub release with the changes; the three repos' trigger PRs |
 
 ## Decided
 | Date | Decision | Where recorded |
