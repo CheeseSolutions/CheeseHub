@@ -1,5 +1,5 @@
 # 0026 — Releases start the channel rebuilds; the package-manager notice waits for its channel
-**Status:** Proposed (2026-12-14)
+**Status:** Accepted (2026-12-14)
 
 ## Context
 CheeseCAD 0.4.0 was released on 2026-12-14 at 11:45 UTC. Installs from the Flatpak repo showed the "new version"

@@ -4,7 +4,6 @@ Never act on an open decision; ask the user. Once one is decided, move it to **D
 
 | # | Decision | Options / recommendation | Blocks |
 |---|---|---|---|
-| D-0026 | Release propagation and channel-aware notice (ADR 0026, Proposed 2026-12-14) | Push via `repository_dispatch` with the release App (no new permission; install it on `packages`, `flatpak`, the site), cron kept as backstop; NoticeOnly reads the channel's `state.json` (Flatpak via `FLATPAK_ID`, else `packages`), falls back to GitHub when the app is not listed. Recommended: accept as written | Hub release with the changes; the three repos' trigger PRs |
 
 ## Decided
 | Date | Decision | Where recorded |
@@ -238,3 +237,4 @@ Never act on an open decision; ask the user. Once one is decided, move it to **D
 | 2026-12-13 | CheeseBoard plan agreed (CheeseBoard#2, #3): Roslyn C# scripting for programmable parts, like CheeseCAD, so **no Native AOT** (user's choice over deferring scripting or a separate script host). Self-contained, untrimmed publish; size budgets 120–125 MB (linux-x64 measured 111.6 MB before Roslyn) | `docs/apps/cheeseboard.md`, CheeseBoard#4 |
 | 2026-12-13 | CheeseBoard made **public** (user: "let's just make the repo public", Actions minutes); `repo protect` and `repo check` pass; all planning and M0 PRs merged (CheeseBoard#3–#5, #7–#10). Size budgets set from CI: 125/132/136/136 MB | `docs/apps/cheeseboard.md` |
 | 2026-12-14 | Distribution check fix: "no stable release" notes go to stderr (hub v0.24.1; packages, flatpak pinned). Next: an ADR for release-triggered propagation to packages/flatpak/site and a NoticeOnly banner that waits for the channel (option C) | this file; ADR to follow |
+| 2026-12-14 | Release propagation: a stable release sends `repository_dispatch` (release App) to `packages`, `flatpak` and the site, cron kept as backstop; the NoticeOnly notice reads its channel's `state.json` (user accepted as written) | ADR 0026 |
