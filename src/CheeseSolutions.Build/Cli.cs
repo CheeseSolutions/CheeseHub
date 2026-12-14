@@ -227,7 +227,7 @@ internal static class Cli
     {
         Option<string?> Fleet() => new("--fleet") { Description = $"A local fleet.json (default: {PackagesCommand.DefaultFleet}'s, through gh).", HelpName = "file" };
         Option<string> Site() => new("--site") { Description = "The site's public URL.", DefaultValueFactory = _ => PackagesCommand.DefaultSite, HelpName = "url" };
-        PackagesCommand Command() => new(c.Root, c.Output, c.Runner, c.Environment ?? System.Environment.GetEnvironmentVariable);
+        PackagesCommand Command() => new(c.Root, c.Output, c.Error, c.Runner, c.Environment ?? System.Environment.GetEnvironmentVariable);
 
         var fleet = Fleet();
         var site = Site();
@@ -305,7 +305,7 @@ internal static class Cli
     {
         Option<string?> Fleet() => new("--fleet") { Description = $"A local fleet.json (default: {PackagesCommand.DefaultFleet}'s, through gh).", HelpName = "file" };
         Option<string> Site() => new("--site") { Description = "The site's public URL.", DefaultValueFactory = _ => FlatpakCommand.DefaultSite, HelpName = "url" };
-        FlatpakCommand Command() => new(c.Root, c.Output, c.Runner, c.Environment ?? System.Environment.GetEnvironmentVariable);
+        FlatpakCommand Command() => new(c.Root, c.Output, c.Error, c.Runner, c.Environment ?? System.Environment.GetEnvironmentVariable);
 
         var fleet = Fleet();
         var site = Site();

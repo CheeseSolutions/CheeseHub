@@ -125,7 +125,9 @@ public sealed class PackagesTests : IDisposable
         var text = _output.ToString();
         Assert.Contains("changed=true", text, StringComparison.Ordinal);
         Assert.Contains("tags=CheeseGit@v0.10.0 CheeseFM@v0.4.0", text, StringComparison.Ordinal);
-        Assert.Contains("NewApp: no stable release, skipped", text, StringComparison.Ordinal);
+        Assert.Contains("NewApp: no stable release, skipped", _error.ToString(), StringComparison.Ordinal);
+        // The workflow copies stdout to $GITHUB_OUTPUT, which accepts only key=value lines.
+        Assert.All(text.Split('\n', StringSplitOptions.RemoveEmptyEntries), line => Assert.Matches("^[a-z]+=", line));
         Assert.Contains($"curl -fsSL {Site}/state.json", _runner.Commands);
     }
 

@@ -14,7 +14,8 @@ public sealed class FlatpakTests : IDisposable
         { "apps": [
           { "name": "CheeseGit", "repo": "https://github.com/CheeseSolutions/CheeseGit", "appId": "io.github.CheeseSolutions.CheeseGit", "status": "migrating" },
           { "name": "CheeseFM", "repo": "https://github.com/CheeseSolutions/CheeseFM", "appId": "io.github.CheeseSolutions.CheeseFM", "status": "migrating" },
-          { "name": "CheeseCAD", "repo": "https://github.com/CheeseSolutions/CheeseCAD", "appId": "io.github.CheeseSolutions.CheeseCAD", "status": "migrating" }
+          { "name": "CheeseCAD", "repo": "https://github.com/CheeseSolutions/CheeseCAD", "appId": "io.github.CheeseSolutions.CheeseCAD", "status": "migrating" },
+          { "name": "NewApp", "repo": "https://github.com/CheeseSolutions/NewApp", "appId": "io.github.CheeseSolutions.NewApp", "status": "migrating" }
         ] }
         """;
 
@@ -54,6 +55,7 @@ public sealed class FlatpakTests : IDisposable
         }
         _runner.OnCapture = spec => (spec.File, spec.Args[0]) switch
         {
+            ("gh", "api") when spec.Args[1] == "repos/CheeseSolutions/NewApp/releases/latest" => (1, ""),
             ("gh", "api") when spec.Args[1].EndsWith("/releases/latest", StringComparison.Ordinal) => (0, """{ "tag_name": "v1.2.0" }"""),
             ("gh", "api") when spec.Args[1].Contains("/contents/packaging/flatpak/", StringComparison.Ordinal) =>
                 _templates.TryGetValue(string.Join('/', spec.Args[1].Split('/')[1..3]), out var t) ? (0, t) : (1, ""),
@@ -121,6 +123,9 @@ public sealed class FlatpakTests : IDisposable
 
         Assert.Contains("changed=false", _output.ToString(), StringComparison.Ordinal);
         Assert.Contains("tags=CheeseGit@v1.2.0 CheeseFM@v1.2.0", _output.ToString(), StringComparison.Ordinal);
+        // An app without a stable release is noted on stderr: stdout goes to $GITHUB_OUTPUT (key=value lines only).
+        Assert.Contains("NewApp: no stable release, skipped", _error.ToString(), StringComparison.Ordinal);
+        Assert.All(_output.ToString().Split('\n', StringSplitOptions.RemoveEmptyEntries), line => Assert.Matches("^[a-z]+=", line));
     }
 
     [Fact]
