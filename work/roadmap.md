@@ -53,8 +53,8 @@ Optional before step 7 (🔐): a test release to prove an installed 0.8.2 update
 ### ▶ Start here
 - **Next session:** start a new chat from here.
 - **ADR 0026 rollout (2026-12-14), open:**
-  - Merge the `repository_dispatch` trigger PRs: **packages#18, flatpak#16, CheeseSolutions.github.io#15** (user OK
-    needed). The release App is installed on those three repos (user, 2026-12-14).
+  - Trigger PRs merged (packages#18, flatpak#16, CheeseSolutions.github.io#15); the release App is installed on those
+    three repos (user, 2026-12-14).
   - Install the release App on **CheeseBoard** before its first release (`docs/guides/release-app.md`).
   - Verify with the next stable app release: the three publish runs start within minutes (`repository_dispatch`), and
     a Flatpak install shows the notice only once `flatpak/state.json` lists the tag. Apps get the new notice with
