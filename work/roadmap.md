@@ -1,6 +1,6 @@
 # Roadmap
 
-Current phase: **P6 Distribution & site, mostly done**: apt/dnf repo, Flatpak repo and download site live for all four apps; winget waiting on moderators; AUR, Homebrew and signing open. P1–P5 and P7 done for CheeseGit, CheeseFM and CheeseCAD; RiffRind adopted through P4 and released (0.3.0). Hub `v0.24.0`; all apps, packages, flatpak and the site pin it (2026-12-13). Start at **Where we left off** below.
+Current phase: **P6 Distribution & site, mostly done**: apt/dnf repo, Flatpak repo and download site live for all four apps; winget waiting on moderators; AUR, Homebrew and signing open. P1–P5 and P7 done for CheeseGit, CheeseFM and CheeseCAD; RiffRind adopted through P4 and released (0.3.0). Hub `v0.25.0`; all apps, packages, flatpak and the site pin it (2026-12-14). Start at **Where we left off** below.
 
 | Phase | Goal | Exit criteria |
 |---|---|---|
@@ -48,11 +48,23 @@ Optional before step 7 (🔐): a test release to prove an installed 0.8.2 update
 
 **RiffRind resumed 2026-12-12** in larger steps (user): P1 done locally; next the GitHub repo, then P2+P3 together (`work/migrations/riffrind.md`).
 
-## Where we left off (2026-12-13, evening)
+## Where we left off (2026-12-14)
 
 ### ▶ Start here
 - **Next session:** start a new chat from here.
-- **Open, in the recommended order:**
+- **ADR 0026 rollout (2026-12-14), open:**
+  - Merge the `repository_dispatch` trigger PRs: **packages#18, flatpak#16, CheeseSolutions.github.io#15** (user OK
+    needed). The release App is installed on those three repos (user, 2026-12-14).
+  - Install the release App on **CheeseBoard** before its first release (`docs/guides/release-app.md`).
+  - Verify with the next stable app release: the three publish runs start within minutes (`repository_dispatch`), and
+    a Flatpak install shows the notice only once `flatpak/state.json` lists the tag. Apps get the new notice with
+    their next release (all pin 0.25.0).
+- **Done 2026-12-14:** CheeseCAD 0.4.0 was stuck: every `packages`/`flatpak` check failed since CheeseBoard (no
+  release) was registered ("no stable release" note in `$GITHUB_OUTPUT`). Fixed in **hub v0.24.1** (note → stderr),
+  pins bumped, all three channels serve 0.4.0. **ADR 0026** accepted and shipped in **hub v0.25.0**: release →
+  `repository_dispatch` to packages/flatpak/site; NoticeOnly reads the channel's `state.json`. All Renovate bumps
+  to 0.25.0 merged (packages#19, flatpak#17, site#14, CheeseGit#79, CheeseCAD#64, CheeseFM#65, RiffRind#22).
+- **Open from 2026-12-13, in the recommended order:**
   1. **Try the new app instructions** (ADR 0025): a fresh session in an app (e.g. CheeseGit) asked for a small change
      should branch, sign off, run the checks and open a PR on its own, and ask before merging. Needs
      `CHEESEHUB_REPO` set first (the user: shell profile or `env` in `~/.claude/settings.json`).
