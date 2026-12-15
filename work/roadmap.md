@@ -1,6 +1,6 @@
 # Roadmap
 
-Current phase: **P6 Distribution & site, mostly done**: apt/dnf repo, Flatpak repo and download site live for all four apps; winget waiting on moderators; AUR, Homebrew and signing open. P1–P5 and P7 done for CheeseGit, CheeseFM and CheeseCAD; RiffRind adopted through P4 and released (0.3.0). Hub `v0.27.0` (2026-12-15); the site pins 0.26.0, the apps, packages and flatpak 0.25.0. Start at **Where we left off** below.
+Current phase: **P6 Distribution & site, mostly done**: apt/dnf repo, Flatpak repo and download site live for all four apps; winget waiting on moderators; AUR, Homebrew and signing open. P1–P5 and P7 done for CheeseGit, CheeseFM and CheeseCAD; RiffRind adopted through P4 and released (0.3.0). Hub `v0.27.0` (2026-12-15); flatpak pins it, the site 0.26.0, the apps and packages 0.25.0. Start at **Where we left off** below.
 
 | Phase | Goal | Exit criteria |
 |---|---|---|
@@ -53,8 +53,8 @@ Optional before step 7 (🔐): a test release to prove an installed 0.8.2 update
 ### ▶ Start here
 - **Next session:** start a new chat from here.
 - **Flatpak isolation (CheeseHub#6, ADR 0027), open:**
-  - flatpak#19 (hub 0.27.0 + workflow) waits for the user's merge; then a `force` run. Close flatpak#18 (0.26.0 only).
-  - The next app release is the first CI run that keeps live builds next to a new one: check that run.
+  - flatpak#19 (hub 0.27.0 + workflow) merged; no `force` run (user), so the changed jobs have not run in CI yet. The
+    next app release is their first run, and the first to keep live builds next to a new one: check it.
   - Left in #6: an issue on failed publish runs, `wait.sh` waiting for the channels after a release, a doctor check for
     third-party downloads without `mirror-urls`.
 - **Done 2026-12-15:** the download site shows `flatpak update` commands (hub v0.26.0, site#16, live). CheeseCAD 0.7.0
