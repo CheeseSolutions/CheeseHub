@@ -9,7 +9,7 @@
 - Coverage: `Microsoft.Testing.Extensions.CodeCoverage` (MAY, informational only, no gate).
 
 ## Why xUnit v3 rather than TUnit (status: revisit)
-- TUnit is source-generated, AOT-friendly and fast, but no Avalonia headless integration exists for it. Our apps would then have to mix two frameworks.
+- TUnit is source-generated, AOT-friendly and fast, but no Avalonia headless integration has been released for it (as of 2026-12-15; one is proposed in [Avalonia.Headless.Integrations#12](https://github.com/AvaloniaUI/Avalonia.Headless.Integrations/pull/12), tracked in `work/roadmap.md` → "Watching upstream"). Our apps would then have to mix two frameworks.
 - xUnit v3 on MTP already gives fast native test executables. CheeseCAD already uses it, and moving from v2 is mostly mechanical.
 - Spike: port `CheeseGit.Core.Tests` to TUnit and compare wall time, startup and ergonomics. If it wins clearly and a headless story exists, write an ADR.
 

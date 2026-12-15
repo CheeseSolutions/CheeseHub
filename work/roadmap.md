@@ -157,7 +157,7 @@ Optional before step 7 (🔐): a test release to prove an installed 0.8.2 update
    merged), `fleet pr --include`.
 6. **Native Wayland** once Avalonia calls its backend stable (12.2: experimental): turn it on in CheeseFM and
    CheeseGit, test on Wayland, then `wayland` + `fallback-x11` in their Flatpaks and the template.
-7. Later: RiffRind (resumed 2026-12-12), TUnit side quest.
+7. Later: RiffRind (resumed 2026-12-12), TUnit (see "Watching upstream").
 
 ### P7 history (2026-12-11 – 2026-12-12)
 - ADR 0023: Renovate self-hosted in the hub (`renovate.yml`, GitHub App `cheesesolutions-renovate`, presets
@@ -234,6 +234,19 @@ Optional before step 7 (🔐): a test release to prove an installed 0.8.2 update
   general (Linux verified). Flaky tests: `work/migrations/cheesegit.md`.
 - **Undecided:** "enforce for admins" in branch protection (refuses red merges even from admins, but removes the
   emergency bypass).
+
+### Watching upstream
+Nothing to do until the trigger is met; check when choosing the next work.
+- **TUnit for Avalonia** (`Avalonia.Headless.TUnit`). The user wants to replace xUnit with TUnit in the whole suite, UI
+  tests included, as soon as this is available.
+  - Watch: [issue #2](https://github.com/AvaloniaUI/Avalonia.Headless.Integrations/issues/2) and
+    [PR #12](https://github.com/AvaloniaUI/Avalonia.Headless.Integrations/pull/12).
+  - 2026-12-15: both open; the PR has no maintainer review yet. The TUnit side it needs is merged (TUnit#7918).
+  - Known limit in the PR: data rows with `DeferEnumeration = true` can overlap on TUnit 1.92.1 (fix proposed in
+    TUnit#8020).
+  - Trigger: the PR is merged **and** the package is on NuGet. Then: the TUnit spike, now with a headless UI test
+    project too, and an ADR replacing ADR 0005 for the user to approve before any app migrates.
+- **Native Wayland** in Avalonia: item 6 of "Next, in order".
 
 ### Gotchas (so they cost no time again)
 - **Testing an update from an old stable copy before releasing** (done for CheeseCAD 0.1.0): run the old AppImage with
