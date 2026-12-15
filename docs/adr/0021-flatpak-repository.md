@@ -37,7 +37,7 @@ submission by the user.
 - The workflow runs every 6 hours and by hand. *(ADR 0026: a stable release also starts it.)* `cheese flatpak check` compares each app's newest stable release
   (from `fleet.json`, skipping apps on hold) with the live `state.json`.
 - When something changed, `cheese flatpak build` runs once per architecture, on `ubuntu-24.04` (x86_64) and
-  `ubuntu-24.04-arm` (aarch64). It fetches each app's template at the release tag, fills in the version and the
+  `ubuntu-24.04-arm` (aarch64). It fetches each app's template from its default branch, fills in the version and the
   checksums from the release asset digests, and runs `flatpak-builder --repo`.
 - A final job merges both architectures into one repo, signs the commits and the summary (`flatpak build-sign`,
   `build-update-repo --gpg-sign`), writes the site files and deploys to Pages. The repo is rebuilt from scratch every
