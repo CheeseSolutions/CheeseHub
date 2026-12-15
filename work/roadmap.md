@@ -1,6 +1,6 @@
 # Roadmap
 
-Current phase: **P6 Distribution & site, mostly done**: apt/dnf repo, Flatpak repo and download site live for all four apps; winget waiting on moderators; AUR, Homebrew and signing open. P1–P5 and P7 done for CheeseGit, CheeseFM and CheeseCAD; RiffRind adopted through P4 and released (0.3.0). Hub `v0.27.0` (2026-12-15); flatpak pins it, the site 0.26.0, the apps and packages 0.25.0. Start at **Where we left off** below.
+Current phase: **P6 Distribution & site, mostly done**: apt/dnf repo, Flatpak repo and download site live for all four apps; winget waiting on moderators; AUR, Homebrew and signing open. P1–P5 and P7 done for CheeseGit, CheeseFM and CheeseCAD; RiffRind adopted through P4 and released (0.3.0). Hub `v0.28.0` (2026-12-15); packages, flatpak and the site pin it, the apps 0.25.0. Start at **Where we left off** below.
 
 | Phase | Goal | Exit criteria |
 |---|---|---|
@@ -55,11 +55,13 @@ Optional before step 7 (🔐): a test release to prove an installed 0.8.2 update
 - **Flatpak isolation (CheeseHub#6, ADR 0027), open:**
   - flatpak#19 (hub 0.27.0 + workflow) merged; no `force` run (user), so the changed jobs have not run in CI yet. The
     next app release is their first run, and the first to keep live builds next to a new one: check it.
-  - Left in #6: an issue on failed publish runs, `wait.sh` waiting for the channels after a release, a doctor check for
+  - Failure notification done (ADR 0028, hub v0.28.0): `publish-watch.yml` live in packages#21, flatpak#20, site#18;
+    tested on GitHub (CheeseHub#7 reached the user).
+  - Left in #6: `wait.sh` waiting for the channels after a release, a doctor check for
     third-party downloads without `mirror-urls`.
 - **Done 2026-12-15:** the download site shows `flatpak update` commands (hub v0.26.0, site#16, live). CheeseCAD 0.7.0
   reached Flatpak after CheeseGit#80 (git from `cdn.kernel.org` with a mirror). Hub v0.27.0: ADR 0027.
-- The hub 0.26.0/0.27.0 bumps in the app repos and `packages` are not urgent (nothing in them changes for those repos).
+- The hub 0.26.0–0.28.0 bumps in the app repos are not urgent (nothing in them changes for the apps).
 - **ADR 0026 rollout (2026-12-14), open:**
   - Trigger PRs merged (packages#18, flatpak#16, CheeseSolutions.github.io#15); the release App is installed on those
     three repos (user, 2026-12-14).
