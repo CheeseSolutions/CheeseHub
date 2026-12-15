@@ -34,6 +34,8 @@ public sealed class SiteTests : IDisposable
         Assert.Equal("winget install CheeseSolutions.CheeseTest", options["windows"][0].Command);
         Assert.Equal(["Flatpak", "AppImage", "apt / dnf repository", "Packages and archives"], options["linux"].Select(o => o.Title));
         Assert.Equal("flatpak install --user https://cheesesolutions.github.io/flatpak/io.github.CheeseSolutions.CheeseTest.flatpakref", options["linux"][0].Command);
+        Assert.Equal("flatpak update io.github.CheeseSolutions.CheeseTest", options["linux"][0].UpdateCommand);
+        Assert.Null(options["windows"][0].UpdateCommand);
     }
 
     [Fact]
@@ -130,6 +132,7 @@ public sealed class SiteTests : IDisposable
         Assert.Contains("data-os=\"windows\"", html, StringComparison.Ordinal);
         Assert.Contains("data-os=\"macos\"", html, StringComparison.Ordinal);
         Assert.Contains("io.github.CheeseSolutions.CheeseTest.flatpakref", html, StringComparison.Ordinal);
+        Assert.Contains("<span class=\"verb\">Update</span><code>flatpak update io.github.CheeseSolutions.CheeseTest</code>", html, StringComparison.Ordinal);
         Assert.Contains("x64<span class=\"size\">40 MB</span></a>", html, StringComparison.Ordinal);
         Assert.Contains("<tr><th scope=\"row\">.deb</th><td><a class=\"dl\" data-arch=\"x64\"", html, StringComparison.Ordinal);
         Assert.DoesNotContain("Held", html, StringComparison.Ordinal);

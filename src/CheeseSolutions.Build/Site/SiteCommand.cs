@@ -20,8 +20,12 @@ internal sealed partial class SiteCommand(string root, TextWriter output, IProce
     /// <summary>One file to download; <paramref name="Format"/> groups the files of one option into rows (.deb, .rpm).</summary>
     public sealed record Download(string Label, string Arch, string Url, long Size = 0, string? Format = null);
 
-    /// <summary>One install option: a command to copy, downloads per architecture, or a link.</summary>
-    public sealed record Option(string Title, string? Note, string? Command, IReadOnlyList<Download> Downloads, string? Link = null, string? LinkText = null);
+    /// <summary>
+    /// One install option: a command to copy, downloads per architecture, or a link. <paramref name="UpdateCommand"/> is
+    /// for a channel whose install command does not update an installed app (winget, brew and yay do).
+    /// </summary>
+    public sealed record Option(string Title, string? Note, string? Command, IReadOnlyList<Download> Downloads, string? Link = null, string? LinkText = null,
+        string? UpdateCommand = null);
 
     public sealed record App(string Name, string Repo, string Summary, string Accent, string Tag, string Date, string? Icon,
         IReadOnlyDictionary<string, IReadOnlyList<Option>> Platforms);
@@ -134,13 +138,14 @@ internal sealed partial class SiteCommand(string root, TextWriter output, IProce
         var linux = new List<Option>();
         if (channels.TryGetValue("flatpak", out var flatpak))
         {
-            linux.Add(new Option("Flatpak", "Works on every distribution. Updates with flatpak update.",
+            linux.Add(new Option("Flatpak", "Works on every distribution.",
                 $"flatpak install --user {FlatpakCommand.DefaultSite}/{flatpak}.flatpakref", [],
-                $"{FlatpakCommand.DefaultSite}/{flatpak}.flatpakref", "Open in your software centre"));
+                $"{FlatpakCommand.DefaultSite}/{flatpak}.flatpakref", "Open in your software centre",
+                $"flatpak update {flatpak}"));
         }
         else if (channels.TryGetValue("flathub", out var flathub))
         {
-            linux.Add(new Option("Flathub", null, $"flatpak install flathub {flathub}", []));
+            linux.Add(new Option("Flathub", null, $"flatpak install flathub {flathub}", [], UpdateCommand: $"flatpak update {flathub}"));
         }
         if (Find(("x64", "-linux-x64.AppImage"), ("arm64", "-linux-arm64.AppImage")) is { Count: > 0 } appImage)
         {
@@ -333,7 +338,11 @@ internal sealed partial class SiteCommand(string root, TextWriter output, IProce
         }
         if (o.Command is not null)
         {
-            sb.Append(CultureInfo.InvariantCulture, $"<div class=\"cmd\"><code>{H(o.Command)}</code><button type=\"button\" class=\"copy\" data-copy=\"{H(o.Command)}\">Copy</button></div>");
+            CommandHtml(sb, o.Command, o.UpdateCommand is null ? null : "Install");
+        }
+        if (o.UpdateCommand is not null)
+        {
+            CommandHtml(sb, o.UpdateCommand, "Update");
         }
         if (o.Downloads.Any(d => d.Format is not null))
         {
@@ -349,6 +358,17 @@ internal sealed partial class SiteCommand(string root, TextWriter output, IProce
         }
         sb.Append("</li>");
         return sb.ToString();
+    }
+
+    /// <summary>A command with its copy button; the label tells an install command from an update command.</summary>
+    private static void CommandHtml(StringBuilder sb, string command, string? label)
+    {
+        sb.Append("<div class=\"cmd\">");
+        if (label is not null)
+        {
+            sb.Append(CultureInfo.InvariantCulture, $"<span class=\"verb\">{H(label)}</span>");
+        }
+        sb.Append(CultureInfo.InvariantCulture, $"<code>{H(command)}</code><button type=\"button\" class=\"copy\" data-copy=\"{H(command)}\">Copy</button></div>");
     }
 
     /// <summary>Files in several formats: a row per format, a column per architecture, the size as the link.</summary>
@@ -446,6 +466,7 @@ internal sealed partial class SiteCommand(string root, TextWriter output, IProce
         .note { margin: 0; font-size: .875rem; color: var(--muted); }
         .cmd { display: flex; align-items: center; gap: .5rem; background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: .35rem .4rem .35rem .7rem; }
         .cmd code { flex: 1; font: .85rem/1.4 "Cascadia Mono", "JetBrains Mono", Consolas, Menlo, "DejaVu Sans Mono", ui-monospace, monospace; overflow-x: auto; white-space: nowrap; }
+        .verb { flex: none; width: 3.6rem; font-size: .78rem; font-weight: 600; color: var(--muted); }
         .copy { font: inherit; font-size: .8rem; border: 1px solid var(--line-strong); background: var(--raised); color: var(--fg); border-radius: 6px; padding: .2rem .6rem; cursor: pointer; }
         .downloads { display: flex; flex-wrap: wrap; gap: .45rem; }
         .matrix { border-collapse: separate; border-spacing: .45rem .4rem; margin: -.4rem -.45rem; }

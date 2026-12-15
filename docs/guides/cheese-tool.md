@@ -246,7 +246,8 @@ The download page of `cheesesolutions.github.io` (ADR 0022). For every app in `f
 a stable release: name, summary and accent from `fleet.json`, the release's tag, date and files, the live channels
 from `cheese.json` on the app's default branch, and the icon (the README's first image). It writes `index.html` and
 `.nojekyll` into an empty `<dir>`. The page shows the visitor's platform first and highlights the download for their
-architecture; tabs switch platform.
+architecture; tabs switch platform. A channel whose install command does not update an installed app (Flatpak) shows
+its update command as well.
 
 ## fleet
 Run in the hub (it reads `fleet.json` there), from source so it is always the hub's own version:
