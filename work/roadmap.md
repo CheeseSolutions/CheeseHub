@@ -1,6 +1,6 @@
 # Roadmap
 
-Current phase: **P6 Distribution & site, mostly done**: apt/dnf repo, Flatpak repo and download site live for all four apps; winget waiting on moderators; AUR, Homebrew and signing open. P1–P5 and P7 done for CheeseGit, CheeseFM and CheeseCAD; RiffRind adopted through P4 and released (0.3.0). Hub `v0.28.0` (2026-12-15); packages, flatpak and the site pin it, the apps 0.25.0. Start at **Where we left off** below.
+Current phase: **P6 Distribution & site, mostly done**: apt/dnf repo, Flatpak repo and download site live for all four apps; winget waiting on moderators; AUR, Homebrew and signing open. P1–P5 and P7 done for CheeseGit, CheeseFM and CheeseCAD; RiffRind adopted through P4 and released (0.3.0). Hub `v0.28.0` (2026-12-15); packages, flatpak, the site, CheeseCAD, CheeseFM and RiffRind pin it; CheeseGit 0.25.0 until CheeseGit#81 merges. Start at **Where we left off** below.
 
 | Phase | Goal | Exit criteria |
 |---|---|---|
@@ -61,7 +61,7 @@ Optional before step 7 (🔐): a test release to prove an installed 0.8.2 update
     third-party downloads without `mirror-urls`.
 - **Done 2026-12-15:** the download site shows `flatpak update` commands (hub v0.26.0, site#16, live). CheeseCAD 0.7.0
   reached Flatpak after CheeseGit#80 (git from `cdn.kernel.org` with a mirror). Hub v0.27.0: ADR 0027.
-- The hub 0.26.0–0.28.0 bumps in the app repos are not urgent (nothing in them changes for the apps).
+- Hub 0.28.0 bumps merged: CheeseCAD#87, CheeseFM#66, RiffRind#31. CheeseGit#81 waits for macOS runners (CI re-run).
 - **ADR 0026 rollout (2026-12-14), open:**
   - Trigger PRs merged (packages#18, flatpak#16, CheeseSolutions.github.io#15); the release App is installed on those
     three repos (user, 2026-12-14).
