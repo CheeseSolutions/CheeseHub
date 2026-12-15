@@ -102,7 +102,7 @@ jobs:
             [ -n "$id" ] || continue
             details+="- **$job**"$'\n'
             errors=$(gh api "repos/$GH_REPO/check-runs/$id/annotations" \
-              -q '[.[] | select(.annotation_level == "failure") | .message | split("\n")[0]] | unique | .[:5][] | "  - " + .') || errors=""
+              -q '[.[] | select(.annotation_level == "failure") | .message | split("\n")[0] | select(startswith("Process completed with exit code") | not)] | unique | .[:5][] | "  - " + .') || errors=""
             [ -z "$errors" ] || details+="$errors"$'\n'
           done < <(gh api "repos/$GH_REPO/actions/runs/$RUN_ID/jobs?per_page=100" \
             -q '.jobs[] | select(.conclusion == "failure" or .conclusion == "timed_out") | [.id, .name] | @tsv' || true)
