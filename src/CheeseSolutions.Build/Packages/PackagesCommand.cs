@@ -121,11 +121,8 @@ internal sealed class PackagesCommand(string root, TextWriter output, TextWriter
     /// <summary>The apps of fleet.json that are not on hold and have a stable release, with that release.</summary>
     public List<Release> Releases(string? fleet)
     {
-        var json = fleet is null
-            ? Capture("gh", "api", $"repos/{DefaultFleet}/contents/fleet.json", "-H", "Accept: application/vnd.github.raw")
-            : File.ReadAllText(Path.GetFullPath(fleet, root));
         var releases = new List<Release>();
-        foreach (var (app, repo, appId) in FleetApps(json))
+        foreach (var (app, repo, appId) in Apps(fleet))
         {
             var (exit, answer) = runner.Capture(new ProcessSpec("gh", ["api", $"repos/{repo}/releases/latest"], root));
             var tag = exit == 0 ? JsonNode.Parse(answer)?["tag_name"]?.GetValue<string>() : null;
@@ -139,6 +136,12 @@ internal sealed class PackagesCommand(string root, TextWriter output, TextWriter
         }
         return releases;
     }
+
+    /// <summary>The apps of <paramref name="fleet"/> (a local file, or the hub's through gh) that are not on hold.</summary>
+    public List<(string App, string Repo, string? AppId)> Apps(string? fleet) =>
+        [.. FleetApps(fleet is null
+            ? Capture("gh", "api", $"repos/{DefaultFleet}/contents/fleet.json", "-H", "Accept: application/vnd.github.raw")
+            : File.ReadAllText(Path.GetFullPath(fleet, root)))];
 
     /// <summary>(name, owner/repo, app id) of every app in fleet.json whose status is not on-hold.</summary>
     public static IEnumerable<(string App, string Repo, string? AppId)> FleetApps(string fleetJson)

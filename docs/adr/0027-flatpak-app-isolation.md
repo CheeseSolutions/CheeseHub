@@ -1,5 +1,5 @@
 # 0027 — One app's failed Flatpak build no longer blocks the others
-**Status:** Proposed (2026-12-15)
+**Status:** Accepted (2026-12-15)
 
 ## Context
 CheeseCAD 0.7.0 was released on 2026-12-15, but the Flatpak repo stayed on 0.6.0 (CheeseHub#6). CheeseGit's template
@@ -25,11 +25,14 @@ Two more weaknesses in the same code:
   architectures never differ in version.
 - Every other app that is live keeps its published build: its refs are pulled from the live repo
   (`ostree pull --mirror --depth=0`), verified against the suite key. They keep their commit and signature.
+- A live app that is still in the fleet is also kept when its release or template cannot be read (a GitHub error looks
+  the same as "no release"). To take an app down, remove it from the fleet or put it on hold.
 - An app that failed and was never published is left out. An app that is no longer in the fleet, or is on hold, is
   dropped, as today.
 - `state.json`, the `.flatpakref` files and the index page list the version that is **in the repo**. A failed app keeps
   its old tag there, so the next run tries it again and the update notice (ADR 0026) stays silent.
-- If a live build that must be kept cannot be pulled, `publish` fails and the live site stays as it is. It never
+- If a live build that must be kept cannot be pulled, or the live `state.json` cannot be read while an app has no new build,
+  `publish` fails and the live site stays as it is. It never
   publishes a repo that lost an app.
 
 ### The run still fails

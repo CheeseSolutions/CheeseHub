@@ -31,4 +31,4 @@ App-specific decisions go in the app repo's own `docs/adr/`.
 | 0024 | [A sixth suite accent, red, for RiffRind](0024-riffrind-red-accent.md) | Accepted |
 | 0025 | [One managed set of AI instructions for every app](0025-ai-instructions-in-apps.md) | Accepted |
 | 0026 | [Releases start the channel rebuilds; the package-manager notice waits for its channel](0026-release-propagation-and-channel-notice.md) | Accepted |
-| 0027 | [One app's failed Flatpak build no longer blocks the others](0027-flatpak-app-isolation.md) | Proposed |
+| 0027 | [One app's failed Flatpak build no longer blocks the others](0027-flatpak-app-isolation.md) | Accepted |

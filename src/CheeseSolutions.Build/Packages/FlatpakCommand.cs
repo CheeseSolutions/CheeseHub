@@ -13,11 +13,13 @@ namespace CheeseSolutions.Build.Packages;
 /// checksums.
 /// <list type="bullet">
 /// <item><c>check</c>: as <c>cheese packages check</c>, against the Flatpak site's <c>state.json</c>.</item>
-/// <item><c>build --arch</c>: <c>flatpak-builder</c> for one architecture into an OSTree repo (runs on that architecture).</item>
-/// <item><c>publish</c>: merges the per-architecture repos (no <c>.Debug</c> refs), signs every commit and the
-/// summary, and writes the site: <c>repo/</c>, <c>.flatpakrepo</c>, one <c>.flatpakref</c> per app, the public key,
-/// <c>state.json</c>, <c>index.html</c>.</item>
+/// <item><c>build --arch</c>: <c>flatpak-builder</c> for one architecture into an OSTree repo (runs on that architecture),
+/// for the apps whose newest release is not live yet. One app's failure does not stop the others.</item>
+/// <item><c>publish</c>: merges the per-architecture repos with the live builds of every other app, signs the new
+/// commits and the summary, and writes the site: <c>repo/</c>, <c>.flatpakrepo</c>, one <c>.flatpakref</c> per app, the
+/// public key, <c>state.json</c>, <c>index.html</c>.</item>
 /// </list>
+/// An app that fails to build keeps its published version (ADR 0027).
 /// Signing goes through gpg-agent (flatpak uses gpgme): the caller presets the key's passphrase.
 /// </summary>
 internal sealed partial class FlatpakCommand(string root, TextWriter output, TextWriter log, IProcessRunner runner, Func<string, string?> environment)
@@ -25,6 +27,10 @@ internal sealed partial class FlatpakCommand(string root, TextWriter output, Tex
     public const string DefaultSite = "https://cheesesolutions.github.io/flatpak";
     public const string Branch = "stable";
     public const string RemoteName = "cheesesolutions";
+    private const string LiveRemote = "live";
+
+    /// <summary>What <c>build</c> did, in the folder of its OSTree repo: <c>publish</c> reads it.</summary>
+    public const string ReportFile = "cheese-build.json";
     public const string FlathubRepoFile = "https://dl.flathub.org/repo/flathub.flatpakrepo";
 
     /// <summary>Flatpak architecture → the RID suffix of the release tarball.</summary>
@@ -40,11 +46,13 @@ internal sealed partial class FlatpakCommand(string root, TextWriter output, Tex
     public bool Check(string? fleet, string site)
     {
         var releases = Buildable(fleet);
-        var live = Packages.LiveState(site);
-        var changed = live is null || !PackagesCommand.SameState(live, PackagesCommand.State(releases));
+        var live = LiveTags(site);
+        // A live app that is still in the fleet stays published, also when its release or template cannot be read now.
+        var fleetApps = Packages.Apps(fleet).Select(a => a.App).ToHashSet(StringComparer.Ordinal);
+        var changed = live is null || releases.Any(r => live.GetValueOrDefault(r.App) != r.Tag) || live.Keys.Any(a => !fleetApps.Contains(a));
         output.WriteLine($"changed={(changed ? "true" : "false")}");
         output.WriteLine("tags=" + string.Join(' ', releases.Select(r => $"{r.App}@{r.Tag}")));
-        output.WriteLine("reason=" + (live is null ? "the live site has no state.json" : changed ? "a newer release" : "the site is current"));
+        output.WriteLine("reason=" + (live is null ? "the live site has no state.json" : changed ? "a newer release or a removed app" : "the site is current"));
         return changed;
     }
 
@@ -52,8 +60,16 @@ internal sealed partial class FlatpakCommand(string root, TextWriter output, Tex
     private List<PackagesCommand.Release> Buildable(string? fleet) =>
         [.. Packages.Releases(fleet).Where(r => r.AppId is not null && Template(r) is not null)];
 
-    /// <summary>Builds every app that has a template into the OSTree repo <paramref name="repoDir"/> for one architecture.</summary>
-    public void Build(string? fleet, string arch, string repoDir)
+    /// <summary>App → published tag of the live site, or null when its state.json cannot be read.</summary>
+    private Dictionary<string, string>? LiveTags(string site) =>
+        Packages.LiveState(site)?["apps"]?.AsObject().ToDictionary(a => a.Key, a => a.Value?.GetValue<string>() ?? "", StringComparer.Ordinal);
+
+    /// <summary>
+    /// Builds the apps whose newest release is not live yet (every app with <paramref name="all"/>) into the OSTree repo
+    /// <paramref name="repoDir"/> for one architecture, and writes <see cref="ReportFile"/> next to it. A failed app is
+    /// reported and skipped; the command fails only when every build failed.
+    /// </summary>
+    public void Build(string? fleet, string site, string arch, string repoDir, bool all)
     {
         if (!Architectures.ContainsKey(arch))
         {
@@ -61,16 +77,23 @@ internal sealed partial class FlatpakCommand(string root, TextWriter output, Tex
         }
         Require("gh", "flatpak-builder");
         var repo = Path.GetFullPath(repoDir, root);
+        var live = all ? null : LiveTags(site);
+        var built = new JsonObject();
+        var failed = new JsonObject();
         var work = Path.Combine(Path.GetTempPath(), $"cheese-flatpak-{Guid.NewGuid():N}");
         Directory.CreateDirectory(work);
         try
         {
-            var built = 0;
             foreach (var release in Packages.Releases(fleet))
             {
                 if (release.AppId is null)
                 {
                     output.WriteLine($"{release.App}: no appId in fleet.json, skipped");
+                    continue;
+                }
+                if (live?.GetValueOrDefault(release.App) == release.Tag)
+                {
+                    output.WriteLine($"{release.App} {release.Tag}: already published, not rebuilt");
                     continue;
                 }
                 var template = Template(release);
@@ -79,27 +102,57 @@ internal sealed partial class FlatpakCommand(string root, TextWriter output, Tex
                     output.WriteLine($"{release.App}: no packaging/flatpak/{release.AppId}.yml.in on its default branch, skipped");
                     continue;
                 }
-                var manifest = Path.Combine(work, release.AppId + ".yml");
-                File.WriteAllText(manifest, Fill(template, release.Tag, ReleaseInfo(release)));
-                Run(work, "flatpak-builder", "--arch", arch, "--default-branch", Branch, "--force-clean", "--disable-rofiles-fuse",
-                    "--install-deps-from=flathub", "--user", "--state-dir", Path.Combine(work, ".state"), "--repo", repo,
-                    Path.Combine(work, "build-" + release.AppId), manifest);
-                output.WriteLine($"{release.App} {release.Tag}: built for {arch}");
-                built++;
-            }
-            if (built == 0)
-            {
-                throw new CommandException("no app could be built (none has a Flatpak template and a stable release).");
+                try
+                {
+                    var manifest = Path.Combine(work, release.AppId + ".yml");
+                    File.WriteAllText(manifest, Fill(template, release.Tag, ReleaseInfo(release)));
+                    Run(work, "flatpak-builder", "--arch", arch, "--default-branch", Branch, "--force-clean", "--disable-rofiles-fuse",
+                        "--install-deps-from=flathub", "--user", "--state-dir", Path.Combine(work, ".state"), "--repo", repo,
+                        Path.Combine(work, "build-" + release.AppId), manifest);
+                    output.WriteLine($"{release.App} {release.Tag}: built for {arch}");
+                    built[release.App] = release.Tag;
+                }
+                catch (CommandException e)
+                {
+                    log.WriteLine($"{release.App} {release.Tag}: not built for {arch}: {e.Message}");
+                    failed[release.App] = release.Tag;
+                }
             }
         }
         finally
         {
             Directory.Delete(work, recursive: true);
         }
+        if (built.Count == 0 && failed.Count > 0)
+        {
+            throw new CommandException($"no app could be built for {arch}; failed: {string.Join(", ", failed.Select(f => f.Key))}.");
+        }
+        Directory.CreateDirectory(repo);
+        File.WriteAllText(Path.Combine(repo, ReportFile),
+            new JsonObject { ["arch"] = arch, ["built"] = built, ["failed"] = failed }.ToJsonString(new JsonSerializerOptions { WriteIndented = true }) + "\n");
     }
 
-    /// <summary>Merges <paramref name="repos"/> into <c>&lt;out&gt;/repo</c>, signs it and writes the site files.</summary>
-    public void Publish(string? fleet, string site, string key, IReadOnlyList<string> repos, string outDir)
+    /// <summary>One architecture's <see cref="ReportFile"/>: app → tag, for the builds that worked and those that did not.</summary>
+    private sealed record Report(string Repo, string Arch, IReadOnlyDictionary<string, string> Built, IReadOnlyDictionary<string, string> Failed);
+
+    private static Report ReadReport(string repo)
+    {
+        var file = Path.Combine(repo, ReportFile);
+        if (!File.Exists(file))
+        {
+            throw new CommandException($"{file} is missing: {repo} is not a repo of cheese flatpak build.");
+        }
+        var json = JsonNode.Parse(File.ReadAllText(file))!;
+        Dictionary<string, string> Tags(string key) =>
+            json[key]!.AsObject().ToDictionary(a => a.Key, a => a.Value!.GetValue<string>(), StringComparer.Ordinal);
+        return new Report(repo, json["arch"]!.GetValue<string>(), Tags("built"), Tags("failed"));
+    }
+
+    /// <summary>
+    /// Merges the new builds in <paramref name="repos"/> with the live builds of the other apps into <c>&lt;out&gt;/repo</c>,
+    /// signs it and writes the site files. An app's new build counts only when every architecture has it at the same tag.
+    /// </summary>
+    public void Publish(string? fleet, string site, string key, IReadOnlyList<string> repos, string outDir, string? failuresFile)
     {
         Require("gh", "flatpak", "ostree", "gpg");
         site = site.TrimEnd('/');
@@ -108,43 +161,79 @@ internal sealed partial class FlatpakCommand(string root, TextWriter output, Tex
         {
             throw new CommandException($"{outPath} is not empty.");
         }
+        var reports = repos.Select(r => ReadReport(Path.GetFullPath(r, root))).ToList();
+        var live = LiveTags(site);
+
+        var fresh = new List<PackagesCommand.Release>();
+        var kept = new List<PackagesCommand.Release>();
+        var failures = new List<string>();
+        foreach (var (app, appRepo, appId) in Packages.Apps(fleet))
+        {
+            if (appId is null)
+            {
+                continue;
+            }
+            var tag = reports.Select(r => r.Built.GetValueOrDefault(app)).FirstOrDefault(t => t is not null);
+            if (tag is not null && reports.All(r => r.Built.GetValueOrDefault(app) == tag))
+            {
+                fresh.Add(new(app, appRepo, tag, appId));
+                continue;
+            }
+            var liveTag = live?.GetValueOrDefault(app);
+            if (liveTag is not null)
+            {
+                kept.Add(new(app, appRepo, liveTag, appId));
+            }
+            var wanted = tag ?? reports.Select(r => r.Failed.GetValueOrDefault(app)).FirstOrDefault(t => t is not null);
+            if (wanted is not null)
+            {
+                var missing = reports.Where(r => r.Built.GetValueOrDefault(app) != wanted).Select(r => r.Arch);
+                failures.Add($"{app} {wanted}: not built for {string.Join(", ", missing)}; "
+                    + (liveTag is null ? "not published" : $"the repository keeps {liveTag}"));
+            }
+        }
+        // Without the live state there is no telling which published apps the new builds leave out.
+        if (live is null && (failures.Count > 0 || Buildable(fleet).Any(r => fresh.All(f => f.App != r.App))))
+        {
+            throw new CommandException($"{site}/{PackagesCommand.StateFile} cannot be read and not every app has a new build: publishing could drop an app.");
+        }
+        List<PackagesCommand.Release> releases = [.. fresh.Concat(kept).OrderBy(r => r.App, StringComparer.Ordinal)];
+        if (releases.Count == 0)
+        {
+            throw new CommandException("no app to publish.");
+        }
+
         var repo = Path.Combine(outPath, "repo");
         Directory.CreateDirectory(repo);
         Run(outPath, "ostree", "init", "--mode=archive-z2", $"--repo={repo}");
+        Run(outPath, "gpg", "--batch", "--yes", "--armor", "--output", PackagesCommand.KeyFile, "--export", key);
 
-        var appRefs = new List<string>();
-        foreach (var source in repos.Select(r => Path.GetFullPath(r, root)))
+        if (fresh.Count > 0)
         {
-            var refs = CaptureIn(outPath, "ostree", "refs", $"--repo={source}")
-                .Split('\n', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries)
-                .Where(IsShipped)
-                .ToList();
-            if (refs.Count > 0)
+            foreach (var report in reports)
             {
-                Run(outPath, "ostree", ["pull-local", $"--repo={repo}", source, .. refs]);
-                appRefs.AddRange(refs);
+                Run(outPath, "ostree", ["pull-local", $"--repo={repo}", report.Repo, .. fresh.Select(r => Ref(r, report.Arch))]);
+                foreach (var release in fresh)
+                {
+                    Run(outPath, "flatpak", "build-sign", repo, release.AppId!, Branch, $"--arch={report.Arch}", $"--gpg-sign={key}");
+                }
             }
         }
-        if (appRefs.Count == 0)
+        if (kept.Count > 0)
         {
-            throw new CommandException("the repos hold no app.");
-        }
-
-        foreach (var appRef in appRefs.Order(StringComparer.Ordinal))
-        {
-            var (id, arch) = RefParts(appRef);
-            Run(outPath, "flatpak", "build-sign", repo, id, Branch, $"--arch={arch}", $"--gpg-sign={key}");
+            // The pull verifies each commit against the suite key. The remote must not stay in the published repo's config.
+            Run(outPath, "ostree", "remote", "add", $"--repo={repo}", $"--gpg-import={Path.Combine(outPath, PackagesCommand.KeyFile)}", LiveRemote, $"{site}/repo");
+            Run(outPath, "ostree", ["pull", $"--repo={repo}", "--mirror", "--depth=0", LiveRemote, .. kept.SelectMany(r => reports.Select(p => Ref(r, p.Arch)))]);
+            Run(outPath, "ostree", "remote", "delete", $"--repo={repo}", LiveRemote);
         }
         Run(outPath, "flatpak", "build-update-repo", "--title=CheeseSolutions", $"--default-branch={Branch}",
             "--prune", "--prune-depth=0", $"--gpg-sign={key}", repo);
 
-        Run(outPath, "gpg", "--batch", "--yes", "--armor", "--output", PackagesCommand.KeyFile, "--export", key);
         var binaryKey = Path.Combine(outPath, ".key.gpg");
         Run(outPath, "gpg", "--batch", "--yes", "--output", binaryKey, "--export", key);
         var gpgKey = Convert.ToBase64String(File.ReadAllBytes(binaryKey));
         File.Delete(binaryKey);
 
-        var releases = Buildable(fleet).Where(r => appRefs.Any(a => RefParts(a).Id == r.AppId)).ToList();
         File.WriteAllText(Path.Combine(outPath, RemoteName + ".flatpakrepo"), RepoFile(site, gpgKey));
         foreach (var release in releases)
         {
@@ -152,31 +241,16 @@ internal sealed partial class FlatpakCommand(string root, TextWriter output, Tex
         }
         File.WriteAllText(Path.Combine(outPath, PackagesCommand.StateFile), PackagesCommand.State(releases).ToJsonString(new JsonSerializerOptions { WriteIndented = true }) + "\n");
         File.WriteAllText(Path.Combine(outPath, "index.html"), IndexPage(site, releases));
-        output.WriteLine($"Site written to {outPath}: {appRefs.Count} app build(s), {releases.Count} app(s).");
+        if (failuresFile is not null)
+        {
+            File.WriteAllText(Path.GetFullPath(failuresFile, root), string.Concat(failures.Select(f => f + "\n")));
+        }
+        failures.ForEach(log.WriteLine);
+        output.WriteLine($"Site written to {outPath}: {fresh.Count} app(s) new, {kept.Count} kept, {failures.Count} failed.");
     }
 
-    /// <summary>App refs only: no runtimes, no .Debug/.Locale/.Sources extensions.</summary>
-    public static bool IsShipped(string flatpakRef)
-    {
-        if (!flatpakRef.StartsWith("app/", StringComparison.Ordinal))
-        {
-            return false;
-        }
-        return !RefParts(flatpakRef).Id.EndsWith(".Debug", StringComparison.Ordinal)
-            && !RefParts(flatpakRef).Id.EndsWith(".Locale", StringComparison.Ordinal)
-            && !RefParts(flatpakRef).Id.EndsWith(".Sources", StringComparison.Ordinal);
-    }
-
-    /// <summary>(id, arch) from <c>app/&lt;id&gt;/&lt;arch&gt;/&lt;branch&gt;</c>.</summary>
-    public static (string Id, string Arch) RefParts(string flatpakRef)
-    {
-        var parts = flatpakRef.Split('/');
-        if (parts.Length != 4)
-        {
-            throw new CommandException($"unexpected ref {flatpakRef}.");
-        }
-        return (parts[1], parts[2]);
-    }
+    /// <summary>The app's own ref: no .Debug or .Locale extensions, which the repo leaves out.</summary>
+    private static string Ref(PackagesCommand.Release release, string arch) => $"app/{release.AppId}/{arch}/{Branch}";
 
     /// <summary>The template with @VERSION@, @DATE@ and @SHA256_LINUX_X64/ARM64@ filled; any other token is an error.</summary>
     public static string Fill(string template, string tag, (string Date, IReadOnlyDictionary<string, string> Sha256) info)

@@ -315,17 +315,20 @@ internal static class Cli
         var buildFleet = Fleet();
         var arch = new Option<string>("--arch") { Description = "x86_64 or aarch64 (the machine's own).", Required = true, HelpName = "arch" };
         var repo = new Option<string>("--repo") { Description = "The OSTree repo to export into (created if missing).", Required = true, HelpName = "dir" };
-        var build = new Command("build", "Builds every app's packaging/flatpak/<app-id>.yml.in, filled for its newest release, with flatpak-builder.") { buildFleet, arch, repo };
-        build.SetAction(r => Handle(c, "flatpak build", () => Command().Build(r.GetValue(buildFleet), r.GetValue(arch)!, r.GetValue(repo)!)));
+        var buildSite = Site();
+        var all = new Option<bool>("--all") { Description = "Build every app, also those whose newest release is already live." };
+        var build = new Command("build", "Builds each app's packaging/flatpak/<app-id>.yml.in, filled for its newest release, with flatpak-builder, when that release is not live yet.") { buildFleet, buildSite, arch, repo, all };
+        build.SetAction(r => Handle(c, "flatpak build", () => Command().Build(r.GetValue(buildFleet), r.GetValue(buildSite)!, r.GetValue(arch)!, r.GetValue(repo)!, r.GetValue(all))));
 
         var publishFleet = Fleet();
         var publishSite = Site();
         var key = new Option<string>("--key") { Description = "The signing key's fingerprint (gpg-agent must have its passphrase).", Required = true, HelpName = "fingerprint" };
         var repos = new Option<string[]>("--repo") { Description = "A per-architecture repo from build (repeatable).", Required = true, HelpName = "dir", AllowMultipleArgumentsPerToken = false };
         var output = new Option<string>("--output", "-o") { Description = "The folder for the site; must be new or empty.", Required = true, HelpName = "dir" };
-        var publish = new Command("publish", "Merges the repos, signs commits and summary, and writes the site (.flatpakrepo, .flatpakref files, key, index).") { publishFleet, publishSite, key, repos, output };
+        var failures = new Option<string?>("--failures") { Description = "Writes one line per app whose new release was not published (empty: none).", HelpName = "file" };
+        var publish = new Command("publish", "Merges the new builds with the live ones of the other apps, signs, and writes the site (.flatpakrepo, .flatpakref files, key, index).") { publishFleet, publishSite, key, repos, output, failures };
         publish.SetAction(r => Handle(c, "flatpak publish", () =>
-            Command().Publish(r.GetValue(publishFleet), r.GetValue(publishSite)!, r.GetValue(key)!, r.GetValue(repos)!, r.GetValue(output)!)));
+            Command().Publish(r.GetValue(publishFleet), r.GetValue(publishSite)!, r.GetValue(key)!, r.GetValue(repos)!, r.GetValue(output)!, r.GetValue(failures))));
 
         return new Command("flatpak", "The signed Flatpak repository of CheeseSolutions/flatpak (ADR 0021).") { check, build, publish };
     }

@@ -225,18 +225,22 @@ Not an app command: it runs in that repo's workflow. The apps come from `fleet.j
 ## flatpak
 ```sh
 dotnet cheese flatpak check [--fleet <file>] [--site <url>]          # prints changed=, tags=, reason=
-dotnet cheese flatpak build --arch x86_64|aarch64 --repo <dir> [--fleet <file>]
-dotnet cheese flatpak publish --key <fingerprint> --repo <dir> [--repo <dir>…] -o <dir> [--fleet <file>] [--site <url>]
+dotnet cheese flatpak build --arch x86_64|aarch64 --repo <dir> [--all] [--fleet <file>] [--site <url>]
+dotnet cheese flatpak publish --key <fingerprint> --repo <dir> [--repo <dir>…] -o <dir> [--failures <file>] [--fleet <file>] [--site <url>]
 ```
 The signed Flatpak repository of `CheeseSolutions/flatpak` (ADR 0021). Runs in that repo's workflow. Only apps with
 an `appId` in `fleet.json` and a `packaging/flatpak/<app-id>.yml.in` on their default branch count.
 - `check`: as `packages check`, against `<site>/state.json` (default site `https://cheesesolutions.github.io/flatpak`).
-- `build`: fills each template (`@VERSION@`, `@DATE@`, `@SHA256_LINUX_X64@`, `@SHA256_LINUX_ARM64@` from the
+- `build`: only for the apps whose newest release is not in `<site>/state.json` yet (`--all`: every app), fills each template (`@VERSION@`, `@DATE@`, `@SHA256_LINUX_X64@`, `@SHA256_LINUX_ARM64@` from the
   release's asset digests; any other token is an error) and runs `flatpak-builder --repo` for one architecture, on a
   machine of that architecture. Needs `gh`, `flatpak-builder` and a user `flathub` remote for the runtime.
-- `publish`: needs `flatpak`, `ostree` and `gpg`, with gpg-agent holding the key's passphrase. Merges the repos (app
-  refs only, no `.Debug`), signs every commit and the summary, and writes `repo/`, `cheesesolutions.flatpakrepo`, one
-  `<app-id>.flatpakref` per app (with `RuntimeRepo` = Flathub), `cheesesolutions.asc`, `state.json` and `index.html`.
+  A failed app does not stop the others; the command fails only when every build failed. What was built goes into
+  `<repo>/cheese-build.json`, which `publish` needs.
+- `publish`: needs `flatpak`, `ostree` and `gpg`, with gpg-agent holding the key's passphrase. An app's
+  new build counts only when every `--repo` has it at the same tag; every other live app of the fleet keeps its published
+  build, pulled from `<site>/repo` and checked against the key (ADR 0027). Signs the new commits and the summary, and writes `repo/`, `cheesesolutions.flatpakrepo`, one
+  `<app-id>.flatpakref` per app (with `RuntimeRepo` = Flathub), `cheesesolutions.asc`, `state.json` (the versions in
+  the repo) and `index.html`. `--failures` gets one line per app whose new release was not published.
 
 ## site
 ```sh

@@ -40,7 +40,8 @@ submission by the user.
   `ubuntu-24.04-arm` (aarch64). It fetches each app's template from its default branch, fills in the version and the
   checksums from the release asset digests, and runs `flatpak-builder --repo`.
 - A final job merges both architectures into one repo, signs the commits and the summary (`flatpak build-sign`,
-  `build-update-repo --gpg-sign`), writes the site files and deploys to Pages. The repo is rebuilt from scratch every
+  `build-update-repo --gpg-sign`), writes the site files and deploys to Pages. *(Changed by ADR 0027: only apps with a new
+  release are built; the others keep their live build.)* The repo is rebuilt from scratch every
   time, keeping only the newest version and no static deltas. Clients see a new commit and update.
 - **Key:** the suite key from ADR 0020. Its secrets move from `packages`-only to **org secrets limited to
   `packages` and `flatpak`** (user, 2026-12-11), so one key has one place to rotate.

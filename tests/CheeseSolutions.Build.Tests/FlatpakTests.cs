@@ -42,9 +42,6 @@ public sealed class FlatpakTests : IDisposable
 
     private string? _liveState;
 
-    /// <summary>ostree repo path → its refs.</summary>
-    private readonly Dictionary<string, string> _refs = new(StringComparer.Ordinal);
-
     public FlatpakTests()
     {
         File.WriteAllText(Path.Combine(_root, "fleet.json"), Fleet);
@@ -66,7 +63,6 @@ public sealed class FlatpakTests : IDisposable
                   { "name": "X-linux-x64.AppImage", "digest": "sha256:cccc" } ] }
                 """),
             ("curl", _) => _liveState is null ? (22, "") : (0, _liveState),
-            ("ostree", "refs") => (0, _refs.GetValueOrDefault(spec.Args[1]["--repo=".Length..], "")),
             _ => null,
         };
         _runner.OnRun = spec =>
@@ -107,13 +103,6 @@ public sealed class FlatpakTests : IDisposable
         Assert.Contains("@SHA256_LINUX_ARM64@", e.Message, StringComparison.Ordinal);
     }
 
-    [Theory]
-    [InlineData("app/io.github.CheeseSolutions.CheeseGit/x86_64/stable", true)]
-    [InlineData("app/io.github.CheeseSolutions.CheeseGit.Debug/x86_64/stable", false)]
-    [InlineData("runtime/io.github.CheeseSolutions.CheeseGit.Locale/x86_64/stable", false)]
-    [InlineData("runtime/org.freedesktop.Platform/x86_64/26.08", false)]
-    public void OnlyAppRefsShip(string flatpakRef, bool shipped) => Assert.Equal(shipped, FlatpakCommand.IsShipped(flatpakRef));
-
     [Fact]
     public void CheckCountsOnlyAppsWithATemplate()
     {
@@ -144,13 +133,68 @@ public sealed class FlatpakTests : IDisposable
 
         Assert.Equal(0, Cheese("build", "--fleet", "fleet.json", "--arch", "aarch64", "--repo", "repo-aarch64"));
 
-        var builds = _runner.Calls.Where(c => c.File == "flatpak-builder").ToList();
+        var builds = Builds();
         Assert.Equal(2, builds.Count);
         Assert.Contains("aarch64", builds[0].Args);
         Assert.Contains(Path.Combine(_root, "repo-aarch64"), builds[0].Args);
         Assert.Contains("sha256: 'bbbb'", filled, StringComparison.Ordinal);
         Assert.Contains("x-1.2.0-linux-arm64.tar.gz", filled, StringComparison.Ordinal);
         Assert.Contains("CheeseCAD: no packaging/flatpak/io.github.CheeseSolutions.CheeseCAD.yml.in", _output.ToString(), StringComparison.Ordinal);
+    }
+
+    private List<ProcessSpec> Builds() => [.. _runner.Calls.Where(c => c.File == "flatpak-builder")];
+
+    private void FailBuildOf(string appId)
+    {
+        var onRun = _runner.OnRun;
+        _runner.OnRun = spec => spec.File == "flatpak-builder" && spec.Args[^1].EndsWith(appId + ".yml", StringComparison.Ordinal) ? 1 : onRun!(spec);
+    }
+
+    [Fact]
+    public void BuildSkipsAppsThatAreLiveUnlessAll()
+    {
+        _liveState = """{ "apps": { "CheeseFM": "v1.2.0", "CheeseGit": "v1.1.0" } }""";
+
+        Assert.Equal(0, Cheese("build", "--fleet", "fleet.json", "--site", Site, "--arch", "x86_64", "--repo", "r"));
+        Assert.EndsWith(GitId + ".yml", Assert.Single(Builds()).Args[^1], StringComparison.Ordinal);
+
+        Assert.Equal(0, Cheese("build", "--fleet", "fleet.json", "--site", Site, "--arch", "x86_64", "--repo", "r2", "--all"));
+        Assert.Equal(3, Builds().Count);
+    }
+
+    [Fact]
+    public void BuildWithNothingToDoSucceeds()
+    {
+        _liveState = """{ "apps": { "CheeseFM": "v1.2.0", "CheeseGit": "v1.2.0" } }""";
+
+        Assert.Equal(0, Cheese("build", "--fleet", "fleet.json", "--site", Site, "--arch", "x86_64", "--repo", "r"));
+
+        Assert.Empty(Builds());
+        Assert.True(File.Exists(Path.Combine(_root, "r", FlatpakCommand.ReportFile)));
+    }
+
+    [Fact]
+    public void BuildGoesOnAfterAFailedApp()
+    {
+        FailBuildOf(GitId);
+
+        Assert.Equal(0, Cheese("build", "--fleet", "fleet.json", "--site", Site, "--arch", "x86_64", "--repo", "r"));
+
+        var report = System.Text.Json.Nodes.JsonNode.Parse(File.ReadAllText(Path.Combine(_root, "r", FlatpakCommand.ReportFile)))!;
+        Assert.Equal("v1.2.0", report["built"]!["CheeseFM"]!.GetValue<string>());
+        Assert.Equal("v1.2.0", report["failed"]!["CheeseGit"]!.GetValue<string>());
+        Assert.Contains("CheeseGit v1.2.0: not built for x86_64", _error.ToString(), StringComparison.Ordinal);
+    }
+
+    [Fact]
+    public void BuildFailsWhenEveryAppFailed()
+    {
+        FailBuildOf(GitId);
+        FailBuildOf(FmId);
+
+        Assert.Equal(1, Cheese("build", "--fleet", "fleet.json", "--site", Site, "--arch", "x86_64", "--repo", "r"));
+
+        Assert.Contains("no app could be built for x86_64; failed: CheeseGit, CheeseFM", _error.ToString(), StringComparison.Ordinal);
     }
 
     [Fact]
@@ -164,20 +208,20 @@ public sealed class FlatpakTests : IDisposable
     [Fact]
     public void PublishMergesSignsAndWritesTheSite()
     {
-        var x64 = Path.Combine(_root, "repo-x86_64");
-        var arm = Path.Combine(_root, "repo-aarch64");
-        _refs[x64] = $"app/{GitId}/x86_64/stable\napp/{GitId}.Debug/x86_64/stable\napp/{FmId}/x86_64/stable\n";
-        _refs[arm] = $"app/{GitId}/aarch64/stable\n";
+        Report("x86_64", built: ["CheeseGit", "CheeseFM"]);
+        Report("aarch64", built: ["CheeseGit", "CheeseFM"]);
 
-        Assert.Equal(0, Cheese("publish", "--fleet", "fleet.json", "--site", Site, "--key", Key, "--repo", "repo-x86_64", "--repo", "repo-aarch64", "-o", "site"));
+        Assert.Equal(0, Publish());
 
         var pulls = _runner.Calls.Where(c => c.File == "ostree" && c.Args[0] == "pull-local").ToList();
         Assert.Equal(2, pulls.Count);
-        Assert.DoesNotContain(pulls, p => p.Args.Any(a => a.Contains(".Debug", StringComparison.Ordinal)));
-        var signs = _runner.Calls.Where(c => c.File == "flatpak" && c.Args[0] == "build-sign").ToList();
-        Assert.Equal(3, signs.Count);
+        Assert.Equal([$"app/{GitId}/x86_64/stable", $"app/{FmId}/x86_64/stable"], pulls[0].Args.Skip(3));
+        Assert.DoesNotContain(_runner.Calls, c => c.File == "ostree" && c.Args[0] is "pull" or "remote");
+        var signs = Signs();
+        Assert.Equal(4, signs.Count);
         Assert.All(signs, s => Assert.Contains($"--gpg-sign={Key}", s.Args));
         Assert.Contains(_runner.Calls, c => c.File == "flatpak" && c.Args[0] == "build-update-repo" && c.Args.Contains($"--gpg-sign={Key}"));
+        Assert.Equal("", File.ReadAllText(Path.Combine(_root, "failures.txt")));
 
         var site = Path.Combine(_root, "site");
         var repoFile = File.ReadAllText(Path.Combine(site, "cheesesolutions.flatpakrepo"));
@@ -191,5 +235,104 @@ public sealed class FlatpakTests : IDisposable
         Assert.False(File.Exists(Path.Combine(site, ".key.gpg")));
         Assert.Contains("\"CheeseGit\": \"v1.2.0\"", File.ReadAllText(Path.Combine(site, "state.json")), StringComparison.Ordinal);
         Assert.Contains($"flatpak install --user {Site}/{GitId}.flatpakref", File.ReadAllText(Path.Combine(site, "index.html")), StringComparison.Ordinal);
+    }
+    /// <summary>The folder a <c>build</c> for <paramref name="arch"/> leaves behind.</summary>
+    private void Report(string arch, string[] built, string[]? failed = null, string tag = "v1.2.0")
+    {
+        static string Tags(string[] apps, string tag) => string.Join(", ", apps.Select(a => $"\"{a}\": \"{tag}\""));
+        var dir = Directory.CreateDirectory(Path.Combine(_root, "repo-" + arch)).FullName;
+        File.WriteAllText(Path.Combine(dir, FlatpakCommand.ReportFile),
+            $$"""{ "arch": "{{arch}}", "built": { {{Tags(built, tag)}} }, "failed": { {{Tags(failed ?? [], tag)}} } }""");
+    }
+
+    private int Publish() => Cheese("publish", "--fleet", "fleet.json", "--site", Site, "--key", Key,
+        "--repo", "repo-x86_64", "--repo", "repo-aarch64", "-o", "site", "--failures", "failures.txt");
+
+    private List<ProcessSpec> Signs() => [.. _runner.Calls.Where(c => c.File == "flatpak" && c.Args[0] == "build-sign")];
+
+    private string State() => File.ReadAllText(Path.Combine(_root, "site", "state.json"));
+
+    [Fact]
+    public void PublishKeepsTheLiveBuildOfAnAppThatFailedOnOneArchitecture()
+    {
+        _liveState = """{ "apps": { "CheeseFM": "v1.1.0", "CheeseGit": "v1.1.0", "Gone": "v3.0.0" } }""";
+        Report("x86_64", built: ["CheeseGit", "CheeseFM"]);
+        Report("aarch64", built: ["CheeseFM"], failed: ["CheeseGit"]);
+
+        Assert.Equal(0, Publish());
+
+        Assert.Contains("\"CheeseFM\": \"v1.2.0\"", State(), StringComparison.Ordinal);
+        Assert.Contains("\"CheeseGit\": \"v1.1.0\"", State(), StringComparison.Ordinal);
+        Assert.DoesNotContain("Gone", State(), StringComparison.Ordinal);
+        var ostree = _runner.Calls.Where(c => c.File == "ostree").ToList();
+        Assert.All(ostree.Where(c => c.Args[0] == "pull-local"), p => Assert.DoesNotContain(p.Args, a => a.Contains(GitId, StringComparison.Ordinal)));
+        var pull = Assert.Single(ostree, c => c.Args[0] == "pull");
+        Assert.Equal([$"app/{GitId}/x86_64/stable", $"app/{GitId}/aarch64/stable"], pull.Args.Where(a => a.StartsWith("app/", StringComparison.Ordinal)));
+        Assert.Contains(ostree, c => c.Args[0] == "remote" && c.Args[1] == "add" && c.Args.Any(a => a.StartsWith("--gpg-import=", StringComparison.Ordinal)) && c.Args[^1] == Site + "/repo");
+        Assert.Equal(["remote", "delete"], ostree[^1].Args.Take(2));
+        Assert.DoesNotContain(Signs(), s => s.Args.Contains(GitId));
+        Assert.Equal("CheeseGit v1.2.0: not built for aarch64; the repository keeps v1.1.0\n", File.ReadAllText(Path.Combine(_root, "failures.txt")));
+    }
+
+    [Fact]
+    public void PublishKeepsALiveAppWhoseReleaseCannotBeRead()
+    {
+        _liveState = """{ "apps": { "CheeseGit": "v1.1.0", "NewApp": "v0.1.0" } }""";
+        Report("x86_64", built: ["CheeseGit"]);
+        Report("aarch64", built: ["CheeseGit"]);
+
+        Assert.Equal(0, Publish());
+
+        Assert.Contains("\"NewApp\": \"v0.1.0\"", State(), StringComparison.Ordinal);
+        Assert.Equal("", File.ReadAllText(Path.Combine(_root, "failures.txt")));
+    }
+
+    [Fact]
+    public void PublishLeavesOutAFailedAppThatWasNeverPublished()
+    {
+        _liveState = """{ "apps": { "CheeseFM": "v1.2.0" } }""";
+        Report("x86_64", built: [], failed: ["CheeseGit"]);
+        Report("aarch64", built: ["CheeseGit"]);
+
+        Assert.Equal(0, Publish());
+
+        Assert.DoesNotContain("CheeseGit", State(), StringComparison.Ordinal);
+        Assert.False(File.Exists(Path.Combine(_root, "site", GitId + ".flatpakref")));
+        Assert.Contains("not built for x86_64; not published", File.ReadAllText(Path.Combine(_root, "failures.txt")), StringComparison.Ordinal);
+    }
+
+    [Fact]
+    public void PublishRefusesToDropAppsWhenTheLiveStateCannotBeRead()
+    {
+        Report("x86_64", built: ["CheeseGit"]);
+        Report("aarch64", built: ["CheeseGit"]);
+
+        Assert.Equal(1, Publish());
+
+        Assert.Contains("publishing could drop an app", _error.ToString(), StringComparison.Ordinal);
+        Assert.False(Directory.Exists(Path.Combine(_root, "site")));
+    }
+
+    [Fact]
+    public void PublishFailsWhenALiveBuildCannotBePulled()
+    {
+        _liveState = """{ "apps": { "CheeseFM": "v1.2.0", "CheeseGit": "v1.1.0" } }""";
+        Report("x86_64", built: ["CheeseGit"]);
+        Report("aarch64", built: ["CheeseGit"]);
+        _runner.Fail = ("ostree", "pull", 1);
+
+        Assert.Equal(1, Publish());
+    }
+
+    [Fact]
+    public void CheckSeesARemovedAppButIgnoresALiveAppWithoutARelease()
+    {
+        _liveState = """{ "apps": { "CheeseFM": "v1.2.0", "CheeseGit": "v1.2.0", "NewApp": "v0.1.0" } }""";
+        Assert.Equal(0, Cheese("check", "--fleet", "fleet.json", "--site", Site));
+        Assert.Contains("changed=false", _output.ToString(), StringComparison.Ordinal);
+
+        _liveState = """{ "apps": { "CheeseFM": "v1.2.0", "CheeseGit": "v1.2.0", "Gone": "v0.1.0" } }""";
+        Assert.Equal(0, Cheese("check", "--fleet", "fleet.json", "--site", Site));
+        Assert.Contains("changed=true", _output.ToString(), StringComparison.Ordinal);
     }
 }
