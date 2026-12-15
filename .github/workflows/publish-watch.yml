@@ -1,0 +1,118 @@
+# Reusable: retries a failed publish run of a channel repo (packages, flatpak, the download site) and opens an issue when
+# it keeps failing (ADR 0028). The caller runs it after every publish run:
+#
+#   on:
+#     workflow_run:
+#       workflows: [publish]
+#       types: [completed]
+#       branches: [main]
+#   permissions: { actions: write, checks: read, issues: write }
+#   jobs:
+#     watch:
+#       uses: CheeseSolutions/CheeseHub/.github/workflows/publish-watch.yml@vX.Y.Z
+#
+# One job does the waiting and the retries, so nothing depends on a retry starting this workflow again. A retry runs all
+# jobs: after a partial Flatpak publish (ADR 0027) only the last job failed, and repeating that one would change nothing.
+name: publish-watch
+
+on:
+  workflow_call:
+    inputs:
+      retry-after:
+        description: "Minutes to wait before each retry, space separated: one retry per number"
+        type: string
+        default: "10 45"
+      assignee:
+        description: "Who the issue is assigned to (GitHub notifies them)"
+        type: string
+        default: "LPeter1997"
+
+jobs:
+  watch:
+    # Only a run's first attempt: the retries are this job's own. A cancelled run is nobody's failure.
+    if: >-
+      github.event.workflow_run.run_attempt == 1 &&
+      contains(fromJSON('["success", "failure", "timed_out", "startup_failure"]'), github.event.workflow_run.conclusion)
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - name: Retry, then report
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          RUN_ID: ${{ github.event.workflow_run.id }}
+          WORKFLOW_ID: ${{ github.event.workflow_run.workflow_id }}
+          WORKFLOW: ${{ github.event.workflow_run.name }}
+          RUN_URL: ${{ github.event.workflow_run.html_url }}
+          CONCLUSION: ${{ github.event.workflow_run.conclusion }}
+          RETRY_AFTER: ${{ inputs.retry-after }}
+          ASSIGNEE: ${{ inputs.assignee }}
+        run: |
+          set -euo pipefail
+          label=publish-failure
+
+          open_issue() { gh issue list --state open --label "$label" --limit 1 --json number -q '.[].number'; }
+
+          recovered() {
+            local issue
+            issue=$(open_issue)
+            if [ -n "$issue" ]; then
+              gh issue close "$issue" --comment "Fixed: [$WORKFLOW]($RUN_URL) succeeded again."
+              echo "closed #$issue"
+            fi
+            exit 0
+          }
+
+          # A newer run (another release, the cron, someone by hand) has its own watcher, which takes over.
+          superseded() {
+            local newest
+            newest=$(gh api "repos/$GH_REPO/actions/workflows/$WORKFLOW_ID/runs?branch=main&per_page=1" -q '.workflow_runs[0].id') || return 1
+            [ "$newest" != "$RUN_ID" ]
+          }
+
+          # Waits for the given attempt to complete and prints its conclusion. API errors are retried.
+          attempt_result() {
+            local state
+            while true; do
+              state=$(gh api "repos/$GH_REPO/actions/runs/$RUN_ID" -q '"\(.run_attempt) \(.status) \(.conclusion)"') || state=""
+              case "$state" in "$1 completed "*) echo "${state##* }"; return ;; esac
+              sleep 30
+            done
+          }
+
+          [ "$CONCLUSION" != success ] || recovered
+
+          attempt=1
+          for minutes in $RETRY_AFTER; do
+            echo "attempt $attempt: $CONCLUSION; next one in $minutes min"
+            sleep "$((minutes * 60))"
+            if superseded; then echo "a newer run took over"; exit 0; fi
+            if ! gh run rerun "$RUN_ID"; then echo "::warning::could not start a retry"; break; fi
+            attempt=$((attempt + 1))
+            CONCLUSION=$(attempt_result "$attempt")
+            case "$CONCLUSION" in
+              success) recovered ;;
+              cancelled) echo "attempt $attempt was cancelled"; exit 0 ;;
+            esac
+          done
+
+          # The failed jobs and their error annotations; the report goes out even when these cannot be read.
+          details=""
+          while IFS=$'\t' read -r id job; do
+            [ -n "$id" ] || continue
+            details+="- **$job**"$'\n'
+            errors=$(gh api "repos/$GH_REPO/check-runs/$id/annotations" \
+              -q '[.[] | select(.annotation_level == "failure") | .message | split("\n")[0]] | unique | .[:5][] | "  - " + .') || errors=""
+            [ -z "$errors" ] || details+="$errors"$'\n'
+          done < <(gh api "repos/$GH_REPO/actions/runs/$RUN_ID/jobs?per_page=100" \
+            -q '.jobs[] | select(.conclusion == "failure" or .conclusion == "timed_out") | [.id, .name] | @tsv' || true)
+
+          body="[$WORKFLOW]($RUN_URL) failed $attempt time(s) in a row."$'\n\n'"${details:-The run has no failed job to show; see its page.}"
+          issue=$(open_issue)
+          if [ -n "$issue" ]; then
+            gh issue comment "$issue" --body "Still failing. $body"
+          else
+            gh label create "$label" --color b60205 --description "A publish run keeps failing (opened and closed by publish-watch)" --force
+            body+=$'\n'"The next successful run closes this issue (CheeseHub ADR 0028)."
+            gh issue create --title "Publishing keeps failing" --label "$label" --assignee "$ASSIGNEE" --body "$body"
+          fi

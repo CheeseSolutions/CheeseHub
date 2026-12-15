@@ -54,6 +54,8 @@ The model:
 
 The three rebuilds are started by a `repository_dispatch` (`app-release`) with the release App's token. If it fails, the release still succeeds with a warning, and the cron picks the release up. By hand: `tools/wait.sh dispatch <repo> publish.yml` for `packages`, `flatpak` and `cheesesolutions.github.io`.
 
+A failed rebuild is retried after 10 and 45 minutes. If it still fails, an issue labelled `publish-failure` is opened in that repo and assigned to the maintainer; the next successful run closes it (ADR 0028, `publish-watch.yml`).
+
 ## Hotfix
 - Trunk only: fix it on `main` with a `fixed` fragment, then run `release.yml`.
 - If `main` already holds unreleased breaking work, release from a temporary `release/X.Y` branch cut at the last tag. This is the only time a release branch is used, and it is deleted afterwards.

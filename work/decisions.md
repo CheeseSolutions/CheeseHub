@@ -240,3 +240,4 @@ Never act on an open decision; ask the user. Once one is decided, move it to **D
 | 2026-12-14 | Release propagation: a stable release sends `repository_dispatch` (release App) to `packages`, `flatpak` and the site, cron kept as backstop; the NoticeOnly notice reads its channel's `state.json` (user accepted as written) | ADR 0026 |
 | 2026-12-15 | Download site: Flatpak options show the update command below the install command, only where the install command does not update (user: "looks great, let's release this"); ships in hub v0.26.0 | `docs/guides/cheese-tool.md` |
 | 2026-12-15 | Flatpak repo: build only apps with a new release; a failed app keeps its live build, the others publish, the run still fails (user accepted as written; from CheeseHub#6) | ADR 0027 |
+| 2026-12-15 | Publish failures: two retries over about an hour, then an issue assigned to the user in the channel's repo, closed by the next success (user; from CheeseHub#6) | ADR 0028 |
