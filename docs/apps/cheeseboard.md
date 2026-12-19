@@ -13,7 +13,7 @@ and a circuit board.
 | Origin | `dotnet new cheese-app --ui avalonia --accent Teal --categories Development` at hub 0.24.0 (2026-12-13) |
 | Categories | Development; Electronics |
 | Platforms | linux, windows, macos |
-| Icon | placeholder; the user's design waits for sign-off (`work/icons/cheeseboard/`) |
+| Icon | a square slice with a chip cut out, signed off 2026-12-19 (CheeseBoard#52); bite at the top right |
 | Accent | teal |
 | License | GPL-3.0-or-later |
 | Releases | none yet |

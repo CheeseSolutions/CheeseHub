@@ -1,6 +1,6 @@
 # App icons and branding
 
-**Status:** every app has a permanent icon. CheeseGit's (a 512 px PNG) was the first and set the style; CheeseCAD, CheeseFM and RiffRind (with an alternate) came from an artist as raster images and were traced to SVG. CheeseGit's was traced too, from its PNG upscaled to 1024 px; tracing snapped it to the five roles (cream highlights instead of bright yellow).
+**Status:** every app has a permanent icon. CheeseGit's (a 512 px PNG) was the first and set the style; CheeseCAD, CheeseFM, RiffRind (with an alternate) and CheeseBoard came from an artist as raster images and were traced to SVG. CheeseGit's was traced too, from its PNG upscaled to 1024 px; tracing snapped it to the five roles (cream highlights instead of bright yellow).
 
 ## Icon language (MUST)
 - **Concept**: a **cheese motif** (wedge, slice with holes, wheel, rind) combined with **one** domain glyph (a git branch, a CAD wireframe or caliper, a sound wave or note, a guitar pick or fret). There must be one clear idea per icon. Use no text and no letters, except a single initial if it is essential.
@@ -15,7 +15,7 @@
   | `highlight` | `#f9e5ba` | the lit edge of holes and bites |
 
   The domain glyph is a **cut-out** (transparent), so it shows the background in both light and dark themes.
-- **Shape**: a 1024×1024 canvas, **no margin**: the artwork (rim and shadow included) fills the canvas edge to edge along its longer side, centred along the other, so every app's icon looks the same size side by side (every app's does). A cheese silhouette with a rim, a bite on the left, two or three holes, and the glyph cut out. Flat fills, no gradients, no photorealism, no drop shadows.
+- **Shape**: a 1024×1024 canvas, **no margin**: the artwork (rim and shadow included) fills the canvas edge to edge along its longer side, centred along the other, so every app's icon looks the same size side by side (every app's does). A cheese silhouette with a rim, a bite on an edge (on the left, except CheeseBoard's at the top right), two or three holes, and the glyph cut out. Flat fills, no gradients, no photorealism, no drop shadows.
 - **Legibility**: the icon must be recognizable at **32 px** (SHOULD at 16 px) and must read on both light and dark backgrounds. Check it at 16/32/64/256 before sign-off.
 - **Consistency**: the same rim weight, hole style and palette roles, so the icons look like one family side by side.
 - **Don't**: no emoji as an icon (CheeseCAD's 🧀 title-bar logo goes), no third-party logos (Git logo, Rocksmith, guitar brands), no stock art.

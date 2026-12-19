@@ -4,17 +4,17 @@ Assessment: [../assessments/cheeseboard.md](../assessments/cheeseboard.md). 🔐
 user can do it. One PR per item in the app repo.
 
 ## 1. Make it releasable
-- [ ] `VelopackApp` call in `Main`; then a nightly that passes on all six RIDs
-- [ ] CI runs all five test suites with real floors (about Core 550, App 130, Formats 95, Simulation 68, Scripting 42)
-- [ ] 👤 Release App: install it on CheeseBoard, and give the repo access to the org's `RELEASE_APP_CLIENT_ID` variable and
+- [ ] `VelopackApp` call in `Main` (CheeseBoard#50); then a nightly that passes on all six RIDs
+- [ ] CI runs all five test suites with real floors (CheeseBoard#51)
+- [ ] 👤 Release App: installed on CheeseBoard (user, 2026-12-19); still open: give the repo access to the org's `RELEASE_APP_CLIENT_ID` variable and
       `RELEASE_APP_PRIVATE_KEY` secret
 - [ ] 👤 Renovate App: add CheeseBoard to its installation; then merge the "Update CheeseHub" PR (0.24.0 → 0.28.0) 🔐
 - [ ] 🔐 `dotnet cheese repo protect --exclude macos` (drops the required macOS jobs, turns Dependabot alerts on)
 
 ## 2. Icon
-- [ ] 👤 Sign-off on `work/icons/cheeseboard/` (and the bite on the right)
-- [ ] `branding/sources/cheeseboard.png` in the hub; `icon.svg` in the app; delete the drafts in both repos;
-      `fleet.json` `icon: "permanent"`
+- [x] Sign-off (user, 2026-12-19; the bite at the top right stays)
+- [x] `branding/sources/cheeseboard.png` in the hub, drafts deleted
+- [ ] `icon.svg` in the app (CheeseBoard#52); then `fleet.json` `icon: "permanent"`
 
 ## 3. Release polish
 - [ ] Flatpak: `--socket=pulseaudio`, `--filesystem=home`
@@ -22,7 +22,7 @@ user can do it. One PR per item in the app repo.
 - [ ] Metainfo: screenshots, media type, feature list
 - [ ] README without milestone wording, dark and light screenshots in `docs/screenshots/`
 - [ ] `docs/development.md`, `docs/testing.md`; `CLAUDE.md` without status, complete project map
-- [ ] Decide: ship `cheeseboard-cli` in the packages (as CheeseCAD does), or take it off the README's feature list
+- [ ] `cheeseboard-cli` in every package (user, 2026-12-19; CheeseBoard#53)
 - [ ] Changelog: merge the 70 fragments into a short first-release list
 
 ## 4. Release
