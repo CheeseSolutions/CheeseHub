@@ -10,6 +10,7 @@ user can do it. One PR per item in the app repo.
 - [ ] A nightly that passes and is published
 - [x] Simulation stops after some signal changes, a SpiceSharp 3.2.3 bug worked around (CheeseBoard#56; found by #51 on macOS)
 - [x] Auto layout takes 4 s to stop on a busy Windows; two flaky editor tests (CheeseBoard#57)
+- [x] A simulation test that looked before the output had settled (CheeseBoard#62; failed once on macOS)
 - [x] CI runs all five test suites with real floors (CheeseBoard#51, after #56 and #57)
 - [x] Release App: the org's `RELEASE_APP_CLIENT_ID` variable and `RELEASE_APP_PRIVATE_KEY` secret are shared with the repo (2026-12-19)
 - [ ] 👤 Release App: check that its installation lists CheeseBoard (only an org owner sees it; the first release run proves it)
@@ -29,11 +30,11 @@ user can do it. One PR per item in the app repo.
 - [ ] 👤 Where the transistor, JFET and diode parameters in `SpiceModels.cs` come from: the code only says "manufacturer-style",
       and `docs/formats.md` wants only vendor models whose terms allow it
 - [x] Metainfo: screenshots, media type, feature list (CheeseBoard#61, after #58)
-- [ ] README without milestone wording (the screenshots come with #61)
-- [ ] `docs/development.md`, `docs/testing.md`; `CLAUDE.md` without status, complete project map
+- [ ] README without milestone wording; `docs/development.md`, `docs/testing.md`; `CLAUDE.md` without status, complete project
+      map; architecture page true to the code (CheeseBoard#63, open)
 - [x] `cheeseboard-cli` in every package (user, 2026-12-19; CheeseBoard#53)
 - [x] In the dry run's macOS bundles; a local Flatpak build of its manifest runs it. The PKGBUILD links it (not built)
-- [ ] Changelog: merge the 70 fragments into a short first-release list
+- [ ] Changelog: 72 fragments become a first-release list of 15 (CheeseBoard#64, open)
 
 ## 4. Release
 - [ ] 👤 Test a nightly (Linux and Windows at least): install, the samples, simulate, lay out, export, sound, update
