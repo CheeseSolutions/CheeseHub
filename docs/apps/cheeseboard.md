@@ -9,27 +9,26 @@ and a circuit board.
 |---|---|
 | Repo | `github.com/CheeseSolutions/CheeseBoard` (public since 2026-12-13; protected with `cheese repo protect`) |
 | App id | `io.github.CheeseSolutions.CheeseBoard`; exe `cheeseboard`; env prefix `CHEESEBOARD_` |
-| Stack | .NET 11, Avalonia with CheeseSolutions.Avalonia, SpiceSharp (simulation), Roslyn scripting (planned, M5); `CheeseBoard.Core`, `.Formats`, `.Simulation`, `.Scripting`, `.App`, `.Cli` (planned) |
+| Stack | .NET 11, Avalonia with CheeseSolutions.Avalonia, SpiceSharp (simulation), Roslyn scripting; `CheeseBoard.Core`, `.Formats`, `.Simulation`, `.Scripting`, `.App`, `.Cli` |
 | Origin | `dotnet new cheese-app --ui avalonia --accent Teal --categories Development` at hub 0.24.0 (2026-12-13) |
 | Categories | Development; Electronics |
-| Platforms | linux, windows, macos (macOS CI runs once the repo is public) |
-| Icon | placeholder (the `design-icon` skill before the first public release) |
+| Platforms | linux, windows, macos |
+| Icon | placeholder; the user's design waits for sign-off (`work/icons/cheeseboard/`) |
 | Accent | teal |
 | License | GPL-3.0-or-later |
 | Releases | none yet |
 
 ## Status
-M0 (foundations) with a first schematic editor (CheeseBoard#9). The plan is agreed (CheeseBoard#2, #3): the app's `docs/architecture.md`, `docs/milestones.md`,
-`docs/formats.md`; progress in `work/status.md`. Maturity goal (end of M4): a transistor and a tube class-A amp and a
-JFET/BJT vibrato, simulated live, laid out on a perfboard, exported as a 3D model (glTF/STL/3MF) and a SPICE and KiCad
-netlist.
+All milestones, M0 to M11, are built (CheeseBoard#49, 2026-12-16): schematic editor, live simulation and analyses,
+perfboard, stripboard, breadboard and PCB layouts, 3D and STEP export, part import, snippets, C# scripting. Design and
+formats are in the app's `docs/`, progress in its `work/status.md`. What is left before the first release:
+`work/migrations/cheeseboard.md`.
 
 ## Exceptions to standards
-- **AOT (R5):** not used: Roslyn C# scripting (M5) compiles and loads scripts at run time. A self-contained publish
+- **AOT (R5):** not used: Roslyn C# scripting compiles and loads scripts at run time. A self-contained publish
   without trimming or ReadyToRun (as CheeseCAD); the Core stays `IsAotCompatible`. Decided 2026-12-13 (CheeseBoard#4).
-- **Binary size:** budgets 125–136 MB per RID (`cheese.json`), about 10% over the measured linux-x64 112.2, win-x64
-  120.1 and osx-arm64 124.0 MB (schematic editor, before Roslyn).
+- **Binary size:** budgets 150–161 MB per RID (`cheese.json`); measured linux-x64 142.2, win-x64 151.1, osx-arm64
+  154.1 MB (2026-12-16). Roslyn and its completion engine are the largest part.
 
 ## Open items
-- The repo added to the CheeseSolutions Renovate App's installation (the user).
-- Icon.
+- `work/migrations/cheeseboard.md` (assessment: `work/assessments/cheeseboard.md`).

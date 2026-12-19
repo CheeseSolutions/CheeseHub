@@ -48,10 +48,13 @@ Optional before step 7 (🔐): a test release to prove an installed 0.8.2 update
 
 **RiffRind resumed 2026-12-12** in larger steps (user): P1 done locally; next the GitHub repo, then P2+P3 together (`work/migrations/riffrind.md`).
 
-## Where we left off (2026-12-15)
+## Where we left off (2026-12-19)
 
 ### ▶ Start here
 - **Next session:** start a new chat from here.
+- **CheeseBoard's first release (assessed 2026-12-19), open:** checklist `work/migrations/cheeseboard.md`. Blockers:
+  Windows packaging (every nightly fails; a one-line fix is tested), the release App's access, the icon's sign-off
+  (`work/icons/cheeseboard/`). Nothing in the app repo has been changed yet.
 - **Flatpak isolation (CheeseHub#6, ADR 0027), open:**
   - flatpak#19 (hub 0.27.0 + workflow) merged; no `force` run (user), so the changed jobs have not run in CI yet. The
     next app release is their first run, and the first to keep live builds next to a new one: check it.
@@ -65,7 +68,6 @@ Optional before step 7 (🔐): a test release to prove an installed 0.8.2 update
 - **ADR 0026 rollout (2026-12-14), open:**
   - Trigger PRs merged (packages#18, flatpak#16, CheeseSolutions.github.io#15); the release App is installed on those
     three repos (user, 2026-12-14).
-  - Install the release App on **CheeseBoard** before its first release (`docs/guides/release-app.md`).
   - Verify with the next stable app release: the three publish runs start within minutes (`repository_dispatch`), and
     a Flatpak install shows the notice only once `flatpak/state.json` lists the tag. Apps get the new notice with
     their next release (all pin 0.25.0).
@@ -78,9 +80,7 @@ Optional before step 7 (🔐): a test release to prove an installed 0.8.2 update
   1. **Try the new app instructions** (ADR 0025): a fresh session in an app (e.g. CheeseGit) asked for a small change
      should branch, sign off, run the checks and open a PR on its own, and ask before merging. Needs
      `CHEESEHUB_REPO` set first (the user: shell profile or `env` in `~/.claude/settings.json`).
-  2. **CheeseBoard** (new app, 2026-12-13): generated from the template at 0.24.0, private, CI green on `main`;
-     CheeseBoard#1 (TODOs filled, `work/initial-brief.md`) merged. Planning happens in the app
-     repo. Later: public → `repo protect`, Renovate installation, icon, hub README row.
+  2. **CheeseBoard**: see its entry above.
   3. RiffRind: only waiting items left (winget, AUR) and macOS after CoreAudio. On the org profile README since
      `CheeseSolutions/.github#1`; repo description = tagline, homepage = download site (2026-12-13).
 - **Consistency check 2026-12-13** (`work/audit-2026-12-13.md`): tooling, CI, settings and pins clean on all four

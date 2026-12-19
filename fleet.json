@@ -104,7 +104,7 @@
       "status": "new",
       "icon": "placeholder",
       "accent": "teal",
-      "phase": "Public; M0 foundations and a first schematic editor (plan in docs/milestones.md)"
+      "phase": "M0-M11 built; preparing the first release (work/migrations/cheeseboard.md)"
     }
   ]
 }
