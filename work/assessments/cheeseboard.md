@@ -31,7 +31,8 @@ repo, and the icon is a placeholder. Checked on a scratch clone; nothing in the 
 ## Risks
 - M4.5–M11 were built without the user trying them; `work/status.md` in the app lists what is untested (sound on Windows
   and macOS, a Freerouting round trip, a real board order).
-- Simulation and Scripting tests have never run on Windows or macOS: the first CI run may find real differences.
+- Simulation and Scripting tests had never run on Windows or macOS. Their first run found a simulator bug that stops runs on
+  every OS (CheeseBoard#56).
 - Open in the app: the licence of the scripting API (`docs/architecture.md`). It does not block a release: the sole
   author can add an exception later.
 

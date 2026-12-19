@@ -54,7 +54,7 @@ Optional before step 7 (🔐): a test release to prove an installed 0.8.2 update
 - **Next session:** start a new chat from here.
 - **CheeseBoard's first release (assessed 2026-12-19), open:** checklist `work/migrations/cheeseboard.md`. PRs
   open, waiting for the user's merge: CheeseBoard#50 (Windows packaging), #51 (all test suites in CI), #52 (icon),
-  #53 (CLI in the packages). Release App: installed on the repo (user), but the org variable and secret still leave it out.
+  #53 (CLI in the packages), #54 (hub 0.28.0), #56 and #57 (bugs #51 found; merge before it). Release App: installed on the repo (user), but the org variable and secret still leave it out.
 - **Flatpak isolation (CheeseHub#6, ADR 0027), open:**
   - flatpak#19 (hub 0.27.0 + workflow) merged; no `force` run (user), so the changed jobs have not run in CI yet. The
     next app release is their first run, and the first to keep live builds next to a new one: check it.

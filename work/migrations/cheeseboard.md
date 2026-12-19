@@ -5,10 +5,13 @@ user can do it. One PR per item in the app repo.
 
 ## 1. Make it releasable
 - [ ] `VelopackApp` call in `Main` (CheeseBoard#50); then a nightly that passes on all six RIDs
-- [ ] CI runs all five test suites with real floors (CheeseBoard#51)
+- [ ] Simulation stops after some signal changes, a SpiceSharp 3.2.3 bug worked around (CheeseBoard#56; found by #51 on macOS)
+- [ ] Auto layout takes 4 s to stop on a busy Windows; two flaky editor tests (CheeseBoard#57)
+- [ ] CI runs all five test suites with real floors (CheeseBoard#51, after #56 and #57)
 - [ ] 👤 Release App: installed on CheeseBoard (user, 2026-12-19); still open: give the repo access to the org's `RELEASE_APP_CLIENT_ID` variable and
       `RELEASE_APP_PRIVATE_KEY` secret
-- [ ] 👤 Renovate App: add CheeseBoard to its installation; then merge the "Update CheeseHub" PR (0.24.0 → 0.28.0) 🔐
+- [x] 👤 Renovate App: CheeseBoard added (user, 2026-12-19)
+- [ ] 🔐 Merge "Update CheeseHub" 0.24.0 → 0.28.0 (CheeseBoard#54)
 - [ ] 🔐 `dotnet cheese repo protect --exclude macos` (drops the required macOS jobs, turns Dependabot alerts on)
 
 ## 2. Icon
