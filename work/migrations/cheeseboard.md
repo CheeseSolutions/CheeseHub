@@ -7,8 +7,9 @@ user can do it. One PR per item in the app repo.
 - [x] `VelopackApp` call in `Main` (CheeseBoard#50, merged 2026-12-19)
 - [x] Release dry run on all six RIDs (run 50483873923, 2026-12-19). deb (Debian) and rpm (Fedora) install and start the app in
       clean containers; the Windows, macOS and arm64 packages are built but were never started
-- [ ] A nightly that passes and is published. The schedule says 02:17 UTC, but GitHub started the last five between 07:55 and
-      21:43 UTC
+- [x] A nightly that passes and is published: v0.1.0-nightly.20261219, started by hand, 42 files for all six RIDs; the linux-x64
+      AppImage starts and its CLI checks all samples. The next one only comes after a merge to `main` (scheduled for 02:17 UTC,
+      but GitHub started the last five between 07:55 and 21:43 UTC)
 - [x] Simulation stops after some signal changes, a SpiceSharp 3.2.3 bug worked around (CheeseBoard#56; found by #51 on macOS)
 - [x] Auto layout takes 4 s to stop on a busy Windows; two flaky editor tests (CheeseBoard#57)
 - [x] A simulation test that looked before the output had settled (CheeseBoard#62; failed once on macOS)
@@ -17,7 +18,8 @@ user can do it. One PR per item in the app repo.
 - [ ] 👤 Release App: check that its installation lists CheeseBoard (only an org owner sees it; the first release run proves it)
 - [x] 👤 Renovate App: CheeseBoard added (user, 2026-12-19)
 - [x] 🔐 Merge "Update CheeseHub" 0.24.0 → 0.28.0 (CheeseBoard#54)
-- [ ] 🔐 `dotnet cheese repo protect --exclude macos` (drops the required macOS jobs, turns Dependabot alerts on)
+- [x] 🔐 `dotnet cheese repo protect --exclude macos` (2026-12-19; macOS jobs no longer required, Dependabot alerts on, `repo check`
+      passes)
 
 ## 2. Icon
 - [x] Sign-off (user, 2026-12-19; the bite at the top right stays)
