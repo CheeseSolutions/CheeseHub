@@ -5,7 +5,9 @@ user can do it. One PR per item in the app repo.
 
 ## 1. Make it releasable
 - [x] `VelopackApp` call in `Main` (CheeseBoard#50, merged 2026-12-19)
-- [ ] A nightly that passes on all six RIDs (macOS and arm64 have never been built)
+- [x] Release dry run on all six RIDs (run 50483873923, 2026-12-19). deb (Debian) and rpm (Fedora) install and start the app in
+      clean containers; the Windows, macOS and arm64 packages are built but were never started
+- [ ] A nightly that passes and is published
 - [x] Simulation stops after some signal changes, a SpiceSharp 3.2.3 bug worked around (CheeseBoard#56; found by #51 on macOS)
 - [x] Auto layout takes 4 s to stop on a busy Windows; two flaky editor tests (CheeseBoard#57)
 - [x] CI runs all five test suites with real floors (CheeseBoard#51, after #56 and #57)
@@ -27,7 +29,7 @@ user can do it. One PR per item in the app repo.
 - [ ] README without milestone wording, dark and light screenshots in `docs/screenshots/`
 - [ ] `docs/development.md`, `docs/testing.md`; `CLAUDE.md` without status, complete project map
 - [x] `cheeseboard-cli` in every package (user, 2026-12-19; CheeseBoard#53)
-- [ ] Check it in the packages not built yet: Flatpak, AUR, macOS
+- [x] In the dry run's macOS bundles; a local Flatpak build of its manifest runs it. The PKGBUILD links it (not built)
 - [ ] Changelog: merge the 70 fragments into a short first-release list
 
 ## 4. Release
