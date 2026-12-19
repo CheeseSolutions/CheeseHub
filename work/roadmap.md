@@ -58,10 +58,9 @@ Optional before step 7 (🔐): a test release to prove an installed 0.8.2 update
   run passed on all six RIDs. The first nightly, v0.1.0-nightly.20261219, is published with all packages (started by
   hand). Repo protection applied without macOS. Also merged that day: CheeseBoard#58 (schematic texts), #59 (Flatpak
   access), #60 (notices), #61 (store description), #62 (a test that failed once on macOS), #63 (README and developer docs),
-  #64 (the changelog as 15 first-release entries). **Open PR:** CheeseBoard#65 replaces the built-in SPICE models, which were
-  copies and mixtures of published ones (`work/assessments/cheeseboard-models.md`), with our own, fitted to datasheets;
-  it waits for the user's review. Next: merge it (needs the user's yes), then a new nightly, which the user tests (Linux
-  and Windows).
+  #64 (the changelog as 15 first-release entries), #65 (the built-in SPICE
+  models are our own, fitted to datasheets). v0.1.0-nightly.20261219.2 has all of it; no PR of ours is open. Next: the
+  user tests that nightly (Linux and Windows), then the release.
 - **Flatpak isolation (CheeseHub#6, ADR 0027), open:**
   - flatpak#19 (hub 0.27.0 + workflow) merged; no `force` run (user), so the changed jobs have not run in CI yet. The
     next app release is their first run, and the first to keep live builds next to a new one: check it.

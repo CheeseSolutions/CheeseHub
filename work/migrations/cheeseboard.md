@@ -31,9 +31,9 @@ user can do it. One PR per item in the app repo.
 - [x] Flatpak: `--socket=pulseaudio`, `--filesystem=home` (CheeseBoard#59; sound and a file from home tested in a local build)
 - [x] `THIRD-PARTY-NOTICES.md` complete (CheeseBoard#60)
 - [x] Where the transistor, JFET and diode parameters in `SpiceModels.cs` come from: copies and mixtures of published models, most
-      without terms that allow it, two BC types off by ten ([check](../assessments/cheeseboard-models.md))
+      without terms that allow it, two BC types off by ten (the check: `work/assessments/cheeseboard-models.md` until hub commit `555618b`)
 - [x] Own values fitted to datasheets (user, 2026-12-19)
-- [ ] 🔐 CheeseBoard#65 with them reviewed and merged (open: 20 parts, EL84 and 6V6; `docs/models.md`; 109 datasheet checks)
+- [x] CheeseBoard#65: 20 parts, EL84 and 6V6; the app's `docs/models.md`; 109 datasheet checks
 - [x] Metainfo: screenshots, media type, feature list (CheeseBoard#61, after #58)
 - [x] README without milestone wording; `docs/development.md`, `docs/testing.md`; `CLAUDE.md` without status, complete project
       map; architecture page true to the code (CheeseBoard#63)
@@ -42,7 +42,7 @@ user can do it. One PR per item in the app repo.
 - [x] Changelog: 72 fragments become a first-release list of 15 (CheeseBoard#64)
 
 ## 4. Release
-- [ ] 👤 Test a nightly (Linux and Windows at least): install, the samples, simulate, lay out, export, sound, update
+- [ ] 👤 Test v0.1.0-nightly.20261219.2 or newer, the first with the new models (Linux and Windows at least): install, the samples, simulate, lay out, export, sound, update
 - [ ] 🔐 Dispatch `release.yml`, review "Release v0.1.0", merge
 - [ ] Verify GitHub Release, apt/dnf, Flatpak (both start by themselves, ADR 0026), the download site
 - [ ] First winget version by hand (`docs/guides/winget.md`); access to `WINGET_TOKEN` once it is accepted
