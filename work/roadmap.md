@@ -55,10 +55,10 @@ Optional before step 7 (🔐): a test release to prove an installed 0.8.2 update
 - **CheeseBoard's first release (assessed 2026-12-19), open:** checklist `work/migrations/cheeseboard.md`. Merged
   2026-12-19: CheeseBoard#50–#54, #56, #57 (packaging, all test suites in CI, icon, CLI in the packages, hub 0.28.0, two
   bugs the full CI run found). The release App's variable and secret are shared with the repo. A release dry
-  run passed on all six RIDs. The nightly of 2026-12-20 (02:17 UTC) should be the first one published: check it. Also
-  merged that day: CheeseBoard#58 (schematic texts), #59 (Flatpak access), #60 (notices), #61 (store description), #62 (a
-  test that failed once on macOS). Open for review, CI green: #63 (README and developer docs), #64 (the changelog as 15
-  first-release entries). Then user testing. Open questions to the user: where the SPICE model parameters come from;
+  run passed on all six RIDs. The nightly of 2026-12-20 should be the first one published: check it (scheduled for
+  02:17 UTC, but GitHub starts them hours later). Also merged that day: CheeseBoard#58 (schematic texts), #59 (Flatpak
+  access), #60 (notices), #61 (store description), #62 (a test that failed once on macOS), #63 (README and developer docs),
+  #64 (the changelog as 15 first-release entries); no PR of ours is open. Next: user testing of that nightly. Open questions to the user: where the SPICE model parameters come from;
   whether the release App's installation lists CheeseBoard.
 - **Flatpak isolation (CheeseHub#6, ADR 0027), open:**
   - flatpak#19 (hub 0.27.0 + workflow) merged; no `force` run (user), so the changed jobs have not run in CI yet. The

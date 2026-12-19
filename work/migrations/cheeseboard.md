@@ -7,7 +7,8 @@ user can do it. One PR per item in the app repo.
 - [x] `VelopackApp` call in `Main` (CheeseBoard#50, merged 2026-12-19)
 - [x] Release dry run on all six RIDs (run 50483873923, 2026-12-19). deb (Debian) and rpm (Fedora) install and start the app in
       clean containers; the Windows, macOS and arm64 packages are built but were never started
-- [ ] A nightly that passes and is published
+- [ ] A nightly that passes and is published. The schedule says 02:17 UTC, but GitHub started the last five between 07:55 and
+      21:43 UTC
 - [x] Simulation stops after some signal changes, a SpiceSharp 3.2.3 bug worked around (CheeseBoard#56; found by #51 on macOS)
 - [x] Auto layout takes 4 s to stop on a busy Windows; two flaky editor tests (CheeseBoard#57)
 - [x] A simulation test that looked before the output had settled (CheeseBoard#62; failed once on macOS)
@@ -30,13 +31,14 @@ user can do it. One PR per item in the app repo.
 - [ ] 👤 Where the transistor, JFET and diode parameters in `SpiceModels.cs` come from: the code only says "manufacturer-style",
       and `docs/formats.md` wants only vendor models whose terms allow it
 - [x] Metainfo: screenshots, media type, feature list (CheeseBoard#61, after #58)
-- [ ] README without milestone wording; `docs/development.md`, `docs/testing.md`; `CLAUDE.md` without status, complete project
-      map; architecture page true to the code (CheeseBoard#63, open)
+- [x] README without milestone wording; `docs/development.md`, `docs/testing.md`; `CLAUDE.md` without status, complete project
+      map; architecture page true to the code (CheeseBoard#63)
 - [x] `cheeseboard-cli` in every package (user, 2026-12-19; CheeseBoard#53)
 - [x] In the dry run's macOS bundles; a local Flatpak build of its manifest runs it. The PKGBUILD links it (not built)
-- [ ] Changelog: 72 fragments become a first-release list of 15 (CheeseBoard#64, open)
+- [x] Changelog: 72 fragments become a first-release list of 15 (CheeseBoard#64)
 
 ## 4. Release
+- [ ] With the next app PR: `work/status.md` still points to the changelog fragments for the hobbyist test pass (gone with #64)
 - [ ] 👤 Test a nightly (Linux and Windows at least): install, the samples, simulate, lay out, export, sound, update
 - [ ] 🔐 Dispatch `release.yml`, review "Release v0.1.0", merge
 - [ ] Verify GitHub Release, apt/dnf, Flatpak (both start by themselves, ADR 0026), the download site
