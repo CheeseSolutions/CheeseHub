@@ -59,8 +59,9 @@ Optional before step 7 (🔐): a test release to prove an installed 0.8.2 update
   hand). Repo protection applied without macOS. Also merged that day: CheeseBoard#58 (schematic texts), #59 (Flatpak
   access), #60 (notices), #61 (store description), #62 (a test that failed once on macOS), #63 (README and developer docs),
   #64 (the changelog as 15 first-release entries); no PR of ours is open. Next: the user tests that nightly (Linux and
-  Windows). Open questions to the user: where the SPICE model parameters come from;
-  whether the release App's installation lists CheeseBoard.
+  Windows). The built-in SPICE models are copies and
+  mixtures of published ones, two of them wrong (`work/assessments/cheeseboard-models.md`). **Open decision (user):** own
+  values fitted to datasheets before v0.1.0 (recommended), or fix only the wrong ones.
 - **Flatpak isolation (CheeseHub#6, ADR 0027), open:**
   - flatpak#19 (hub 0.27.0 + workflow) merged; no `force` run (user), so the changed jobs have not run in CI yet. The
     next app release is their first run, and the first to keep live builds next to a new one: check it.

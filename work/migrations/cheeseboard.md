@@ -15,7 +15,7 @@ user can do it. One PR per item in the app repo.
 - [x] A simulation test that looked before the output had settled (CheeseBoard#62; failed once on macOS)
 - [x] CI runs all five test suites with real floors (CheeseBoard#51, after #56 and #57)
 - [x] Release App: the org's `RELEASE_APP_CLIENT_ID` variable and `RELEASE_APP_PRIVATE_KEY` secret are shared with the repo (2026-12-19)
-- [ ] 👤 Release App: check that its installation lists CheeseBoard (only an org owner sees it; the first release run proves it)
+- [x] 👤 Release App: its installation lists CheeseBoard (user, 2026-12-19)
 - [x] 👤 Renovate App: CheeseBoard added (user, 2026-12-19)
 - [x] 🔐 Merge "Update CheeseHub" 0.24.0 → 0.28.0 (CheeseBoard#54)
 - [x] 🔐 `dotnet cheese repo protect --exclude macos` (2026-12-19; macOS jobs no longer required, Dependabot alerts on, `repo check`
@@ -30,8 +30,9 @@ user can do it. One PR per item in the app repo.
 - [x] Schematic names and values clear of wires, parts and each other (CheeseBoard#58)
 - [x] Flatpak: `--socket=pulseaudio`, `--filesystem=home` (CheeseBoard#59; sound and a file from home tested in a local build)
 - [x] `THIRD-PARTY-NOTICES.md` complete (CheeseBoard#60)
-- [ ] 👤 Where the transistor, JFET and diode parameters in `SpiceModels.cs` come from: the code only says "manufacturer-style",
-      and `docs/formats.md` wants only vendor models whose terms allow it
+- [x] Where the transistor, JFET and diode parameters in `SpiceModels.cs` come from: copies and mixtures of published models, most
+      without terms that allow it, two BC types off by ten ([check](../assessments/cheeseboard-models.md))
+- [ ] 👤 What to do about them: own values fitted to datasheets (recommended), or only the wrong ones
 - [x] Metainfo: screenshots, media type, feature list (CheeseBoard#61, after #58)
 - [x] README without milestone wording; `docs/development.md`, `docs/testing.md`; `CLAUDE.md` without status, complete project
       map; architecture page true to the code (CheeseBoard#63)
