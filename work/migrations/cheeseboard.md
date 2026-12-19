@@ -4,20 +4,21 @@ Assessment: [../assessments/cheeseboard.md](../assessments/cheeseboard.md). 🔐
 user can do it. One PR per item in the app repo.
 
 ## 1. Make it releasable
-- [ ] `VelopackApp` call in `Main` (CheeseBoard#50); then a nightly that passes on all six RIDs
-- [ ] Simulation stops after some signal changes, a SpiceSharp 3.2.3 bug worked around (CheeseBoard#56; found by #51 on macOS)
-- [ ] Auto layout takes 4 s to stop on a busy Windows; two flaky editor tests (CheeseBoard#57)
-- [ ] CI runs all five test suites with real floors (CheeseBoard#51, after #56 and #57)
-- [ ] 👤 Release App: installed on CheeseBoard (user, 2026-12-19); still open: give the repo access to the org's `RELEASE_APP_CLIENT_ID` variable and
-      `RELEASE_APP_PRIVATE_KEY` secret
+- [x] `VelopackApp` call in `Main` (CheeseBoard#50, merged 2026-12-19)
+- [ ] A nightly that passes on all six RIDs (macOS and arm64 have never been built)
+- [x] Simulation stops after some signal changes, a SpiceSharp 3.2.3 bug worked around (CheeseBoard#56; found by #51 on macOS)
+- [x] Auto layout takes 4 s to stop on a busy Windows; two flaky editor tests (CheeseBoard#57)
+- [x] CI runs all five test suites with real floors (CheeseBoard#51, after #56 and #57)
+- [x] Release App: the org's `RELEASE_APP_CLIENT_ID` variable and `RELEASE_APP_PRIVATE_KEY` secret are shared with the repo (2026-12-19)
+- [ ] 👤 Release App: check that its installation lists CheeseBoard (only an org owner sees it; the first release run proves it)
 - [x] 👤 Renovate App: CheeseBoard added (user, 2026-12-19)
-- [ ] 🔐 Merge "Update CheeseHub" 0.24.0 → 0.28.0 (CheeseBoard#54)
+- [x] 🔐 Merge "Update CheeseHub" 0.24.0 → 0.28.0 (CheeseBoard#54)
 - [ ] 🔐 `dotnet cheese repo protect --exclude macos` (drops the required macOS jobs, turns Dependabot alerts on)
 
 ## 2. Icon
 - [x] Sign-off (user, 2026-12-19; the bite at the top right stays)
 - [x] `branding/sources/cheeseboard.png` in the hub, drafts deleted
-- [ ] `icon.svg` in the app (CheeseBoard#52); then `fleet.json` `icon: "permanent"`
+- [x] `icon.svg` in the app (CheeseBoard#52); `fleet.json` `icon: "permanent"`
 
 ## 3. Release polish
 - [ ] Flatpak: `--socket=pulseaudio`, `--filesystem=home`
@@ -25,7 +26,8 @@ user can do it. One PR per item in the app repo.
 - [ ] Metainfo: screenshots, media type, feature list
 - [ ] README without milestone wording, dark and light screenshots in `docs/screenshots/`
 - [ ] `docs/development.md`, `docs/testing.md`; `CLAUDE.md` without status, complete project map
-- [ ] `cheeseboard-cli` in every package (user, 2026-12-19; CheeseBoard#53)
+- [x] `cheeseboard-cli` in every package (user, 2026-12-19; CheeseBoard#53)
+- [ ] Check it in the packages not built yet: Flatpak, AUR, macOS
 - [ ] Changelog: merge the 70 fragments into a short first-release list
 
 ## 4. Release

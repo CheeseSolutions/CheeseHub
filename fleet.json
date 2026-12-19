@@ -102,7 +102,7 @@
         "macos"
       ],
       "status": "new",
-      "icon": "placeholder",
+      "icon": "permanent",
       "accent": "teal",
       "phase": "M0-M11 built; preparing the first release (work/migrations/cheeseboard.md)"
     }

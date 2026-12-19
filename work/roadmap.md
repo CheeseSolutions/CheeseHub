@@ -1,6 +1,6 @@
 # Roadmap
 
-Current phase: **P6 Distribution & site, mostly done**: apt/dnf repo, Flatpak repo and download site live for all four apps; winget waiting on moderators; AUR, Homebrew and signing open. P1–P5 and P7 done for CheeseGit, CheeseFM and CheeseCAD; RiffRind adopted through P4 and released (0.3.0). Hub `v0.28.0` (2026-12-15); packages, flatpak, the site and all apps pin it (except CheeseBoard: no Renovate yet). Start at **Where we left off** below.
+Current phase: **P6 Distribution & site, mostly done**: apt/dnf repo, Flatpak repo and download site live for all four apps; winget waiting on moderators; AUR, Homebrew and signing open. P1–P5 and P7 done for CheeseGit, CheeseFM and CheeseCAD; RiffRind adopted through P4 and released (0.3.0). Hub `v0.28.0` (2026-12-15); packages, flatpak, the site and all apps pin it. Start at **Where we left off** below.
 
 | Phase | Goal | Exit criteria |
 |---|---|---|
@@ -52,9 +52,10 @@ Optional before step 7 (🔐): a test release to prove an installed 0.8.2 update
 
 ### ▶ Start here
 - **Next session:** start a new chat from here.
-- **CheeseBoard's first release (assessed 2026-12-19), open:** checklist `work/migrations/cheeseboard.md`. PRs
-  open, waiting for the user's merge: CheeseBoard#50 (Windows packaging), #51 (all test suites in CI), #52 (icon),
-  #53 (CLI in the packages), #54 (hub 0.28.0), #56 and #57 (bugs #51 found; merge before it). Release App: installed on the repo (user), but the org variable and secret still leave it out.
+- **CheeseBoard's first release (assessed 2026-12-19), open:** checklist `work/migrations/cheeseboard.md`. Merged
+  2026-12-19: CheeseBoard#50–#54, #56, #57 (packaging, all test suites in CI, icon, CLI in the packages, hub 0.28.0, two
+  bugs the full CI run found). The release App's variable and secret are shared with the repo. Next: a release dry run or
+  the nightly of 2026-12-20 (02:17 UTC), the first to build the macOS and arm64 packages and to be published.
 - **Flatpak isolation (CheeseHub#6, ADR 0027), open:**
   - flatpak#19 (hub 0.27.0 + workflow) merged; no `force` run (user), so the changed jobs have not run in CI yet. The
     next app release is their first run, and the first to keep live builds next to a new one: check it.
