@@ -23,10 +23,13 @@ user can do it. One PR per item in the app repo.
 - [x] `icon.svg` in the app (CheeseBoard#52); `fleet.json` `icon: "permanent"`
 
 ## 3. Release polish
-- [ ] Flatpak: `--socket=pulseaudio`, `--filesystem=home`
-- [ ] `THIRD-PARTY-NOTICES.md` complete
-- [ ] Metainfo: screenshots, media type, feature list
-- [ ] README without milestone wording, dark and light screenshots in `docs/screenshots/`
+- [ ] Schematic names and values clear of wires, parts and each other (CheeseBoard#58)
+- [ ] Flatpak: `--socket=pulseaudio`, `--filesystem=home` (CheeseBoard#59; sound and a file from home tested in a local build)
+- [ ] `THIRD-PARTY-NOTICES.md` complete (CheeseBoard#60)
+- [ ] 👤 Where the transistor, JFET and diode parameters in `SpiceModels.cs` come from: the code only says "manufacturer-style",
+      and `docs/formats.md` wants only vendor models whose terms allow it
+- [ ] Metainfo: screenshots, media type, feature list (CheeseBoard#61, after #58)
+- [ ] README without milestone wording (the screenshots come with #61)
 - [ ] `docs/development.md`, `docs/testing.md`; `CLAUDE.md` without status, complete project map
 - [x] `cheeseboard-cli` in every package (user, 2026-12-19; CheeseBoard#53)
 - [x] In the dry run's macOS bundles; a local Flatpak build of its manifest runs it. The PKGBUILD links it (not built)
@@ -44,3 +47,5 @@ user can do it. One PR per item in the app repo.
 - [ ] `scaffold-app`: `--exclude macos`, release App and secret access, repo description and homepage
 - [ ] A failing nightly reports itself (as `publish-watch.yml` does for the channels)
 - [ ] 🔐 Dependabot alerts on in CheeseCAD
+- [ ] Notices of the other apps: they only link to .NET's own third-party notices and leave out SkiaSharp's (libpng, libjpeg-turbo,
+      FreeType, ...); CheeseBoard#60 has both in full
