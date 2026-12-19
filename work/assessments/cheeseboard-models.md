@@ -8,7 +8,7 @@ defaults such as `XTI=3`.
 | Model | Distinctive values that match | Published where | Terms found |
 |---|---|---|---|
 | 2N3904, 2N3906 | all (18/18, 17/17) | National models in MicroSim `EVAL.LIB` 1991; 2N3904 also in Fairchild's 2001 datasheet | "You are welcome to make as many copies of it as you find convenient" |
-| 2N5088 | all (18/18) | Collections on the LTspice wiki | none |
+| 2N5088 | all (18/18) | Fairchild's datasheet; collections on the LTspice wiki | none |
 | 1N4001 | all (9/9) | same | none |
 | LED red, green | all (8/8 each) | same ("LedRed", "LedGreen") | none |
 | LED blue | 7/8 (own N) | same | none |
@@ -35,7 +35,8 @@ values are protected at all.
 - **BC547B, BC557B:** `IS` is a tenth of the published one (2.39f for 23.9f, 3.83f for 38.3f). Calculated base-emitter voltage
   at 2 mA, 5 V: BC547B 710 mV (datasheet 580 to 700, typically 660; published model 655), BC557B 695 mV (published model 640).
   BC547B gain at 0.1 mA: 177 (published model 302).
-- **MPF102** is a 2N3819. **EL84** matches no published set; not checked against its datasheet yet.
+- **MPF102** is a 2N3819. **EL84** matches no published set, and drew 2.4 mA of screen current at 250 V, -7.3 V where
+  Philips' datasheet says 5.5 mA.
 
 ## Used by
 Samples: 2N3904 (amplifier, tremolo, vibrato), J201 (tremolo, vibrato), 2N5088, 2N5457, 1N4148, 1N5817 (tremolo), LEDs
@@ -44,3 +45,8 @@ Samples: 2N3904 (amplifier, tremolo, vibrato), J201 (tremolo, vibrato), 2N5088, 
 ## Recommendation
 Own values for every transistor, JFET, MOSFET, diode and LED, fitted to datasheet figures, with the datasheet named beside each
 model and tests that check those figures. Koren's tubes stay, credited in `THIRD-PARTY-NOTICES.md`; EL84 is fitted anew.
+
+## Outcome
+Chosen by the user on 2026-12-19 and done in CheeseBoard#65, the 6V6 included (its source had no terms either). Against the same
+95,291 models the new values share nothing but round numbers and voltage ratings. Each part's datasheet, and where a model falls
+short, is in the app's `docs/models.md`. Delete this file once the PR is merged.
