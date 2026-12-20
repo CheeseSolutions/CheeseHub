@@ -1,6 +1,6 @@
 # Roadmap
 
-Current phase: **P6 Distribution & site, mostly done**: apt/dnf repo, Flatpak repo and download site live for all five apps; winget waiting on moderators; AUR, Homebrew and signing open. P1–P5 and P7 done for CheeseGit, CheeseFM and CheeseCAD; RiffRind adopted through P4 and released (0.3.0). Hub `v0.29.0` (2026-12-20); packages, flatpak, the site and all apps pin it. Start at **Where we left off** below.
+Current phase: **P6 Distribution & site, mostly done**: apt/dnf repo, Flatpak repo and download site live for all five apps; winget waiting on moderators; AUR, Homebrew and signing open. P1–P5 and P7 done for CheeseGit, CheeseFM and CheeseCAD; RiffRind adopted through P4 and released (0.3.0). Hub `v0.30.0` (2026-12-20); packages, flatpak, the site and all apps pin it. Start at **Where we left off** below.
 
 | Phase | Goal | Exit criteria |
 |---|---|---|
@@ -51,7 +51,11 @@ Optional before step 7 (🔐): a test release to prove an installed 0.8.2 update
 ## Where we left off (2026-12-20)
 
 ### ▶ Start here
-- **Next session:** start a new chat from here.
+- **Next session:** start a new chat from here. Options, none urgent:
+  1. Check that the first scheduled runs of packages, flatpak and the site on hub 0.30.0 passed (each every 6 h).
+  2. winget: once microsoft/winget-pkgs#512139 is merged, the steps in `work/migrations/cheeseboard.md`.
+  3. The rest of CheeseHub#6 (below).
+  4. RiffRind: the one-shot allocation checks outside `RiffRind.Ui.Tests` (9 test files) to `Allocations.AssertNone`.
 - **CheeseBoard 0.1.0 released (2026-12-20)**, its first: all six RIDs, apt/dnf, Flatpak and the download site serve it; on the
   org profile and the hub README. Only open (checklist `work/migrations/cheeseboard.md`): winget's first version
   waits for review (microsoft/winget-pkgs#512139). What the release taught is in `docs/guides/template.md`, "Before the first
@@ -60,12 +64,11 @@ Optional before step 7 (🔐): a test release to prove an installed 0.8.2 update
   an issue; tested on GitHub (CheeseHub#8). All eight bump PRs merged (five apps, packages, flatpak, site).
 - **Hub v0.30.0 released (2026-12-20):** doctor checks `ci-tests`, `ci-test-floor`, `startup-hooks`. Bump PRs merged, CI on every app's `main`
   passed: CheeseGit#84, CheeseCAD#94, CheeseFM#70, RiffRind#41, CheeseBoard#69, packages#23, flatpak#22,
-  cheesesolutions.github.io#20. Only CheeseCAD has a finding
-  (`CheeseCAD.App.Tests` floor 6, 26 test methods): fixed by CheeseCAD#92 (merged).
+  cheesesolutions.github.io#20. No app had a finding at release (CheeseCAD's test floors were raised first, CheeseCAD#92).
 - **Third-party notices completed and merged** (2026-12-20): CheeseGit#83, CheeseCAD#93, CheeseFM#68, RiffRind#39. Known gap in all
   five apps: the Rust libraries inside Velopack's `Update.exe`.
 - **Flaky Windows CI tests, fixed and merged** (2026-12-20): CheeseFM#69 (fetch order, was timing), RiffRind#40 (UI allocation checks use the shared
-  `Allocations.AssertNone`). RiffRind's other test projects still have one-shot allocation checks of the same kind.
+  `Allocations.AssertNone`). RiffRind's other test projects still have one-shot allocation checks of the same kind (option 4).
 - **Flatpak isolation (CheeseHub#6, ADR 0027), open:**
   - flatpak#19 (hub 0.27.0 + workflow) merged. Keeping the live builds next to a new one works: CheeseBoard 0.1.0's run
     (50609383498, 2026-12-20) says "1 app(s) new, 4 kept, 0 failed".
