@@ -39,6 +39,9 @@ then fails the build until it is fixed or excepted with a reason in `cheese.json
 | `tests` | R14 | no test projects under `tests/` |
 | `test-runner` | R15 | `global.json` doesn't select `Microsoft.Testing.Platform` |
 | `test-framework` | R15 | a test project references xUnit v2, `Microsoft.NET.Test.Sdk`, the VSTest runner or coverlet |
+| `ci-tests:<project>` | R14 | `ci.yml` has a `test-suites` list, and a test project under `tests/` is neither in it nor named in any workflow: CI never runs it |
+| `ci-test-floor:<project>` | R14 | a suite's minimum in `test-suites` is under half of its test methods (`[Fact]`, `[Theory]` and their variants; suites with fewer than 10 are left alone) |
+| `startup-hooks` | R10 | the app project references `CheeseSolutions.Updater.Velopack` but never runs the startup hooks; an app that is not Native AOT must call `VelopackApp.Build()` itself, or `vpk pack` fails ([updater](../standards/updater.md)) |
 | `managed-file:<path>` | R24 | `.editorconfig`, `.gitattributes`, `.github/workflows/dco.yml`, `.github/workflows/nightly.yml` and `nightly-watch.yml` (`CHEESEHUB_VERSION` = the repo's tool pin), `.github/workflows/changelog-label.yml`, `changes/unreleased/.gitkeep`, `.claude/suite.md` or `.claude/settings.json` (ADR 0025) is missing or differs from the hub's `templates/` (line endings ignored); `cheese sync` fixes it |
 | `ci-label-events` | R24 | `.github/workflows/ci.yml` runs on `labeled`/`unlabeled`: a skipped run for another label hides the required checks (docs/standards/ci.md); remove the label events and the label `if` |
 | `community-file:<file>` | R29 | `CONTRIBUTING.md`, `SECURITY.md` or `CODE_OF_CONDUCT.md` is missing or differs from the template with `{{App}}` = `CheeseAppName`; `cheese sync` fixes it |

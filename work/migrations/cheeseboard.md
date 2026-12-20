@@ -53,7 +53,8 @@ user can do it. One PR per item in the app repo.
 - [x] Repo description and homepage; org profile README (`CheeseSolutions/.github#2`); hub README and `fleet.json` status
 
 ## Hub follow-ups (not blocking)
-- [ ] `cheese doctor`: JIT app without `VelopackApp` in `Main`; test projects missing from `ci.yml` or with a floor of 1
+- [x] `cheese doctor`: `startup-hooks`, `ci-tests`, `ci-test-floor` (2026-12-20; in the next hub release)
+- [ ] CheeseCAD: raise the floor of `CheeseCAD.App.Tests` (6, with 26 test methods); `ci-test-floor` fails its next hub bump otherwise
 - [ ] `scaffold-app`: `--exclude macos`, release App and secret access, repo description and homepage
 - [x] A failing nightly reports itself: `nightly-watch.yml` (ADR 0028; tested on GitHub, CheeseHub#8). Hub v0.29.0, live in all
       five apps (2026-12-20)

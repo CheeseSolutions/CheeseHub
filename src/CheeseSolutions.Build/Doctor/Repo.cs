@@ -68,5 +68,14 @@ internal sealed class Repo(string root)
             .Where(p => !p.Split('/').Any(part => part is "bin" or "obj"))
             .Order(StringComparer.Ordinal);
 
+    /// <summary>Every .cs file under <paramref name="folder"/> (not bin/ or obj/).</summary>
+    public IEnumerable<string> SourcesUnder(string folder) =>
+        DirectoryExists(folder)
+            ? Directory.EnumerateFiles(Full(folder), "*.cs", SearchOption.AllDirectories)
+                .Select(p => Path.GetRelativePath(Root, p).Replace('\\', '/'))
+                .Where(p => !p[folder.Length..].Split('/').Any(part => part is "bin" or "obj"))
+                .Order(StringComparer.Ordinal)
+            : [];
+
     private string Full(string path) => Path.Combine(Root, path);
 }

@@ -39,6 +39,8 @@ internal static partial class Checks
         Sdk(repo)
             .Concat(Overrides(repo))
             .Concat(Tests(repo))
+            .Concat(TestSuites.Check(repo))
+            .Concat(StartupHooks(repo))
             .Concat(Files(repo))
             .Concat(Layout(repo))
             .Concat(Metadata(repo))
@@ -141,6 +143,42 @@ internal static partial class Checks
             }
         }
     }
+
+    /// <summary>
+    /// An app that ships Velopack's updater runs its startup hooks first in Main. <c>vpk pack</c> scans a JIT main assembly
+    /// for <c>VelopackApp.Build()</c> and fails without it, so there the call must be in the app itself; an AOT app may use
+    /// <c>CheeseUpdates.RunStartupHooks()</c> (docs/standards/updater.md).
+    /// </summary>
+    private static IEnumerable<Finding> StartupHooks(Repo repo)
+    {
+        if (CheeseJson.Load(repo).Manifest?.AppProject?.Replace('\\', '/').TrimEnd('/') is not { } app)
+        {
+            yield break;
+        }
+        var project = app.EndsWith(".csproj", StringComparison.OrdinalIgnoreCase) ? app : repo.FilesIn(app, "*.csproj").FirstOrDefault();
+        if (project is null || !project.Contains('/', StringComparison.Ordinal) || repo.Xml(project) is not { } xml
+            || !xml.Descendants("PackageReference").Any(e => e.Attribute("Include")?.Value is "CheeseSolutions.Updater.Velopack" or "Velopack"))
+        {
+            yield break;
+        }
+        // A conditional PublishAot still leaves JIT builds, so only an unconditional one counts; the project wins.
+        var aot = Properties(xml, "PublishAot").Concat(Properties(repo.Xml("Directory.Build.props"), "PublishAot"))
+            .FirstOrDefault(e => e.Attribute("Condition") is null && e.Parent?.Attribute("Condition") is null)
+            ?.Value.Trim().Equals("true", StringComparison.OrdinalIgnoreCase) == true;
+        var code = string.Join('\n', repo.SourcesUnder(project[..project.LastIndexOf('/')])
+            .SelectMany(f => repo.Read(f)!.Split('\n')).Where(l => !l.TrimStart().StartsWith("//", StringComparison.Ordinal)));
+        if (VelopackCall().IsMatch(code) || (aot && code.Contains("CheeseUpdates.RunStartupHooks(", StringComparison.Ordinal)))
+        {
+            yield break;
+        }
+        yield return new("startup-hooks", "R10", aot
+            ? $"{project} never runs Velopack's startup hooks: call CheeseUpdates.RunStartupHooks() first in Main (docs/standards/updater.md)."
+            : $"{project} is not Native AOT and never calls VelopackApp.Build(): vpk pack refuses it. Call "
+                + "VelopackApp.Build().SetAutoApplyOnStartup(false).Run() first in Main, not CheeseUpdates.RunStartupHooks() (docs/standards/updater.md).");
+    }
+
+    [System.Text.RegularExpressions.GeneratedRegex(@"\bVelopackApp\s*\.\s*Build\s*\(")]
+    private static partial System.Text.RegularExpressions.Regex VelopackCall();
 
     private static IEnumerable<Finding> Files(Repo repo)
     {

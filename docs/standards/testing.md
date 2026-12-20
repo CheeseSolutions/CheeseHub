@@ -17,7 +17,7 @@
 - **MUST** run headless on Linux, Windows and macOS in CI. Linux UI tests need no X server, except tests that render through the real platform, which run under `xvfb-run`.
 - **MUST NOT** depend on hardware or network. Synthesize inputs (generated repos, generated audio, ffmpeg-generated media). Tests that need hardware or large datasets are opt-in through `<NAME>_*` env vars and skip clearly.
 - **SHOULD** have a hang timeout and a per-job timeout in CI. On MTP: `--long-running 300 --xunit-diagnostics on` names a test still running after 5 minutes, and `--timeout <n>m` stops the run. (The HangDump extension did not fire in a test on Linux.)
-- **MUST** run each test project with `--minimum-expected-tests <n>` in CI (a floor a little under the current count). Tests that fail to start are reported as errors, not failures, and `dotnet test` still exits 0: CheeseGit once lost 179 of 286 tests that way. `dotnet test` ignores the option for a whole solution, so pass it per project (`--project`).
+- **MUST** run each test project with `--minimum-expected-tests <n>` in CI (a floor a little under the current count). Tests that fail to start are reported as errors, not failures, and `dotnet test` still exits 0: CheeseGit once lost 179 of 286 tests that way. `dotnet test` ignores the option for a whole solution, so pass it per project (`--project`). Doctor: `ci-tests`, `ci-test-floor`.
 - **MUST NOT** create an Avalonia object (brush, pen, control) in a static field of a test class. xUnit v3 discovery reads theory data, which runs the static initializer on the discovery thread and claims Avalonia's UI dispatcher for it; every headless test then fails to start.
 - Each app documents its test profiles and env vars in `docs/testing.md`.
 
