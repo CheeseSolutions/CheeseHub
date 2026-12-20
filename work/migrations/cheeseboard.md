@@ -54,10 +54,10 @@ user can do it. One PR per item in the app repo.
 
 ## Hub follow-ups (not blocking)
 - [x] `cheese doctor`: `startup-hooks`, `ci-tests`, `ci-test-floor` (2026-12-20; in the next hub release)
-- [ ] 🔐 CheeseCAD#92 (open, checks pass): App floor 6 → 24, Model 110 → 180; `ci-test-floor` fails its next hub bump otherwise
+- [x] 🔐 CheeseCAD#92 (merged 2026-12-20): App floor 6 → 24, Model 110 → 180
 - [ ] `scaffold-app`: `--exclude macos`, release App and secret access, repo description and homepage
 - [x] A failing nightly reports itself: `nightly-watch.yml` (ADR 0028; tested on GitHub, CheeseHub#8). Hub v0.29.0, live in all
       five apps (2026-12-20)
 - [x] 🔐 Dependabot alerts on in CheeseCAD (2026-12-20; none reported)
-- [ ] Notices of the other apps: they only link to .NET's own third-party notices and leave out SkiaSharp's (libpng, libjpeg-turbo,
-      FreeType, ...); CheeseBoard#60 has both in full
+- [ ] 🔐 Notices of the other apps: open, checks pass: CheeseGit#83 (with the 55 syntax-grammar projects), CheeseCAD#93 (oneTBB and
+      libxml2 removed: in no build), CheeseFM#68, RiffRind#39 (with the code inside SDL 3)

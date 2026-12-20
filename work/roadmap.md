@@ -59,7 +59,10 @@ Optional before step 7 (🔐): a test release to prove an installed 0.8.2 update
 - **Done 2026-12-20: nightly alert (ADR 0028), hub v0.29.0:** the managed `nightly-watch.yml` retries a failed nightly once, then opens
   an issue; tested on GitHub (CheeseHub#8). All eight bump PRs merged (five apps, packages, flatpak, site).
 - **Doctor checks, built 2026-12-20, not released:** `ci-tests`, `ci-test-floor`, `startup-hooks`. Only CheeseCAD has a finding
-  (`CheeseCAD.App.Tests` floor 6, 26 test methods): merge CheeseCAD#92 before its next hub bump.
+  (`CheeseCAD.App.Tests` floor 6, 26 test methods): fixed by CheeseCAD#92 (merged).
+- **Third-party notices completed, to merge:** CheeseGit#83, CheeseCAD#93, CheeseFM#68, RiffRind#39.
+- **Flaky tests seen on Windows CI (2026-12-20):** CheeseFM `Playing_file_is_fetched_before_the_next_one` (a race: checks file a when b is
+  done), RiffRind `Editing_does_not_allocate` (3,720 bytes once, cause not looked into). Both passed on a re-run.
 - **Flatpak isolation (CheeseHub#6, ADR 0027), open:**
   - flatpak#19 (hub 0.27.0 + workflow) merged. Keeping the live builds next to a new one works: CheeseBoard 0.1.0's run
     (50609383498, 2026-12-20) says "1 app(s) new, 4 kept, 0 failed".
