@@ -58,8 +58,8 @@ Optional before step 7 (🔐): a test release to prove an installed 0.8.2 update
   public release", and the `scaffold-app` skill.
 - **Done 2026-12-20: nightly alert (ADR 0028), hub v0.29.0:** the managed `nightly-watch.yml` retries a failed nightly once, then opens
   an issue; tested on GitHub (CheeseHub#8). All eight bump PRs merged (five apps, packages, flatpak, site).
-- **Hub v0.30.0 released (2026-12-20):** doctor checks `ci-tests`, `ci-test-floor`, `startup-hooks`. Bump PRs open, all checks pass,
-  to merge: CheeseGit#84, CheeseCAD#94, CheeseFM#70, RiffRind#41, CheeseBoard#69, packages#23, flatpak#22,
+- **Hub v0.30.0 released (2026-12-20):** doctor checks `ci-tests`, `ci-test-floor`, `startup-hooks`. Bump PRs merged, CI on every app's `main`
+  passed: CheeseGit#84, CheeseCAD#94, CheeseFM#70, RiffRind#41, CheeseBoard#69, packages#23, flatpak#22,
   cheesesolutions.github.io#20. Only CheeseCAD has a finding
   (`CheeseCAD.App.Tests` floor 6, 26 test methods): fixed by CheeseCAD#92 (merged).
 - **Third-party notices completed and merged** (2026-12-20): CheeseGit#83, CheeseCAD#93, CheeseFM#68, RiffRind#39. Known gap in all
