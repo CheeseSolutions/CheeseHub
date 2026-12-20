@@ -59,5 +59,5 @@ user can do it. One PR per item in the app repo.
 - [x] A failing nightly reports itself: `nightly-watch.yml` (ADR 0028; tested on GitHub, CheeseHub#8). Hub v0.29.0, live in all
       five apps (2026-12-20)
 - [x] 🔐 Dependabot alerts on in CheeseCAD (2026-12-20; none reported)
-- [ ] 🔐 Notices of the other apps: open, checks pass: CheeseGit#83 (with the 55 syntax-grammar projects), CheeseCAD#93 (oneTBB and
+- [x] 🔐 Notices of the other apps (merged 2026-12-20): CheeseGit#83 (with the 55 syntax-grammar projects), CheeseCAD#93 (oneTBB and
       libxml2 removed: in no build), CheeseFM#68, RiffRind#39 (with the code inside SDL 3)
