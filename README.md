@@ -36,7 +36,7 @@ The machine-readable list is [`fleet.json`](fleet.json).
 | [`.claude/skills/`](.claude/skills/) | AI playbooks: assess, migrate, scaffold, global op, icon design, changelog fragment |
 | `branding/`, `theme/` | Suite brand assets and design tokens |
 | [`src/`](src/), [`tests/`](tests/) | Shared packages: [`CheeseSolutions.Sdk`](docs/guides/sdk.md) (build settings, package baseline, IconGen) the [`cheese` build tool](docs/guides/cheese-tool.md), the runtime packages (Platform, Updater, Theme, Avalonia) and the [app template](docs/guides/template.md) (`dotnet new cheese-app`) |
-| [`templates/`](templates/) | Managed files `cheese sync` writes into every app (`.editorconfig`, `.gitattributes`, community files, the `dco`, `nightly` and `changelog-label` workflows, `.claude/suite.md` and `.claude/settings.json`, `changes/unreleased/.gitkeep`); the app template takes them from here at pack time |
+| [`templates/`](templates/) | Managed files `cheese sync` writes into every app (`.editorconfig`, `.gitattributes`, community files, the `dco`, `nightly`, `nightly-watch` and `changelog-label` workflows, `.claude/suite.md` and `.claude/settings.json`, `changes/unreleased/.gitkeep`); the app template takes them from here at pack time |
 
 The roadmap is [`work/roadmap.md`](work/roadmap.md).
 

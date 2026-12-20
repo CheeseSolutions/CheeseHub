@@ -3,11 +3,12 @@
 ## Principle
 All build, package and release logic lives in C#: the `cheese` dotnet tool, published from the hub and pinned per repo in `dotnet-tools.json`. Anything CI can do, a developer can do locally on any OS with the .NET SDK. CI YAML is a thin wrapper, which keeps vendor lock-in low.
 
-## Workflows per app (SHOULD; `nightly.yml`, `changelog-label.yml` and `dco.yml` are managed by `cheese sync`)
+## Workflows per app (SHOULD; `nightly.yml`, `nightly-watch.yml`, `changelog-label.yml` and `dco.yml` are managed by `cheese sync`)
 | File | Trigger | Does |
 |---|---|---|
 | `ci.yml` | PR (`opened`/`synchronize`/`reopened`; **no label events**), push to `main`, manual | `uses: CheeseSolutions/CheeseHub/.github/workflows/app-ci.yml@v<hub version>` → jobs `checks` (format, `cheese doctor --strict`, fragment check on PRs), `test` (Linux/Windows/macOS, the app's `test-suites`, one project per line with its minimum test count, then any `test-command`; `xvfb: true` for UI tests needing a display), `size` (`cheese publish` per RID) |
 | `nightly.yml` | cron 02:17 UTC (off the hour: GitHub drops top-of-the-hour schedules under load), manual | `app-release.yml@v<hub version>` with `nightly: true` → `cheese nightly`; if due: build all RIDs → prerelease, prune to 14. Managed by `cheese sync` |
+| `nightly-watch.yml` | every finished `nightly` run on `main` | Managed (`cheese sync`). `publish-watch.yml@v<hub version>`: retries a failed nightly once after 30 minutes, then opens an issue (`nightly-failure`) assigned to the maintainer; the next successful nightly closes it ([ADR 0028](../adr/0028-publish-failure-notification.md)) |
 | `release.yml` | manual (`version`, `dry_run`) and push to `main` on `CHANGELOG.md` | `app-release.yml@v<hub version>` → manual: the release PR (or a dry run); the merged PR: build all RIDs, tag, GitHub release, manifests, winget |
 | `changelog-label.yml` | PR `labeled`/`unlabeled` | Managed (`cheese sync`). When `no-changelog` is added or removed, reruns the head commit's latest `ci` run (the fragment check reads the PR's labels when it runs). `ci.yml` MUST NOT listen to label events: a skipped run for another label (Renovate's `dependencies`) becomes the commit's newest `ci` run and GitHub then waits for required checks it never reports (CheeseCAD#53). Doctor: `ci-label-events` |
 | `dco.yml` | PR | Every commit has a DCO sign-off by its author or committer ([ADR 0011](../adr/0011-dco-check.md)); copied from `templates/`, required in branch protection |

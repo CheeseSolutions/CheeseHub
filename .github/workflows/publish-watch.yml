@@ -1,5 +1,6 @@
-# Reusable: retries a failed publish run of a channel repo (packages, flatpak, the download site) and opens an issue when
-# it keeps failing (ADR 0028). The caller runs it after every publish run:
+# Reusable: retries a failed run and opens an issue when it keeps failing (ADR 0028). Used for the publish runs of the
+# channel repos (packages, flatpak, the download site) and, with its own label and title, for the apps' nightlies
+# (templates/.github/workflows/nightly-watch.yml). The caller runs it after every run of the watched workflow:
 #
 #   on:
 #     workflow_run:
@@ -26,6 +27,14 @@ on:
         description: "Who the issue is assigned to (GitHub notifies them)"
         type: string
         default: "LPeter1997"
+      label:
+        description: "The issue's label; it also finds the open issue, so each watched workflow of a repo needs its own"
+        type: string
+        default: "publish-failure"
+      title:
+        description: "The issue's title"
+        type: string
+        default: "Publishing keeps failing"
 
 jobs:
   watch:
@@ -47,11 +56,12 @@ jobs:
           CONCLUSION: ${{ github.event.workflow_run.conclusion }}
           RETRY_AFTER: ${{ inputs.retry-after }}
           ASSIGNEE: ${{ inputs.assignee }}
+          LABEL: ${{ inputs.label }}
+          TITLE: ${{ inputs.title }}
         run: |
           set -euo pipefail
-          label=publish-failure
 
-          open_issue() { gh issue list --state open --label "$label" --limit 1 --json number -q '.[].number'; }
+          open_issue() { gh issue list --state open --label "$LABEL" --limit 1 --json number -q '.[].number'; }
 
           recovered() {
             local issue
@@ -112,7 +122,7 @@ jobs:
           if [ -n "$issue" ]; then
             gh issue comment "$issue" --body "Still failing. $body"
           else
-            gh label create "$label" --color b60205 --description "A publish run keeps failing (opened and closed by publish-watch)" --force
+            gh label create "$LABEL" --color b60205 --description "$WORKFLOW keeps failing (opened and closed by CheeseHub's publish-watch)" --force
             body+=$'\n'"The next successful run closes this issue (CheeseHub ADR 0028)."
-            gh issue create --title "Publishing keeps failing" --label "$label" --assignee "$ASSIGNEE" --body "$body"
+            gh issue create --title "$TITLE" --label "$LABEL" --assignee "$ASSIGNEE" --body "$body"
           fi

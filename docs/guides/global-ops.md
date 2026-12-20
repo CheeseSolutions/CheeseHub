@@ -11,7 +11,7 @@ Everything shared reaches an app as a **pinned version**, and an app changes onl
 | `cheese` build tool | `dotnet-tools.json` | Renovate PR |
 | Runtime libraries (`CheeseSolutions.Theme`, `.Updater`, …) | `Directory.Packages.props` (CPM) | Renovate PR |
 | Reusable workflows | `uses: CheeseSolutions/CheeseHub/.github/workflows/app-ci.yml@vX.Y.Z` | Renovate PR, together with the SDK and tool pins (ADR 0014) |
-| Managed files (`.editorconfig`, `.gitattributes`, `dco.yml`, `nightly.yml`, CONTRIBUTING, SECURITY, CODE_OF_CONDUCT) | the files themselves (`nightly.yml` carries the hub version) | `dotnet cheese sync` (Renovate's post-upgrade task in the hub bump PR) |
+| Managed files (`.editorconfig`, `.gitattributes`, `dco.yml`, `nightly.yml`, `nightly-watch.yml`, CONTRIBUTING, SECURITY, CODE_OF_CONDUCT) | the files themselves (`nightly.yml` and `nightly-watch.yml` carry the hub version) | `dotnet cheese sync` (Renovate's post-upgrade task in the hub bump PR) |
 | .NET SDK | `global.json` `sdk.version` | global op |
 
 - All hub packages release in **lockstep** (one version number).

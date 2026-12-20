@@ -31,3 +31,12 @@ The user wants a notification when a publish fails **persistently**, not for eve
 - The issue depends on GitHub's own notification settings of the assignee.
 - Rejected: **an issue on the first failure** (a message for every short outage); **a scheduled watchdog in the hub** (it
   has the same unreliable cron); **a mail or chat service** (another secret to keep).
+
+## Amendment: nightlies too (2026-12-20)
+CheeseBoard's nightlies failed every day from 2026-12-14 to 12-19 and nobody was told. The managed `nightly-watch.yml`
+(`cheese sync`) calls the same workflow after every `nightly` run on `main` of an app:
+- **One retry, after 30 minutes** (a retry builds every RID again, and the next nightly is a retry of its own: `main` stays
+  due until a nightly is published).
+- Its own label (`nightly-failure`) and title, through the new inputs `label` and `title`.
+- **Not covered:** a nightly that never starts, a cancelled run, and the app's stable release run. A failed release is not
+  retried by itself; whoever starts or merges it watches it.

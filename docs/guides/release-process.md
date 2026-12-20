@@ -17,6 +17,7 @@ The model:
 - It builds every RID and publishes a **GitHub prerelease**. The notes are a preview of the pending fragments plus the commit list since the last nightly.
 - The Velopack channel is `<rid>-nightly`, so stable installs never see nightlies. Users opt in by installing a nightly build; a nightly install checks prereleases and stays on its nightly channel. Stable installs have a "Nightly builds" setting (`CheeseSolutions.Updater`): turning it off **stays put** on the installed nightly until a stable release is newer (no downgrade), and the setting says so.
 - **Retention:** keep the newest **14** nightly releases and tags; `cheese nightly` lists the older ones and the workflow deletes them in the same run.
+- **Failure:** a failed nightly is retried once after 30 minutes. If it fails again, an issue labelled `nightly-failure` is opened in the app repo and assigned to the maintainer; the next successful nightly closes it (ADR 0028, `nightly-watch.yml`).
 - Nightlies are not pushed to winget, AUR, Homebrew or the Flatpak and apt/dnf repos.
 
 ## Stable release

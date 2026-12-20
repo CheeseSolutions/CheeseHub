@@ -14,7 +14,7 @@ internal static class SyncedFiles
 {
     /// <summary>Copied from the hub's templates/; <c>CHEESEHUB_VERSION</c> becomes the repo's hub version (the tool pin).</summary>
     /// <remarks><c>changes/unreleased/.gitkeep</c> keeps the fragment folder in git when a release consumes every fragment.</remarks>
-    public static readonly string[] Managed = [".editorconfig", ".gitattributes", ".github/workflows/dco.yml", ".github/workflows/nightly.yml", ".github/workflows/changelog-label.yml", Changes.Fragment.Keep, ".claude/suite.md", ".claude/settings.json"];
+    public static readonly string[] Managed = [".editorconfig", ".gitattributes", ".github/workflows/dco.yml", ".github/workflows/nightly.yml", ".github/workflows/nightly-watch.yml", ".github/workflows/changelog-label.yml", Changes.Fragment.Keep, ".claude/suite.md", ".claude/settings.json"];
 
     /// <summary>The line in an app's CLAUDE.md that brings in the suite's AI rules (ADR 0025).</summary>
     public const string ClaudeImport = "@.claude/suite.md";
