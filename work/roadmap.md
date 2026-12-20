@@ -1,6 +1,6 @@
 # Roadmap
 
-Current phase: **P6 Distribution & site, mostly done**: apt/dnf repo, Flatpak repo and download site live for all five apps; winget waiting on moderators; AUR, Homebrew and signing open. P1–P5 and P7 done for CheeseGit, CheeseFM and CheeseCAD; RiffRind adopted through P4 and released (0.3.0). Hub `v0.28.0` (2026-12-15); packages, flatpak, the site and all apps pin it. Start at **Where we left off** below.
+Current phase: **P6 Distribution & site, mostly done**: apt/dnf repo, Flatpak repo and download site live for all five apps; winget waiting on moderators; AUR, Homebrew and signing open. P1–P5 and P7 done for CheeseGit, CheeseFM and CheeseCAD; RiffRind adopted through P4 and released (0.3.0). Hub `v0.29.0` (2026-12-20); its bump PRs are open, packages, flatpak, the site and all apps pin 0.28.0. Start at **Where we left off** below.
 
 | Phase | Goal | Exit criteria |
 |---|---|---|
@@ -56,8 +56,9 @@ Optional before step 7 (🔐): a test release to prove an installed 0.8.2 update
   org profile and the hub README. Open (checklist `work/migrations/cheeseboard.md`): winget's first version
   waits for review (microsoft/winget-pkgs#512139), and the hub follow-ups the release turned up (doctor checks,
   `scaffold-app`, CheeseCAD's Dependabot alerts, the other apps' notices).
-- **Nightly alert (ADR 0028), built 2026-12-20, not released:** the managed `nightly-watch.yml` retries a failed nightly once, then opens
-  an issue; tested on GitHub (CheeseHub#8). Next: hub release v0.29.0, then its bump PRs in the five apps.
+- **Nightly alert (ADR 0028), released in hub v0.29.0 (2026-12-20):** the managed `nightly-watch.yml` retries a failed nightly once, then opens
+  an issue; tested on GitHub (CheeseHub#8). Next: merge the bump PRs (all checked):
+  CheeseGit#82, CheeseCAD#91, CheeseFM#67, RiffRind#38, CheeseBoard#68, packages#22, flatpak#21, site#19.
 - **Flatpak isolation (CheeseHub#6, ADR 0027), open:**
   - flatpak#19 (hub 0.27.0 + workflow) merged. Keeping the live builds next to a new one works: CheeseBoard 0.1.0's run
     (50609383498, 2026-12-20) says "1 app(s) new, 4 kept, 0 failed".
