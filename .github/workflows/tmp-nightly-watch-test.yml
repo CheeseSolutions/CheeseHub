@@ -1,0 +1,23 @@
+# Temporary: templates/.github/workflows/nightly-watch.yml for tmp-nightly-test. Removed after the test.
+# After every nightly run on main: a failed one is retried once after 30 minutes; if it still fails, an issue is opened
+# and assigned to the maintainer. The next successful nightly closes it (CheeseHub ADR 0028).
+name: tmp-nightly-watch-test
+
+on:
+  workflow_run:
+    workflows: [tmp-nightly-test]
+    types: [completed]
+    branches: [main]
+
+permissions:
+  actions: write # rerun the failed run
+  checks: read # its error messages
+  issues: write
+
+jobs:
+  watch:
+    uses: ./.github/workflows/publish-watch.yml
+    with:
+      retry-after: "1"
+      label: nightly-failure
+      title: "Nightly builds keep failing"
