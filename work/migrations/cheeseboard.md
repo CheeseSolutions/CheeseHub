@@ -47,8 +47,9 @@ user can do it. One PR per item in the app repo.
       all samples
 - [x] apt/dnf, Flatpak and the download site serve 0.1.0; all three runs were started by the release (ADR 0026), and their install
       checks pass (Debian, Ubuntu, Fedora; Flatpak in Fedora)
-- [ ] 🔐 README install section (CheeseBoard#67, open)
-- [ ] 🔐 First winget version by hand (`docs/guides/winget.md`; the manifests of the release run are filled and their hashes match); access to `WINGET_TOKEN` once it is accepted
+- [x] README install section (CheeseBoard#67)
+- [x] 🔐 First winget version submitted 2026-12-20: microsoft/winget-pkgs#512139
+- [ ] winget accepted: `"winget"` in `cheese.json` → `channels`, `cheese readme`; access to `WINGET_TOKEN` once it is accepted
 - [x] Repo description and homepage; org profile README (`CheeseSolutions/.github#2`); hub README and `fleet.json` status
 
 ## Hub follow-ups (not blocking)

@@ -53,8 +53,8 @@ Optional before step 7 (🔐): a test release to prove an installed 0.8.2 update
 ### ▶ Start here
 - **Next session:** start a new chat from here.
 - **CheeseBoard 0.1.0 released (2026-12-20)**, its first: all six RIDs, apt/dnf, Flatpak and the download site serve it; on the
-  org profile and the hub README. Open (checklist `work/migrations/cheeseboard.md`): CheeseBoard#67 (README install
-  section) to merge, winget's first version to submit, and the hub follow-ups the release turned up (doctor checks,
+  org profile and the hub README. Open (checklist `work/migrations/cheeseboard.md`): winget's first version
+  waits for review (microsoft/winget-pkgs#512139), and the hub follow-ups the release turned up (doctor checks,
   `scaffold-app`, a failing nightly that reports itself, CheeseCAD's Dependabot alerts, the other apps' notices).
 - **Flatpak isolation (CheeseHub#6, ADR 0027), open:**
   - flatpak#19 (hub 0.27.0 + workflow) merged. Keeping the live builds next to a new one works: CheeseBoard 0.1.0's run
@@ -86,7 +86,7 @@ Optional before step 7 (🔐): a test release to prove an installed 0.8.2 update
 - **Consistency check 2026-12-13** (`work/audit-2026-12-13.md`): tooling, CI, settings and pins clean on all four
   apps; notices and CheeseFM Renovate fixed (4 PRs merged); hub docs and tools tidied (12-12 audit B, C, A4, A5); open: R22 docs gaps and release-branch rule (user decision), app docs (12-12 audit D).
 - **Waiting on others:** winget first submissions (microsoft/winget-pkgs: CheeseGit #503349, CheeseFM #503361,
-  CheeseCAD #503362, RiffRind #505287; after RiffRind's merges add `"winget"` to its `cheese.json` channels); AUR
+  CheeseCAD #503362, RiffRind #505287, CheeseBoard #512139; after RiffRind's or CheeseBoard's merges add `"winget"` to its `cheese.json` channels); AUR
   registration.
 - **Small tidy-ups:** the `hub/ai-instructions` branches (CheeseGit, CheeseFM, CheeseCAD, RiffRind) and RiffRind's
   `theme-variants` / `analysis-level` branches are still on GitHub (merged; the user may delete them).

@@ -104,7 +104,7 @@
       "status": "released",
       "icon": "permanent",
       "accent": "teal",
-      "phase": "0.1.0 released (2026-12-20); winget's first version to submit; AUR waits like the others"
+      "phase": "0.1.0 released (2026-12-20); waiting on winget #512139 and AUR"
     }
   ]
 }

@@ -30,4 +30,4 @@ formats are in the app's `docs/`, progress in its `work/status.md`. First releas
   154.1 MB (2026-12-16). Roslyn and its completion engine are the largest part.
 
 ## Open items
-- winget's first version, and hub follow-ups: `work/migrations/cheeseboard.md` (assessment: `work/assessments/cheeseboard.md`).
+- winget's first version (microsoft/winget-pkgs#512139, waiting for review), and hub follow-ups: `work/migrations/cheeseboard.md` (assessment: `work/assessments/cheeseboard.md`).
