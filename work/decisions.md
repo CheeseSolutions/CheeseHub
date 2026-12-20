@@ -245,4 +245,4 @@ Never act on an open decision; ask the user. Once one is decided, move it to **D
 | 2026-12-19 | CheeseBoard's built-in SPICE models become our own, fitted to datasheets, before v0.1.0 (user); vendors' and collections' models are never pasted in. Koren's triode values stay, credited. CheeseBoard#65 | CheeseBoard `docs/models.md` |
 | 2026-12-20 | CheeseBoard **0.1.0** released, after the user tested v0.1.0-nightly.20261219.2 ("let's push out 0.1 for real", with the organization profile and descriptions) | `docs/apps/cheeseboard.md` |
 | 2026-12-20 | Failed nightlies: one retry after 30 minutes, then an issue in the app's repo, closed by the next success (user: "build the failed-nightly alert"); rolled out only with the user's approval | ADR 0028, amendment |
-- 2026-12-20: Release hub v0.30.0 (the doctor checks `ci-tests`, `ci-test-floor`, `startup-hooks`); merging the bump PRs is a separate approval (user).
+| 2026-12-20 | Hub **v0.30.0** released with the doctor checks `ci-tests`, `ci-test-floor`, `startup-hooks`; the bump PRs wait for the user's approval to merge (user: "Yes") | `docs/guides/cheese-tool.md` |
