@@ -56,11 +56,50 @@ AOT, as generated (hub CI proves this on Linux, Windows and macOS: `tools/templa
 2. Register the app in the hub: `fleet.json`, `docs/apps/<app>.md`, the name decision in `work/decisions.md`.
 3. Wait for the first CI run on `main` to pass. A private repo may get no macOS runners (GitHub Free: jobs cancelled
    unstarted); they run once the repo is public.
-4. When the repo is public and CI on `main` is green: `dotnet cheese repo protect` (private vulnerability reporting,
-   branch protection with the jobs of that run plus `dco` as required checks), then `dotnet cheese repo check`.
+4. When the repo is public and CI on `main` is green: `dotnet cheese repo protect --exclude macos` (private vulnerability
+   reporting, secret scanning, Dependabot alerts, branch protection with the jobs of that run plus `dco` as required checks;
+   macOS jobs are not required, [repo-settings.md](repo-settings.md)), then `dotnet cheese repo check`.
    Both are safe to run again. See [cheese-tool.md](cheese-tool.md#repo).
-5. Ask an org owner to add the repo to the **CheeseSolutions Renovate** App's installation ([renovate.md](renovate.md)).
-5. The icon: the `design-icon` skill, before the first public release.
+5. Ask an org owner to add the repo to the installation of both GitHub Apps: **CheeseSolutions Renovate**
+   ([renovate.md](renovate.md)) and **CheeseSolutions Release** ([release-app.md](release-app.md)).
+6. The icon: the `design-icon` skill, before the first public release.
+
+## Before the first public release
+What CheeseBoard 0.1.0 needed beyond the template (2026-12). Releasing itself is [release-process.md](release-process.md).
+
+**Access** (org admin; a release fails without it)
+- The release App's installation lists the repo, and the repo has access to the org variable `RELEASE_APP_CLIENT_ID` and the
+  org secret `RELEASE_APP_PRIVATE_KEY`:
+  ```sh
+  id=$(gh api repos/CheeseSolutions/<App> --jq .id)
+  gh api -X PUT orgs/CheeseSolutions/actions/variables/RELEASE_APP_CLIENT_ID/repositories/$id
+  gh api -X PUT orgs/CheeseSolutions/actions/secrets/RELEASE_APP_PRIVATE_KEY/repositories/$id
+  ```
+
+**Repo**
+- `THIRD-PARTY-NOTICES.md` is complete: the template has only the component table. Add every other bundled component, the
+  license text of each one, and the notices SkiaSharp and .NET give for the code inside them. CheeseBoard's file is the
+  example; copy texts from the versions the app ships.
+- `test-suites` in `ci.yml` lists every test project, each with a minimum near its real number of tests (the template starts at 1).
+- The README, `CLAUDE.md` and the metainfo describe the app as it is; the metainfo has screenshots.
+- The Flatpak manifest has the permissions the app needs (sound, files): try them in a local build.
+- The changelog fragments read as a first release: what the app does, not how it got there.
+
+**Try it**
+- A release dry run builds every RID: `tools/wait.sh dispatch <App> release.yml -f dry_run=true`. Install and start the
+  packages where you can, and note which ones nobody started.
+- A nightly passes and is published, and the user has tested it.
+
+**After the release**
+- The apt/dnf repos, the Flatpak repo and the download site take the app from `fleet.json` (`appId` set, not on hold): check
+  that their runs passed and the install works.
+- The README gets its install section (`dotnet cheese readme`).
+- Repo description (the README tagline) and homepage (the download site):
+  `gh repo edit CheeseSolutions/<App> --description "<tagline>" --homepage https://cheesesolutions.github.io`.
+- The org profile README (`CheeseSolutions/.github`), the hub README and the app's `status` in `fleet.json`. An org owner pins
+  the repo on the org page (web UI only).
+- winget: submit the first version by hand ([winget.md](winget.md)). Once it is accepted, set the channel in `cheese.json`
+  and give the repo access to `WINGET_TOKEN` (`…/actions/secrets/WINGET_TOKEN/repositories/$id`, as above).
 
 Avalonia apps: Avalonia's build telemetry is off in the suite's CI; to turn it off on your machine as well, set
 `AVALONIA_TELEMETRY_OPTOUT=1` ([ci.md](../standards/ci.md)).

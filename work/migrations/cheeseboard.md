@@ -55,7 +55,7 @@ user can do it. One PR per item in the app repo.
 ## Hub follow-ups (not blocking)
 - [x] `cheese doctor`: `startup-hooks`, `ci-tests`, `ci-test-floor` (2026-12-20; in the next hub release)
 - [x] 🔐 CheeseCAD#92 (merged 2026-12-20): App floor 6 → 24, Model 110 → 180
-- [ ] `scaffold-app`: `--exclude macos`, release App and secret access, repo description and homepage
+- [x] `scaffold-app` and `template.md`, "Before the first public release" (2026-12-20): `--exclude macos`, release App and secret access, repo description and homepage
 - [x] A failing nightly reports itself: `nightly-watch.yml` (ADR 0028; tested on GitHub, CheeseHub#8). Hub v0.29.0, live in all
       five apps (2026-12-20)
 - [x] 🔐 Dependabot alerts on in CheeseCAD (2026-12-20; none reported)
