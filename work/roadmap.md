@@ -55,7 +55,9 @@ Optional before step 7 (🔐): a test release to prove an installed 0.8.2 update
 - **CheeseBoard 0.1.0 released (2026-12-20)**, its first: all six RIDs, apt/dnf, Flatpak and the download site serve it; on the
   org profile and the hub README. Open (checklist `work/migrations/cheeseboard.md`): winget's first version
   waits for review (microsoft/winget-pkgs#512139), and the hub follow-ups the release turned up (doctor checks,
-  `scaffold-app`, a failing nightly that reports itself, CheeseCAD's Dependabot alerts, the other apps' notices).
+  `scaffold-app`, CheeseCAD's Dependabot alerts, the other apps' notices).
+- **Nightly alert (ADR 0028), built 2026-12-20, not released:** the managed `nightly-watch.yml` retries a failed nightly once, then opens
+  an issue; tested on GitHub (CheeseHub#8). Next: hub release v0.29.0, then its bump PRs in the five apps.
 - **Flatpak isolation (CheeseHub#6, ADR 0027), open:**
   - flatpak#19 (hub 0.27.0 + workflow) merged. Keeping the live builds next to a new one works: CheeseBoard 0.1.0's run
     (50609383498, 2026-12-20) says "1 app(s) new, 4 kept, 0 failed".

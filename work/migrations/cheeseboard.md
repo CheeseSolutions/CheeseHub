@@ -55,7 +55,8 @@ user can do it. One PR per item in the app repo.
 ## Hub follow-ups (not blocking)
 - [ ] `cheese doctor`: JIT app without `VelopackApp` in `Main`; test projects missing from `ci.yml` or with a floor of 1
 - [ ] `scaffold-app`: `--exclude macos`, release App and secret access, repo description and homepage
-- [ ] A failing nightly reports itself (as `publish-watch.yml` does for the channels)
+- [x] A failing nightly reports itself: `nightly-watch.yml` (ADR 0028; tested on GitHub, CheeseHub#8). Reaches the apps with the next hub
+      release, not made yet
 - [ ] 🔐 Dependabot alerts on in CheeseCAD
 - [ ] Notices of the other apps: they only link to .NET's own third-party notices and leave out SkiaSharp's (libpng, libjpeg-turbo,
       FreeType, ...); CheeseBoard#60 has both in full
