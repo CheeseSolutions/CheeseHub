@@ -16,13 +16,12 @@ and a circuit board.
 | Icon | a square slice with a chip cut out, signed off 2026-12-19 (CheeseBoard#52); bite at the top right |
 | Accent | teal |
 | License | GPL-3.0-or-later |
-| Releases | none yet |
+| Releases | Hub `cheese` tool and workflows (CI on three OSes, release PR, nightly); 0.1.0 (2026-12-20) the first, all six RIDs; Flatpak repo and apt/dnf |
 
 ## Status
 All milestones, M0 to M11, are built (CheeseBoard#49, 2026-12-16): schematic editor, live simulation and analyses,
 perfboard, stripboard, breadboard and PCB layouts, 3D and STEP export, part import, snippets, C# scripting. Design and
-formats are in the app's `docs/`, progress in its `work/status.md`. What is left before the first release:
-`work/migrations/cheeseboard.md`.
+formats are in the app's `docs/`, progress in its `work/status.md`. First release: 0.1.0, 2026-12-20.
 
 ## Exceptions to standards
 - **AOT (R5):** not used: Roslyn C# scripting compiles and loads scripts at run time. A self-contained publish
@@ -31,4 +30,4 @@ formats are in the app's `docs/`, progress in its `work/status.md`. What is left
   154.1 MB (2026-12-16). Roslyn and its completion engine are the largest part.
 
 ## Open items
-- `work/migrations/cheeseboard.md` (assessment: `work/assessments/cheeseboard.md`).
+- winget's first version, and hub follow-ups: `work/migrations/cheeseboard.md` (assessment: `work/assessments/cheeseboard.md`).

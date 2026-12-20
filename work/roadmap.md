@@ -1,6 +1,6 @@
 # Roadmap
 
-Current phase: **P6 Distribution & site, mostly done**: apt/dnf repo, Flatpak repo and download site live for all four apps; winget waiting on moderators; AUR, Homebrew and signing open. P1–P5 and P7 done for CheeseGit, CheeseFM and CheeseCAD; RiffRind adopted through P4 and released (0.3.0). Hub `v0.28.0` (2026-12-15); packages, flatpak, the site and all apps pin it. Start at **Where we left off** below.
+Current phase: **P6 Distribution & site, mostly done**: apt/dnf repo, Flatpak repo and download site live for all five apps; winget waiting on moderators; AUR, Homebrew and signing open. P1–P5 and P7 done for CheeseGit, CheeseFM and CheeseCAD; RiffRind adopted through P4 and released (0.3.0). Hub `v0.28.0` (2026-12-15); packages, flatpak, the site and all apps pin it. Start at **Where we left off** below.
 
 | Phase | Goal | Exit criteria |
 |---|---|---|
@@ -48,22 +48,17 @@ Optional before step 7 (🔐): a test release to prove an installed 0.8.2 update
 
 **RiffRind resumed 2026-12-12** in larger steps (user): P1 done locally; next the GitHub repo, then P2+P3 together (`work/migrations/riffrind.md`).
 
-## Where we left off (2026-12-19)
+## Where we left off (2026-12-20)
 
 ### ▶ Start here
 - **Next session:** start a new chat from here.
-- **CheeseBoard's first release (assessed 2026-12-19), open:** checklist `work/migrations/cheeseboard.md`. Merged
-  2026-12-19: CheeseBoard#50–#54, #56, #57 (packaging, all test suites in CI, icon, CLI in the packages, hub 0.28.0, two
-  bugs the full CI run found). The release App's variable and secret are shared with the repo. A release dry
-  run passed on all six RIDs. The first nightly, v0.1.0-nightly.20261219, is published with all packages (started by
-  hand). Repo protection applied without macOS. Also merged that day: CheeseBoard#58 (schematic texts), #59 (Flatpak
-  access), #60 (notices), #61 (store description), #62 (a test that failed once on macOS), #63 (README and developer docs),
-  #64 (the changelog as 15 first-release entries), #65 (the built-in SPICE
-  models are our own, fitted to datasheets). v0.1.0-nightly.20261219.2 has all of it; no PR of ours is open. Next: the
-  user tests that nightly (Linux and Windows), then the release.
+- **CheeseBoard 0.1.0 released (2026-12-20)**, its first: all six RIDs, apt/dnf, Flatpak and the download site serve it; on the
+  org profile and the hub README. Open (checklist `work/migrations/cheeseboard.md`): CheeseBoard#67 (README install
+  section) to merge, winget's first version to submit, and the hub follow-ups the release turned up (doctor checks,
+  `scaffold-app`, a failing nightly that reports itself, CheeseCAD's Dependabot alerts, the other apps' notices).
 - **Flatpak isolation (CheeseHub#6, ADR 0027), open:**
-  - flatpak#19 (hub 0.27.0 + workflow) merged; no `force` run (user), so the changed jobs have not run in CI yet. The
-    next app release is their first run, and the first to keep live builds next to a new one: check it.
+  - flatpak#19 (hub 0.27.0 + workflow) merged. Keeping the live builds next to a new one works: CheeseBoard 0.1.0's run
+    (50609383498, 2026-12-20) says "1 app(s) new, 4 kept, 0 failed".
   - Failure notification done (ADR 0028, hub v0.28.0): `publish-watch.yml` live in packages#21, flatpak#20, site#18;
     tested on GitHub (CheeseHub#7 reached the user).
   - Left in #6: `wait.sh` waiting for the channels after a release, a doctor check for
@@ -74,9 +69,8 @@ Optional before step 7 (🔐): a test release to prove an installed 0.8.2 update
 - **ADR 0026 rollout (2026-12-14), open:**
   - Trigger PRs merged (packages#18, flatpak#16, CheeseSolutions.github.io#15); the release App is installed on those
     three repos (user, 2026-12-14).
-  - Verify with the next stable app release: the three publish runs start within minutes (`repository_dispatch`), and
-    a Flatpak install shows the notice only once `flatpak/state.json` lists the tag. Apps get the new notice with
-    their next release (all pin 0.25.0).
+  - The three publish runs start with the release: checked with CheeseBoard 0.1.0 (2026-12-20). Still to check: a Flatpak
+    install shows the notice only once `flatpak/state.json` lists the tag.
 - **Done 2026-12-14:** CheeseCAD 0.4.0 was stuck: every `packages`/`flatpak` check failed since CheeseBoard (no
   release) was registered ("no stable release" note in `$GITHUB_OUTPUT`). Fixed in **hub v0.24.1** (note → stderr),
   pins bumped, all three channels serve 0.4.0. **ADR 0026** accepted and shipped in **hub v0.25.0**: release →

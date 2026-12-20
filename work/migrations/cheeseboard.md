@@ -42,11 +42,14 @@ user can do it. One PR per item in the app repo.
 - [x] Changelog: 72 fragments become a first-release list of 15 (CheeseBoard#64)
 
 ## 4. Release
-- [ ] 👤 Test v0.1.0-nightly.20261219.2 or newer, the first with the new models (Linux and Windows at least): install, the samples, simulate, lay out, export, sound, update
-- [ ] 🔐 Dispatch `release.yml`, review "Release v0.1.0", merge
-- [ ] Verify GitHub Release, apt/dnf, Flatpak (both start by themselves, ADR 0026), the download site
-- [ ] First winget version by hand (`docs/guides/winget.md`); access to `WINGET_TOKEN` once it is accepted
-- [ ] 🔐 Repo description and homepage; org profile README row; hub README and `fleet.json` status
+- [x] 👤 v0.1.0-nightly.20261219.2 tested (user, 2026-12-20)
+- [x] 🔐 v0.1.0 released 2026-12-20 (CheeseBoard#66, run 50608512775): 42 files, all six RIDs. The linux-x64 AppImage starts, its tarball's CLI checks
+      all samples
+- [x] apt/dnf, Flatpak and the download site serve 0.1.0; all three runs were started by the release (ADR 0026), and their install
+      checks pass (Debian, Ubuntu, Fedora; Flatpak in Fedora)
+- [ ] 🔐 README install section (CheeseBoard#67, open)
+- [ ] 🔐 First winget version by hand (`docs/guides/winget.md`; the manifests of the release run are filled and their hashes match); access to `WINGET_TOKEN` once it is accepted
+- [x] Repo description and homepage; org profile README (`CheeseSolutions/.github#2`); hub README and `fleet.json` status
 
 ## Hub follow-ups (not blocking)
 - [ ] `cheese doctor`: JIT app without `VelopackApp` in `Main`; test projects missing from `ci.yml` or with a floor of 1

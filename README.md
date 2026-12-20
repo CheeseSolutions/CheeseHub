@@ -20,7 +20,7 @@ CheeseHub ties together a family of open-source, on-prem, cross-platform desktop
 | [CheeseCAD](https://github.com/CheeseSolutions/CheeseCAD) | Parametric, scriptable CAD | Released |
 | [CheeseFM](https://github.com/CheeseSolutions/CheeseFM) *(formerly LocalFM)* | Local-first music player & knowledge base | Released |
 | [RiffRind](https://github.com/CheeseSolutions/RiffRind) *(formerly Fretbuzz)* | Guitar amp/effects rig and learn-to-play game | Released |
-| [CheeseBoard](https://github.com/CheeseSolutions/CheeseBoard) | Electronics CAD for hobbyists: schematic, layout, simulation, 3D | In development |
+| [CheeseBoard](https://github.com/CheeseSolutions/CheeseBoard) | Electronics CAD for hobbyists: schematic, layout, simulation, 3D | Released |
 
 The machine-readable list is [`fleet.json`](fleet.json).
 

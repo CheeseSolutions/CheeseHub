@@ -101,10 +101,10 @@
         "windows",
         "macos"
       ],
-      "status": "new",
+      "status": "released",
       "icon": "permanent",
       "accent": "teal",
-      "phase": "M0-M11 built; preparing the first release (work/migrations/cheeseboard.md)"
+      "phase": "0.1.0 released (2026-12-20); winget's first version to submit; AUR waits like the others"
     }
   ]
 }
