@@ -4,13 +4,13 @@
        then adds its own packages with PackageVersion Include. To deviate from a version here, use
        PackageVersion Update (an exception with a reason); Include on a package listed here is a duplicate (NU1506). -->
   <ItemGroup Label="Avalonia">
-    <PackageVersion Include="Avalonia" Version="12.2.1" />
-    <PackageVersion Include="Avalonia.Desktop" Version="12.2.1" />
-    <PackageVersion Include="Avalonia.Fonts.Inter" Version="12.2.1" />
+    <PackageVersion Include="Avalonia" Version="12.2.2" />
+    <PackageVersion Include="Avalonia.Desktop" Version="12.2.2" />
+    <PackageVersion Include="Avalonia.Fonts.Inter" Version="12.2.2" />
     <PackageVersion Include="Avalonia.Headless.XUnit" Version="12.2.1" />
-    <PackageVersion Include="Avalonia.Skia" Version="12.2.1" />
-    <PackageVersion Include="Avalonia.Themes.Fluent" Version="12.2.1" />
-    <PackageVersion Include="Avalonia.Wayland" Version="12.2.1" />
+    <PackageVersion Include="Avalonia.Skia" Version="12.2.2" />
+    <PackageVersion Include="Avalonia.Themes.Fluent" Version="12.2.2" />
+    <PackageVersion Include="Avalonia.Wayland" Version="12.2.2" />
     <PackageVersion Include="CommunityToolkit.Mvvm" Version="8.4.2" />
     <!-- The version Avalonia.Skia uses: a newer one would give the app two Skia natives. -->
     <PackageVersion Include="SkiaSharp" Version="3.119.4" />
