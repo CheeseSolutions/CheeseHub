@@ -28,6 +28,7 @@ the app's `docs/architecture.md`.
   the AppImage, deb, rpm and AUR packages.
 
 ## Open items
-- Access to the release App's variable and secret (missing 2026-12-22). The Renovate and Release App installations list the repo
+- Access to the release App's variable and secret: done 2026-12-22. The Renovate and Release App installations list the repo
   (user, 2026-12-22).
-- The first release: `docs/guides/template.md`, "Before the first public release".
+- The first release: notices (CheeseCommander#21) and changelog (#22) wait for review; then a dry run, a nightly tested by the user, and
+  the release (`docs/guides/template.md`, "Before the first public release").
