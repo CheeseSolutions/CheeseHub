@@ -58,7 +58,7 @@ Optional before step 7 (🔐): a test release to prove an installed 0.8.2 update
   4. RiffRind: the one-shot allocation checks outside `RiffRind.Ui.Tests` (9 test files) to `Allocations.AssertNone`.
 - **CheeseCommander 0.1.0 released (2026-12-22)**, its first: all six RIDs; apt/dnf and the download site. README install
   section and org profile merged (CheeseCommander#25, `.github#3`). Next: someone starts it on Windows, then winget's first
-  version (`docs/apps/cheesecommander.md`).
+  version (`docs/apps/cheesecommander.md`). Its Flatpak (CheeseCommander#26) waits for the user's test and the 0.2.0 release.
 - GitHub was short of Apple Silicon runners on 2026-12-22 ("The job was not acquired by Runner"): jobs are cancelled after 15 min
   without running. `gh run rerun <id> --failed` got the release through on the second try.
 - **CheeseBoard 0.1.0 released (2026-12-20)**, its first: all six RIDs, apt/dnf, Flatpak and the download site serve it; on the

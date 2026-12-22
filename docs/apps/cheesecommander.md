@@ -31,4 +31,5 @@ the app's `docs/architecture.md`.
 - winget: submit the first version by hand (`docs/guides/winget.md`); once accepted, the channel in `cheese.json` and access to
   `WINGET_TOKEN`.
 - The Windows, macOS and Linux arm64 packages are built, but nobody has recorded starting them.
-- The generated README says "Flatpak and AUR: not yet"; there is no Flatpak on purpose.
+- The Flatpak: CheeseCommander#26. Merge it right before releasing 0.2.0 (the Flatpak repo builds the newest release with the
+  manifest on `main`, and 0.1.0 cannot start programs from the sandbox); then drop the R28 exception above.
