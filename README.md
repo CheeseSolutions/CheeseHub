@@ -21,7 +21,7 @@ CheeseHub ties together a family of open-source, on-prem, cross-platform desktop
 | [CheeseFM](https://github.com/CheeseSolutions/CheeseFM) *(formerly LocalFM)* | Local-first music player & knowledge base | Released |
 | [RiffRind](https://github.com/CheeseSolutions/RiffRind) *(formerly Fretbuzz)* | Guitar amp/effects rig and learn-to-play game | Released |
 | [CheeseBoard](https://github.com/CheeseSolutions/CheeseBoard) | Electronics CAD for hobbyists: schematic, layout, simulation, 3D | Released |
-| [CheeseCommander](https://github.com/CheeseSolutions/CheeseCommander) | Keyboard-first file manager with split panes and tabs | In development |
+| [CheeseCommander](https://github.com/CheeseSolutions/CheeseCommander) | Keyboard-first file manager with split panes and tabs | Released |
 
 The machine-readable list is [`fleet.json`](fleet.json).
 

@@ -15,10 +15,10 @@ Commander, with cheese.
 | Icon | a folder made of cheese, signed off 2026-12-22 (CheeseCommander#20); four holes, no cut-out: the silhouette is the glyph |
 | Accent | violet |
 | License | GPL-3.0-or-later |
-| Releases | nightlies only; no stable release yet |
+| Releases | Hub `cheese` tool and workflows; 0.1.0 (2026-12-22) the first, all six RIDs; apt/dnf |
 
 ## Status
-The features planned for 0.1 are on `main` (CheeseCommander#1 to #19, 2026-12-21). Archives as folders come next. Design:
+First release: 0.1.0, 2026-12-22. Archives as folders come next. Design:
 the app's `docs/architecture.md`.
 
 ## Exceptions to standards
@@ -28,9 +28,7 @@ the app's `docs/architecture.md`.
   the AppImage, deb, rpm and AUR packages.
 
 ## Open items
-- Access to the release App's variable and secret: done 2026-12-22. The Renovate and Release App installations list the repo
-  (user, 2026-12-22).
-- The first release: notices and changelog merged (CheeseCommander#21, #22); the release dry run passed on all six RIDs (run
-  51114146005, 2026-12-22). deb (Debian), rpm (Fedora) and the linux-x64 AppImage install and start; the Windows, macOS and
-  arm64 packages are built but were never started. Left: the user tests a nightly, then the release
-  (`docs/guides/template.md`, "Before the first public release").
+- winget: submit the first version by hand (`docs/guides/winget.md`); once accepted, the channel in `cheese.json` and access to
+  `WINGET_TOKEN`.
+- The Windows, macOS and Linux arm64 packages are built, but nobody has recorded starting them.
+- The generated README says "Flatpak and AUR: not yet"; there is no Flatpak on purpose.

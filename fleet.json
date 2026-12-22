@@ -121,10 +121,10 @@
         "windows",
         "macos"
       ],
-      "status": "new",
+      "status": "released",
       "icon": "permanent",
       "accent": "violet",
-      "phase": "0.1 features on main, nightlies only; first release open"
+      "phase": "0.1.0 released (2026-12-22); winget first version not submitted, AUR waiting"
     }
   ]
 }
