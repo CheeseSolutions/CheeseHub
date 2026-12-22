@@ -30,5 +30,7 @@ the app's `docs/architecture.md`.
 ## Open items
 - Access to the release App's variable and secret: done 2026-12-22. The Renovate and Release App installations list the repo
   (user, 2026-12-22).
-- The first release: notices (CheeseCommander#21) and changelog (#22) wait for review; then a dry run, a nightly tested by the user, and
-  the release (`docs/guides/template.md`, "Before the first public release").
+- The first release: notices and changelog merged (CheeseCommander#21, #22); the release dry run passed on all six RIDs (run
+  51114146005, 2026-12-22). deb (Debian), rpm (Fedora) and the linux-x64 AppImage install and start; the Windows, macOS and
+  arm64 packages are built but were never started. Left: the user tests a nightly, then the release
+  (`docs/guides/template.md`, "Before the first public release").
