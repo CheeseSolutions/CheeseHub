@@ -6,7 +6,7 @@ Commander, with cheese.
 
 | | |
 |---|---|
-| Repo | `github.com/CheeseSolutions/CheeseCommander` (public; not protected yet) |
+| Repo | `github.com/CheeseSolutions/CheeseCommander` (public; protected with `cheese repo protect` since 2026-12-22) |
 | App id | `io.github.CheeseSolutions.CheeseCommander`; exe `cheesecommander`; env prefix `CHEESECOMMANDER_` |
 | Stack | .NET 11, Native AOT, Avalonia with CheeseSolutions.Avalonia; `CheeseCommander.Core`, `.App` (no CLI) |
 | Origin | `dotnet new cheese-app` at hub 0.30.0 (2026-12-21) |
@@ -28,7 +28,6 @@ the app's `docs/architecture.md`.
   the AppImage, deb, rpm and AUR packages.
 
 ## Open items
-- `dotnet cheese repo protect --exclude macos`, then `dotnet cheese repo check` (2026-12-22: no branch protection, private
-  vulnerability reporting, secret scanning, push protection or Dependabot alerts).
-- Access to the release App's variable (2026-12-22: missing) and secret; check the Renovate and Release App installations.
+- Access to the release App's variable and secret (missing 2026-12-22). The Renovate and Release App installations list the repo
+  (user, 2026-12-22).
 - The first release: `docs/guides/template.md`, "Before the first public release".

@@ -124,7 +124,7 @@
       "status": "new",
       "icon": "permanent",
       "accent": "violet",
-      "phase": "0.1 features on main, nightlies only; repo protection and the first release open"
+      "phase": "0.1 features on main, nightlies only; first release open"
     }
   ]
 }
