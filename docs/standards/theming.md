@@ -46,7 +46,7 @@
   | CheeseGit | amber | `#f59e0b` / `#b45309` / `#fbbf24` |
   | CheeseFM | rose | `#e0567a` / `#be185d` / `#fb7196` |
   | CheeseCAD | blue | `#5aaaff` / `#1d63d8` / `#8cc4ff` |
-  | free | violet | `#a78bfa` / `#6d28d9` / `#c4b5fd` |
+  | CheeseCommander | violet | `#a78bfa` / `#6d28d9` / `#c4b5fd` |
   | CheeseBoard | teal | `#2dd4bf` / `#0f766e` / `#5eead4` |
   | RiffRind | red (ADR 0024) | `#f5563d` / `#bb301b` / `#f7806e` |
 

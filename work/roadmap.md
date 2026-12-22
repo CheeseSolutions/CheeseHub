@@ -48,7 +48,7 @@ Optional before step 7 (🔐): a test release to prove an installed 0.8.2 update
 
 **RiffRind resumed 2026-12-12** in larger steps (user): P1 done locally; next the GitHub repo, then P2+P3 together (`work/migrations/riffrind.md`).
 
-## Where we left off (2026-12-20)
+## Where we left off (2026-12-22)
 
 ### ▶ Start here
 - **Next session:** start a new chat from here. Options, none urgent:
@@ -56,6 +56,8 @@ Optional before step 7 (🔐): a test release to prove an installed 0.8.2 update
   2. winget: once microsoft/winget-pkgs#512139 is merged, the steps in `work/migrations/cheeseboard.md`.
   3. The rest of CheeseHub#6 (below).
   4. RiffRind: the one-shot allocation checks outside `RiffRind.Ui.Tests` (9 test files) to `Allocations.AssertNone`.
+- **CheeseCommander registered (2026-12-22)**, new app: icon in CheeseCommander#20 (waits for the user's merge). Next for it:
+  repo protection and App access, then its first release (`docs/apps/cheesecommander.md`, Open items).
 - **CheeseBoard 0.1.0 released (2026-12-20)**, its first: all six RIDs, apt/dnf, Flatpak and the download site serve it; on the
   org profile and the hub README. Only open (checklist `work/migrations/cheeseboard.md`): winget's first version
   waits for review (microsoft/winget-pkgs#512139). What the release taught is in `docs/guides/template.md`, "Before the first

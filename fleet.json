@@ -105,6 +105,26 @@
       "icon": "permanent",
       "accent": "teal",
       "phase": "0.1.0 released (2026-12-20); waiting on winget #512139 and AUR"
+    },
+    {
+      "name": "CheeseCommander",
+      "previousNames": [],
+      "summary": "Keyboard-first file manager with split panes and tabs",
+      "repo": "https://github.com/CheeseSolutions/CheeseCommander",
+      "currentRemote": "https://github.com/CheeseSolutions/CheeseCommander",
+      "localPath": "../CheeseCommander",
+      "appId": "io.github.CheeseSolutions.CheeseCommander",
+      "currentAppId": "io.github.CheeseSolutions.CheeseCommander",
+      "ui": "avalonia",
+      "platforms": [
+        "linux",
+        "windows",
+        "macos"
+      ],
+      "status": "new",
+      "icon": "permanent",
+      "accent": "violet",
+      "phase": "0.1 features on main, nightlies only; repo protection and the first release open"
     }
   ]
 }
