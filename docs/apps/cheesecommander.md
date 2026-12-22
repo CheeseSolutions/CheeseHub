@@ -12,7 +12,7 @@ Commander, with cheese.
 | Origin | `dotnet new cheese-app` at hub 0.30.0 (2026-12-21) |
 | Categories | System; FileTools; FileManager |
 | Platforms | linux, windows, macos |
-| Icon | a folder made of cheese (2026-12-22, CheeseCommander#20); four holes, no cut-out: the silhouette is the glyph |
+| Icon | a folder made of cheese, signed off 2026-12-22 (CheeseCommander#20); four holes, no cut-out: the silhouette is the glyph |
 | Accent | violet |
 | License | GPL-3.0-or-later |
 | Releases | nightlies only; no stable release yet |
