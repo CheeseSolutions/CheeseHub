@@ -124,7 +124,7 @@
       "status": "released",
       "icon": "permanent",
       "accent": "violet",
-      "phase": "0.1.0 released (2026-12-22); winget first version not submitted, AUR waiting"
+      "phase": "0.2.0 released (2026-12-22, with Flatpak); winget first version not submitted, AUR waiting"
     }
   ]
 }
