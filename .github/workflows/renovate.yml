@@ -25,7 +25,7 @@ permissions:
   contents: read
 
 env:
-  RENOVATE_VERSION: "45.28.5"
+  RENOVATE_VERSION: "45.61.2"
   DOTNET_CLI_TELEMETRY_OPTOUT: "1"
   DOTNET_NOLOGO: "1"
 
